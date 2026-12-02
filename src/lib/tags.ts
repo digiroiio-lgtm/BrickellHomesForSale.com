@@ -29,7 +29,7 @@ export type Tag = {
   test: (x: MarketExample) => boolean;
 };
 
-const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'BHM-29', 'BHM-31', 'BHM-34', 'BHM-42', 'BHM-48', 'BHM-55', 'BHM-58', 'BHM-59', 'BHM-61', 'BHM-64', 'BHM-66', 'BHM-67', 'BHM-70', 'BHM-75', 'BHM-76', 'BHM-82']);
+const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'BHM-29', 'BHM-31', 'BHM-34', 'BHM-42', 'BHM-48', 'BHM-55', 'BHM-58', 'BHM-59', 'BHM-61', 'BHM-64', 'BHM-66', 'BHM-67', 'BHM-70', 'BHM-75', 'BHM-76', 'BHM-82', 'BHM-88', 'BHM-92', 'BHM-93', 'BHM-95']);
 
 export const tags: Tag[] = [
   {
@@ -151,16 +151,16 @@ export const tags: Tag[] = [
   },
   {
     slug: 'beach-life', need: 'I want beach life', needOrder: 10, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
-    title: 'Beach-life condos near Miami by budget', h1: 'Beach-life homes in Miami Beach and Sunny Isles',
-    description: 'Typical Miami Beach and Sunny Isles Beach profiles by budget, from starter studios to large 3-bedrooms, with the rental, insurance and building checks.',
+    title: 'Beach-life condos near Miami by budget', h1: 'Beach-life homes in Miami Beach, Sunny Isles and Key Biscayne',
+    description: 'Miami Beach, Sunny Isles Beach and Key Biscayne profiles by budget, from starter studios to beachfront homes, with rental, insurance and building checks.',
     meaning: 'These profiles are in beach communities on the barrier islands. Building age, salt exposure, insurance and rental rules vary widely, so the building matters as much as the beach.',
     verify: [{ text: 'Check rental rules and minimum lease terms in the documents.', href: '/brickell-condo-rental-restrictions/' }, { text: 'Get insurance quotes and check the flood zone.', href: '/condo-insurance/' }, { text: 'Review recent inspections, reserves and assessments.', href: '/condo-reserves/' }],
     cta: 'Send me beach-life options',
     faqs: [
-      { id: 'faq-beach-budget', question: 'What does a beach condo near Miami cost in these profiles?', answer: `Beach-life profiles start at ${lowest(x => x.area === 'beach' || x.area === 'sunny')} and reach ${highest(x => x.area === 'beach' || x.area === 'sunny')}.` },
+      { id: 'faq-beach-budget', question: 'What does a beach condo near Miami cost in these profiles?', answer: `Beach-life profiles start at ${lowest(x => ['beach', 'sunny', 'keyb'].includes(x.area))} and reach ${highest(x => ['beach', 'sunny', 'keyb'].includes(x.area))}.` },
       { id: 'faq-beach-vs-brickell', question: 'Should I choose the beach or Brickell?', answer: 'Brickell offers an urban, walkable routine near offices; the beach offers a resort pace and sand at the door. Compare commute, building age and total monthly costs.' }
     ],
-    test: x => x.area === 'beach' || x.area === 'sunny'
+    test: x => ['beach', 'sunny', 'keyb'].includes(x.area)
   },
   {
     slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 11, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',

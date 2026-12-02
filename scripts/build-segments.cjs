@@ -14,7 +14,7 @@ const input = path.resolve(root, process.argv[2] || 'data/units.private.json');
 const output = path.join(root, 'src/lib/segments.json');
 const MIN_UNITS = 3;
 const MAX_AGE_DAYS = 45;
-const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY', roads: 'RDS', edgewater: 'EDG', wynwood: 'WYN', ues: 'UES', grove: 'CGV', gables: 'CGB', beach: 'MB', sunny: 'SIB', downtown: 'DTN' };
+const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY', roads: 'RDS', edgewater: 'EDG', wynwood: 'WYN', ues: 'UES', grove: 'CGV', gables: 'CGB', beach: 'MB', sunny: 'SIB', downtown: 'DTN', aventura: 'AVE', keyb: 'KB' };
 const FORBIDDEN = ['address', 'street', 'building', 'unit', 'unitNumber', 'mls', 'mlsNumber', 'photos', 'agent', 'broker', 'url'];
 
 const fail = msg => { console.error(msg); process.exit(1); };

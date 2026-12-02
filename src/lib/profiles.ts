@@ -3,7 +3,7 @@
 import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
 import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
 
-const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami' };
+const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami', aventura: 'aventura', keyb: 'key-biscayne' };
 const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house', 'branded-residence': 'branded condo' };
 
 export const isHouse = (x: MarketExample) => x.type === 'single-family';
@@ -60,7 +60,9 @@ export const areaGuide: Record<AreaKey, { href: string; label: string }> = {
   gables: { href: '/homes/tags/leafy-low-rise/', label: 'Leafy, low-rise neighbourhoods' },
   beach: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' },
   sunny: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' },
-  downtown: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' }
+  downtown: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' },
+  aventura: { href: '/homes/tags/waterfront-bay-views/', label: 'Homes near the water' },
+  keyb: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' }
 };
 export const budgetBand = (x: MarketExample): 'under-1m' | '1m-2m' | '2m-plus' => x.priceMax <= 1_000_000 ? 'under-1m' : x.priceMax <= 2_000_000 ? '1m-2m' : '2m-plus';
 const budgetGuides = { 'under-1m': { href: '/brickell-condos-under-1m/', label: 'Brickell condos under $1M' }, '1m-2m': { href: '/brickell-condos-1m-2m/', label: 'Brickell condos from $1M to $2M' }, '2m-plus': { href: '/brickell-condos-2m-plus/', label: 'Brickell condos above $2M' } };
