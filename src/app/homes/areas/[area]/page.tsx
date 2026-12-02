@@ -5,12 +5,13 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { TagChip } from '@/components/TagChip';
-import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
-import { profileTypes, snapshotDate } from '@/lib/market-examples';
-import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
+import { areas, notice, priceRange } from '@/lib/market-segments';
+import { snapshotDate } from '@/lib/market-examples';
+import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel, railItem } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
 import { ProximitySection } from '@/components/ProximitySection';
 import { AreaBanner } from '@/components/AreaBanner';
+import { ProfileRail } from '@/components/ProfileRail';
 import { areaBanners } from '@/lib/area-banners';
 import { buildingPath, buildingsInArea } from '@/lib/buildings';
 import { guideBySlug } from '@/lib/content';
@@ -65,12 +66,18 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       <Breadcrumb trail={trail} />
       <span className="eyebrow">MIAMI NEIGHBOURHOODS / {info.name.toUpperCase()}</span>
       <h1>{areaH1(a)}</h1>
-      <p className="page-deck">{info.intro} {s.list.length} typical profiles from {s.range}, each with a Profile Score.</p>
-      <Link className="button" href="#inquiry">Send me {info.name} options <span aria-hidden="true">↗</span></Link>
+      <p className="page-deck">{s.list.length} typical profiles from {s.range}, each with a Profile Score.</p>
       <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
     </div>
+    <section className="wrap section pf-related pf-first" aria-labelledby="profiles-heading">
+      <span className="eyebrow">{s.list.length} TYPICAL PROFILES</span>
+      <h2 id="profiles-heading" className="lm-h">{areaDisplay(a)} condos and homes ranked by Profile Score</h2>
+      <ProfileRail items={s.list.map(railItem)} ariaLabel={`${areaDisplay(a)} profiles, highest Profile Score first`} />
+      <p className="tag-row"><b>Other neighbourhoods:</b> {others.map(o => <Link key={o} className="tag-chip" href={areaPath(o)}>{areaInfo[o].name}</Link>)}</p>
+    </section>
     <div className="wrap article-layout">
       <article>
+        <p className="pf-intro">{info.intro}</p>
         <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: prices in {areaDisplay(a)}</h2><p>{faqs[0].answer} {s.houses.length ? faqs[1].answer : ''}</p></section>
         <div className="article-mark">01 — AT A GLANCE</div>
         <div className="lm-card lm-table"><table><tbody>
@@ -107,19 +114,6 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">Send me options ↗</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗</Link>)}</div></aside>
     </div>
-    <section className="wrap section pf-related" aria-labelledby="profiles-heading">
-      <span className="eyebrow">{s.list.length} TYPICAL PROFILES</span>
-      <h2 id="profiles-heading" className="lm-h">{areaDisplay(a)} condos and homes by price band</h2>
-      <ul className="hm-grid">{s.list.map(x => { const sc = profileScore(x); return <li key={x.code}><Link className="hm-card" href={profilePath(x)}>
-        <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-        <strong>{x.headline}</strong>
-        <b className="hm-price">{priceRange(x)}</b>
-        <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
-        <span className="pf-badge">Profile Score {sc.overall}/100 · {sc.label}</span>
-        <span className="hm-cta">See full profile ↗</span>
-      </Link></li>; })}</ul>
-      <p className="tag-row"><b>Other neighbourhoods:</b> {others.map(o => <Link key={o} className="tag-chip" href={areaPath(o)}>{areaInfo[o].name}</Link>)}</p>
-    </section>
     <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
   </>;
 }

@@ -104,7 +104,8 @@ async function main() {
   for (const route of [...paths].filter(p => p.startsWith('/homes/areas/'))) {
     const html = (await get(route)).text;
     const deck = flat(html).match(/(\d+) typical profiles from/);
-    const grid = html.split('id="profiles-heading"')[1] || '';
+    const after = html.split('id="profiles-heading"')[1] || '';
+    const grid = after.slice(0, after.indexOf('</section>') + 1 || undefined);
     const linked = new Set([...grid.matchAll(/href="(\/homes\/bhm-[^"#?]+)"/g)].map(m => m[1]));
     if (!deck || Number(deck[1]) !== linked.size) fail(`${route}: says ${deck?.[1]} typical profiles, lists ${linked.size}`);
     for (const p of linked) if (!paths.has(p)) fail(`${route}: links ${p}, which is not in the sitemap`);
