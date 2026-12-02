@@ -1,5 +1,27 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { guideBySlug } from '@/lib/content';
+
+// Need tag -> buyer guides that go deeper on that need.
+const tagGuides: Record<string, string[]> = {
+  'walkable-financial-core': ['brickell-core', 'primary-residence-brickell', 'brickell-condo-pet-rules'],
+  'waterfront-bay-views': ['waterfront-vs-inland-brickell', 'waterfront-condos', 'brickell-key-vs-brickell'],
+  'high-floor-views': ['high-rise-residences', 'penthouses'],
+  'family-friendly': ['primary-residence-brickell', 'brickell-condo-pet-rules', 'brickell-key-vs-brickell'],
+  'first-time-buyer': ['buying-a-home-in-brickell', 'where-to-find-brickell-condos', 'brickell-condo-mortgage-requirements'],
+  'investor-interest': ['investment-properties-brickell', 'brickell-condo-rental-restrictions', 'foreign-buyers'],
+  'second-home-lock-and-leave': ['second-home-brickell', 'foreign-buyers', 'condo-insurance'],
+  'pre-construction': ['pre-construction-buying-process', 'new-construction-vs-resale', 'pre-construction'],
+  'newly-built': ['new-construction-vs-resale', 'pre-construction-buying-process'],
+  'branded-residences': ['condo-vs-branded-residence', 'branded-residences'],
+  'luxury-1m-plus': ['luxury-condos', 'condo-vs-branded-residence', 'cash-vs-financing-brickell-condo'],
+  'ultra-prime-5m-plus': ['penthouses', 'condo-vs-branded-residence'],
+  'penthouse-level': ['penthouses', 'high-rise-residences'],
+  'entry-under-500k': ['brickell-condos-under-1m', 'where-to-find-brickell-condos', 'brickell-condo-mortgage-requirements'],
+  'close-to-work': ['brickell-core', 'brickell-vs-downtown-miami'],
+  'full-service-amenities': ['hoa-fees', 'condo-vs-branded-residence'],
+  'house-with-yard': ['buying-a-home-in-brickell', 'property-taxes']
+};
 import { notFound } from 'next/navigation';
 import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
@@ -47,6 +69,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
         <div className="article-mark">02 — WHAT TO VERIFY</div>
         <h2>What to verify before buying: {t.label.toLowerCase()}</h2>
         <div className="checklist">{t.verify.map((v, i) => <div key={v.text}><span>0{i + 1}</span><p>{v.text}{v.href && <> <Link href={v.href}>Read the guide ↗</Link></>}</p></div>)}</div>
+        {(tagGuides[t.slug] ?? []).length > 0 && <><h2>Buyer guides for {t.label.toLowerCase()}</h2><div className="index-links pf-links">{tagGuides[t.slug].map(s => guideBySlug[s] && <Link key={s} href={`/${s}/`}><b>{guideBySlug[s].title} ↗</b></Link>)}</div></>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{t.label.toUpperCase()} / QUESTIONS</span>
           <h2 id="faq-heading">{t.label} questions</h2>
