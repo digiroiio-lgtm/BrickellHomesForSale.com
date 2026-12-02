@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ProfileRail } from '@/components/ProfileRail';
 import { guideBySlug } from '@/lib/content';
 
 // Need tag -> buyer guides that go deeper on that need.
@@ -27,9 +28,9 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { TagChip } from '@/components/TagChip';
-import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
-import { profileTypes, snapshotDate } from '@/lib/market-examples';
-import { profilePath, profileScore, snapshotLabel } from '@/lib/profiles';
+import { notice, priceRange } from '@/lib/market-segments';
+import { snapshotDate } from '@/lib/market-examples';
+import { snapshotLabel, railItem } from '@/lib/profiles';
 import { profilesForTag, publishedTags, tagBySlug, tagPath } from '@/lib/tags';
 import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 
@@ -81,16 +82,9 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     </div>
     <section className="wrap section pf-related" aria-labelledby="profiles-heading">
       <span className="eyebrow">{list.length} TYPICAL PROFILES</span>
-      <h2 id="profiles-heading" className="lm-h">{t.label} profiles by price band</h2>
+      <h2 id="profiles-heading" className="lm-h">{t.label} profiles ranked by Profile Score</h2>
       {areasWith.length > 0 && <p className="tag-row"><b>Where to find this:</b> {areasWith.map(a => <Link key={a} className="tag-chip" href={areaPath(a)}>{areaInfo[a].name}</Link>)}</p>}
-      <ul className="hm-grid">{list.map(x => { const s = profileScore(x); return <li key={x.code}><Link className="hm-card" href={profilePath(x)}>
-        <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-        <strong>{x.headline}</strong>
-        <b className="hm-price">{priceRange(x)}</b>
-        <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
-        <span className="pf-badge">Profile Score {s.overall}/100 · {s.label}</span>
-        <span className="hm-cta">See full profile ↗</span>
-      </Link></li>; })}</ul>
+      <ProfileRail items={list.map(railItem)} ariaLabel={`${t.label} profiles, highest Profile Score first`} />
       <p className="tag-row">Browse other needs: {others.map(o => <TagChip key={o.slug} slug={o.slug} label={o.label} href={tagPath(o)} from={`tag-${t.slug}`} />)}</p>
     </section>
     <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={t.cta} />

@@ -1,7 +1,7 @@
 // Profile pages for the typical budget profiles in market-examples.ts: URL, score, related profiles and FAQs.
 // Everything here is derived from the profile data; nothing describes or identifies a specific home.
-import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
-import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
+import { areas, isBrickellArea, budgetSteps, floorBands, layout, layoutWords, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
+import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
 import { areaInfo } from './areas';
 
 const areaNames: Record<AreaKey, string> = Object.fromEntries(Object.entries(areaInfo).map(([k, v]) => [k, v.name])) as Record<AreaKey, string>;
@@ -169,4 +169,10 @@ export const profileBracket = (x: MarketExample): [string, string] => {
   const below = [...budgetSteps].reverse().find(n => n <= x.priceMin);
   const above = budgetSteps.find(n => n >= x.priceMax);
   return [below ? String(below) : 'any', above ? String(above) : 'any'];
+};
+
+// Card data for the horizontal profile rail (src/components/ProfileRail.tsx).
+export const railItem = (x: MarketExample) => {
+  const sc = profileScore(x);
+  return { href: profilePath(x), code: x.code, meta: `${x.code} · ${profileTypes[x.type].label} · ${areas[x.area].label}`, headline: x.headline, price: priceRange(x), priceMin: x.priceMin, facts: `${layout(x)} · ${floorBands[x.floorBand].label} · ${sqftRange(x)}`, score: sc.overall, label: sc.label };
 };

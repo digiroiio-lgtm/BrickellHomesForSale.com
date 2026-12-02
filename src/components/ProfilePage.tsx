@@ -4,6 +4,7 @@ import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
+import { ProfileRail } from '@/components/ProfileRail';
 import { ProximitySummary } from '@/components/ProximitySection';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
@@ -11,7 +12,7 @@ import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
 import { areaDisplay, areaInfo, areaPath, isAreaPublished, profilesInArea } from '@/lib/areas';
 import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqftRange } from '@/lib/market-segments';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
-import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun } from '@/lib/profiles';
+import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem } from '@/lib/profiles';
 
 const costLinks = (x: MarketExample) => isHouse(x)
   ? [{ href: '/property-taxes/', label: 'Property taxes' }, { href: '/closing-costs/', label: 'Closing costs' }, { href: '/financing/', label: 'Financing' }]
@@ -116,14 +117,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <div className="lm-card lm-table pf-compare"><table><caption>Closest profiles side by side (banded, {snapshotLabel})</caption><thead><tr><th scope="col">Profile</th><th scope="col">Price band</th><th scope="col">Size</th><th scope="col">Floor</th><th scope="col">Score</th></tr></thead><tbody>
         {[x, ...related.slice(0, 3)].map(r => <tr key={r.code}><th scope="row">{r.code === x.code ? <>This profile</> : <Link href={profilePath(r)}>{profileTitle(r).split(' | ')[0]}</Link>}</th><td>{priceRange(r)}</td><td>{sqftRange(r)}</td><td>{floorBands[r.floorBand].label.split(' (')[0]}</td><td>{profileScore(r).overall}</td></tr>)}
       </tbody></table></div>
-      <ul className="hm-grid">{related.map(r => { const rs = profileScore(r); return <li key={r.code}><Link className="hm-card" href={profilePath(r)}>
-        <span className="hm-code">{r.code} · {profileTypes[r.type].label} · {areas[r.area].label}</span>
-        <strong>{r.headline}</strong>
-        <b className="hm-price">{priceRange(r)}</b>
-        <span className="hm-facts">{layout(r)} · {floorBands[r.floorBand].label} · {sqftRange(r)}</span>
-        <span className="pf-badge">{rs.overall}/100 · {rs.label}</span>
-        <span className="hm-cta">See full profile ↗</span>
-      </Link></li>; })}</ul>
+      <ProfileRail items={related.map(railItem)} ariaLabel="Similar profiles, highest Profile Score first" />
       <div className="pf-more">
         {moreInArea.length > 0 && <section aria-labelledby="more-area"><h3 id="more-area">More typical profiles in {areaDisplay(x.area)}</h3><div className="index-links">{moreInArea.map(y => <Link key={y.code} href={profilePath(y)}><b>{profileTitle(y)} · {profileScore(y).overall}/100 ↗</b></Link>)}</div></section>}
         {sameBudget.length > 0 && <section aria-labelledby="more-budget"><h3 id="more-budget">At a similar budget in other areas</h3><div className="index-links">{sameBudget.map(y => <Link key={y.code} href={profilePath(y)}><b>{profileTitle(y)} · {profileScore(y).overall}/100 ↗</b></Link>)}</div></section>}
