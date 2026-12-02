@@ -4,15 +4,22 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
 import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
+import { criteriaToFormBudget, queryToCriteria } from '@/lib/match';
+
+// A buyer's needs in the URL map onto the form's purpose field.
+const needObjective: [string, string][] = [['investor-interest', 'investment'], ['second-home-lock-and-leave', 'second-home'], ['family-friendly', 'primary-residence'], ['first-time-buyer', 'primary-residence']];
+const money = (n: string) => { const v = Number(n); return v >= 1_000_000 ? `$${+(v / 1_000_000).toFixed(2)}M` : `$${Math.round(v / 1000)}K`; };
 
 // Legacy budget segments used by guide pages map onto a starting range.
 const legacyRange:Record<string,[string,string]> = {'under-1m':['any','1000000'],'1m-2m':['1000000','2000000'],'2m-plus':['2000000','any']};
 
-type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[] };
+type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[]; profileBand?:[number,number] };
 const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
 
-export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[]}:Props) {
-  const [minDefault,maxDefault] = [budgetMin ?? legacyRange[budget]?.[0] ?? '', budgetMax ?? legacyRange[budget]?.[1] ?? ''];
+export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[],profileBand}:Props) {
+  // The buyer's own search (URL needs and budget) wins over a profile's defaults.
+  const [prefill,setPrefill] = useState({min:budgetMin ?? legacyRange[budget]?.[0] ?? '', max:budgetMax ?? legacyRange[budget]?.[1] ?? '', objective, tags:matchTags, fromSearch:false});
+  const {min:minDefault,max:maxDefault} = prefill;
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
   const [message,setMessage] = useState('');
@@ -28,7 +35,14 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       saved[key] = (value || sessionStorage.getItem(key) || '').slice(0,200);
     }
     setUtm(saved);
+    const c = queryToCriteria(window.location.search);
+    if (c.min || c.max || c.needs.length) {
+      const [min,max] = c.min || c.max ? criteriaToFormBudget(c, budgetSteps) : [prefill.min, prefill.max];
+      const wanted = needObjective.find(([need]) => c.needs.includes(need))?.[1];
+      setPrefill({min, max, objective: wanted ?? objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true});
+    }
     startedAt.current = Date.now();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   useEffect(()=>{
     if (status !== 'success') return;
@@ -64,13 +78,15 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <span className="form-success-icon" aria-hidden="true">✓</span>
       <h3>Request received</h3>
       <p>Thank you. Your details have been sent successfully. We’ll be in touch about your Brickell home request.</p>
-    </div> : <form onSubmit={submit} onFocus={()=>{if(!started){setStarted(true);event('form_start',{intent,landing_page:window.location.pathname});}}} className="form-grid">
+    </div> : <form key={prefill.fromSearch ? 'search' : 'default'} onSubmit={submit} onFocus={()=>{if(!started){setStarted(true);event('form_start',{intent,landing_page:window.location.pathname});}}} className="form-grid">
       <input type="hidden" name="lead_source" value="brickellhomesforsale.com" />
       <input type="hidden" name="landing_page" value="/" />
       <input type="hidden" name="intent" value={intent} />
       <input type="hidden" name="budget_segment" value="" />
       <input type="hidden" name="segment_code" value={segmentCode} />
-      <input type="hidden" name="match_tags" value={matchTags.join(',')} />
+      <input type="hidden" name="match_tags" value={prefill.tags.join(',')} />
+      <input type="hidden" name="profile_band" value={profileBand ? profileBand.join('-') : ''} />
+      {profileBand && <p className="form-band wide">This profile: {money(String(profileBand[0]))}–{money(String(profileBand[1]))}{prefill.fromSearch && minDefault && maxDefault ? <> · Your search: {minDefault === 'any' ? 'no minimum' : money(minDefault)}–{maxDefault === 'any' ? 'no maximum' : money(maxDefault)}</> : null}</p>}
       <input type="hidden" name="submitted_after_ms" value="0" />
       {utmKeys.map(k=><input key={k} type="hidden" name={k} value={utm[k]||''}/>)}
       <div className="trap" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
@@ -79,7 +95,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <label>Beds <select name="beds" required defaultValue={beds}><option value="">Select bedrooms</option><option value="studio">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4-plus">4+</option><option value="flexible">Flexible</option></select></label>
       <label>Property type <select name="property_type" required defaultValue={propertyType}><option value="" disabled>Select property type</option><option value="studio">Studio apartment</option><option value="condo">Condo</option><option value="luxury residence">Luxury residence</option><option value="waterfront residence">Waterfront residence</option><option value="penthouse">Penthouse</option><option value="new construction">New construction</option><option value="branded residence">Branded residence</option><option value="resale">Resale</option><option value="townhouse">Townhouse</option><option value="single-family home">Single-family home</option><option value="flexible">Flexible / exploring</option></select></label>
       <label>Floor preference <select name="floor_preference" required defaultValue={floor}><option value="">Select floor</option><option value="any">Any floor</option><option value="low">Low (1–10)</option><option value="mid">Mid (11–25)</option><option value="high">High (26+)</option><option value="ground">Ground level / house</option></select></label>
-      <label>Buyer objective <select name="buyer_objective" required defaultValue={objective}><option value="">Select objective</option><option value="primary-residence">Primary residence</option><option value="second-home">Second home</option><option value="investment">Investment</option><option value="undecided">Undecided</option></select></label>
+      <label>Buyer objective <select name="buyer_objective" required defaultValue={prefill.objective}><option value="">Select objective</option><option value="primary-residence">Primary residence</option><option value="second-home">Second home</option><option value="investment">Investment</option><option value="undecided">Undecided</option></select></label>
       <label>Preferred area / building <input name="preferred_area_building" defaultValue={building} maxLength={160} placeholder="Brickell Key, Echo Brickell…" /></label>
       <label>Timeline <select name="timeline" required defaultValue={timeline}><option value="">Select timeline</option><option value="0-3-months">0–3 months</option><option value="3-6-months">3–6 months</option><option value="6-12-months">6–12 months</option><option value="exploring">Exploring</option></select></label>
       <label>Payment <select name="payment" required defaultValue=""><option value="">Select payment</option><option value="cash">Cash</option><option value="mortgage">Mortgage</option><option value="undecided">Undecided</option></select></label>
