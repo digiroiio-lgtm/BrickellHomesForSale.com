@@ -35,7 +35,7 @@ const pages = Object.fromEntries([
   ['/privacy/', sha(fs.readFileSync(path.join(root, 'src/app/privacy/page.tsx'), 'utf8'))],
   ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
   ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : [])])]),
-  ...buildings.map(b => [`/buildings/${b.slug}/`, sha(b)])
+  ...buildings.map(b => [`/buildings/${b.slug}/`, sha([b, fs.readFileSync(path.join(root, 'src/app/buildings/[slug]/page.tsx'), 'utf8')])])
 ]);
 let invalid = false;
 for (const [url, hash] of Object.entries(pages)) {
