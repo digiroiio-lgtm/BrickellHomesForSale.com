@@ -1,35 +1,96 @@
 import Link from 'next/link';
 import { marketExamples, type MarketExample } from '@/lib/market-examples';
 import { isBrickellArea, type AreaKey } from '@/lib/market-segments';
-import { areaInfo, areaPath, isAreaPublished } from '@/lib/areas';
-import { budgetBand, isHouse, profilePath, profileScore, profileTitle } from '@/lib/profiles';
+import { areaDisplay, areaPath, isAreaPublished } from '@/lib/areas';
+import { budgetBand, isHouse, profileScore, railItem } from '@/lib/profiles';
+import { profilesForTag, publishedTags, tagPath } from '@/lib/tags';
+import { ProfileRail } from '@/components/ProfileRail';
 
-// Guide slug → typical profiles to link from that guide (budget and area guides only).
-const pickers: Record<string, { heading: string; pick: (x: MarketExample) => boolean }> = {
-  'brickell-condos-under-1m': { heading: 'Typical profiles under $1M', pick: x => !isHouse(x) && budgetBand(x) === 'under-1m' },
-  'brickell-condos-1m-2m': { heading: 'Typical profiles from $1M to $2M', pick: x => budgetBand(x) === '1m-2m' },
-  'luxury-condos': { heading: 'Typical profiles above $2M', pick: x => !isHouse(x) && budgetBand(x) === '2m-plus' },
-  'brickell-core': { heading: 'Typical profiles in the financial core', pick: x => x.area === 'core' },
-  'brickell-bay-drive': { heading: 'Typical profiles on the bay side', pick: x => x.area === 'bay' },
-  'south-brickell': { heading: 'Typical profiles in South Brickell', pick: x => x.area === 'south' },
-  'north-brickell-miami-river': { heading: 'Typical profiles on the river side', pick: x => x.area === 'river' },
-  'brickell-key': { heading: 'Typical profiles on Brickell Key', pick: x => x.area === 'key' },
-  'buying-a-home-in-brickell': { heading: 'Typical house profiles near Brickell', pick: isHouse },
-  'condos-for-sale': { heading: 'Typical condo profiles by budget', pick: x => !isHouse(x) && ['BHM-01', 'BHM-04', 'BHM-07', 'BHM-08', 'BHM-09', 'BHM-29'].includes(x.code) }
+// "Options first": a score-sorted profile rail directly under the H1 of guides and building notebooks,
+// so buyer-intent pages lead with what the budget buys before the editorial framework.
+type Picker = { heading: string; deck: string; pick: () => MarketExample[]; tag?: string; area?: AreaKey };
+
+const MAX = 10;
+const brickellFirst = (list: MarketExample[]) => {
+  const local = list.filter(x => isBrickellArea(x.area));
+  return local.length >= 3 ? local : list;
+};
+const byTag = (slug: string) => () => {
+  const t = publishedTags().find(x => x.slug === slug);
+  return t ? brickellFirst(profilesForTag(t)) : [];
+};
+const where = (test: (x: MarketExample) => boolean) => () => marketExamples.filter(x => isBrickellArea(x.area) && test(x));
+// One condo per budget band and area, best Profile Score first: a spread of price points for cost guides.
+const spread = () => {
+  const best = new Map<string, MarketExample>();
+  for (const x of marketExamples.filter(x => isBrickellArea(x.area) && !isHouse(x))) {
+    const k = `${budgetBand(x)}-${x.area}`;
+    const cur = best.get(k);
+    if (!cur || profileScore(x).overall > profileScore(cur).overall) best.set(k, x);
+  }
+  return [...best.values()];
+};
+const tag = (slug: string, heading: string, deck: string): Picker => ({ heading, deck, pick: byTag(slug), tag: slug });
+const area = (a: AreaKey, heading: string): Picker => ({ heading, deck: `Typical ${areaDisplay(a)} profiles, highest Profile Score first.`, pick: where(x => x.area === a), area: a });
+const costDeck = 'Each profile shows its price band, monthly costs to verify and a Profile Score out of 100.';
+
+const pickers: Record<string, Picker> = {
+  'brickell-condos-under-1m': { heading: 'Brickell condos under $1M: typical profiles', deck: 'What a sub-$1M budget buys in Brickell, highest Profile Score first.', pick: where(x => !isHouse(x) && budgetBand(x) === 'under-1m'), tag: 'entry-under-500k' },
+  'brickell-condos-1m-2m': { heading: 'Brickell condos from $1M to $2M: typical profiles', deck: 'What a $1M–$2M budget buys in Brickell, highest Profile Score first.', pick: where(x => budgetBand(x) === '1m-2m'), tag: 'luxury-1m-plus' },
+  'luxury-condos': { heading: 'Brickell luxury condos above $2M: typical profiles', deck: 'Above $2M in Brickell, highest Profile Score first.', pick: where(x => !isHouse(x) && budgetBand(x) === '2m-plus'), tag: 'luxury-1m-plus' },
+  'buyer-guides': { heading: 'Start with what your budget buys', deck: 'One profile per budget band and Brickell neighbourhood, highest Profile Score first.', pick: spread },
+  'condos-for-sale': { heading: 'Brickell condos for sale by budget: typical profiles', deck: 'One profile per budget band and neighbourhood, highest Profile Score first.', pick: spread },
+  'buying-a-home-in-brickell': { heading: 'Houses near Brickell: typical profiles', deck: 'House profiles near Brickell, highest Profile Score first.', pick: () => marketExamples.filter(isHouse), tag: 'house-with-yard' },
+  'brickell-core': area('core', 'Brickell Financial Core condos: typical profiles'),
+  'brickell-bay-drive': area('bay', 'Brickell Bay Drive condos: typical profiles'),
+  'brickell-avenue': area('bay', 'Brickell Avenue condos: typical bay-side profiles'),
+  'south-brickell': area('south', 'South Brickell condos and homes: typical profiles'),
+  'north-brickell-miami-river': area('river', 'Brickell river-side condos: typical profiles'),
+  'brickell-key': area('key', 'Brickell Key condos: typical profiles'),
+  'waterfront-condos': tag('waterfront-bay-views', 'Brickell waterfront condos: typical profiles', 'Profiles near the water, highest Profile Score first. View and exposure are checked unit by unit.'),
+  'condo-insurance': tag('waterfront-bay-views', 'Waterfront profiles where insurance matters most', 'Bay-side profiles, where exposure drives insurance questions. ' + costDeck),
+  'new-construction': tag('newly-built', 'New construction in Brickell: typical profiles', 'Newer-building profiles, highest Profile Score first.'),
+  'new-construction-vs-resale': tag('newly-built', 'Newer-building profiles to compare with resale', 'Newer-building profiles to set against resale alternatives. ' + costDeck),
+  'pre-construction': tag('pre-construction', 'Pre-construction in Brickell: typical profiles', 'Profiles in pre-construction projects, highest Profile Score first. Deposits and delivery are checked per contract.'),
+  'branded-residences': tag('branded-residences', 'Branded residences in Brickell: typical profiles', 'Branded-building profiles, highest Profile Score first. Service rights are checked per contract.'),
+  'foreign-buyers': tag('second-home-lock-and-leave', 'Lock-and-leave profiles for buyers abroad', 'Profiles that suit a second home managed from abroad, highest Profile Score first.'),
+  'investment-properties-brickell': tag('investor-interest', 'Investor-interest profiles in Brickell', 'Profiles with investor interest, with rent benchmarks to verify, highest Profile Score first.'),
+  'brickell-condo-rental-restrictions': tag('investor-interest', 'Profiles to check against rental rules', 'Investor-interest profiles; each building’s written rental rules decide what is possible. ' + costDeck),
+  'financing': tag('first-time-buyer', 'First-purchase profiles to finance', 'First-purchase profiles, highest Profile Score first. ' + costDeck),
+  'brickell-condo-mortgage-requirements': tag('first-time-buyer', 'First-purchase profiles and mortgage checks', 'First-purchase profiles where lender building approval matters. ' + costDeck),
+  'hoa-fees': tag('full-service-amenities', 'Full-service building profiles and their HOA questions', 'Full-service profiles, where association fees carry the most services. ' + costDeck),
+  'brickell-condo-special-assessments': { heading: 'Profiles by budget to check for assessments', deck: 'One profile per budget band and neighbourhood. ' + costDeck, pick: spread },
+  'property-taxes': { heading: 'Profiles by budget to estimate property taxes', deck: 'One profile per budget band and neighbourhood, each with a tax estimate to verify. ' + costDeck, pick: spread },
+  'closing-costs': { heading: 'Profiles by budget to price closing costs', deck: 'One profile per budget band and neighbourhood. ' + costDeck, pick: spread },
+  'brickell-vs-downtown-miami': { heading: 'Brickell and Downtown Miami profiles side by side', deck: 'Financial Core and Downtown Miami profiles, highest Profile Score first.', pick: () => marketExamples.filter(x => x.area === 'core' || x.area === 'downtown'), area: 'downtown' }
 };
 
-// Brickell area guides link to their neighbourhood page.
-const guideArea: Record<string, AreaKey | undefined> = { 'brickell-core': 'core', 'brickell-bay-drive': 'bay', 'south-brickell': 'south', 'north-brickell-miami-river': 'river', 'brickell-key': 'key' };
+export const hasProfileLinks = (slug: string) => Boolean(pickers[slug]?.pick().length);
+
+function Rail({ heading, deck, list, links }: { heading: string; deck: string; list: MarketExample[]; links: { href: string; label: string }[] }) {
+  const items = [...list].sort((a, b) => profileScore(b).overall - profileScore(a).overall).slice(0, MAX);
+  return <section className="wrap section pf-related pf-first" aria-labelledby="profiles-heading">
+    <h2 id="profiles-heading" className="lm-h">{heading}</h2>
+    <p className="pf-deck">{deck} Typical profiles banded from the public market, not specific homes.</p>
+    <ProfileRail items={items.map(railItem)} ariaLabel={`${heading}, highest Profile Score first`} />
+    <p className="tag-row">{links.map(l => <Link key={l.href} className="tag-chip" href={l.href}>{l.label} ↗</Link>)}<Link className="tag-chip" href="/homes/">All profiles by budget ↗</Link></p>
+  </section>;
+}
 
 export function ProfileLinks({ slug }: { slug: string }) {
-  const picker = pickers[slug];
-  // Brickell guides only link Brickell-area profiles.
-  const list = picker ? marketExamples.filter(x => isBrickellArea(x.area) && picker.pick(x)).slice(0, 8) : [];
+  const p = pickers[slug];
+  const list = p ? p.pick() : [];
+  if (!p || !list.length) return null;
+  const links: { href: string; label: string }[] = [];
+  const t = p.tag ? publishedTags().find(x => x.slug === p.tag) : undefined;
+  if (t) links.push({ href: tagPath(t), label: `All ${t.label.toLowerCase()} profiles` });
+  if (p.area && isAreaPublished(p.area)) links.push({ href: areaPath(p.area), label: `${areaDisplay(p.area)} by price` });
+  return <Rail heading={p.heading} deck={p.deck} list={list} links={links} />;
+}
+
+// Building notebooks: typical prices in the building's neighbourhood.
+export function BuildingProfiles({ name, area: a }: { name: string; area: AreaKey }) {
+  const list = marketExamples.filter(x => x.area === a);
   if (!list.length) return null;
-  return <section className="property-paths" aria-label={picker.heading}>
-    <span className="eyebrow">WHAT YOUR BUDGET BUYS</span>
-    <h2>{picker.heading}</h2>
-    <p>Typical profiles banded from the public market, each with a Profile Score out of 100. They are not specific homes.</p>
-    <div className="index-links">{list.map(x => <Link key={x.code} href={profilePath(x)}><b>{profileTitle(x)} · {profileScore(x).overall}/100 ↗</b></Link>)}{guideArea[slug] && isAreaPublished(guideArea[slug]!) && <Link href={areaPath(guideArea[slug]!)}><b>{areaInfo[guideArea[slug]!].name}: all condos and homes by price ↗</b></Link>}<Link href="/homes/"><b>All Brickell and Miami profiles by budget ↗</b></Link></div>
-  </section>;
+  return <Rail heading={`Typical prices near ${name}`} deck={`${areaDisplay(a)} profiles, highest Profile Score first. These are not units in ${name}.`} list={list} links={[{ href: areaPath(a), label: `${areaDisplay(a)} by price` }]} />;
 }
