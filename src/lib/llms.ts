@@ -4,6 +4,7 @@ import { buildings } from './buildings';
 import { buyerSources, site } from './site';
 import { trust } from './trust-content';
 import { priceRange, publishedSegments, segmentPath, segmentTitle } from './market-segments';
+import { homesLive } from './homes';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
@@ -45,8 +46,9 @@ export function llmsTxt(): string {
     lines.push('');
   }
   const segments = publishedSegments();
+  if (homesLive()) lines.push('## Matching', `- [Matches](${url('/homes/')}): match needs and budget range with anonymized Brickell market segments and typical profiles by budget; not specific homes.`, '');
   if (segments.length) {
-    lines.push('## Anonymized market segments', `- [Matches](${url('/homes/')}): filter Brickell market segments by budget range, area, layout and floor band.`);
+    lines.push('## Anonymized market segments');
     for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
     lines.push('');
   }

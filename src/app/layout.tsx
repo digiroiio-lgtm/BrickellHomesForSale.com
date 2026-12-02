@@ -5,7 +5,7 @@ import { Analytics } from '@/components/Analytics';
 import { TrackLink } from '@/components/TrackLink';
 import { StructuredData, siteGraph } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { publishedSegments } from '@/lib/market-segments';
+import { homesLive as homesHasContent } from '@/lib/homes';
 import './globals.css';
 
 const dmSans = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm-sans' });
@@ -23,7 +23,7 @@ export const metadata:Metadata={
 };
 
 // /homes/ is noindex until market segments are published, so it is only linked once they are.
-const homesLive=publishedSegments().length>0;
+const homesLive=homesHasContent();
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
   const email=process.env.NEXT_PUBLIC_CONTACT_EMAIL;

@@ -3,6 +3,7 @@ import { site } from '@/lib/site';
 import { guides } from '@/lib/content';
 import { buildings } from '@/lib/buildings';
 import { publishedSegments, segmentPath } from '@/lib/market-segments';
+import { homesLastmod, homesLive } from '@/lib/homes';
 
 // Guide and building dates are validated against their editorial content fingerprints.
 import revisions from '@/lib/content-revisions.json';
@@ -41,8 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/buildings/', contentRevisions['/buildings/'].date, 0.75, 'monthly'),
     entry('/buyer-guides/', contentRevisions['/buyer-guides/'].date, 0.75, 'monthly'),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`, contentRevisions[`/buildings/${b.slug}/`].date, 0.7, 'monthly')),
-    // Market segments join the sitemap only while published (3+ current options each).
-    ...(publishedSegments().length ? [entry('/homes/', publishedSegments().map(s => s.verifiedOn).sort().at(-1)!, 0.9, 'weekly'), ...publishedSegments().map(s => entry(segmentPath(s), s.verifiedOn, 0.8, 'weekly'))] : []),
+    // /homes/ joins the sitemap while it has segments or budget profiles; segment pages only while published (3+ current options each).
+    ...(homesLive() ? [entry('/homes/', homesLastmod()!, 0.9, 'weekly')] : []),
+    ...publishedSegments().map(s => entry(segmentPath(s), s.verifiedOn, 0.8, 'weekly')),
     entry('/about/', contentRevisions['/about/'].date, 0.55, 'monthly'),
     entry('/methodology/', contentRevisions['/methodology/'].date, 0.5, 'monthly'),
     entry('/editorial-standards/', contentRevisions['/editorial-standards/'].date, 0.5, 'monthly'),
