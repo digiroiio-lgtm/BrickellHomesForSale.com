@@ -3,7 +3,7 @@ import { guides, guideBySlug } from './content';
 import { buildings } from './buildings';
 import { buyerSources, site } from './site';
 import { trust } from './trust-content';
-import { listingPath, priceRange, publishedListings } from './masked-listings';
+import { priceRange, publishedSegments, segmentPath, segmentTitle } from './market-segments';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
@@ -30,7 +30,7 @@ const orderedGroups = () => {
 const summary = `> ${site.description} ${site.disclosure}`;
 const caveats = [
   'This website does not display MLS or IDX inventory. Guide and building pages are editorial and contain no prices or availability.',
-  'Masked home profiles under /homes/ are supplied by a licensed broker partner with seller permission, show a price range and a verification date, and omit address, unit and photos. Price and availability are confirmed by the broker; a buyer request does not guarantee a sale.',
+  'This site does not list or advertise specific properties. Pages under /homes/ are anonymized market segments, each summarising at least three comparable options by area, layout, floor band, size band and price band. Qualified buyers are introduced to a licensed Florida real estate professional.',
   'Facts about condominium rules, fees, assessments, rental and pet policies, and project status must be verified in current association or developer documents. Each page links its primary sources.'
 ];
 
@@ -44,10 +44,10 @@ export function llmsTxt(): string {
     }
     lines.push('');
   }
-  const homes = publishedListings();
-  if (homes.length) {
-    lines.push('## Masked home profiles (licensed broker partner)', `- [Matched homes](${url('/homes/')}): filter masked Brickell homes by budget range, type, floor and purpose.`);
-    for (const l of homes) lines.push(`- [${l.code}: ${l.headline}](${url(listingPath(l))}): ${priceRange(l)}, verified ${l.verifiedOn}.`);
+  const segments = publishedSegments();
+  if (segments.length) {
+    lines.push('## Anonymized market segments', `- [Matches](${url('/homes/')}): filter Brickell market segments by budget range, area, layout and floor band.`);
+    for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
     lines.push('');
   }
   lines.push('## Brickell building profiles', `- [All Brickell building profiles](${url('/buildings/')}): source-linked profiles of ${buildings.length} Brickell residential developments with buyer questions; no unit availability.`);

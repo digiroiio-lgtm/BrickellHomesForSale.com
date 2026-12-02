@@ -31,7 +31,8 @@ async function main() {
     assert(!parsed.search && !parsed.hash && parsed.pathname.endsWith('/'), `Noncanonical sitemap URL: ${url}`);
     paths.add(parsed.pathname);
   }
-  assert.deepEqual([...paths].sort(), Object.keys(revisions).sort(), 'Sitemap and editorial page manifest differ');
+  // Market segment pages (/homes/) are data-driven and dated by their last check, not by the editorial manifest.
+  assert.deepEqual([...paths].filter(p => !p.startsWith('/homes/')).sort(), Object.keys(revisions).sort(), 'Sitemap and editorial page manifest differ');
   const links = new Map();
   let next = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {

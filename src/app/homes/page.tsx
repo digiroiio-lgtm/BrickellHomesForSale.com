@@ -3,30 +3,30 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { HomeMatcher } from '@/components/HomeMatcher';
-import { brokerPartner, listingPath, publishedListings } from '@/lib/masked-listings';
+import { notice, publishedSegments, segmentPath, segmentTitle } from '@/lib/market-segments';
 
 const path = '/homes/';
-const title = 'Brickell homes matched to your budget range';
-const description = 'Masked Brickell home profiles from a licensed broker partner: filter by budget range, home type, floor and purpose, then request to speak with the seller’s side.';
-const trail = [{ name: 'Home', path: '/' }, { name: 'Matched homes', path }];
-const listings = publishedListings();
+const title = 'Brickell home matches by budget range';
+const description = 'Match your needs and budget range with anonymized Brickell market segments: area, layout, floor band, size and price band, each with three or more options.';
+const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path }];
+const segments = publishedSegments();
 
-// Indexable only when verified profiles exist; an empty matcher is not a useful search result.
-export const metadata: Metadata = { ...metadataFor(path, title, description), ...(listings.length ? {} : { robots: { index: false, follow: true } }) };
+// Indexable only when at least one segment is published; an empty matcher is not a useful search result.
+export const metadata: Metadata = { ...metadataFor(path, title, description), ...(segments.length ? {} : { robots: { index: false, follow: true } }) };
 
 export default function HomesPage() {
   return <>
-    <StructuredData data={pageGraph({ path, name: title, description, trail, kind: listings.length ? 'collection' : 'page', items: listings.map(l => ({ name: `${l.code}: ${l.headline}`, path: listingPath(l) })) })} />
+    <StructuredData data={pageGraph({ path, name: title, description, trail, kind: segments.length ? 'collection' : 'page', items: segments.map(s => ({ name: segmentTitle(s), path: segmentPath(s) })) })} />
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
-      <span className="eyebrow">BRICKELL / MATCHED HOMES</span>
-      <h1>Your needs. Your budget range. <em>The right home.</em></h1>
-      <p className="page-deck">Choose the home type, floor, purpose and price range that fit you. Each profile is masked: no address, unit or photos until you ask. If a home fits, request it and we connect you with the seller’s representative.</p>
+      <span className="eyebrow">BRICKELL / MARKET SEGMENTS</span>
+      <h1>Your needs. Your budget range. <em>Your matches.</em></h1>
+      <p className="page-deck">Choose the area, layout, floor and price range that fit you. Each card is an anonymized market segment of at least three comparable options, never a single home. If a segment fits, ask for the options that match you.</p>
     </div>
-    <section className="wrap section hm-section" aria-label="Home matcher">
-      {listings.length ? <HomeMatcher listings={listings} /> : <div className="hm-empty hm-launch"><span className="eyebrow">FIRST PROFILES IN VERIFICATION</span><strong>Masked Brickell home profiles are being verified with our licensed broker partner.</strong><p>Send your brief now: home type, floor, building, purpose and budget range. You will be matched first when a home fits, including homes that are never published.</p><a className="button" href="#inquiry">Send my brief ↗</a></div>}
-      {listings.length > 0 && <p className="micro">Masked profiles are provided by {brokerPartner.brokerage} (Florida license {brokerPartner.license}) with seller permission. Price ranges and status are as last verified on each profile; availability is confirmed by the broker.</p>}
+    <section className="wrap section hm-section" aria-label="Segment matcher">
+      {segments.length ? <HomeMatcher segments={segments} /> : <div className="hm-empty hm-launch"><span className="eyebrow">FIRST SEGMENTS IN PREPARATION</span><strong>Brickell market segments are being prepared.</strong><p>Send your needs now: home type, floor, area, purpose and budget range. You will be among the first matched.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
+      <p className="micro">{notice}</p>
     </section>
-    <InquiryForm intent="matched-homes" heading="Not seeing the exact home? Send your brief." description="Tell us the home type, floor, building, purpose and budget range. The broker partner matches published and unpublished homes to your brief." submitLabel="Send my brief" />
+    <InquiryForm intent="matched-homes" heading="Tell us what you need." description="Home type, floor, area, purpose and budget range. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel="Send me matching options" />
   </>;
 }

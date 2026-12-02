@@ -1,0 +1,66 @@
+// Anonymized market segments: aggregates of at least MIN_UNITS comparable homes.
+// A segment never points to a single home: no building name, street, unit number, exact floor,
+// exact size, exact price, price-change details, photos, MLS numbers or the name of any agent.
+// Unit-level data is NEVER committed (this repository is public). It lives in a gitignored file
+// and `node scripts/build-segments.cjs` writes only the aggregates below to segments.json.
+import data from './segments.json';
+
+export const MIN_UNITS = 3;
+export const MAX_AGE_DAYS = 45;
+
+export const areas = {
+  bay: { label: 'Brickell – Bay side', short: 'BAY' },
+  core: { label: 'Brickell – Financial core', short: 'CORE' },
+  river: { label: 'Brickell – River side', short: 'RIV' },
+  west: { label: 'West Brickell', short: 'WST' },
+  south: { label: 'South Brickell', short: 'STH' },
+  key: { label: 'Brickell Key', short: 'KEY' }
+} as const;
+export type AreaKey = keyof typeof areas;
+
+export const floorBands = {
+  low: { label: 'Low floor (1–10)', short: 'LOW' },
+  mid: { label: 'Mid floor (11–25)', short: 'MID' },
+  high: { label: 'High floor (26+)', short: 'HIGH' }
+} as const;
+export type FloorBand = keyof typeof floorBands;
+
+export type Segment = {
+  code: string; // e.g. 'BHK-BAY-2B-LOW-400'
+  area: AreaKey;
+  beds: number; // 0 = studio
+  baths: number;
+  floorBand: FloorBand;
+  priceMin: number;
+  priceMax: number;
+  sqftMin: number;
+  sqftMax: number;
+  count: number; // active comparable homes in the segment (>= MIN_UNITS)
+  flexiblePricing: boolean; // at least one option has had a price adjustment (no dates or amounts)
+  hoaMin?: number; // monthly, rounded to $100
+  hoaMax?: number;
+  features: string[]; // features shared by most homes in the segment
+  verifiedOn: string; // YYYY-MM-DD: oldest verification date among the homes counted
+};
+
+const segments = data as Segment[];
+const ageInDays = (date: string) => (Date.now() - new Date(`${date}T00:00:00Z`).getTime()) / 86_400_000;
+
+export const publishedSegments = (): Segment[] =>
+  segments.filter(s => s.count >= MIN_UNITS && ageInDays(s.verifiedOn) <= MAX_AGE_DAYS)
+    .sort((a, b) => a.priceMin - b.priceMin || a.beds - b.beds);
+
+export const segmentPath = (s: Segment) => `/homes/${s.code.toLowerCase()}/`;
+
+const usd = (n: number) => n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(2).replace(/\.?0+$/, '')}M` : `$${Math.round(n / 1000)}K`;
+export const priceRange = (s: Pick<Segment, 'priceMin' | 'priceMax'>) => `${usd(s.priceMin)}–${usd(s.priceMax)}`;
+export const layout = (s: Pick<Segment, 'beds' | 'baths'>) => s.beds === 0 ? `Studio · ${s.baths} bath` : `${s.beds}+${s.baths}`;
+export const layoutWords = (s: Pick<Segment, 'beds' | 'baths'>) => s.beds === 0 ? 'studio' : `${s.beds}-bedroom, ${s.baths}-bath`;
+export const sqftRange = (s: Pick<Segment, 'sqftMin' | 'sqftMax'>) => `${s.sqftMin.toLocaleString('en-US')}–${s.sqftMax.toLocaleString('en-US')} sqft`;
+export const segmentTitle = (s: Segment) => `${areas[s.area].label} · ${layout(s)} · ${floorBands[s.floorBand].label.split(' (')[0]} · ${priceRange(s)}`;
+
+// Buyer budget steps used by the inquiry form and the matcher (USD).
+export const budgetSteps = [300_000, 500_000, 750_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000, 5_000_000, 10_000_000];
+export const budgetLabel = (n: number) => usd(n);
+
+export const notice = 'This site does not list or advertise specific properties. It matches buyer needs with anonymized market segments. Qualified buyers are introduced to a licensed Florida real estate professional.';
