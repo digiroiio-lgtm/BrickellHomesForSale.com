@@ -1,13 +1,13 @@
 // Profile pages for the typical budget profiles in market-examples.ts: URL, score, related profiles and FAQs.
 // Everything here is derived from the profile data; nothing describes or identifies a specific home.
-import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
+import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
 import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
 import { areaInfo } from './areas';
 
 const areaNames: Record<AreaKey, string> = Object.fromEntries(Object.entries(areaInfo).map(([k, v]) => [k, v.name])) as Record<AreaKey, string>;
 
 const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami', aventura: 'aventura', keyb: 'key-biscayne' };
-const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house', 'branded-residence': 'branded condo' };
+export const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house', 'branded-residence': 'branded condo' };
 
 export const isHouse = (x: MarketExample) => x.type === 'single-family';
 export const profileKind = (x: MarketExample) => x.beds === 0 ? 'studio' : `${x.beds}-bed ${typeNoun[x.type]}`;
@@ -108,13 +108,13 @@ export function profileFaqs(x: MarketExample) {
   return [
     { id: 'faq-budget', question: `What does ${priceRange(x)} buy in ${area}?`, answer: `In this profile, ${priceRange(x)} typically buys a ${layoutWords(x)} ${typeNoun[x.type]} of ${sqftRange(x)}, ${where}. ${x.fitsWho}` },
     { id: 'faq-costs', question: `Which monthly costs should I check for a ${kind} at this budget?`, answer: isHouse(x)
-      ? 'For a house, budget for property taxes after purchase, homeowners and flood insurance, upkeep of the roof, systems and grounds, and any neighbourhood association fee. Check the flood zone and get insurance quotes before making an offer.'
-      : 'For a condo, check the monthly association fee and what it covers, any special assessments, the reserve position and recent inspections, unit insurance and property taxes after purchase. Ask for the current association documents before making an offer.' },
+      ? `On a ${priceRange(x)} house in ${area}, add property taxes reassessed after purchase, homeowners and flood insurance, and upkeep of roof, systems and grounds.`
+      : `On a ${priceRange(x)} ${kind} in ${area}, add the monthly association fee, any special assessment, unit insurance and property taxes reassessed after purchase.` },
     { id: 'faq-rent', question: `Is this ${kind} profile suited to renting it out?`, answer: x.bestFor.includes('investment')
-      ? `It is often considered for investment. Confirm minimum lease terms, rental frequency limits and approval rules in the ${isHouse(x) ? 'city, county and any association rules' : 'association documents'} before buying, and test the numbers with vacancy and all ownership costs.`
-      : `It is mainly suited to ${x.bestFor.map(p => purposes[p].toLowerCase()).join(' or ')}. If you may rent it later, confirm the rental rules before buying.` },
-    { id: 'faq-specific', question: `Is ${x.code} a specific home?`, answer: `No. ${x.code} is a typical profile banded from the public Miami market in ${snapshotLabel}. It describes what this budget usually buys, not a specific home or an offer. ${notice}` },
-    { id: 'faq-next', question: 'How do I get options that match this profile?', answer: 'Send your needs with the form on this page. Budget range, home type and floor are prefilled from this profile and can be changed. Qualified buyers are introduced to a licensed Florida real estate professional, who shares matching options one-to-one.' }
+      ? `Often, yes: ${area} ${kind}s at ${priceRange(x)} draw renters. Confirm lease minimums in the ${isHouse(x) ? 'local and association rules' : 'association documents'} first.`
+      : `It suits ${x.bestFor.map(p => purposes[p].toLowerCase()).join(' or ')} more than renting. Check the ${isHouse(x) ? 'local' : 'association'} lease rules if you may rent later.` },
+    { id: 'faq-specific', question: `Is ${x.code} a specific home?`, answer: `No. ${x.code} is a typical profile banded from the public Miami market in ${snapshotLabel}. It describes what ${priceRange(x)} usually buys in ${area}, not a specific home or an offer.` },
+    { id: 'faq-next', question: `How do I get ${kind} options like ${x.code}?`, answer: `Use the form below: ${priceRange(x)}, ${typeNoun[x.type]} and ${floorBands[x.floorBand].label.toLowerCase()} are prefilled. Qualified buyers are introduced to a licensed Florida real estate professional.` }
   ];
 }
 
