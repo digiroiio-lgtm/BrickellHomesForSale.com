@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { profilePath, profileScore } from '@/lib/profiles';
+import { publishedTags, tagPath, tagsFor } from '@/lib/tags';
+import { TagChip } from './TagChip';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
@@ -43,6 +45,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <span className="eyebrow">WHAT YOUR BUDGET BUYS · {snapshotLabel.toUpperCase()}</span>
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
       <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and The Roads by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
+      <p className="tag-row"><b>Browse by need:</b> {publishedTags().map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes-browse" />)}</p>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
@@ -57,6 +60,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
           <span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span>
+          <span className="tag-row">{tagsFor(x).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}</span>
           <span className="hm-facts">{x.fitsWho}</span>
           <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
         </div>
@@ -66,6 +70,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
     <InquiryForm
       key={picked?.code ?? 'brief'}
       intent={picked ? `market-example-${picked.code.toLowerCase()}` : 'matched-homes'}
+      matchTags={picked ? tagsFor(picked).map(t => t.slug) : []}
       segmentCode={picked?.code ?? ''}
       budgetMin={min}
       budgetMax={max}

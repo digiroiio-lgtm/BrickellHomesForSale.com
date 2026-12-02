@@ -8,6 +8,7 @@ const schema = z.object({
   budget_min: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
   budget_max: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
   floor_preference: choice(['any','low','mid','high','ground']),
+  match_tags: z.string().regex(/^[a-z0-9,-]*$/).max(300).default(''),
   segment_code: z.string().regex(/^((BHK-[A-Z]{2,5}-(ST|\d{1,2}B)\d{1,2}-(LOW|MID|HIGH|GRD)-\d{3,5})|(BHM-\d{2,3}))?$/).max(40).default(''),
   beds: choice(['studio','1','2','3','4-plus','flexible']),
   property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','studio','townhouse','single-family home','flexible']),

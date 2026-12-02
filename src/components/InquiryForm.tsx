@@ -8,10 +8,10 @@ import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
 // Legacy budget segments used by guide pages map onto a starting range.
 const legacyRange:Record<string,[string,string]> = {'under-1m':['any','1000000'],'1m-2m':['1000000','2000000'],'2m-plus':['2000000','any']};
 
-type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string };
+type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[] };
 const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
 
-export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode=''}:Props) {
+export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[]}:Props) {
   const [minDefault,maxDefault] = [budgetMin ?? legacyRange[budget]?.[0] ?? '', budgetMax ?? legacyRange[budget]?.[1] ?? ''];
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
@@ -70,6 +70,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <input type="hidden" name="intent" value={intent} />
       <input type="hidden" name="budget_segment" value="" />
       <input type="hidden" name="segment_code" value={segmentCode} />
+      <input type="hidden" name="match_tags" value={matchTags.join(',')} />
       <input type="hidden" name="submitted_after_ms" value="0" />
       {utmKeys.map(k=><input key={k} type="hidden" name={k} value={utm[k]||''}/>)}
       <div className="trap" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
