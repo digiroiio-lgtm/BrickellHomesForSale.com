@@ -7,6 +7,9 @@ import { marketExamples, type MarketExample } from './market-examples';
 
 export type Tag = {
   slug: string;
+  need: string; // first-person need shown on the homepage matcher
+  needOrder: number; // need-strength order on the homepage
+  icon: string;
   group: 'Lifestyle' | 'Product' | 'Buyer profile';
   label: string;
   title: string; // page title (≤ 60 chars with suffix)
@@ -23,7 +26,7 @@ const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'B
 
 export const tags: Tag[] = [
   {
-    slug: 'walkable-financial-core', group: 'Lifestyle', label: 'Walkable core',
+    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 5, icon: '🚶', group: 'Lifestyle', label: 'Walkable core',
     title: 'Walkable Brickell condos in the financial core', h1: 'Walkable homes in the Brickell financial core',
     description: 'Typical Brickell financial-core profiles by budget for buyers who want offices, dining, shops and Metromover within walking distance.',
     meaning: 'These profiles sit in the financial core, where offices, restaurants, shopping and Metromover stations are usually a short walk away. Walkability depends on the exact block and route, not on the area label alone.',
@@ -36,7 +39,7 @@ export const tags: Tag[] = [
     test: x => x.area === 'core'
   },
   {
-    slug: 'waterfront-bay-views', group: 'Lifestyle', label: 'Near the water',
+    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 6, icon: '🌊', group: 'Lifestyle', label: 'Near the water',
     title: 'Brickell homes near the water by budget', h1: 'Brickell homes near the water and the bay',
     description: 'Typical Brickell profiles on the bay side, Brickell Key and the water’s edge, by budget, with the insurance and view checks to make before buying.',
     meaning: 'These profiles are on the bay side, on Brickell Key or otherwise close to the water. A view depends on the exact unit, floor and future construction, so it must be confirmed for the specific home.',
@@ -49,7 +52,7 @@ export const tags: Tag[] = [
     test: x => waterCodes.has(x.code)
   },
   {
-    slug: 'high-floor-views', group: 'Product', label: 'High floor',
+    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 7, icon: '🏙️', group: 'Product', label: 'High floor',
     title: 'High-floor Brickell condos and penthouses', h1: 'High-floor Brickell homes and penthouse-level profiles',
     description: 'Typical high-floor Brickell profiles by budget, from city-view 1-bedrooms to penthouse-level residences, with the checks that matter up high.',
     meaning: 'These profiles are on floor 26 or higher, including penthouse-level residences. Higher floors usually offer more light, outlook and privacy, but elevator capacity and wind exposure matter more.',
@@ -62,7 +65,7 @@ export const tags: Tag[] = [
     test: x => x.floorBand === 'high'
   },
   {
-    slug: 'family-friendly', group: 'Buyer profile', label: 'Family size',
+    slug: 'family-friendly', need: 'I need room for my family', needOrder: 2, icon: '👨‍👩‍👧', group: 'Buyer profile', label: 'Family size',
     title: 'Family-size Brickell homes: 3+ bedrooms', h1: 'Family-size homes in and around Brickell',
     description: 'Typical 3+ bedroom condos and houses in Brickell, South Brickell and The Roads by budget, with the school, space and cost checks families make.',
     meaning: 'These profiles have three or more bedrooms or are single-family houses. They suit families who need space; schools, play areas and building rules still need to be checked for the specific home.',
@@ -75,7 +78,7 @@ export const tags: Tag[] = [
     test: x => x.beds >= 3 || x.type === 'single-family'
   },
   {
-    slug: 'first-time-buyer', group: 'Buyer profile', label: 'First purchase',
+    slug: 'first-time-buyer', need: 'I want my first home', needOrder: 1, icon: '🔑', group: 'Buyer profile', label: 'First purchase',
     title: 'First Brickell condo: profiles under $600K', h1: 'First-time buyer profiles in Brickell under $600K',
     description: 'Typical Brickell studio, 1-bedroom and 2-bedroom profiles up to $600K for first-time buyers, with the financing and cost checks to make first.',
     meaning: 'These profiles top out at $600K: studios, 1-bedrooms and entry-price 2-bedrooms. Lower prices often come with older buildings, so reserves, assessments and financing rules matter even more.',
@@ -88,7 +91,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 600_000 && x.type !== 'single-family'
   },
   {
-    slug: 'investor-interest', group: 'Buyer profile', label: 'Investor interest',
+    slug: 'investor-interest', need: 'I want rental income', needOrder: 3, icon: '📈', group: 'Buyer profile', label: 'Investor interest',
     title: 'Brickell condos investors consider, by budget', h1: 'Brickell profiles often considered by investors',
     description: 'Typical Brickell profiles that investors often consider, by budget, with the rental-rule, cost and vacancy checks to make before buying.',
     meaning: 'Investors often consider these profiles. This is not a statement that renting is allowed: minimum lease terms, rental frequency and approval rules differ by building and must be confirmed in the association documents.',
@@ -101,7 +104,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('investment')
   },
   {
-    slug: 'second-home-lock-and-leave', group: 'Buyer profile', label: 'Second home',
+    slug: 'second-home-lock-and-leave', need: 'I want a second home', needOrder: 4, icon: '✈️', group: 'Buyer profile', label: 'Second home',
     title: 'Brickell second homes: lock-and-leave profiles', h1: 'Second-home and lock-and-leave profiles in Brickell',
     description: 'Typical Brickell profiles that suit second-home and lock-and-leave buyers, by budget, with the service, security and remote-ownership checks.',
     meaning: 'These profiles suit owners who spend part of the year in Miami. Lock-and-leave depends on building services, security and how the home is cared for while you are away.',
@@ -114,7 +117,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('second-home')
   },
   {
-    slug: 'house-with-yard', group: 'Product', label: 'House with yard',
+    slug: 'house-with-yard', need: 'I want a house with a yard', needOrder: 8, icon: '🏡', group: 'Product', label: 'House with yard',
     title: 'Houses near Brickell: South Brickell and The Roads', h1: 'Single-family houses near Brickell by budget',
     description: 'Typical single-family house profiles in South Brickell and The Roads, from about $1.25M to $8M, with the flood, insurance and upkeep checks to make.',
     meaning: 'These profiles are single-family houses with their own entry and outdoor space, in South Brickell and The Roads. Houses carry different costs from condos: insurance, upkeep and flood exposure are the owner’s responsibility.',
@@ -134,3 +137,4 @@ export const profilesForTag = (t: Tag) => marketExamples.filter(t.test);
 export const publishedTags = () => tags.filter(t => profilesForTag(t).length >= MIN_TAG_PROFILES);
 export const tagsFor = (x: MarketExample) => publishedTags().filter(t => t.test(x));
 export const tagPath = (t: Tag) => `/homes/tags/${t.slug}/`;
+export const needTags = () => [...publishedTags()].sort((a, b) => a.needOrder - b.needOrder);

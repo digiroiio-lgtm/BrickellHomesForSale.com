@@ -1,0 +1,66 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { event } from './Analytics';
+import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, type Criteria } from '@/lib/match';
+import { layout, priceRange } from '@/lib/market-segments';
+import { profilePath } from '@/lib/profiles';
+import { needTags } from '@/lib/tags';
+
+// Need-first matcher: tap needs, pick a budget, get scored matches instantly.
+export function NeedMatcher() {
+  const needs = useMemo(() => needTags(), []);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [budget, setBudget] = useState('any');
+  const viewed = useRef(false);
+  const b = budgetOptions.find(o => o.key === budget)!;
+  const criteria: Criteria = { needs: selected, min: b.min, max: b.max };
+  const started = selected.length > 0 || budget !== 'any';
+  const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max }), [selected, b.min, b.max]);
+  const strong = ranked.filter(m => m.score >= 70);
+  const top = ranked.slice(0, 3);
+  const query = criteriaToQuery(criteria);
+
+  useEffect(() => {
+    if (started && !viewed.current) { viewed.current = true; event('match_results_view', { needs: selected.join(','), budget }); }
+  }, [started, selected, budget]);
+
+  const toggle = (slug: string) => {
+    const on = !selected.includes(slug);
+    setSelected(on ? [...selected, slug] : selected.filter(s => s !== slug));
+    event('need_select', { need: slug, selected: String(on) });
+  };
+
+  return <section id="need-matcher" className="nm" aria-labelledby="nm-title">
+    <div className="nm-step">
+      <span className="nm-num">1</span>
+      <h2 id="nm-title">What do you need?</h2>
+    </div>
+    <div className="nm-needs" role="group" aria-label="Your needs (choose one or more)">
+      {needs.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
+        <span aria-hidden="true">{t.icon}</span>{t.need}
+      </button>)}
+    </div>
+    <div className="nm-step"><span className="nm-num">2</span><h3>Your budget?</h3></div>
+    <div className="nm-budgets" role="radiogroup" aria-label="Budget range">
+      {budgetOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={budget === o.key} className="nm-budget" onClick={() => { setBudget(o.key); event('budget_select', { budget: o.key }); }}>{o.label}</button>)}
+    </div>
+    <div className="nm-step"><span className="nm-num">3</span><h3>{started ? `Your top matches${strong.length ? ` · ${strong.length} strong` : ''}` : 'Your scored matches appear here'}</h3></div>
+    <div aria-live="polite">
+      {started ? <>
+        <ol className="nm-results">{top.map(m => <li key={m.x.code}>
+          <Link href={profilePath(m.x)} className="nm-result">
+            <span className="nm-score" style={{ '--s': m.score } as React.CSSProperties} aria-label={`Match ${m.score} percent`}><b>{m.score}%</b><small>match</small></span>
+            <span className="nm-body"><strong>{m.x.headline}</strong><span>{priceRange(m.x)} · {layout(m.x)}</span><em>{m.reasons.join(' · ')}</em></span>
+          </Link>
+        </li>)}</ol>
+        <div className="nm-ctas">
+          <Link className="button" href={`/homes/${query}#inquiry`} onClick={() => event('match_cta', { action: 'send', needs: selected.join(','), budget })}>Send me these matches <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" href={`/homes/${query}#matches`} onClick={() => event('match_cta', { action: 'see_all', needs: selected.join(','), budget })}>See all {ranked.length} ranked <span>→</span></Link>
+        </div>
+        <p className="nm-note">{matchNote}</p>
+      </> : <p className="nm-empty">Tap one or more needs above. Scoring starts instantly, with no sign-up.</p>}
+    </div>
+  </section>;
+}
