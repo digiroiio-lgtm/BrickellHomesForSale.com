@@ -3,11 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
+import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
 
-type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string };
+// Legacy budget segments used by guide pages map onto a starting range.
+const legacyRange:Record<string,[string,string]> = {'under-1m':['any','1000000'],'1m-2m':['1000000','2000000'],'2m-plus':['2000000','any']};
+
+type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string };
 const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
 
-export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel}:Props) {
+export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode=''}:Props) {
+  const [minDefault,maxDefault] = [budgetMin ?? legacyRange[budget]?.[0] ?? '', budgetMax ?? legacyRange[budget]?.[1] ?? ''];
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
   const [message,setMessage] = useState('');
@@ -41,7 +46,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
     const data = Object.fromEntries(new FormData(form).entries());
     data.submitted_after_ms = String(Date.now()-startedAt.current);
     data.landing_page = window.location.pathname;
-    data.budget_segment = String(data.budget);
+    data.budget_segment = `${data.budget_min}-${data.budget_max}`;
     const res = await fetch('/api/inquiry/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>null);
     if (res?.ok) {
       event('form_submit',{intent,landing_page:window.location.pathname});
@@ -54,7 +59,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
   }
 
   return <section id="inquiry" className="inquiry wrap" aria-labelledby="inquiry-title">
-    <div className="inquiry-intro"><span className="eyebrow">YOUR NEXT MOVE</span><h2 id="inquiry-title">{heading??'Request Brickell home options.'}</h2><p>{description??'Share your budget, preferred areas or buildings and must-haves. Request options matched to your criteria.'}</p><span className="micro">No obligation. This site does not display live listings. Any available options must be checked after your inquiry. We use your details as described in our privacy notice.</span></div>
+    <div className="inquiry-intro"><span className="eyebrow">YOUR NEXT MOVE</span><h2 id="inquiry-title">{heading??'Tell us the home you need. We match it to your budget.'}</h2><p>{description??'Home type, floor, area or building, purpose and your budget range. We match your needs with anonymized market segments and send you the options that fit.'}</p><span className="micro">No obligation. {notice} We use your details as described in our privacy notice.</span></div>
     {status==='success' ? <div ref={successRef} className="form-success" role="status" tabIndex={-1}>
       <span className="form-success-icon" aria-hidden="true">✓</span>
       <h3>Request received</h3>
@@ -63,13 +68,16 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <input type="hidden" name="lead_source" value="brickellhomesforsale.com" />
       <input type="hidden" name="landing_page" value="/" />
       <input type="hidden" name="intent" value={intent} />
-      <input type="hidden" name="budget_segment" value={budget} />
+      <input type="hidden" name="budget_segment" value="" />
+      <input type="hidden" name="segment_code" value={segmentCode} />
       <input type="hidden" name="submitted_after_ms" value="0" />
       {utmKeys.map(k=><input key={k} type="hidden" name={k} value={utm[k]||''}/>)}
       <div className="trap" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <label>Budget <select name="budget" defaultValue={budget} required><option value="">Select budget</option><option value="under-1m">Under $1M</option><option value="1m-2m">$1M–$2M</option><option value="2m-plus">$2M+</option><option value="flexible">Flexible / exploring</option></select></label>
+      <label>Budget from <select name="budget_min" defaultValue={minDefault} required><option value="">Minimum</option><option value="any">No minimum</option>{budgetSteps.slice(0,-1).map(n=><option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
+      <label>Budget up to <select name="budget_max" defaultValue={maxDefault} required><option value="">Maximum</option>{budgetSteps.slice(1).map(n=><option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
       <label>Beds <select name="beds" required defaultValue={beds}><option value="">Select bedrooms</option><option value="studio">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4-plus">4+</option><option value="flexible">Flexible</option></select></label>
-      <label>Property type <select name="property_type" required defaultValue={propertyType}><option value="" disabled>Select property type</option><option value="condo">Condo</option><option value="luxury residence">Luxury residence</option><option value="waterfront residence">Waterfront residence</option><option value="penthouse">Penthouse</option><option value="new construction">New construction</option><option value="branded residence">Branded residence</option><option value="resale">Resale</option><option value="flexible">Flexible / exploring</option></select></label>
+      <label>Property type <select name="property_type" required defaultValue={propertyType}><option value="" disabled>Select property type</option><option value="studio">Studio apartment</option><option value="condo">Condo</option><option value="luxury residence">Luxury residence</option><option value="waterfront residence">Waterfront residence</option><option value="penthouse">Penthouse</option><option value="new construction">New construction</option><option value="branded residence">Branded residence</option><option value="resale">Resale</option><option value="townhouse">Townhouse</option><option value="flexible">Flexible / exploring</option></select></label>
+      <label>Floor preference <select name="floor_preference" required defaultValue={floor}><option value="">Select floor</option><option value="any">Any floor</option><option value="low">Low (1–10)</option><option value="mid">Mid (11–25)</option><option value="high">High (26+)</option></select></label>
       <label>Buyer objective <select name="buyer_objective" required defaultValue={objective}><option value="">Select objective</option><option value="primary-residence">Primary residence</option><option value="second-home">Second home</option><option value="investment">Investment</option><option value="undecided">Undecided</option></select></label>
       <label>Preferred area / building <input name="preferred_area_building" defaultValue={building} maxLength={160} placeholder="Brickell Key, Echo Brickell…" /></label>
       <label>Timeline <select name="timeline" required defaultValue={timeline}><option value="">Select timeline</option><option value="0-3-months">0–3 months</option><option value="3-6-months">3–6 months</option><option value="6-12-months">6–12 months</option><option value="exploring">Exploring</option></select></label>
@@ -80,7 +88,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <label>Country <input name="country" autoComplete="country-name" required maxLength={80} /></label>
       <label className="wide">Anything else? <textarea name="message" rows={3} maxLength={1000} defaultValue={defaultMessage} placeholder="Must-haves, preferred buildings or questions" /></label>
       <label className="consent wide"><input name="consent" type="checkbox" value="yes" required /> I agree to be contacted about my request and have read the <Link href="/privacy/">privacy notice</Link>.</label>
-      <button className="button wide" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':(submitLabel??'Request matched options')} <span aria-hidden="true">↗</span></button>
+      <button className="button wide" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':(submitLabel??'Send me matching options')} <span aria-hidden="true">↗</span></button>
       <p className="form-status wide" role="alert">{message}</p>
     </form>}
   </section>;

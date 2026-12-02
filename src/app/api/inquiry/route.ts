@@ -5,9 +5,12 @@ import { z } from 'zod';
 export const runtime = 'nodejs';
 const choice = (values: readonly [string,...string[]]) => z.enum(values);
 const schema = z.object({
-  budget: choice(['under-1m','1m-2m','2m-plus','flexible']),
+  budget_min: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
+  budget_max: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
+  floor_preference: choice(['any','low','mid','high']),
+  segment_code: z.string().regex(/^((BHK-[A-Z]{2,5}-(ST|\d{1,2}B)\d{1,2}-(LOW|MID|HIGH)-\d{3,5})|(BHM-\d{2,3}))?$/).max(40).default(''),
   beds: choice(['studio','1','2','3','4-plus','flexible']),
-  property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','flexible']),
+  property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','studio','townhouse','flexible']),
   buyer_objective: choice(['primary-residence','second-home','investment','undecided']),
   preferred_area_building: z.string().trim().max(160).default(''),
   timeline: choice(['0-3-months','3-6-months','6-12-months','exploring']),
@@ -52,6 +55,7 @@ export async function POST(req: NextRequest) {
   const parsed=schema.safeParse(raw);
   if (!parsed.success) return NextResponse.json({error:'Invalid fields'},{status:400});
   const { website, submitted_after_ms, ...lead } = parsed.data;
+  if (lead.budget_min!=='any' && lead.budget_max!=='any' && Number(lead.budget_min)>=Number(lead.budget_max)) return NextResponse.json({error:'Invalid budget range'},{status:400});
   // Accept bot traps without revealing which rule fired. Never forward spam.
   if (website) return NextResponse.json({ok:true});
   if (submitted_after_ms<1200) return NextResponse.json({error:'Please retry your inquiry'},{status:400});

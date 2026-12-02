@@ -1,0 +1,80 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { event } from './Analytics';
+import { InquiryForm } from './InquiryForm';
+import { areas, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
+import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
+
+type Filters = { min: string; max: string; beds: string; purpose: string };
+const empty: Filters = { min: 'any', max: 'any', beds: 'any', purpose: 'any' };
+
+function fits(x: MarketExample, f: Filters) {
+  if (f.min !== 'any' && x.priceMax <= Number(f.min)) return false;
+  if (f.max !== 'any' && x.priceMin >= Number(f.max)) return false;
+  if (f.beds !== 'any' && (f.beds === '3' ? x.beds < 3 : x.beds !== Number(f.beds))) return false;
+  if (f.purpose !== 'any' && !x.bestFor.includes(f.purpose as MarketExample['bestFor'][number])) return false;
+  return true;
+}
+const bracket = (x: MarketExample): [string, string] => {
+  const below = [...budgetSteps].reverse().find(n => n <= x.priceMin);
+  const above = budgetSteps.find(n => n >= x.priceMax);
+  return [below ? String(below) : 'any', above ? String(above) : 'any'];
+};
+const snapshotLabel = new Date(`${snapshotDate}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Buyer-intent capture: the buyer picks the profile closest to their need and the form is prefilled from it.
+export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
+  const [f, setF] = useState<Filters>(empty);
+  const [picked, setPicked] = useState<MarketExample | null>(null);
+  const results = useMemo(() => marketExamples.filter(x => fits(x, f)), [f]);
+  const set = (key: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement>) => { setF({ ...f, [key]: e.target.value }); event('market_example_filter', { filter: key, value: e.target.value }); };
+  const pick = (x: MarketExample) => {
+    setPicked(x);
+    event('market_example_select', { code: x.code, price_range: priceRange(x) });
+    requestAnimationFrame(() => document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+  const [min, max] = picked ? bracket(picked) : [undefined, undefined];
+
+  return <>
+    <section className="wrap section hm-section" aria-labelledby="mx-title">
+      <span className="eyebrow">WHAT YOUR BUDGET BUYS · {snapshotLabel.toUpperCase()}</span>
+      <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
+      <p className="lm-lead">Ten typical Brickell home profiles by budget, from studios to high-floor residences. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
+      <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
+        <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.slice(0, -1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
+        <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
+        <label>Bedrooms<select value={f.beds} onChange={set('beds')}><option value="any">Any</option><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
+        <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      </form>
+      <p className="hm-count" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget and needs.</p>
+      {results.length ? <ul className="hm-grid">{results.map(x => <li key={x.code}>
+        <button type="button" className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`} onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>
+          <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
+          <strong>{x.headline}</strong>
+          <b className="hm-price">{priceRange(x)}</b>
+          <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
+          <span className="hm-facts">{x.fitsWho}</span>
+          <span className="hm-cta">{picked?.code === x.code ? 'Selected: complete your needs below ↓' : 'Send me options like this ↗'}</span>
+        </button>
+      </li>)}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
+      <p className="micro">Typical profiles banded from the public Brickell market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>
+    </section>
+    <InquiryForm
+      key={picked?.code ?? 'brief'}
+      intent={picked ? `market-example-${picked.code.toLowerCase()}` : 'matched-homes'}
+      segmentCode={picked?.code ?? ''}
+      budgetMin={min}
+      budgetMax={max}
+      propertyType={picked ? profileTypes[picked.type].form : ''}
+      beds={picked ? (picked.beds === 0 ? 'studio' : picked.beds >= 4 ? '4-plus' : String(picked.beds)) : ''}
+      floor={picked?.floorBand ?? ''}
+      objective={picked?.bestFor[0] ?? ''}
+      building={picked ? areas[picked.area].label : ''}
+      message={picked ? `I want options like profile ${picked.code} (${priceRange(picked)}, ${layout(picked)}, ${floorBands[picked.floorBand].label}).` : ''}
+      heading={picked ? `Options like ${picked.code}: confirm your needs.` : 'Tell us what you need.'}
+      description={picked ? 'We prefilled your needs from the profile you picked. Adjust anything, add timing and payment, and we send you the options that match.' : 'Home type, floor, area, purpose and budget range. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional.'}
+      submitLabel="Send me matching options"
+    />
+  </>;
+}

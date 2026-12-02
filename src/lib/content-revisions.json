@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-11-04",
-    "hash": "f64fd61dfcf7623bd11406f95049b3e5b0c70734caccdd93356b6019b7044439"
+    "date": "2026-12-02",
+    "hash": "bce3478582733080d83996f55f74b9d5be0a59b4c587458e901bd15d66d72636"
   },
   "/buildings/": {
     "date": "2026-10-01",
@@ -12,20 +12,20 @@
     "hash": "39659818f126366366a2fe5d4b4b4499ebeb4281f5e65c83cd8f5e8666db18fd"
   },
   "/about/": {
-    "date": "2026-09-28",
-    "hash": "4005b063beb190473ae6387ac12660f124a40df88cb1534b7ca9298983875424"
+    "date": "2026-12-02",
+    "hash": "eba338f157d779828b715c6831855b137adcc5b0c3e4fc2ed1784b9ec46652d8"
   },
   "/methodology/": {
     "date": "2026-09-28",
     "hash": "0228e7f083b1e621a66ce510525c14752ae9cfe7c1a28e4496c487aeb37e42f8"
   },
   "/editorial-standards/": {
-    "date": "2026-09-28",
-    "hash": "3b1ce7ce00acaf83cf5a23f095976f79cf6a722eec318aae3f8f4113adb058bb"
+    "date": "2026-12-02",
+    "hash": "de0bbae1b994ccf27fe77a28d715731ac232608b4ba5458b1b9cf12218e30afa"
   },
   "/disclosures/": {
-    "date": "2026-09-28",
-    "hash": "46fd0d492ff12112ea3a41a661d3ffebed8cf9cc60c9560b60f521e7e9e06ea8"
+    "date": "2026-12-02",
+    "hash": "7e078abb015689887ee2e51c4791aac404030e8c19be9556c2b528e34b08621c"
   },
   "/privacy/": {
     "date": "2026-10-01",

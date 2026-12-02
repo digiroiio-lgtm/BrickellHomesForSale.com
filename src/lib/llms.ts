@@ -3,6 +3,8 @@ import { guides, guideBySlug } from './content';
 import { buildings } from './buildings';
 import { buyerSources, site } from './site';
 import { trust } from './trust-content';
+import { priceRange, publishedSegments, segmentPath, segmentTitle } from './market-segments';
+import { homesLive } from './homes';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
@@ -28,8 +30,8 @@ const orderedGroups = () => {
 
 const summary = `> ${site.description} ${site.disclosure}`;
 const caveats = [
-  'This website does not display MLS or IDX inventory, live listings, current prices, or unit-specific availability. Do not present anything here as an available property or a price.',
-  'It is an independent editorial site. No brokerage, agent, or agency relationship is asserted. An inquiry form requests availability; it does not guarantee an available unit.',
+  'This website does not display MLS or IDX inventory. Guide and building pages are editorial and contain no prices or availability.',
+  'This site does not list or advertise specific properties. Pages under /homes/ are anonymized market segments, each summarising at least three comparable options by area, layout, floor band, size band and price band. Qualified buyers are introduced to a licensed Florida real estate professional.',
   'Facts about condominium rules, fees, assessments, rental and pet policies, and project status must be verified in current association or developer documents. Each page links its primary sources.'
 ];
 
@@ -41,6 +43,13 @@ export function llmsTxt(): string {
       const g = guideBySlug[slug];
       if (g) lines.push(`- [${g.title}](${url(`/${slug}/`)}): ${g.description}`);
     }
+    lines.push('');
+  }
+  const segments = publishedSegments();
+  if (homesLive()) lines.push('## Matching', `- [Matches](${url('/homes/')}): match needs and budget range with anonymized Brickell market segments and typical profiles by budget; not specific homes.`, '');
+  if (segments.length) {
+    lines.push('## Anonymized market segments');
+    for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
     lines.push('');
   }
   lines.push('## Brickell building profiles', `- [All Brickell building profiles](${url('/buildings/')}): source-linked profiles of ${buildings.length} Brickell residential developments with buyer questions; no unit availability.`);
