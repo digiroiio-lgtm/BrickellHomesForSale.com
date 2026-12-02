@@ -6,6 +6,7 @@ import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
+import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
 import { areaDisplay, areaInfo, areaPath, isAreaPublished, profilesInArea } from '@/lib/areas';
 import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqftRange } from '@/lib/market-segments';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
@@ -35,6 +36,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const tags = tagsFor(x);
   const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, ...(isAreaPublished(x.area) ? [{ name: areaDisplay(x.area), path: areaPath(x.area) }] : []), { name: profileCrumb(x), path }];
   const where = areaTitleName(x);
+  const rb = x.bestFor.includes('investment') ? rentBenchmark(x) : undefined;
   const inArea = profilesInArea(x.area);
   const rank = inArea.findIndex(y => y.code === x.code) + 1;
   const shown = new Set([x.code, ...related.map(y => y.code)]);
@@ -84,6 +86,19 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <h2>Costs to check for a {where} {noun}</h2>
         <p>{isHouse(x) ? <>On a {priceRange(x)} house, budget for property taxes, insurance and closing costs on top of the price.</> : <>On a {priceRange(x)} {noun}, monthly HOA fees, any special assessment, insurance and property taxes sit on top of the price.</>} The guides below show what to ask for.</p>
         <div className="index-links pf-links">{costLinks(x).map(l => <Link key={l.href} href={l.href}><b>{l.label} ↗</b></Link>)}</div>
+        {rb && <section className="pf-rental" aria-labelledby="rental-heading">
+          <div className="article-mark">{tags.length ? '06' : '05'} — AS A RENTAL</div>
+          <h2 id="rental-heading">Owning this {where} {noun} as a rental: public benchmarks</h2>
+          <p>Area baselines from official sources, not the rent or tax bill of a specific building or unit. Luxury and newer buildings often rent above these figures; older ones may rent below.</p>
+          <div className="lm-card lm-table"><table><tbody>
+            <tr><th scope="row">Rent baseline, {rb.bedsUsed === 0 ? 'studio' : `${rb.bedsUsed}-bedroom`}{x.beds > 4 ? ' (largest HUD size)' : ''}</th><td>${rb.rent.toLocaleString('en-US')} a month · ZIP {rb.zip}<br /><small>HUD Small Area Fair Market Rent: gross rent incl. utilities, about the 40th percentile</small></td></tr>
+            <tr><th scope="row">Gross yield at that rent</th><td>{rb.yieldRange[1] <= 12 ? <>{rb.yieldRange[0]}%–{rb.yieldRange[1]}% a year<br /><small>rent × 12 ÷ price, before fees, tax, insurance and vacancy</small></> : <>Not shown: at this price the area baseline overstates likely rent (smaller or older units). Use signed leases for comparable units.</>}</td></tr>
+            <tr><th scope="row">Property tax, first full year</th><td>about ${rb.taxRange[0].toLocaleString('en-US')}–${rb.taxRange[1].toLocaleString('en-US')} a year<br /><small>{rb.jurisdiction}, {rb.mills[0] === rb.mills[1] ? rb.mills[0] : `${rb.mills[0]}–${rb.mills[1]}`} mills on a taxable value near the price; no homestead exemption for a rental</small></td></tr>
+            <tr><th scope="row">Association fee (HOA)</th><td>Not published by building. Ask for the current budget, reserve study and any special assessment.</td></tr>
+          </tbody></table></div>
+          <ul className="pf-checks"><li>Minimum lease term and leases allowed per year</li><li>Association approval of tenants and any leasing fee</li><li>Short-term rental rules of the city and the building</li></ul>
+          <p className="micro">Sources: <a href={safmr.url} target="_blank" rel="noopener noreferrer">{safmr.label}</a>, effective {new Date(`${safmr.effective}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}; <a href={millage.url} target="_blank" rel="noopener noreferrer">{millage.label}</a>. See <Link href="/brickell-condo-rental-restrictions/">rental restrictions</Link> and <Link href="/investment-properties-brickell/">buying to invest</Link>.</p>
+        </section>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{x.code} / QUESTIONS</span>
           <h2 id="faq-heading">{where} {noun} questions</h2>
@@ -91,11 +106,14 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         </section>
         <div className="sources"><strong>About typical profiles</strong><p>Typical profiles are banded (area, floor band, 200–500 sqft bands, price bands of at least $100K) and are refreshed periodically.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) ? <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link> : areaInfo[x.area].nearby && isAreaPublished(areaInfo[x.area].nearby!) && <Link href={areaPath(areaInfo[x.area].nearby!)}>Nearby: {areaInfo[areaInfo[x.area].nearby!].name} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) ? <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link> : areaInfo[x.area].nearby && isAreaPublished(areaInfo[x.area].nearby!) && <Link href={areaPath(areaInfo[x.area].nearby!)}>Nearby: {areaInfo[areaInfo[x.area].nearby!].name} ↗</Link>}<Link href={`/homes/?min=${x.priceMin}&max=${x.priceMax}#matches`}>All profiles at {priceRange(x)} ↗</Link><Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
     </div>
     <section className="wrap section pf-related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>
       <h2 id="related-heading" className="lm-h">Similar profiles in {where} and at this budget</h2>
+      <div className="lm-card lm-table pf-compare"><table><caption>Closest profiles side by side (banded, {snapshotLabel})</caption><thead><tr><th scope="col">Profile</th><th scope="col">Price band</th><th scope="col">Size</th><th scope="col">Floor</th><th scope="col">Score</th></tr></thead><tbody>
+        {[x, ...related.slice(0, 3)].map(r => <tr key={r.code}><th scope="row">{r.code === x.code ? <>This profile</> : <Link href={profilePath(r)}>{profileTitle(r).split(' | ')[0]}</Link>}</th><td>{priceRange(r)}</td><td>{sqftRange(r)}</td><td>{floorBands[r.floorBand].label.split(' (')[0]}</td><td>{profileScore(r).overall}</td></tr>)}
+      </tbody></table></div>
       <ul className="hm-grid">{related.map(r => { const rs = profileScore(r); return <li key={r.code}><Link className="hm-card" href={profilePath(r)}>
         <span className="hm-code">{r.code} · {profileTypes[r.type].label} · {areas[r.area].label}</span>
         <strong>{r.headline}</strong>
@@ -109,6 +127,6 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         {sameBudget.length > 0 && <section aria-labelledby="more-budget"><h3 id="more-budget">At a similar budget in other areas</h3><div className="index-links">{sameBudget.map(y => <Link key={y.code} href={profilePath(y)}><b>{profileTitle(y)} · {profileScore(y).overall}/100 ↗</b></Link>)}</div></section>}
       </div>
     </section>
-    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description={`Prefilled: ${priceRange(x)}, ${profileTypes[x.type].label.toLowerCase()}, ${floorBands[x.floorBand].label.toLowerCase()}. Add timing and funding.`} submitLabel="Send me matching options" />
+    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} profileBand={[x.priceMin, x.priceMax]} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description={`Prefilled: ${priceRange(x)}, ${profileTypes[x.type].label.toLowerCase()}, ${floorBands[x.floorBand].label.toLowerCase()}. Add timing and funding.`} submitLabel="Send me matching options" />
   </>;
 }

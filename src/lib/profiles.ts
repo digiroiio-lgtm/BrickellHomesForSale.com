@@ -84,22 +84,69 @@ export const areaTitleName = (x: MarketExample) => shortArea[x.area] ?? titleCas
 const shortKind = (x: MarketExample) => x.beds === 0 ? 'Studio' : `${x.beds}-Bed ${typeTitle[x.type].replace('New-Construction Condo', 'New Condo')}`;
 const longKind = (x: MarketExample) => x.beds === 0 ? (x.type === 'studio' ? 'Studio' : `Studio ${typeTitle[x.type]}`) : `${x.beds}-Bedroom ${typeTitle[x.type]}`;
 
+// Search-language place for titles and H1s: what buyers type ("Brickell … near the Miami River").
+const searchPlace: Partial<Record<AreaKey, { place: string; near?: string }>> = {
+  core: { place: 'Brickell', near: 'in the Financial District' },
+  bay: { place: 'Brickell', near: 'on the Bay' },
+  river: { place: 'Brickell', near: 'Near the Miami River' },
+  south: { place: 'South Brickell' },
+  key: { place: 'Brickell Key' },
+  west: { place: 'West Brickell' },
+  roads: { place: 'The Roads', near: 'Near Brickell' },
+  wynwood: { place: 'Wynwood and Buena Vista' },
+  sunny: { place: 'Sunny Isles Beach' }
+};
+const placeOf = (x: MarketExample) => searchPlace[x.area] ?? { place: titleCase(areaNames[x.area]) };
+
 // Uniqueness: the same kind, area and price band can repeat; add the floor band, then the size band.
 // 0 = base, 1 = with floor band, 2 = with size band.
 type Variant = 0 | 1 | 2;
-const titleAt = (x: MarketExample, v: Variant) => `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${shortKind(x)} in ${areaTitleName(x)}, ${priceRange(x)}${v === 2 ? `, ${sqftRange(x)}` : ''}`;
-const clash = (x: MarketExample, v: Variant) => marketExamples.some(y => y.code !== x.code && titleAt(y, v) === titleAt(x, v));
+const kindAt = (x: MarketExample, v: Variant, long: boolean) => `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${long ? longKind(x) : shortKind(x)}`;
+// Title: "{Place} {Kind} {Near} | $X–$Y", dropping the longer parts until it fits 60 characters.
+const titleAt = (x: MarketExample, v: Variant) => {
+  const { place, near } = placeOf(x);
+  const tail = ` | ${priceRange(x)}${v === 2 ? `, ${sqftRange(x)}` : ''}`;
+  const options = [[true, true], [false, true], [true, false], [false, false]] as const;
+  for (const [long, withNear] of options) {
+    const t = `${place} ${kindAt(x, v, long)}${withNear && near ? ` ${near}` : ''}${tail}`;
+    if (t.length <= 60) return t;
+  }
+  return `${place} ${kindAt(x, v, false)}${tail}`;
+};
 const variants = new Map<string, Variant>();
-for (const x of marketExamples) variants.set(x.code, !clash(x, 0) ? 0 : !clash(x, 1) ? 1 : 2);
+for (const v of [0, 1, 2] as Variant[]) {
+  const pending = marketExamples.filter(x => !variants.has(x.code));
+  const at = new Map(pending.map(x => [x.code, titleAt(x, v)]));
+  const taken = new Set([...variants.entries()].map(([code, vv]) => titleAt(marketExamples.find(y => y.code === code)!, vv)));
+  for (const x of pending) {
+    const t = at.get(x.code)!;
+    const clash = taken.has(t) || pending.some(y => y.code !== x.code && at.get(y.code) === t);
+    if (!clash || v === 2) variants.set(x.code, v);
+  }
+}
 const variantOf = (x: MarketExample) => variants.get(x.code) ?? 0;
 
 export const profileTitle = (x: MarketExample) => titleAt(x, variantOf(x));
+// H1: "What $X–$Y Typically Buys in {Place}: A {Kind} {Near}".
 export const profileH1 = (x: MarketExample) => {
   const v = variantOf(x);
-  return `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${longKind(x)} in ${areaTitleName(x)}: What ${priceRange(x)} Buys${v === 2 ? ` (${sqftRange(x)})` : ''}`;
+  const { place, near } = placeOf(x);
+  const kind = kindAt(x, v, true);
+  return `What ${priceRange(x)} Typically Buys in ${place}: ${/^[AEIOU]/.test(kind) ? 'An' : 'A'} ${kind}${near ? ` ${near}` : ''}${v === 2 ? ` (${sqftRange(x)})` : ''}`;
 };
 export const profileCrumb = (x: MarketExample) => `${shortKind(x)}, ${priceRange(x)}`;
-export const profileDescription = (x: MarketExample) => fit(`What ${priceRange(x)} buys in ${areaNames[x.area]}: a typical ${layoutWords(x)} ${typeNoun[x.type]}, ${sqftRange(x)}, ${floorBands[x.floorBand].label.toLowerCase()}. Profile Score ${profileScore(x).overall}/100.`, 155);
+const describe = (x: MarketExample, withScore: boolean) => {
+  const { place, near } = placeOf(x);
+  const kind = x.beds === 0 ? (x.type === 'studio' ? 'studio' : `studio ${typeNoun[x.type]}`) : `${x.beds}-bedroom ${typeNoun[x.type]}`;
+  const floor = floorBands[x.floorBand].label.split(' (')[0].toLowerCase();
+  const checks = x.bestFor.includes('investment') ? 'ownership costs and rental-rule checks' : 'ownership costs and buyer checks';
+  const score = withScore ? ` Profile Score ${profileScore(x).overall}/100.` : '';
+  const at = (n: boolean) => n && near ? (near.startsWith('in the ') ? `${place}’s ${near.slice(7)}` : `${place} ${near.charAt(0).toLowerCase()}${near.slice(1)}`) : place;
+  const text = (n: boolean) => `Explore a typical ${kind} profile in ${at(n)} at ${priceRange(x)}: ${sqftRange(x)}, ${floor}, ${checks}.${score}`;
+  return [text(true), text(false), text(false).replace('ownership costs and ', '')].find(t => t.length <= 160) ?? fit(text(false), 160);
+};
+const descClash = new Set(marketExamples.filter(x => marketExamples.some(y => y.code !== x.code && describe(y, false) === describe(x, false))).map(x => x.code));
+export const profileDescription = (x: MarketExample) => describe(x, descClash.has(x.code));
 
 export function profileFaqs(x: MarketExample) {
   const area = areas[x.area].label;
