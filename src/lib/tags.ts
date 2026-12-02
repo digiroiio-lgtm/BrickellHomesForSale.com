@@ -29,7 +29,7 @@ export type Tag = {
   test: (x: MarketExample) => boolean;
 };
 
-const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'BHM-29', 'BHM-31', 'BHM-34', 'BHM-42', 'BHM-48', 'BHM-55', 'BHM-58', 'BHM-59', 'BHM-61']);
+const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'BHM-29', 'BHM-31', 'BHM-34', 'BHM-42', 'BHM-48', 'BHM-55', 'BHM-58', 'BHM-59', 'BHM-61', 'BHM-64', 'BHM-66', 'BHM-67', 'BHM-70', 'BHM-75', 'BHM-76', 'BHM-82']);
 
 export const tags: Tag[] = [
   {
@@ -239,6 +239,19 @@ export const tags: Tag[] = [
       { id: 'faq-ph-check', question: 'What should I check before buying a penthouse?', answer: 'Terrace and roof rights, how roof repairs are shared, private elevator access, and any rules on terrace use. Get them in writing.' }
     ],
     test: x => x.type === 'penthouse'
+  },
+  {
+    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 17, icon: '🛎️', group: 'Product', label: 'Branded',
+    title: 'Branded residences in Brickell by budget', h1: 'Branded residences in Brickell: hotel-style service by budget',
+    description: 'Typical hotel- and lifestyle-branded Brickell residence profiles by budget, with the service-fee, rental-program and brand-agreement checks to make.',
+    meaning: 'These profiles are in towers with a hotel or lifestyle brand, usually with hotel-style services and amenities. Brand names are not shown. Service levels, fees and rental programs depend on the building’s agreements.',
+    verify: [{ text: 'Ask which services are included in the fee and which are paid separately.', href: '/branded-residences/' }, { text: 'Check how long the brand agreement runs and what happens if it ends.', href: '/condo-vs-branded-residence/' }, { text: 'Confirm any rental program and its rules in writing.', href: '/brickell-condo-rental-restrictions/' }],
+    cta: 'Send me branded options',
+    faqs: [
+      { id: 'faq-brand-range', question: 'What do branded residences cost in these profiles?', answer: `Branded profiles start at ${lowest(x => x.type === 'branded-residence')} and reach ${highest(x => x.type === 'branded-residence')}.` },
+      { id: 'faq-brand-why', question: 'Why do branded residences cost more?', answer: 'Buyers pay for hotel-style services, design standards and the brand. Compare the monthly fee and services with a similar non-branded condo before deciding.' }
+    ],
+    test: x => x.type === 'branded-residence'
   }
 ];
 

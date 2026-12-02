@@ -23,7 +23,8 @@ export const areas = {
   grove: { label: 'Coconut Grove', short: 'CGV' },
   gables: { label: 'Coral Gables', short: 'CGB' },
   beach: { label: 'Miami Beach', short: 'MB' },
-  sunny: { label: 'Sunny Isles Beach', short: 'SIB' }
+  sunny: { label: 'Sunny Isles Beach', short: 'SIB' },
+  downtown: { label: 'Downtown Miami', short: 'DTN' }
 } as const;
 export type AreaKey = keyof typeof areas;
 export const brickellAreas: AreaKey[] = ['bay', 'core', 'river', 'west', 'south', 'key', 'roads'];
