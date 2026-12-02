@@ -4,6 +4,7 @@ import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
+import { ProximitySummary } from '@/components/ProximitySection';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
 import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
@@ -79,6 +80,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <h2>Who a {priceRange(x)} {where} {noun} fits</h2>
         <p>Best suited to {x.bestFor.map(p => purposes[p].toLowerCase()).join(', ')}. {isBrickellArea(x.area) ? <>At {priceRange(x)}, it sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>At {priceRange(x)}, compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
         <p className="pf-purpose">{x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label} ↗</Link></span>)}</p>
+        <ProximitySummary area={x.area} />
         {tags.length > 0 && <><div className="article-mark">04 — NEEDS IT MEETS</div>
         <h2>Needs this {where} {noun} meets</h2>
         <ul className="pf-needs">{tags.map(t => <li key={t.slug}><Link href={tagPath(t)}><b>{t.label}</b></Link><span>“{t.need}” · {profilesForTag(t).length} profiles</span></li>)}</ul></>}

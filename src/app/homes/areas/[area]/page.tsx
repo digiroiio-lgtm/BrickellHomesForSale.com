@@ -9,6 +9,7 @@ import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/
 import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
+import { ProximitySection } from '@/components/ProximitySection';
 import { buildingPath, buildingsInArea } from '@/lib/buildings';
 import { guideBySlug } from '@/lib/content';
 import type { AreaKey } from '@/lib/market-segments';
@@ -89,6 +90,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         </tbody></table></div>
         {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
         <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗</b></Link>)}</div></>}
+        <ProximitySection area={a} />
         {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>
         <p>Source-linked notes and document questions for towers in this area. They are research notes, not listings.</p>
         <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗</b></Link>)}</div></>}

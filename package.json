@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:revisions": "node scripts/content-revisions.cjs",
-    "check:seo": "node scripts/check-seo.cjs",
+    "check:seo": "node scripts/check-seo.cjs && node scripts/check-proximity.cjs",
     "check:indexing": "node scripts/check-indexing.cjs"
   },
   "dependencies": {

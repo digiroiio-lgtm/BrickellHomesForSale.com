@@ -1,0 +1,70 @@
+name: Proximity data refresh
+# Monthly: rebuild src/data/proximity.json from OpenStreetMap + Miami-Dade County Open Data,
+# with road-network travel times from self-hosted OSRM (no API keys), and open a PR for review.
+on:
+  schedule:
+    - cron: '17 9 2 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: proximity-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BBOX: '-80.45,25.55,-80.05,26.05'
+      OSM_EXTRACT: 'Geofabrik Florida extract'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install osmium
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+      - name: Download and clip OpenStreetMap data
+        run: |
+          mkdir -p osm && cd osm
+          curl -sSfL -o florida.osm.pbf https://download.geofabrik.de/north-america/us/florida-latest.osm.pbf
+          osmium extract -b "$BBOX" florida.osm.pbf -o miami.osm.pbf --overwrite
+          osmium tags-filter miami.osm.pbf $(node ../scripts/build-proximity.cjs --print-osmium-filters) -o pois.osm.pbf --overwrite
+          osmium export pois.osm.pbf -f geojson --add-unique-id=type_id -o pois.geojson --overwrite
+          rm florida.osm.pbf
+      - name: Build OSRM foot and car graphs
+        run: |
+          cd osm
+          for profile in foot car; do
+            mkdir -p $profile && cp miami.osm.pbf $profile/
+            docker run --rm -v "$PWD/$profile:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-extract -p /opt/$profile.lua /data/miami.osm.pbf
+            docker run --rm -v "$PWD/$profile:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-partition /data/miami.osrm
+            docker run --rm -v "$PWD/$profile:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-customize /data/miami.osrm
+          done
+          docker run -d --name osrm-foot -p 5001:5000 -v "$PWD/foot:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-routed --algorithm mld --max-table-size 1000 /data/miami.osrm
+          docker run -d --name osrm-car -p 5002:5000 -v "$PWD/car:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-routed --algorithm mld --max-table-size 1000 /data/miami.osrm
+          for i in $(seq 1 30); do curl -sf "http://localhost:5001/nearest/v1/foot/-80.19,25.76" >/dev/null && curl -sf "http://localhost:5002/nearest/v1/driving/-80.19,25.76" >/dev/null && break; sleep 2; done
+      - name: Build proximity data
+        env:
+          OSRM_FOOT: http://localhost:5001
+          OSRM_CAR: http://localhost:5002
+        run: |
+          node scripts/build-proximity.cjs --osm osm/pois.geojson
+          node scripts/check-proximity.cjs
+          node scripts/content-revisions.cjs --snapshot --date=$(date -u +%F)
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/proximity.json; then echo "No change"; exit 0; fi
+          branch="data/proximity-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/data/proximity.json src/lib/content-revisions.json
+          git commit -m "Proximity data refresh $(date -u +%F)"
+          git push -u origin "$branch"
+          gh pr create --draft --title "Proximity data refresh $(date -u +%F)" --body "Automated monthly refresh of neighbourhood proximity data (OpenStreetMap, Miami-Dade County Open Data, OSRM). Review anchors and nearest places before merging."
