@@ -8,7 +8,7 @@ import { marketExamples, snapshotDate, type MarketExample } from '@/lib/market-e
 
 type Filters = { min: string; max: string; beds: string; purpose: string };
 const empty: Filters = { min: 'any', max: 'any', beds: 'any', purpose: 'any' };
-const formType: Record<string, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury residence', penthouse: 'penthouse', 'branded-residence': 'branded residence', 'new-construction': 'new construction', townhouse: 'townhouse' };
+const formType: Record<string, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury residence', penthouse: 'penthouse', 'branded-residence': 'branded residence', 'new-construction': 'new construction', townhouse: 'townhouse', 'single-family': 'single-family home' };
 
 function fits(x: MarketExample, f: Filters) {
   if (f.min !== 'any' && x.priceMax < Number(f.min)) return false;

@@ -24,7 +24,7 @@ const bracket = (l: MaskedListing): [string, string] => {
   const above = budgetSteps.find(n => n >= l.priceMax);
   return [below ? String(below) : 'any', above ? String(above) : 'any'];
 };
-const formType: Partial<Record<MaskedListing['type'], string>> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury residence', penthouse: 'penthouse', 'branded-residence': 'branded residence', 'new-construction': 'new construction', townhouse: 'townhouse' };
+const formType: Partial<Record<MaskedListing['type'], string>> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury residence', penthouse: 'penthouse', 'branded-residence': 'branded residence', 'new-construction': 'new construction', townhouse: 'townhouse', 'single-family': 'single-family home' };
 const formatDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 

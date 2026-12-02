@@ -23,7 +23,8 @@ export const areas = {
   'brickell-key': 'Brickell Key',
   'brickell-bay-drive': 'Brickell Bay Drive',
   'south-brickell': 'South Brickell',
-  'north-brickell': 'North Brickell / Miami River'
+  'north-brickell': 'North Brickell / Miami River',
+  'the-roads': 'The Roads (next to Brickell)'
 } as const;
 export type AreaKey = keyof typeof areas;
 
@@ -34,7 +35,8 @@ export const homeTypes = {
   penthouse: 'Penthouse',
   'branded-residence': 'Branded residence',
   'new-construction': 'New construction',
-  townhouse: 'Townhouse'
+  townhouse: 'Townhouse',
+  'single-family': 'Single-family home'
 } as const;
 export type HomeType = keyof typeof homeTypes;
 
@@ -43,7 +45,8 @@ export const floorBands = {
   mid: 'Mid floor (11–25)',
   high: 'High floor (26–40)',
   upper: 'Upper floor (41+)',
-  penthouse: 'Penthouse level'
+  penthouse: 'Penthouse level',
+  ground: 'Ground level (house)'
 } as const;
 export type FloorBand = keyof typeof floorBands;
 

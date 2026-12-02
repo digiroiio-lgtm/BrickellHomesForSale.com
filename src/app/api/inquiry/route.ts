@@ -7,10 +7,10 @@ const choice = (values: readonly [string,...string[]]) => z.enum(values);
 const schema = z.object({
   budget_min: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
   budget_max: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
-  floor_preference: choice(['any','low','mid','high','upper','penthouse']),
+  floor_preference: choice(['any','low','mid','high','upper','penthouse','ground']),
   listing_code: z.string().regex(/^((bhs-\d{3,6})|(bhm-\d{2,4}))?$/i).max(12).default(''),
   beds: choice(['studio','1','2','3','4-plus','flexible']),
-  property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','studio','townhouse','flexible']),
+  property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','studio','townhouse','single-family home','flexible']),
   buyer_objective: choice(['primary-residence','second-home','investment','undecided']),
   preferred_area_building: z.string().trim().max(160).default(''),
   timeline: choice(['0-3-months','3-6-months','6-12-months','exploring']),
