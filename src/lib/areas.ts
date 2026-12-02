@@ -8,7 +8,8 @@ import { areaEditorial } from './area-editorial';
 
 export const MIN_AREA_PROFILES = 3;
 
-type AreaInfo = { slug: string; name: string; popularity: number; intro: string; guide?: { href: string; label: string } };
+// nearby: the closest published neighbourhood page, linked from profiles while this area has too few profiles for its own page.
+type AreaInfo = { slug: string; name: string; popularity: number; intro: string; guide?: { href: string; label: string }; nearby?: AreaKey };
 export const areaInfo: Record<AreaKey, AreaInfo> = {
   beach: { slug: 'miami-beach', name: 'Miami Beach', popularity: 100, intro: 'South Beach and North Beach on the barrier island, from starter studios to high-floor bay-view condos, across the bay from Brickell; drive times depend on traffic.' },
   gables: { slug: 'coral-gables', name: 'Coral Gables', popularity: 94, intro: 'Tree-lined streets, strict zoning and a mix of family houses and low-rise condos, a short drive south-west of Brickell.' },
@@ -17,15 +18,15 @@ export const areaInfo: Record<AreaKey, AreaInfo> = {
   bay: { slug: 'brickell-bay-side', name: 'Brickell bay side', popularity: 79.9, intro: 'Bay-facing towers along Brickell Avenue and Brickell Bay Drive, from older buildings to new residences.', guide: { href: '/brickell-bay-drive/', label: 'Brickell Bay Drive area guide' } },
   south: { slug: 'south-brickell', name: 'South Brickell', popularity: 79.8, intro: 'The quieter, more residential end of Brickell, with bay-side towers and some houses.', guide: { href: '/south-brickell/', label: 'South Brickell area guide' } },
   river: { slug: 'brickell-river-side', name: 'Brickell river side', popularity: 79.7, intro: 'Towers along the Miami River and its riverwalk, minutes from Downtown.', guide: { href: '/north-brickell-miami-river/', label: 'North Brickell and Miami River guide' } },
-  west: { slug: 'west-brickell', name: 'West Brickell', popularity: 79.6, intro: 'Near Metrorail and I-95, often with lower entry prices close to the core.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } },
+  west: { slug: 'west-brickell', name: 'West Brickell', popularity: 79.6, intro: 'Near Metrorail and I-95, often with lower entry prices close to the core.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' }, nearby: 'core' },
   aventura: { slug: 'aventura', name: 'Aventura', popularity: 80.5, intro: 'A condo-heavy city in north-east Miami-Dade on the Intracoastal, with large units, shopping and parks.' },
   keyb: { slug: 'key-biscayne', name: 'Key Biscayne', popularity: 73, intro: 'An island village south-east of Brickell, across the Rickenbacker Causeway, with beaches, parks and a village centre.' },
   sunny: { slug: 'sunny-isles-beach', name: 'Sunny Isles Beach', popularity: 70, intro: 'Oceanfront towers north of Miami Beach, known for large condos and resort-style buildings.' },
-  downtown: { slug: 'downtown-miami', name: 'Downtown Miami', popularity: 66, intro: 'New towers, the arena and Metromover, directly north of Brickell across the Miami River.', guide: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' } },
+  downtown: { slug: 'downtown-miami', name: 'Downtown Miami', popularity: 66, intro: 'New towers, the arena and Metromover, directly north of Brickell across the Miami River.', guide: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' }, nearby: 'river' },
   edgewater: { slug: 'edgewater', name: 'Edgewater', popularity: 58, intro: 'Bay-side towers north of Downtown, close to Wynwood and Midtown, often with more space for the money.' },
   key: { slug: 'brickell-key', name: 'Brickell Key', popularity: 56, intro: 'A small island connected to Brickell, with towers surrounded by water and a walking loop.', guide: { href: '/brickell-key/', label: 'Brickell Key area guide' } },
   wynwood: { slug: 'wynwood-buena-vista', name: 'Wynwood and Buena Vista', popularity: 51, intro: 'Art, dining and design districts with character houses and newer low-rise homes, north of Downtown.' },
-  ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.' },
+  ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.', nearby: 'wynwood' },
   roads: { slug: 'the-roads', name: 'The Roads', popularity: 31, intro: 'A leafy, low-rise neighbourhood of houses and small buildings right next to Brickell.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } }
 };
 

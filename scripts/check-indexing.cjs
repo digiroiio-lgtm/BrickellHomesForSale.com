@@ -31,8 +31,8 @@ async function main() {
     assert(!parsed.search && !parsed.hash && parsed.pathname.endsWith('/'), `Noncanonical sitemap URL: ${url}`);
     paths.add(parsed.pathname);
   }
-  // Market segment pages (/homes/) are data-driven and dated by their last check, not by the editorial manifest.
-  assert.deepEqual([...paths].filter(p => !p.startsWith('/homes/')).sort(), Object.keys(revisions).sort(), 'Sitemap and editorial page manifest differ');
+  // Market segment pages (/homes/bhk-…) are dated by their last check; every other page by the content manifest.
+  assert.deepEqual([...paths].filter(p => !/^\/homes\/bhk-/.test(p)).sort(), Object.keys(revisions).sort(), 'Sitemap and editorial page manifest differ');
   const links = new Map();
   // Site-wide heading and snippet uniqueness (SEO/SERP rules).
   const seen = { h1: new Map(), title: new Map(), description: new Map() };
@@ -93,6 +93,21 @@ async function main() {
   for (const route of paths) {
     if (!depths.has(route)) fail(`${route}: unreachable from home through rendered links`);
     else if (depths.get(route) > 2) fail(`${route}: ${depths.get(route)} clicks from home (maximum 2)`);
+  }
+  // Profile counts shown to buyers must match the profile pages in the sitemap.
+  const profilePaths = [...paths].filter(p => /^\/homes\/bhm-/.test(p));
+  const flat = html => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const hub = flat((await get('/homes/')).text);
+  const shown = hub.match(/(\d+) of (\d+) profiles/);
+  if (!shown) fail('/homes/: profile count not found');
+  else if (Number(shown[1]) !== profilePaths.length || Number(shown[2]) !== profilePaths.length) fail(`/homes/: shows ${shown[1]} of ${shown[2]} profiles, sitemap has ${profilePaths.length}`);
+  for (const route of [...paths].filter(p => p.startsWith('/homes/areas/'))) {
+    const html = (await get(route)).text;
+    const deck = flat(html).match(/(\d+) typical profiles from/);
+    const grid = html.split('id="profiles-heading"')[1] || '';
+    const linked = new Set([...grid.matchAll(/href="(\/homes\/bhm-[^"#?]+)"/g)].map(m => m[1]));
+    if (!deck || Number(deck[1]) !== linked.size) fail(`${route}: says ${deck?.[1]} typical profiles, lists ${linked.size}`);
+    for (const p of linked) if (!paths.has(p)) fail(`${route}: links ${p}, which is not in the sitemap`);
   }
   const { response: icon, text: iconText } = await get('/favicon.ico');
   assert(/image\//i.test(icon.headers.get('content-type') || ''), 'favicon.ico is not served as an image');
