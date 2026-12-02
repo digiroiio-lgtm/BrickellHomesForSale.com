@@ -1,3 +1,4 @@
+import { BuildingProfiles } from '@/components/ProfileLinks';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -40,6 +41,7 @@ export default async function BuildingPage({params}:{params:Promise<{slug:string
  const type=branded?{label:'Branded residences',href:'/branded-residences/'}:waterfront?{label:'Waterfront residences',href:'/waterfront-condos/'}:development?{label:'New construction',href:'/new-construction/'}:{label:'High-rise residences',href:'/high-rise-residences/'};
  return <><StructuredData data={pageGraph({path:`/buildings/${slug}/`,name:buildingTitle(b.name),description:b.summary,faqs,trail:[{name:'Home',path:'/'},{name:'Building guides',path:'/buildings/'},{name:b.name,path:`/buildings/${slug}/`}],kind:'article'})}/>
  <section className="wrap page-header"><Breadcrumb trail={[{name:'Home',path:'/'},{name:'Building guides',path:'/buildings/'},{name:b.name,path:`/buildings/${slug}/`}]} /><span className="eyebrow">BUILDING NOTEBOOK / {b.area.toUpperCase()}</span><h1>{b.name}</h1><p className="page-deck">{b.summary}</p><ReviewedBy path={`/buildings/${slug}/`} /><Link className="button" href="/#need-matcher">Find my match ↗</Link></section>
+ {nearArea&&<BuildingProfiles name={b.name} area={nearArea} />}
  <div className="wrap article-layout"><article>
  <div className="article-mark">01 — LOCATION & POSITIONING</div><h2>Where {b.name} sits in Brickell</h2><p>{b.name} is profiled as {b.profile.toLowerCase()} in the {b.area} search area. This editorial classification helps compare residential choices; it does not establish a legal submarket boundary, completion stage or current unit availability.</p>
  <div className="building-facts"><dl><div><dt>Related area</dt><dd><Link className="text-link" href={area.href}>{area.label} ↗</Link></dd></div><div><dt>Residence research</dt><dd><Link className="text-link" href={type.href}>{type.label} ↗</Link></dd></div><div><dt>Sale-stage evidence</dt><dd>{development?'Review current project status, offering documents and deposit terms.':'Ask whether the actual residence is a resale and inspect current documents.'}</dd></div><div><dt>Broad unit mix</dt><dd>Request current official floor plans and the legal unit description; availability and layouts are not verified here.</dd></div></dl></div>
