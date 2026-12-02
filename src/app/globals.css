@@ -126,3 +126,6 @@
 .bx-area{padding-top:56px;scroll-margin-top:16px}.bx-area+.bx-area{border-top:1px solid var(--line)}.bx-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}.bx-head h2{font:600 clamp(28px,3vw,38px)/1.2 var(--font-manrope),Arial,sans-serif;letter-spacing:-.045em;margin:0;scroll-margin-top:16px}.bx-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.bx-head .text-link{margin-left:6px;color:var(--teal);white-space:nowrap}
 .bx-grid{padding-top:26px;padding-bottom:20px}.bx-grid a{min-height:0}.index-grid h3{font:600 25px var(--font-manrope),Arial,sans-serif;letter-spacing:-.04em;margin:16px 0 8px;overflow-wrap:anywhere}
 @media(max-width:650px){.bx-area{padding-top:40px}.bx-grid a{padding:22px}.index-grid h3{font-size:22px}}
+/* Hero H1: "Brickell & Greater Miami / homes for sale, / matched to your budget." */
+.hh .hero-copy h1{font-size:clamp(40px,3.9vw,60px);max-width:none}.hh .hero-copy h1 .hh-l1,.hh .hero-copy h1 em{display:block;white-space:nowrap}
+@media(max-width:650px){.hh .hero-copy h1{font-size:clamp(32px,9vw,44px)}.hh .hero-copy h1 .hh-l1,.hh .hero-copy h1 em{white-space:normal}}

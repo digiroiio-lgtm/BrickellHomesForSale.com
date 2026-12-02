@@ -10,8 +10,8 @@ import { publishedAreas } from '@/lib/areas';
 import { publishedTags } from '@/lib/tags';
 
 const path = '/homes/';
-const title = 'Brickell & Miami Condos and Homes for Sale by Budget';
-const description = 'Brickell and Miami condos and homes for sale by budget: match your needs to scored typical profiles, neighbourhood pages and market segments.';
+const title = 'Brickell & Greater Miami Condos & Homes by Budget';
+const description = 'Brickell and Greater Miami condos and homes for sale by budget: match your needs to scored typical profiles, neighbourhood pages and market segments.';
 const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path }];
 const segments = publishedSegments();
 const sorted = [...marketExamples].sort((a, b) => a.priceMin - b.priceMin);
@@ -33,7 +33,7 @@ export default function HomesPage() {
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">BRICKELL / MARKET SEGMENTS</span>
-      <h1>Brickell and Miami Condos and Homes for Sale, <em>Matched to Your Budget</em></h1>
+      <h1>Brickell and Greater Miami Condos and Homes for Sale, <em>Matched to Your Budget</em></h1>
       <p className="page-deck">Choose the area, layout, floor and price range that fit you. Market segments summarise at least three comparable options; typical profiles show what a budget usually buys. Neither is a specific home. If one fits, ask for the options that match you.</p>
     </div>
     {segments.length > 0 && <section className="wrap section hm-section" aria-label="Segment matcher">
