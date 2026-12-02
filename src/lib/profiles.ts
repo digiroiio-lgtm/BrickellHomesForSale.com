@@ -2,6 +2,9 @@
 // Everything here is derived from the profile data; nothing describes or identifies a specific home.
 import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
 import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
+import { areaInfo } from './areas';
+
+const areaNames: Record<AreaKey, string> = Object.fromEntries(Object.entries(areaInfo).map(([k, v]) => [k, v.name])) as Record<AreaKey, string>;
 
 const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami', aventura: 'aventura', keyb: 'key-biscayne' };
 const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house', 'branded-residence': 'branded condo' };
@@ -70,8 +73,33 @@ export const budgetGuide = (x: MarketExample) => !isBrickellArea(x.area) ? { hre
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fit = (s: string, max: number) => s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max - 2)).replace(/[,;:·]$/, '')}…`;
-export const profileTitle = (x: MarketExample) => `${x.code}: ${cap(profileKind(x).replace('new-construction condo', 'new condo'))},${areas[x.area].label.replace('Brickell – ', '')}, ${priceRange(x)}`;
-export const profileDescription = (x: MarketExample) => fit(`${x.headline}: ${layoutWords(x)}, ${floorBands[x.floorBand].label.toLowerCase()}, ${sqftRange(x)}, ${priceRange(x)} in ${areas[x.area].label}. Profile Score ${profileScore(x).overall}/100.`, 160);
+const small = new Set(['and', 'of', 'the', 'in', 'on']);
+const titleCase = (s: string) => s.split(' ').map((w, i) => i > 0 && small.has(w) ? w : cap(w)).join(' ');
+
+// Search-facing names. No internal codes in titles, H1s or breadcrumbs; the code stays in the eyebrow.
+const typeTitle: Record<ProfileType, string> = { studio: 'Studio', condo: 'Condo', 'luxury-condo': 'Luxury Condo', townhouse: 'Townhouse', penthouse: 'Penthouse', 'new-construction': 'New-Construction Condo', 'single-family': 'House', 'branded-residence': 'Branded Condo' };
+const floorWord: Record<FloorBand, string> = { low: 'Low-Floor', mid: 'Mid-Floor', high: 'High-Floor', ground: 'Ground-Level', various: 'New-Tower' };
+const shortArea: Partial<Record<AreaKey, string>> = { core: 'Brickell Core', bay: 'Brickell Bay', river: 'Brickell Riverside', wynwood: 'Wynwood', sunny: 'Sunny Isles' };
+export const areaTitleName = (x: MarketExample) => shortArea[x.area] ?? titleCase(areaNames[x.area]);
+const shortKind = (x: MarketExample) => x.beds === 0 ? 'Studio' : `${x.beds}-Bed ${typeTitle[x.type].replace('New-Construction Condo', 'New Condo')}`;
+const longKind = (x: MarketExample) => x.beds === 0 ? (x.type === 'studio' ? 'Studio' : `Studio ${typeTitle[x.type]}`) : `${x.beds}-Bedroom ${typeTitle[x.type]}`;
+
+// Uniqueness: the same kind, area and price band can repeat; add the floor band, then the size band.
+// 0 = base, 1 = with floor band, 2 = with size band.
+type Variant = 0 | 1 | 2;
+const titleAt = (x: MarketExample, v: Variant) => `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${shortKind(x)} in ${areaTitleName(x)}, ${priceRange(x)}${v === 2 ? `, ${sqftRange(x)}` : ''}`;
+const clash = (x: MarketExample, v: Variant) => marketExamples.some(y => y.code !== x.code && titleAt(y, v) === titleAt(x, v));
+const variants = new Map<string, Variant>();
+for (const x of marketExamples) variants.set(x.code, !clash(x, 0) ? 0 : !clash(x, 1) ? 1 : 2);
+const variantOf = (x: MarketExample) => variants.get(x.code) ?? 0;
+
+export const profileTitle = (x: MarketExample) => titleAt(x, variantOf(x));
+export const profileH1 = (x: MarketExample) => {
+  const v = variantOf(x);
+  return `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${longKind(x)} in ${areaTitleName(x)}: What ${priceRange(x)} Buys${v === 2 ? ` (${sqftRange(x)})` : ''}`;
+};
+export const profileCrumb = (x: MarketExample) => `${shortKind(x)}, ${priceRange(x)}`;
+export const profileDescription = (x: MarketExample) => fit(`What ${priceRange(x)} buys in ${areaNames[x.area]}: a typical ${layoutWords(x)} ${typeNoun[x.type]}, ${sqftRange(x)}, ${floorBands[x.floorBand].label.toLowerCase()}. Profile Score ${profileScore(x).overall}/100.`, 155);
 
 export function profileFaqs(x: MarketExample) {
   const area = areas[x.area].label;

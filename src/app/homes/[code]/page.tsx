@@ -37,7 +37,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
   const { code } = await params; const s = byCode(code);
   if (!s) { const x = profileBySlug(code); if (!x) notFound(); return <ProfilePage x={x} />; }
   const path = segmentPath(s);
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: s.code, path }];
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, { name: s.code, path }];
   const [min, max] = bracket(s);
   const signals = segmentSignals(s);
   const facts: [string, string][] = [

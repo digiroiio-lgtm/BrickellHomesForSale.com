@@ -9,6 +9,7 @@ import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/
 import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { profilePath, profileScore, snapshotLabel } from '@/lib/profiles';
 import { profilesForTag, publishedTags, tagBySlug, tagPath } from '@/lib/tags';
+import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 
 export function generateStaticParams() { return publishedTags().map(t => ({ tag: t.slug })); }
 export const dynamicParams = false;
@@ -23,9 +24,10 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
   if (!t || !publishedTags().includes(t)) notFound();
   const path = tagPath(t);
   const list = profilesForTag(t).sort((a, b) => a.priceMin - b.priceMin);
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: t.label, path }];
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, { name: t.label, path }];
   const low = list[0], high = list[list.length - 1];
   const others = publishedTags().filter(o => o.slug !== t.slug);
+  const areasWith = publishedAreas().filter(a => list.some(x => x.area === a));
   return <>
     <StructuredData data={pageGraph({ path, name: t.h1, description: t.description, trail, faqs: t.faqs })} />
     <div className="wrap page-header">
@@ -38,16 +40,16 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     </div>
     <div className="wrap article-layout">
       <article>
-        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer</h2><p>{t.faqs[0].answer}</p></section>
+        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: {t.label.toLowerCase()} prices</h2><p>{t.faqs[0].answer}</p></section>
         <div className="article-mark">01 — WHAT IT MEANS</div>
-        <h2>What “{t.label.toLowerCase()}” means here</h2>
+        <h2>What “{t.label.toLowerCase()}” means for these homes</h2>
         <p>{t.meaning}</p>
         <div className="article-mark">02 — WHAT TO VERIFY</div>
-        <h2>What to verify for a specific home</h2>
+        <h2>What to verify before buying: {t.label.toLowerCase()}</h2>
         <div className="checklist">{t.verify.map((v, i) => <div key={v.text}><span>0{i + 1}</span><p>{v.text}{v.href && <> <Link href={v.href}>Read the guide ↗</Link></>}</p></div>)}</div>
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{t.label.toUpperCase()} / QUESTIONS</span>
-          <h2 id="faq-heading">Questions about {t.label.toLowerCase()} homes in Brickell</h2>
+          <h2 id="faq-heading">{t.label} questions</h2>
           {t.faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Tags are derived from each profile’s area, type, floor band, size, bedrooms, price band and typical use; they are not building rules or guarantees.</p></div>
@@ -56,7 +58,8 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     </div>
     <section className="wrap section pf-related" aria-labelledby="profiles-heading">
       <span className="eyebrow">{list.length} TYPICAL PROFILES</span>
-      <h2 id="profiles-heading" className="lm-h">{t.label} profiles by budget</h2>
+      <h2 id="profiles-heading" className="lm-h">{t.label} profiles by price band</h2>
+      {areasWith.length > 0 && <p className="tag-row"><b>Where to find this:</b> {areasWith.map(a => <Link key={a} className="tag-chip" href={areaPath(a)}>{areaInfo[a].name}</Link>)}</p>}
       <ul className="hm-grid">{list.map(x => { const s = profileScore(x); return <li key={x.code}><Link className="hm-card" href={profilePath(x)}>
         <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
         <strong>{x.headline}</strong>

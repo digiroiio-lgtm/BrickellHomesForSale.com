@@ -39,10 +39,14 @@ export const areaBySlug = (slug: string) => (Object.keys(areaInfo) as AreaKey[])
 const isHouse = (x: MarketExample) => x.type === 'single-family';
 const span = (list: MarketExample[]) => list.length ? `${priceRange(list[0]).split('–')[0]} to ${priceRange(list[list.length - 1]).split('–')[1]}` : '';
 
-export const areaTitle = (a: AreaKey) => `${areaInfo[a].name} condos and homes by budget`;
+const smallWords = new Set(['and', 'of', 'the', 'in']);
+export const areaDisplay = (a: AreaKey) => areaInfo[a].name.split(' ').map((w, i) => i > 0 && smallWords.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+// Category pages may say 'for sale' (search intent); they never point to a specific home.
+export const areaTitle = (a: AreaKey) => `${areaDisplay(a)} Condos & Homes for Sale by Budget`;
+export const areaH1 = (a: AreaKey) => `${areaDisplay(a)} Condos and Homes for Sale: Typical Prices by Budget`;
 export function areaDescription(a: AreaKey) {
   const list = profilesInArea(a);
-  return `${list.length} typical ${areaInfo[a].name} home profiles from ${span(list)}, each with a Profile Score, plus what to check before buying.`.slice(0, 160);
+  return `${areaDisplay(a)} condos and homes for sale, by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check before buying.`.slice(0, 155);
 }
 
 export function areaStats(a: AreaKey) {

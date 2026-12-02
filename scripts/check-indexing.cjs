@@ -34,6 +34,10 @@ async function main() {
   // Market segment pages (/homes/) are data-driven and dated by their last check, not by the editorial manifest.
   assert.deepEqual([...paths].filter(p => !p.startsWith('/homes/')).sort(), Object.keys(revisions).sort(), 'Sitemap and editorial page manifest differ');
   const links = new Map();
+  // Site-wide heading and snippet uniqueness (SEO/SERP rules).
+  const seen = { h1: new Map(), title: new Map(), description: new Map() };
+  const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const note = (kind, value, route) => { if (!value) return fail(`${route}: missing ${kind}`); const prev = seen[kind].get(value); if (prev) fail(`${route}: duplicate ${kind} with ${prev}: ${value}`); else seen[kind].set(value, route); };
   let next = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (next < urls.length) {
@@ -54,6 +58,14 @@ async function main() {
           if (/^(robots|googlebot)$/i.test(a.name || '')) assert(!/\b(noindex|none)\b/i.test(a.content || ''), `${route}: noindex meta`);
         }
         assert.equal([...html.matchAll(/<h1\b/gi)].length, 1, `${route}: expected one rendered H1`);
+        const h1 = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
+        if (/^[A-Z]{2,4}-\d/.test(h1)) fail(`${route}: H1 starts with an internal code: ${h1}`);
+        note('h1', h1, route);
+        note('title', plain(head.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''), route);
+        note('description', [...head.matchAll(/<meta\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.name === 'description')?.content || '', route);
+        const h2s = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => plain(m[1]));
+        const dupH2 = h2s.filter((h, i) => h2s.indexOf(h) !== i);
+        if (dupH2.length) fail(`${route}: duplicate H2 on the page: ${[...new Set(dupH2)].join(' | ')}`);
         const outgoing = new Set();
         for (const match of html.matchAll(/<a\b[^>]*>/gi)) {
           const href = attrs(match[0]).href;
@@ -84,6 +96,6 @@ async function main() {
   assert(/image\//i.test(icon.headers.get('content-type') || ''), 'favicon.ico is not served as an image');
   assert(iconText.length, 'favicon.ico is empty');
   if (problems.length) throw new Error(problems.join('\n'));
-  console.log(`Indexing audit passed: ${urls.length} pages return 200, self-canonicalize, allow indexing and are reachable within two clicks. robots.txt and favicon.ico OK.`);
+  console.log(`Indexing audit passed: ${urls.length} pages return 200, self-canonicalize, allow indexing and are reachable within two clicks; one H1 per page, unique H1/title/description site-wide, no repeated H2 within a page. robots.txt and favicon.ico OK.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
