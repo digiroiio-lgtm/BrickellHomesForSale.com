@@ -7,7 +7,7 @@ import { isBrickellArea } from './market-segments';
 
 export type Where = 'any' | 'brickell';
 export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where };
-export const whereOptions: { key: Where; label: string }[] = [{ key: 'brickell', label: 'Brickell only' }, { key: 'any', label: 'Brickell + nearby Miami' }];
+export const whereOptions: { key: Where; label: string }[] = [{ key: 'brickell', label: 'Brickell only' }, { key: 'any', label: 'Brickell + Greater Miami' }];
 export const inWhere = (x: MarketExample, where: Where = 'any') => where === 'any' || isBrickellArea(x.area);
 
 export const budgetOptions: { key: string; label: string; min?: number; max?: number }[] = [

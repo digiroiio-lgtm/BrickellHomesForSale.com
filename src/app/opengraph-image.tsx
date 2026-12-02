@@ -1,9 +1,9 @@
 import { ogImage, ogSize, ogContentType } from '@/lib/og';
 
-export const alt = 'Brickell Homes For Sale: independent buyer guides for Brickell, Miami';
+export const alt = 'Brickell & Greater Miami homes for sale, matched to your budget';
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: 'Brickell / Miami / Florida', title: 'Brickell homes for sale: independent buyer guides' });
+  return ogImage({ eyebrow: 'Brickell / Greater Miami / Florida', title: 'Brickell & Greater Miami homes for sale, matched to your budget' });
 }
