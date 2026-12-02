@@ -205,7 +205,7 @@
   },
   "/homes/": {
     "date": "2026-12-02",
-    "hash": "f43e09f127b417fb95cf82422b775b805bdf9594bf65eeeb7d6a61af23798ab3"
+    "hash": "9cd251affbeee2b423230144394c2d39d9b783552894a8e244067d54e30f81c3"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-02",
@@ -671,37 +671,117 @@
     "date": "2026-12-02",
     "hash": "aa6348c356cddfc2740ddcf06c932d554b4b2f63b178ffd2d3e77e0e539a2ad8"
   },
+  "/homes/bhm-119-2-bed-condo-brickell-bay-side/": {
+    "date": "2026-12-02",
+    "hash": "0d53498991cad28d0e2a45f5c44d45409e888c3874035add06db4ecd01675af8"
+  },
+  "/homes/bhm-120-2-bed-condo-brickell-financial-core/": {
+    "date": "2026-12-02",
+    "hash": "40fce07e096fa6ad7d54341f0ae602fff86cae1da338a0bb718a4cb7ac672712"
+  },
+  "/homes/bhm-121-1-bed-condo-brickell-river-side/": {
+    "date": "2026-12-02",
+    "hash": "22d3ffc2dc9f7b47f40c0c3e72f174d61cb4fb4bb84d5f3cacbca4bf35b7fe90"
+  },
+  "/homes/bhm-122-2-bed-condo-south-brickell/": {
+    "date": "2026-12-02",
+    "hash": "57db584c9fb31cf2503fee5aa2d423d432389c30f88ac7ba9985380770b90878"
+  },
+  "/homes/bhm-123-2-bed-condo-brickell-bay-side/": {
+    "date": "2026-12-02",
+    "hash": "f27b3f54bdfc39eac8a1b11b2db377e1ae16c60786acf9fed618381ce61b09cd"
+  },
+  "/homes/bhm-124-2-bed-condo-brickell-bay-side/": {
+    "date": "2026-12-02",
+    "hash": "49da7932d010c6dcc74a758689037e9e3baf53e6f9d6c7fef47e657e2aea1ce4"
+  },
+  "/homes/bhm-125-3-bed-condo-edgewater/": {
+    "date": "2026-12-02",
+    "hash": "5a2b67f8625d83f31dc5568cc00ce88f78e272050893279b15e08bf48cbdff2d"
+  },
+  "/homes/bhm-126-3-bed-condo-edgewater/": {
+    "date": "2026-12-02",
+    "hash": "028e1af36788d93cf240ad1f9b0720264668ac51bc71169692eef64d9bd1fa3b"
+  },
+  "/homes/bhm-127-1-bed-condo-coconut-grove/": {
+    "date": "2026-12-02",
+    "hash": "3c2ad67223caf4444d0aa1e129483232f0235ef5b0193c97c057ec23e40b51a3"
+  },
+  "/homes/bhm-128-2-bed-condo-coral-gables/": {
+    "date": "2026-12-02",
+    "hash": "5ece8af1152fcff29190fe8a9f62cde637c6ba90b0dcf084419f3e8cafb7aa6f"
+  },
+  "/homes/bhm-129-2-bed-condo-coral-gables/": {
+    "date": "2026-12-02",
+    "hash": "09d2bad8bc38ce1e9986ebd859d4157787ca1faff3a78af002660cac90424de7"
+  },
+  "/homes/bhm-130-2-bed-condo-coral-gables/": {
+    "date": "2026-12-02",
+    "hash": "7aa5b206806a269f4bf0117cf27591847ae69e2cbc6aade6c674e32b0b4619d5"
+  },
+  "/homes/bhm-131-2-bed-condo-miami-beach/": {
+    "date": "2026-12-02",
+    "hash": "50622fbbb6f37b3eb9f24d7afc53baae6c558006e18a343b519577b6bb00eebd"
+  },
+  "/homes/bhm-132-2-bed-condo-miami-beach/": {
+    "date": "2026-12-02",
+    "hash": "94066c19a02a4714d36c2dd3bd89b23faf98840be715cff89320fffaeb4a85c6"
+  },
+  "/homes/bhm-133-2-bed-condo-miami-beach/": {
+    "date": "2026-12-02",
+    "hash": "9a970dbf28bab596e8f5f8d52404194eaa729a9271cbb47dd1c1c8348227af62"
+  },
+  "/homes/bhm-134-2-bed-condo-aventura/": {
+    "date": "2026-12-02",
+    "hash": "60b3eea56c3dd1fc60366cc139a65edf822aeaa9b296a5af23b1dcd2f1b59292"
+  },
+  "/homes/bhm-135-2-bed-condo-aventura/": {
+    "date": "2026-12-02",
+    "hash": "70010ab436baec392692ff6248357b82d14d0c472a29d9f80b98f9d479252716"
+  },
+  "/homes/bhm-136-3-bed-condo-sunny-isles-beach/": {
+    "date": "2026-12-02",
+    "hash": "0028c5996c7cf81cbed584d5e319f5d4049dc1d40e57ca7051405e46cc991da9"
+  },
+  "/homes/bhm-137-1-bed-condo-sunny-isles-beach/": {
+    "date": "2026-12-02",
+    "hash": "0d2245af2fa86d5c1be36d89b27f6435be1e68184c1a0ea60817c2d19efd219e"
+  },
+  "/homes/bhm-138-3-bed-condo-key-biscayne/": {
+    "date": "2026-12-02",
+    "hash": "cdb1af818a054569c7e721051a13399690303d336dc2521a9223d899e4b52d56"
+  },
   "/homes/areas/miami-beach/": {
     "date": "2026-12-02",
-    "hash": "646a67f5aff0153b8bb4ef06a513203658007fd379a8a941c56425dad3e14416"
+    "hash": "e730df5da0b5e42f7745254d5ff61307bea0cfcd7e988d6be43db91ebc85445a"
   },
   "/homes/areas/coral-gables/": {
     "date": "2026-12-02",
-    "hash": "b98722f6593a1affdf51e3e092e0a958da1c27e5396f83d73f753e4af243f0d5"
+    "hash": "9b56279b1140cb745c344773fd7586318c8fb37f73ae99094c64f1026e3b6c39"
   },
   "/homes/areas/coconut-grove/": {
     "date": "2026-12-02",
-    "hash": "e5b6d3ae8742f3e62886a7a7a5b0ab867dcd0c1b62fe7ea9fa408e70b31e540c"
+    "hash": "c96d66fc61c7b91cc2bcc4290df2d63ed475237e4863ba142a4260bc8b29f99e"
   },
   "/homes/areas/aventura/": {
     "date": "2026-12-02",
-    "hash": "f06d7d5a4abcab530de7788d613c67cec7872e1617ba4f37440dac6bd9ddb9c2"
+    "hash": "b6e465d05b55b6d8b671b3ee828e8745d950fdee44c35cc71dfec92e9dfe9144"
   },
   "/homes/areas/brickell-financial-core/": {
     "date": "2026-12-02",
-    "hash": "7fe1c836cccc3370a238c1c758290aa70edd66e5a129891c63565c8540446b98"
+    "hash": "fc6b19257b24b5fa029026812e7813cb740fa079e41475cd6ae3bac5201dbd2b"
   },
   "/homes/areas/brickell-bay-side/": {
     "date": "2026-12-02",
-    "hash": "e79e6dcbcec71462607ff297fa5cd00086c3bc6c17b32ce26326a5b688b247b3"
+    "hash": "ee104d2b57ea981673d129521a5684b4e382eb931d3159d04dd0b528503a3d0f"
   },
   "/homes/areas/south-brickell/": {
     "date": "2026-12-02",
-    "hash": "71c671f68bf00a8070363e3f20e9d08fcc2609c9106493bfdbf576b9e09efb90"
+    "hash": "19751153927a52742a46a32053821d8a48f561c3cbcabb092a29f541dcc40b9a"
   },
   "/homes/areas/brickell-river-side/": {
     "date": "2026-12-02",
-    "hash": "df5bcb6f658e06a14ff7f3cbb206d99fdb8b826578a01695e6714dbf8582ee1b"
+    "hash": "cb36be8b0dfaa8c2b70a12800b9a861b941ec003e250fc746277525944091868"
   },
   "/homes/areas/west-brickell/": {
     "date": "2026-12-02",
@@ -709,11 +789,11 @@
   },
   "/homes/areas/key-biscayne/": {
     "date": "2026-12-02",
-    "hash": "1976eea260ce6c377f91b5be0a61e746256fb797ab86066c20e490c98c6d632f"
+    "hash": "f500f770ed761d2d9ae60f80c850ed01dcb0fbe9280aca089ad4b37531f461f7"
   },
   "/homes/areas/sunny-isles-beach/": {
     "date": "2026-12-02",
-    "hash": "96a9e23394e22c6f3e1c4ee44cf9fcae70b20ff39f8f6682df193f1a36c8576c"
+    "hash": "b00a8b4c9decef6cb81fd7f2321d79339c2ead6d406f284eea51bfd20e587fb8"
   },
   "/homes/areas/downtown-miami/": {
     "date": "2026-12-02",
@@ -721,7 +801,7 @@
   },
   "/homes/areas/edgewater/": {
     "date": "2026-12-02",
-    "hash": "86d1f4f7646e0c05273712e5b50519cf561a1f9553a970233edfed3b66dd7c40"
+    "hash": "9b9b3962c1486f5e0dfaf47e49386cca1d0dec722a560ec9ed6f043d6e653d1b"
   },
   "/homes/areas/brickell-key/": {
     "date": "2026-12-02",
@@ -741,31 +821,31 @@
   },
   "/homes/tags/walkable-financial-core/": {
     "date": "2026-12-02",
-    "hash": "dc1a96f272952b0cbfbc195a735337e8c501a9957ab36a38091d8ecb101c4e2d"
+    "hash": "8adcb835de78cdf369876501fc47e51607d2f2a7e428bc477f12c00c3da424e1"
   },
   "/homes/tags/waterfront-bay-views/": {
     "date": "2026-12-02",
-    "hash": "f722c1bc4b4d83ead72bb1b1c6d7a74a3777ad34719db90a16ae55fe85746e62"
+    "hash": "25039bd4e5020e39c1141cb19c45a6f29393c2fcb5a10b59f52735e410290eb6"
   },
   "/homes/tags/high-floor-views/": {
     "date": "2026-12-02",
-    "hash": "5734cbd5025f36c41072b84e0e542f823fbc99e0149849a176f44b09b602eb21"
+    "hash": "7ec1999e4d8c19c9d412502925eccf39ffe7678287310763e2faeb2f80bfa129"
   },
   "/homes/tags/family-friendly/": {
     "date": "2026-12-02",
-    "hash": "786a852d25202e50778ef0cc4e05b80e9946954d09341fd88e3db0b9f72c2196"
+    "hash": "156ad4d24e878b6d813b04fea88924b8194bb8ec02d96cde09914e65214e969b"
   },
   "/homes/tags/first-time-buyer/": {
     "date": "2026-12-02",
-    "hash": "f64591508c2679db76b4c694ead720f5063b5d859ab6ffe0391ef12b219b3991"
+    "hash": "4e77739486e9498426f4caa3a048ead3970ecb0078b94328a0bd6feb7d8cb496"
   },
   "/homes/tags/investor-interest/": {
     "date": "2026-12-02",
-    "hash": "f50a2b005d2d18f61e13608e03e3c3591e172d2a0783c63866ac236508ff018c"
+    "hash": "120d92ddf1b63ce130a97fd60e84ae50a6c191810f496df309d87a39a748b255"
   },
   "/homes/tags/second-home-lock-and-leave/": {
     "date": "2026-12-02",
-    "hash": "36594d9786f4501c7be4664843057b088048f84ad160e7ee6656a8b2bc7a397d"
+    "hash": "ceca2ea5a81fda340e059505014789679ea31b89a3a75b6218280b29cf8e1426"
   },
   "/homes/tags/house-with-yard/": {
     "date": "2026-12-02",
@@ -777,19 +857,19 @@
   },
   "/homes/tags/beach-life/": {
     "date": "2026-12-02",
-    "hash": "6cddf71a6800cad35242e1648572df7e4982ddda023447e03860a22d4ee915a7"
+    "hash": "1f51e6061c811985b4db219b6960e20f78e0099deb52cc64f9aee6395ffabbed"
   },
   "/homes/tags/leafy-low-rise/": {
     "date": "2026-12-02",
-    "hash": "766ec7448ca3aa9f20a7b0abf6a941d93a9381c9a449923a7674ded45d30e85f"
+    "hash": "f22cbeacac00aa2039fbbb7280bbf8c2f452dc3baa4eebbc6ce8d16441ef1f8e"
   },
   "/homes/tags/arts-design-districts/": {
     "date": "2026-12-02",
-    "hash": "62233a4417cbe20723413ada752a958abc7aca45f7c30f27ca19c5bbd5e730e2"
+    "hash": "223a11cbf614926a237b771e229d34a275db4945b1ab77eecf77f4b30ca2ca12"
   },
   "/homes/tags/entry-under-500k/": {
     "date": "2026-12-02",
-    "hash": "7124cc4a79b2bda890c78cca1d8d7ae2b5c70e94ca890efcadb67406ec960ca5"
+    "hash": "78999d69c59f4564c526b42a3a14187cbbd3c0ff455c0bda6a53aa7af3d54399"
   },
   "/homes/tags/luxury-1m-plus/": {
     "date": "2026-12-02",
@@ -809,7 +889,7 @@
   },
   "/homes/tags/close-to-work/": {
     "date": "2026-12-02",
-    "hash": "55abd8efc5ba39fb457c33c8c0a8b10e01bb4589320129f0d3e3d03ad693f0f7"
+    "hash": "cc488fe59c602b209573a7170b7b9c631b5058c5454054c5151a5a463f663e4a"
   },
   "/homes/tags/full-service-amenities/": {
     "date": "2026-12-02",
