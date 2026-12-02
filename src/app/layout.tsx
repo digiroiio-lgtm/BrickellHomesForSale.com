@@ -6,6 +6,7 @@ import { TrackLink } from '@/components/TrackLink';
 import { StructuredData, siteGraph } from '@/lib/seo';
 import { site } from '@/lib/site';
 import { publishedListings } from '@/lib/masked-listings';
+import { marketExamples } from '@/lib/market-examples';
 import './globals.css';
 
 const dmSans = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm-sans' });
@@ -22,8 +23,8 @@ export const metadata:Metadata={
   verification:{google:process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,other:process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?{'msvalidate.01':process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION}:undefined}
 };
 
-// /homes/ is noindex until verified masked profiles exist, so it is only linked once they do.
-const homesLive=publishedListings().length>0;
+// /homes/ is noindex until masked profiles or market examples exist, so it is only linked once they do.
+const homesLive=publishedListings().length>0||marketExamples.length>0;
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
   const email=process.env.NEXT_PUBLIC_CONTACT_EMAIL;

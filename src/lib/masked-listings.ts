@@ -92,7 +92,7 @@ export const publishedListings = (): MaskedListing[] =>
 export const listingPath = (l: MaskedListing) => `/homes/${l.code.toLowerCase()}/`;
 
 const usd = (n: number) => n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n % 100_000 === 0 ? 1 : 2).replace(/\.0+$/, '')}M` : `$${Math.round(n / 1000)}K`;
-export const priceRange = (l: MaskedListing) => `${usd(l.priceMin)} – ${usd(l.priceMax)}`;
+export const priceRange = (l: Pick<MaskedListing, 'priceMin' | 'priceMax'>) => `${usd(l.priceMin)} – ${usd(l.priceMax)}`;
 export const bedsLabel = (beds: number) => beds === 0 ? 'Studio' : `${beds} Bed${beds > 1 ? 's' : ''}`;
 
 // Buyer budget ranges used by the inquiry form and the matcher (USD).
