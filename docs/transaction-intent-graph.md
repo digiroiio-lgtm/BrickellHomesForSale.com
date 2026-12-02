@@ -1,4 +1,6 @@
-# Brickell transaction-intent graph
+# Brickell transaction-intent graph (archived)
+
+> **Archived (December 2026).** This was the editorial, MLS-free money-page plan. The site now runs need-first matching (typical profiles, need tags, neighbourhood pages and market segments); see the [README](../README.md). Kept for history only.
 
 ## Decision and rollout
 
