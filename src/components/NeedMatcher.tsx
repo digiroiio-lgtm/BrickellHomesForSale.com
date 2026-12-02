@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
-import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
+import { budgetOptions, monthlyOptions, criteriaToQuery, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
 import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
@@ -15,12 +15,14 @@ export function NeedMatcher() {
   const needs = useMemo(() => needTags(), []);
   const [selected, setSelected] = useState<string[]>([]);
   const [budget, setBudget] = useState('any');
+  const [monthly, setMonthly] = useState('any');
   const [where, setWhere] = useState<Where>('any');
   const [more, setMore] = useState(false);
   const viewed = useRef(false);
-  const b = budgetOptions.find(o => o.key === budget)!;
-  const criteria: Criteria = { needs: selected, min: b.min, max: b.max, where };
-  const started = selected.length > 0 || budget !== 'any' || where !== 'any';
+  // One active budget: a monthly band (converted to a price range) or a price band.
+  const b = monthly !== 'any' ? monthlyOptions.find(o => o.key === monthly)! : budgetOptions.find(o => o.key === budget)!;
+  const criteria: Criteria = { needs: selected, min: b.min, max: b.max, where, monthly };
+  const started = selected.length > 0 || budget !== 'any' || monthly !== 'any' || where !== 'any';
   const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where }), [selected, b.min, b.max, where]);
   const shown = more ? needs : needs.slice(0, 8);
   // Buying-signal needs appear only when a published segment carries the signal.
@@ -56,7 +58,10 @@ export function NeedMatcher() {
       {whereOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={where === o.key} className="nm-budget" onClick={() => { setWhere(o.key); event('where_select', { where: o.key }); }}>{o.label}</button>)}
     </div>
     <div className="nm-budgets" role="radiogroup" aria-label="Budget range">
-      {budgetOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={budget === o.key} className="nm-budget" onClick={() => { setBudget(o.key); event('budget_select', { budget: o.key }); }}>{o.label}</button>)}
+      {budgetOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={budget === o.key && (monthly === 'any' || o.key !== 'any')} className="nm-budget" onClick={() => { setBudget(o.key); setMonthly('any'); event('budget_select', { budget: o.key }); }}>{o.label}</button>)}
+    </div>
+    <div className="nm-budgets" role="radiogroup" aria-label="Monthly budget">
+      {monthlyOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={monthly === o.key && (budget === 'any' || o.key !== 'any')} className="nm-budget" onClick={() => { setMonthly(o.key); setBudget('any'); event('monthly_budget_select', { monthly: o.key }); }}>{o.label}</button>)}
     </div>
     <div className="nm-step"><span className="nm-num">3</span><h3>{started ? `Your top matches${strong.length ? ` · ${strong.length} strong` : ''}` : 'Your scored matches appear here'}</h3></div>
     <div aria-live="polite">

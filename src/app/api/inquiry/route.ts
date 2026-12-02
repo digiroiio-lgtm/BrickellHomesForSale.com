@@ -9,6 +9,7 @@ const schema = z.object({
   budget_max: choice(['any','300000','500000','750000','1000000','1500000','2000000','3000000','5000000','10000000']),
   floor_preference: choice(['any','low','mid','high','ground']),
   match_tags: z.string().regex(/^[a-z0-9,-]*$/).max(300).default(''),
+  monthly_budget: z.string().max(30).default(''),
   profile_band: z.string().regex(/^(\d{5,9}-\d{5,9})?$/).max(30).default(''),
   segment_code: z.string().regex(/^((BHK-[A-Z]{2,5}-(ST|\d{1,2}B)\d{1,2}-(LOW|MID|HIGH|GRD)-\d{3,5})|(BHM-\d{2,3}))?$/).max(40).default(''),
   beds: choice(['studio','1','2','3','4-plus','flexible']),
