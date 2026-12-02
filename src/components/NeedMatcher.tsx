@@ -7,6 +7,7 @@ import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, whereOptions, 
 import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
+import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
 export function NeedMatcher() {
@@ -21,6 +22,8 @@ export function NeedMatcher() {
   const started = selected.length > 0 || budget !== 'any' || where !== 'any';
   const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where }), [selected, b.min, b.max, where]);
   const shown = more ? needs : needs.slice(0, 8);
+  // Buying-signal needs appear only when a published segment carries the signal.
+  const signals = useMemo(() => liveSignals(), []);
   const strong = ranked.filter(m => m.score >= 70);
   const top = ranked.slice(0, 3);
   const query = criteriaToQuery(criteria);
@@ -44,7 +47,8 @@ export function NeedMatcher() {
       {shown.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
         <span aria-hidden="true">{t.icon}</span>{t.need}
       </button>)}
-      {needs.length > 8 && <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer needs' : `More needs (${needs.length - 8})`}</button>}
+      {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><span aria-hidden="true">{signalDefs[k].icon}</span>{signalDefs[k].need}</Link>)}
+      {needs.length + signals.length > 8 && <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer needs' : `More needs (${needs.length - 8 + signals.length})`}</button>}
     </div>
     <div className="nm-step"><span className="nm-num">2</span><h3>Where and your budget?</h3></div>
     <div className="nm-budgets nm-where" role="radiogroup" aria-label="Where">

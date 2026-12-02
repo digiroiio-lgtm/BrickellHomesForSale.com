@@ -3,7 +3,7 @@
 // Usage: node scripts/build-segments.cjs [data/units.private.json]
 // The input file is gitignored and must never be committed: this repository is public.
 // Input: JSON array of units { area, beds, baths, sqft, floor (0 = house), price, status, verifiedOn,
-//   priceReduced?, hoaMonthly?, features? }. Do NOT include addresses, building names, unit numbers,
+//   priceReduced?, daysOnMarket?, listedOn? (YYYY-MM-DD), moveInReady?, hoaMonthly?, features? }. Do NOT include addresses, building names, unit numbers,
 //   MLS numbers, photos or agent names, even in the private file.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +13,7 @@ const input = path.resolve(root, process.argv[2] || 'data/units.private.json');
 const output = path.join(root, 'src/lib/segments.json');
 const MIN_UNITS = 3;
 const MAX_AGE_DAYS = 45;
-const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY', roads: 'RDS' };
+const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY', roads: 'RDS', edgewater: 'EDG', wynwood: 'WYN', ues: 'UES', grove: 'CGV', gables: 'CGB', beach: 'MB', sunny: 'SIB' };
 const FORBIDDEN = ['address', 'street', 'building', 'unit', 'unitNumber', 'mls', 'mlsNumber', 'photos', 'agent', 'broker', 'url'];
 
 const fail = msg => { console.error(msg); process.exit(1); };
@@ -33,6 +33,9 @@ units.forEach((u, i) => {
   if (!AREAS[u.area]) fail(`${where}: unknown area "${u.area}" (use ${Object.keys(AREAS).join(', ')}).`);
   for (const key of ['beds', 'baths', 'sqft', 'floor', 'price']) if (!(Number(u[key]) >= 0)) fail(`${where}: "${key}" must be a number.`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(u.verifiedOn || '')) fail(`${where}: verifiedOn must be YYYY-MM-DD.`);
+  if (u.listedOn !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(u.listedOn)) fail(`${where}: listedOn must be YYYY-MM-DD.`);
+  if (u.daysOnMarket !== undefined && !(Number(u.daysOnMarket) >= 0)) fail(`${where}: daysOnMarket must be a number.`);
+  for (const key of ['priceReduced', 'moveInReady']) if (u[key] !== undefined && typeof u[key] !== 'boolean') fail(`${where}: ${key} must be true or false.`);
   if (u.status !== 'active' || age(u.verifiedOn) > MAX_AGE_DAYS) return;
   const width = priceWidth(u.price);
   const priceMin = Math.floor(u.price / width) * width;
@@ -56,7 +59,11 @@ for (const g of groups.values()) {
     priceMin: g.priceMin, priceMax: g.priceMax,
     sqftMin: sqftBand(Math.min(...sqft)), sqftMax: sqftBand(Math.max(...sqft)) + 200,
     count: g.units.length,
-    flexiblePricing: g.units.some(u => u.priceReduced),
+    // Buying signals: booleans only (no amounts, day counts or exact dates reach the site).
+    flexiblePricing: g.units.some(u => u.priceReduced === true),
+    negotiable: g.units.some(u => Number(u.daysOnMarket) >= 90),
+    moveInReady: g.units.some(u => u.moveInReady === true),
+    ...(g.units.some(u => u.listedOn) ? { newMonth: g.units.map(u => u.listedOn).filter(Boolean).sort().at(-1).slice(0, 7) } : {}),
     ...(hoa.length >= MIN_UNITS ? { hoaMin: round100(Math.min(...hoa)), hoaMax: Math.max(round100(Math.max(...hoa)), round100(Math.min(...hoa)) + 100) } : {}),
     features: Object.entries(featureCounts).filter(([, n]) => n * 2 > g.units.length).map(([f]) => f).sort(),
     verifiedOn: g.units.map(u => u.verifiedOn).sort()[0]
