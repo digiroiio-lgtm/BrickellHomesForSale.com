@@ -7,7 +7,7 @@ The site does not list or advertise specific properties. `/homes/` shows **marke
 | Field | Shown on the site | Rule |
 |---|---|---|
 | Address / building / unit | Area only, e.g. "Brickell – Bay side" | No building name, street or unit number |
-| Floor | Low (1–10), Mid (11–25), High (26+) | Three bands only |
+| Floor | Low (1–10), Mid (11–25), High (26+); Ground level / house | Three tower bands; houses use `floor: 0` |
 | Beds / baths | e.g. 2+2 | Shown as is |
 | Size | 200 sqft bands, e.g. 1,000–1,200 sqft | No exact size |
 | Price | Band of at least $100K ($100K under $1M, $250K to $2M, $500K to $5M, $1M above) | No exact price |
@@ -15,7 +15,7 @@ The site does not list or advertise specific properties. `/homes/` shows **marke
 | Photos, MLS number, agent | Never | — |
 | Publication | Segment needs **3+ active options** checked within 45 days | Never points to one home |
 
-Words to avoid in matching copy: "for sale", "listing". Use "match", "market segment", "available options". Segment code format: `BHK-<AREA>-<BEDS>B<BATHS>-<LOW|MID|HIGH>-<price band start in $K>`, e.g. `BHK-BAY-2B2-LOW-400`.
+Words to avoid in matching copy: "for sale", "listing". Use "match", "market segment", "available options". Segment code format: `BHK-<AREA>-<BEDS>B<BATHS>-<LOW|MID|HIGH|GRD>-<price band start in $K>`, e.g. `BHK-BAY-2B2-LOW-400`.
 
 ## Updating segments
 
@@ -31,6 +31,6 @@ Words to avoid in matching copy: "for sale", "listing". Use "match", "market seg
 ]
 ```
 
-   Areas: `bay`, `core`, `river`, `west`, `south`, `key`. The script rejects identifying fields such as `address`, `building`, `unit`, `mls`, `photos`, `agent`, `url`.
+   Areas: `bay`, `core`, `river`, `west`, `south`, `key`, `roads` (The Roads). The script rejects identifying fields such as `address`, `building`, `unit`, `mls`, `photos`, `agent`, `url`.
 2. Run `node scripts/build-segments.cjs`. It writes only the aggregates to `src/lib/segments.json` and reports how many options were held back in segments with fewer than three.
 3. Commit `src/lib/segments.json` and deploy. Re-run at least every 45 days; older segments are hidden automatically at build time.

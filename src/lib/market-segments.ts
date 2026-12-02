@@ -14,14 +14,16 @@ export const areas = {
   river: { label: 'Brickell – River side', short: 'RIV' },
   west: { label: 'West Brickell', short: 'WST' },
   south: { label: 'South Brickell', short: 'STH' },
-  key: { label: 'Brickell Key', short: 'KEY' }
+  key: { label: 'Brickell Key', short: 'KEY' },
+  roads: { label: 'The Roads', short: 'RDS' }
 } as const;
 export type AreaKey = keyof typeof areas;
 
 export const floorBands = {
   low: { label: 'Low floor (1–10)', short: 'LOW' },
   mid: { label: 'Mid floor (11–25)', short: 'MID' },
-  high: { label: 'High floor (26+)', short: 'HIGH' }
+  high: { label: 'High floor (26+)', short: 'HIGH' },
+  ground: { label: 'Ground level / house', short: 'GRD' }
 } as const;
 export type FloorBand = keyof typeof floorBands;
 

@@ -28,7 +28,7 @@ export function HomeMatcher({ segments }: { segments: Segment[] }) {
   };
   return <div className="hm">
     <form className="hm-filters" aria-label="Match your needs" onSubmit={e => e.preventDefault()}>
-      <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.slice(0, -1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
+      <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
       <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
       <label>Area<select value={f.area} onChange={set('area')}><option value="any">All of Brickell</option>{Object.entries(areas).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
       <label>Bedrooms<select value={f.beds} onChange={set('beds')}><option value="any">Any</option><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
