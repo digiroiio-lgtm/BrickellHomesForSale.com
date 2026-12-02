@@ -34,7 +34,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
       <h1>{t.h1}</h1>
       <p className="page-deck">{list.length} typical profiles from {priceRange(low).split('–')[0]} to {priceRange(high).split('–')[1]}. {t.meaning}</p>
       <Link className="button" href="#inquiry">{t.cta} <span aria-hidden="true">↗</span></Link>
-      <p className="reviewed">Profiles banded from the public Brickell market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
+      <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
     </div>
     <div className="wrap article-layout">
       <article>

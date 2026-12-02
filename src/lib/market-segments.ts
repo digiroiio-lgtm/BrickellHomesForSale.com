@@ -15,15 +15,26 @@ export const areas = {
   west: { label: 'West Brickell', short: 'WST' },
   south: { label: 'South Brickell', short: 'STH' },
   key: { label: 'Brickell Key', short: 'KEY' },
-  roads: { label: 'The Roads', short: 'RDS' }
+  roads: { label: 'The Roads', short: 'RDS' },
+  // Nearby Miami neighbourhoods (matching expands beyond Brickell).
+  edgewater: { label: 'Edgewater', short: 'EDG' },
+  wynwood: { label: 'Wynwood / Buena Vista', short: 'WYN' },
+  ues: { label: 'Upper East Side', short: 'UES' },
+  grove: { label: 'Coconut Grove', short: 'CGV' },
+  gables: { label: 'Coral Gables', short: 'CGB' },
+  beach: { label: 'Miami Beach', short: 'MB' },
+  sunny: { label: 'Sunny Isles Beach', short: 'SIB' }
 } as const;
 export type AreaKey = keyof typeof areas;
+export const brickellAreas: AreaKey[] = ['bay', 'core', 'river', 'west', 'south', 'key', 'roads'];
+export const isBrickellArea = (a: AreaKey) => brickellAreas.includes(a);
 
 export const floorBands = {
   low: { label: 'Low floor (1–10)', short: 'LOW' },
   mid: { label: 'Mid floor (11–25)', short: 'MID' },
   high: { label: 'High floor (26+)', short: 'HIGH' },
-  ground: { label: 'Ground level / house', short: 'GRD' }
+  ground: { label: 'Ground level / house', short: 'GRD' },
+  various: { label: 'Several floors offered', short: 'VAR' }
 } as const;
 export type FloorBand = keyof typeof floorBands;
 

@@ -1,9 +1,9 @@
 // Profile pages for the typical budget profiles in market-examples.ts: URL, score, related profiles and FAQs.
 // Everything here is derived from the profile data; nothing describes or identifies a specific home.
-import { areas, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
+import { areas, isBrickellArea, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
 import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
 
-const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads' };
+const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach' };
 const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house' };
 
 export const isHouse = (x: MarketExample) => x.type === 'single-family';
@@ -21,7 +21,7 @@ const percentile = (value: number, all: number[], higherIsBetter: boolean) => {
   const better = all.filter(v => (higherIsBetter ? v < value : v > value)).length;
   return Math.round(40 + 60 * better / Math.max(all.length - 1, 1));
 };
-const outlookScore: Record<FloorBand, number> = { low: 55, mid: 75, high: 92, ground: 88 };
+const outlookScore: Record<FloorBand, number> = { low: 55, mid: 75, high: 92, ground: 88, various: 70 };
 
 export type ProfileScore = { overall: number; label: string; parts: { name: string; weight: number; value: number; explain: string }[] };
 export function profileScore(x: MarketExample): ProfileScore {
@@ -52,15 +52,22 @@ export const areaGuide: Record<AreaKey, { href: string; label: string }> = {
   river: { href: '/north-brickell-miami-river/', label: 'North Brickell and Miami River area guide' },
   key: { href: '/brickell-key/', label: 'Brickell Key area guide' },
   west: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' },
-  roads: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' }
+  roads: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' },
+  edgewater: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
+  wynwood: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
+  ues: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
+  grove: { href: '/homes/tags/leafy-low-rise/', label: 'Leafy, low-rise neighbourhoods' },
+  gables: { href: '/homes/tags/leafy-low-rise/', label: 'Leafy, low-rise neighbourhoods' },
+  beach: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' },
+  sunny: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' }
 };
 export const budgetBand = (x: MarketExample): 'under-1m' | '1m-2m' | '2m-plus' => x.priceMax <= 1_000_000 ? 'under-1m' : x.priceMax <= 2_000_000 ? '1m-2m' : '2m-plus';
 const budgetGuides = { 'under-1m': { href: '/brickell-condos-under-1m/', label: 'Brickell condos under $1M' }, '1m-2m': { href: '/brickell-condos-1m-2m/', label: 'Brickell condos from $1M to $2M' }, '2m-plus': { href: '/brickell-condos-2m-plus/', label: 'Brickell condos above $2M' } };
-export const budgetGuide = (x: MarketExample) => isHouse(x) ? { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } : budgetGuides[budgetBand(x)];
+export const budgetGuide = (x: MarketExample) => !isBrickellArea(x.area) ? { href: '/homes/', label: 'All profiles by budget' } : isHouse(x) ? { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } : budgetGuides[budgetBand(x)];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fit = (s: string, max: number) => s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max - 2)).replace(/[,;:·]$/, '')}…`;
-export const profileTitle = (x: MarketExample) => `${x.code}: ${cap(profileKind(x))}, ${areas[x.area].label.replace('Brickell – ', '')}, ${priceRange(x)}`;
+export const profileTitle = (x: MarketExample) => `${x.code}: ${cap(profileKind(x).replace('new-construction condo', 'new condo'))},${areas[x.area].label.replace('Brickell – ', '')}, ${priceRange(x)}`;
 export const profileDescription = (x: MarketExample) => fit(`${x.headline}: ${layoutWords(x)}, ${floorBands[x.floorBand].label.toLowerCase()}, ${sqftRange(x)}, ${priceRange(x)} in ${areas[x.area].label}. Profile Score ${profileScore(x).overall}/100.`, 160);
 
 export function profileFaqs(x: MarketExample) {
@@ -75,7 +82,7 @@ export function profileFaqs(x: MarketExample) {
     { id: 'faq-rent', question: `Is this ${kind} profile suited to renting it out?`, answer: x.bestFor.includes('investment')
       ? `It is often considered for investment. Confirm minimum lease terms, rental frequency limits and approval rules in the ${isHouse(x) ? 'city, county and any association rules' : 'association documents'} before buying, and test the numbers with vacancy and all ownership costs.`
       : `It is mainly suited to ${x.bestFor.map(p => purposes[p].toLowerCase()).join(' or ')}. If you may rent it later, confirm the rental rules before buying.` },
-    { id: 'faq-specific', question: `Is ${x.code} a specific home?`, answer: `No. ${x.code} is a typical profile banded from the public Brickell market in ${snapshotLabel}. It describes what this budget usually buys, not a specific home or an offer. ${notice}` },
+    { id: 'faq-specific', question: `Is ${x.code} a specific home?`, answer: `No. ${x.code} is a typical profile banded from the public Miami market in ${snapshotLabel}. It describes what this budget usually buys, not a specific home or an offer. ${notice}` },
     { id: 'faq-next', question: 'How do I get options that match this profile?', answer: 'Send your needs with the form on this page. Budget range, home type and floor are prefilled from this profile and can be changed. Qualified buyers are introduced to a licensed Florida real estate professional, who shares matching options one-to-one.' }
   ];
 }

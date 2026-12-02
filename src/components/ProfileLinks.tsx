@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { marketExamples, type MarketExample } from '@/lib/market-examples';
+import { isBrickellArea } from '@/lib/market-segments';
 import { budgetBand, isHouse, profilePath, profileScore, profileTitle } from '@/lib/profiles';
 
 // Guide slug → typical profiles to link from that guide (budget and area guides only).
@@ -18,7 +19,8 @@ const pickers: Record<string, { heading: string; pick: (x: MarketExample) => boo
 
 export function ProfileLinks({ slug }: { slug: string }) {
   const picker = pickers[slug];
-  const list = picker ? marketExamples.filter(picker.pick).slice(0, 8) : [];
+  // Brickell guides only link Brickell-area profiles.
+  const list = picker ? marketExamples.filter(x => isBrickellArea(x.area) && picker.pick(x)).slice(0, 8) : [];
   if (!list.length) return null;
   return <section className="property-paths" aria-label={picker.heading}>
     <span className="eyebrow">WHAT YOUR BUDGET BUYS</span>
