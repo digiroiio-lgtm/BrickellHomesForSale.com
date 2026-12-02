@@ -66,11 +66,11 @@ export function MarketExamples() {
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{bedsLabel(x.beds)} · {x.baths} Bath{x.baths > 1 ? 's' : ''} · {x.sqftMin.toLocaleString('en-US')}–{x.sqftMax.toLocaleString('en-US')} sqft · {floorBands[x.floorBand]}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="mx-tags">{x.tagList.slice(0, 5).map(t => <i key={t} title={tagDefs[t].blurb}>{tagDefs[t].label}</i>)}</span>
+          <span className="mx-tags">{x.tagList.slice(0, 5).map(t => <i key={t} className={tagDefs[t].group === 'timing' ? 'is-timing' : undefined} title={tagDefs[t].blurb}>{tagDefs[t].label}</i>)}</span>
           <span className="hm-cta">{picked?.code === x.code ? 'Selected: complete your brief below ↓' : 'Find me homes like this ↗'}</span>
         </button>
       </li>)}</ul> : <div className="hm-empty"><strong>No example fits this exact brief.</strong><p>Send your brief anyway: matching covers homes that never appear on this site.</p><a className="button" href="#inquiry">Send my brief ↗</a></div>}
-      <p className="micro">Market examples only, banded from homes seen on the public Miami market in {snapshotLabel}. Tags describe the neighborhood, home type and buyer fit, not verified building facts. They are not listings, not offers and are not sold through this site; price, size and availability of any specific home are confirmed only after your brief is matched by a licensed Florida real estate professional.</p>
+      <p className="micro">Market examples only, banded from homes seen on the public Miami market in {snapshotLabel}. Tags describe the neighborhood, home type and buyer fit, not verified building facts; market-timing tags reflect public signals at the snapshot date and switch off after 45 days. They are not listings, not offers and are not sold through this site; price, size and availability of any specific home are confirmed only after your brief is matched by a licensed Florida real estate professional.</p>
     </section>
     <InquiryForm
       key={picked?.code ?? 'brief'}

@@ -27,6 +27,7 @@ export const areas = {
   'the-roads': 'The Roads (next to Brickell)',
   // Nearby Miami neighborhoods used by market examples (matching expands beyond Brickell).
   edgewater: 'Edgewater',
+  downtown: 'Downtown Miami',
   'wynwood-buena-vista': 'Wynwood / Buena Vista',
   'upper-east-side': 'Upper East Side',
   'coconut-grove': 'Coconut Grove',

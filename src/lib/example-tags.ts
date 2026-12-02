@@ -4,12 +4,22 @@
 // amenities, no claims that need documents (rental rules, financing, inspections) until a licensed
 // professional has verified them.
 import type { AreaKey } from './masked-listings';
-import type { MarketExample } from './market-examples';
+import { snapshotDate, type MarketExample } from './market-examples';
 
-export const tagGroups = { product: 'Home type', lifestyle: 'Lifestyle', buyer: 'Buyer goal' } as const;
+export const TIMING_MAX_AGE_DAYS = 45;
+const timingFresh = () => (Date.now() - new Date(`${snapshotDate}T00:00:00Z`).getTime()) / 86_400_000 <= TIMING_MAX_AGE_DAYS;
+
+export const tagGroups = { timing: 'Market timing', product: 'Home type', lifestyle: 'Lifestyle', buyer: 'Buyer goal' } as const;
 type Group = keyof typeof tagGroups;
 
 export const tagDefs = {
+  // Timing tags come from public market signals at the snapshot date (price changes, time on market,
+  // newly listed). They are shown without amounts or dates and switch off automatically when the
+  // snapshot is older than TIMING_MAX_AGE_DAYS, so a stale signal never misleads a buyer.
+  'price-improved': { group: 'timing', label: 'Price recently improved', blurb: 'The asking price came down in the weeks before the snapshot; the seller may be flexible.' },
+  'negotiation-room': { group: 'timing', label: 'Longer on market', blurb: 'On the market for 90+ days at the snapshot; buyers often have more room to negotiate.' },
+  'new-this-month': { group: 'timing', label: 'New to market', blurb: 'Listed in the days before the snapshot; good homes in this band can move fast.' },
+  'move-in-ready': { group: 'timing', label: 'Move-in ready', blurb: 'Delivered and ready to occupy, no construction wait.' },
   'pre-construction': { group: 'product', label: 'Pre-construction', blurb: 'Bought from plans with a staged deposit; delivery is years away.' },
   'new-construction': { group: 'product', label: 'New construction', blurb: 'A recently delivered or upcoming tower with current building codes.' },
   branded: { group: 'product', label: 'Branded residence', blurb: 'Hotel- or lifestyle-brand service and design standards.' },
@@ -31,8 +41,8 @@ export const tagDefs = {
 export type TagKey = keyof typeof tagDefs;
 
 const brickell: AreaKey[] = ['brickell-core', 'brickell-avenue', 'brickell-key', 'brickell-bay-drive', 'south-brickell', 'north-brickell'];
-const walkable: AreaKey[] = [...brickell, 'edgewater', 'coconut-grove', 'miami-beach'];
-const waterfront: AreaKey[] = ['brickell-key', 'brickell-bay-drive', 'brickell-avenue', 'edgewater', 'coconut-grove', 'miami-beach', 'sunny-isles', 'upper-east-side'];
+const walkable: AreaKey[] = [...brickell, 'downtown', 'edgewater', 'coconut-grove', 'miami-beach'];
+const waterfront: AreaKey[] = ['downtown', 'brickell-key', 'brickell-bay-drive', 'brickell-avenue', 'edgewater', 'coconut-grove', 'miami-beach', 'sunny-isles', 'upper-east-side'];
 const village: AreaKey[] = ['coconut-grove', 'coral-gables', 'the-roads'];
 const arts: AreaKey[] = ['wynwood-buena-vista', 'upper-east-side', 'edgewater'];
 
@@ -56,6 +66,7 @@ export function tagsFor(x: MarketExample): TagKey[] {
   if (t.has('new-construction') || t.has('branded')) t.add('international-favorite');
   if (x.priceMin >= 1_000_000) t.add('luxury');
   if (x.priceMin >= 5_000_000) t.add('ultra-prime');
+  const fresh = timingFresh();
   const order = Object.keys(tagDefs) as TagKey[];
-  return order.filter(k => t.has(k));
+  return order.filter(k => t.has(k) && (fresh || tagDefs[k].group !== 'timing'));
 }
