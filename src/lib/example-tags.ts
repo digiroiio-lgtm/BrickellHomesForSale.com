@@ -63,7 +63,7 @@ export function tagsFor(x: MarketExample): TagKey[] {
   if (x.beds >= 3) t.add('family-size');
   if (x.bestFor.includes('investment')) t.add('investor');
   if (x.bestFor.includes('second-home')) t.add('second-home');
-  if (t.has('new-construction') || t.has('branded')) t.add('international-favorite');
+  if ((t.has('new-construction') || t.has('branded')) && x.type !== 'single-family') t.add('international-favorite');
   if (x.priceMin >= 1_000_000) t.add('luxury');
   if (x.priceMin >= 5_000_000) t.add('ultra-prime');
   const fresh = timingFresh();
