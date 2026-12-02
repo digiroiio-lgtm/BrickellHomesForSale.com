@@ -41,7 +41,7 @@ export function MarketExamples() {
     <section className="wrap section hm-section" aria-labelledby="mx-title">
       <span className="eyebrow">WHAT YOUR BUDGET BUYS · MARKET SNAPSHOT {snapshotLabel.toUpperCase()}</span>
       <h2 id="mx-title" className="lm-h">Pick the home closest to what you need</h2>
-      <p className="lm-lead">Ten masked examples from the Brickell market, from studios to sky-level residences. Each is banded: no address, building, unit or photos. Choose the one that fits and we prefill your brief, then match you with real homes in that range.</p>
+      <p className="lm-lead">{marketExamples.length} masked examples from the Brickell market, from studios to sky-level residences. Each is banded: no address, building, unit or photos. Choose the one that fits and we prefill your brief, then match you with real homes in that range.</p>
       <form className="hm-filters mx-filters" aria-label="Filter examples by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.slice(0, -1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
