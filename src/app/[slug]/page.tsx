@@ -23,7 +23,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;const g=guideBySlug[slug];if(!g)notFound();
   const related=guides.filter(x=>x.slug!==slug&&(x.budget===g.budget||x.type===g.type)).slice(0,3);
-  const diagram=slug==='hoa-fees'?'hoa':slug==='brickell-vs-downtown-miami'?'comparison':slug==='new-construction'?'construction':slug==='buying-a-condo-in-brickell'?'journey':['condos-for-sale','brickell-condos-under-1m'].includes(slug)?'budget':null;
+  const diagram=slug==='hoa-fees'?'hoa':slug==='brickell-vs-downtown-miami'?'comparison':slug==='new-construction'?'construction':slug==='buying-a-home-in-brickell'?'journey':['condos-for-sale','brickell-condos-under-1m'].includes(slug)?'budget':null;
   const matrix=matrices[slug];
   const propertyDetail=propertyTypeContent[slug];
   const detail=propertyDetail??buyerGuideContent[slug]??residentialDetail[slug]??additionalDetails[slug];

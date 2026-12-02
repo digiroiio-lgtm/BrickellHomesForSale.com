@@ -68,7 +68,7 @@ export const areaGuide: Record<AreaKey, { href: string; label: string }> = {
   keyb: { href: '/homes/tags/beach-life/', label: 'Beach-life homes' }
 };
 export const budgetBand = (x: MarketExample): 'under-1m' | '1m-2m' | '2m-plus' => x.priceMax <= 1_000_000 ? 'under-1m' : x.priceMax <= 2_000_000 ? '1m-2m' : '2m-plus';
-const budgetGuides = { 'under-1m': { href: '/brickell-condos-under-1m/', label: 'Brickell condos under $1M' }, '1m-2m': { href: '/brickell-condos-1m-2m/', label: 'Brickell condos from $1M to $2M' }, '2m-plus': { href: '/brickell-condos-2m-plus/', label: 'Brickell condos above $2M' } };
+const budgetGuides = { 'under-1m': { href: '/brickell-condos-under-1m/', label: 'Brickell condos under $1M' }, '1m-2m': { href: '/brickell-condos-1m-2m/', label: 'Brickell condos from $1M to $2M' }, '2m-plus': { href: '/luxury-condos/', label: 'Brickell condos above $2M' } };
 export const budgetGuide = (x: MarketExample) => !isBrickellArea(x.area) ? { href: '/homes/', label: 'All profiles by budget' } : isHouse(x) ? { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } : budgetGuides[budgetBand(x)];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-02",
-    "hash": "336a7bc72c3bfabe00eb943ea18fd19a5137dc9a7b35d9076084d0eca40537d6"
+    "hash": "5cce532cd759370ffcbf23a49c2598bfb4283127fe089a83fb14f3cde9e82213"
   },
   "/buildings/": {
     "date": "2026-10-01",
@@ -9,19 +9,19 @@
   },
   "/buyer-guides/": {
     "date": "2026-12-02",
-    "hash": "5c61237536224fb8b61794ba7acb464a4c8e0b83cbd3f0b3268b78ae58ec2fbc"
+    "hash": "15ad4be56f9ef19135cfaf275934c1aad2bae66e6fc850a6c9b2fa0ec6c06585"
   },
   "/about/": {
     "date": "2026-12-02",
-    "hash": "eba338f157d779828b715c6831855b137adcc5b0c3e4fc2ed1784b9ec46652d8"
+    "hash": "5f391dafcac9b7c143a7e4a8b788ca8b59cbe53f66b94df183fa31de00ba00a7"
   },
   "/methodology/": {
-    "date": "2026-09-28",
-    "hash": "0228e7f083b1e621a66ce510525c14752ae9cfe7c1a28e4496c487aeb37e42f8"
+    "date": "2026-12-02",
+    "hash": "16a9cbe1de3897f6c2b314a851cd39b288d861340ddb2b89a5de7bdb08e38f4e"
   },
   "/editorial-standards/": {
     "date": "2026-12-02",
-    "hash": "de0bbae1b994ccf27fe77a28d715731ac232608b4ba5458b1b9cf12218e30afa"
+    "hash": "262de0d4f6048e827a4cd2c32f48e375243be8aea09984fc775ca37896f7c370"
   },
   "/disclosures/": {
     "date": "2026-12-02",
@@ -36,8 +36,8 @@
     "hash": "1e3fb0ed4a46b6e6962d2925f68ca051d4a8e67d2914090ad54cfb3b5ed72ed9"
   },
   "/condos-for-sale/": {
-    "date": "2026-10-01",
-    "hash": "03095222a48065837ca5888f88ce46ddbb1f41bdccbdbb30f227e497b4138461"
+    "date": "2026-12-02",
+    "hash": "f642309e82ffe50e8805eb808589e35a5bfe8b5215357ef4a34671d4c2d698b1"
   },
   "/brickell-condos-under-1m/": {
     "date": "2026-09-27",
@@ -48,16 +48,16 @@
     "hash": "0093e62fec0dbb6d09439c2c59af94d8586dca9e8e148692b2890f4761e9c4b7"
   },
   "/luxury-condos/": {
-    "date": "2026-09-28",
-    "hash": "7b7008489b15e4affd22de307bcdb85af801f211ea2628132d6da858875be22f"
+    "date": "2026-12-02",
+    "hash": "09cb54468a08dcaabe0771ba65d982e65532c2718a81eef4d3dee414b49d4fef"
   },
   "/penthouses/": {
-    "date": "2026-09-28",
-    "hash": "437acf8c29c039b6532a8dbb4f83dcb088a3cf5b3eea264a659f0c2020aa8c36"
+    "date": "2026-12-02",
+    "hash": "d63284a1b32329156e75214735bc6d807c0d73e986048014a33f02797c5ad9e4"
   },
   "/waterfront-condos/": {
-    "date": "2026-09-28",
-    "hash": "5812c92720fe40dca6191a8a0fe8c52b6de2170b364c1410453ec7f95b2a6303"
+    "date": "2026-12-02",
+    "hash": "fa1fbe07bcd856353d7b3110a39e4e46349a5add892a642ead4ffc8437b840f1"
   },
   "/new-construction/": {
     "date": "2026-09-28",
@@ -95,73 +95,37 @@
     "date": "2026-09-28",
     "hash": "87264b8448f22890afebce0e7ec846216faa70ef629a8e161113d288d826f62c"
   },
-  "/best-condos-in-brickell/": {
-    "date": "2026-09-27",
-    "hash": "b53c65bd0746cf52dc4c4f960f1162553319942ef0dc75f0bb13a46b3fb34d3e"
-  },
-  "/buying-a-condo-in-brickell/": {
-    "date": "2026-09-27",
-    "hash": "d6dd2644c5abe1864189882c21daff9f3f6174775a3a9475f2f3deb1b75c7ac3"
-  },
   "/brickell-key-vs-brickell/": {
     "date": "2026-09-28",
     "hash": "4d0540a1f85d5240b594392cf1e64e1ff6a4878204806538da55bea2904256f5"
   },
-  "/brickell-condos-2m-plus/": {
-    "date": "2026-09-27",
-    "hash": "939f58a320d5dbdb87553462a89d3d45d0b7a228cb4ecc28d8b876a6f937ce4c"
-  },
-  "/condo-reserves/": {
-    "date": "2026-09-27",
-    "hash": "b8a0a3a885c6c449bcd97fa360b0351dc20d0677de676f78781ef402c7f8b653"
-  },
-  "/condo-inspections/": {
-    "date": "2026-09-27",
-    "hash": "7c3923e400d14ab55053496d0df7fd7ae66880ef32fb32fc5dac2b8736eab3d5"
-  },
   "/condo-insurance/": {
-    "date": "2026-09-27",
-    "hash": "655a036dbed780ff18275cd50adb8da21763644995fecb7b66b71ef8109c7bf6"
-  },
-  "/condo-documents/": {
-    "date": "2026-09-27",
-    "hash": "8129180a5df97b80161848313f745dc455bbbbe4456037cbfe17084900db9401"
-  },
-  "/brickell-commute/": {
-    "date": "2026-09-27",
-    "hash": "e11dbd1d64e3359c43be1d4cef5b6d52dca4867e7b3d7e3617b52f57fa4c47a0"
-  },
-  "/first-time-condo-buyer/": {
-    "date": "2026-09-27",
-    "hash": "ed1b615a2a7a8ce235ecbdfdfca108fede80c219d20c811c3023104ee299675d"
-  },
-  "/brickell-condo-investment/": {
-    "date": "2026-09-27",
-    "hash": "0739031ca67e9e33f4a655810671fcdd3f27d123ff04f207352fd87e6c1b03af"
+    "date": "2026-12-02",
+    "hash": "4c2e9147126affc5e869855de0a46c80249a2af0870be391ccb1b9610a7f41f9"
   },
   "/new-construction-vs-resale/": {
     "date": "2026-09-28",
     "hash": "da538132caa104f96574dd8b88f86015d8b15e67a6f1c7d10e37f50c72ab930a"
   },
   "/brickell-condo-closing-process/": {
-    "date": "2026-09-28",
-    "hash": "12fcf1868d2d735c8126ac0c9403bf7fd2e5290bda09d1d6e661b056d3445ba4"
+    "date": "2026-12-02",
+    "hash": "667273ebd768da877f467e6277108819e39b2409af5c73813743270abddc8d92"
   },
   "/brickell-condo-special-assessments/": {
-    "date": "2026-09-28",
-    "hash": "5de3e4675593f8f238f97c2db6d037462673c23382164cec242011afc4b8852f"
+    "date": "2026-12-02",
+    "hash": "0138888a656a80ade16c378fddbb05b97f9fe4c23894ab2d47d79755a66fb49e"
   },
   "/brickell-condo-rental-restrictions/": {
-    "date": "2026-09-28",
-    "hash": "f8971a2f175f391690609839090f503e8ffa22c33351b83c3ab9f119ee7706ee"
+    "date": "2026-12-02",
+    "hash": "6dbbf98d10987e2b36c2d887e54012dcee65455e0e4f1a8274f5c465acf8d874"
   },
   "/brickell-condo-pet-rules/": {
-    "date": "2026-09-28",
-    "hash": "6a4afab43cb3726d3926133ae3a2e7c755dec384d3ba1632aa4886d78a988bb1"
+    "date": "2026-12-02",
+    "hash": "57ba7cbae25ae1de3f0c67b838dbfa61a554e2885f7e06da05cfb6e311205f02"
   },
   "/brickell-condo-application-approval/": {
-    "date": "2026-09-28",
-    "hash": "f6e0290f2270c267c710ded008b0542ba6745886300038489ea6a99243408a79"
+    "date": "2026-12-02",
+    "hash": "ffbb3fa835501b93b99debca16b3533d27dcf629c84f59d77a0a0fa95fd420c2"
   },
   "/brickell-condo-mortgage-requirements/": {
     "date": "2026-09-28",
@@ -232,12 +196,12 @@
     "hash": "ff245fb67f99dc13f4686e700f001a13737ee2b637a89fddbfd97fadc787e69a"
   },
   "/ownership-costs/": {
-    "date": "2026-09-28",
-    "hash": "cbc3a3e02ceb9ea11181ef6e38f927df9fddd63d1c5924f5774e6479b3801744"
+    "date": "2026-12-02",
+    "hash": "e1adbe53796ba20b8d8b21a92eae97191384aee34d6eb0555b6aef0f0ee0e573"
   },
   "/where-to-find-brickell-condos/": {
-    "date": "2026-10-30",
-    "hash": "19c29f8f6bcbc555cb2afb594b9ddbc14390641af9aab2fdfbcace2585b610a9"
+    "date": "2026-12-02",
+    "hash": "1fd3ed93d956d6ff989f6952155e1a068400b171a5110b36c777e5929b427676"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-09-28",

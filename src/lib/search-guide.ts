@@ -36,7 +36,7 @@ export const searchFaqs: SearchFaq[] = [
     id: 'latest-listings',
     question: 'Where can I find the latest condos for sale in Brickell, Miami?',
     answer: 'Use a listing service or licensed local brokerage search with new-listing alerts, then ask the listing agent to confirm whether the exact unit is still available. Check the last update, status and address rather than treating a newly surfaced search result as a new listing. This site can help define your search brief, but it does not provide a real-time inventory feed or verify availability on the page.',
-    links: [{ label: 'Plan a condo search', href: '/buying-a-condo-in-brickell/' }]
+    links: [{ label: 'Plan a condo search', href: '/buying-a-home-in-brickell/' }]
   },
   {
     id: 'comprehensive-listings',
@@ -66,7 +66,7 @@ export const searchFaqs: SearchFaq[] = [
     id: 'investment-buildings-2026',
     question: 'Which Brickell condo buildings are best for real estate investment in 2026?',
     answer: 'This guide does not rank buildings by 2026 investment returns. Screen candidates by current written rental restrictions, purchase price supported by comparable closed sales, association finances, insurance and funded repair obligations. Then compare unit-specific income and expenses under vacancy and higher-cost scenarios. Building profiles are a starting point for questions, not evidence that a building permits your rental plan or will produce a particular return.',
-    links: [{ label: 'Investment condo research', href: '/brickell-condo-investment/' }, { label: 'Check rental restrictions', href: '/brickell-condo-rental-restrictions/' }, { label: 'Building profiles', href: '/buildings/' }]
+    links: [{ label: 'Investment condo research', href: '/investment-properties-brickell/' }, { label: 'Check rental restrictions', href: '/brickell-condo-rental-restrictions/' }, { label: 'Building profiles', href: '/buildings/' }]
   },
   {
     id: 'under-750000',
@@ -108,12 +108,12 @@ export const searchFaqs: SearchFaq[] = [
     id: 'investment-fit-2026',
     question: 'Is Brickell a good place to buy an investment condo in 2026?',
     answer: 'A neighborhood label and calendar year cannot establish whether an investment fits your goals. Assess the exact unit’s purchase price, legal rental use, carrying costs, financing and exit assumptions using current evidence. Stress-test vacancy, higher insurance and assessments, and keep a cash reserve. No 2026 appreciation or rental-return forecast is made here. Decide with independent financial, legal and tax advice after reviewing the building and unit documents.',
-    links: [{ label: 'Investment ownership framework', href: '/investment-properties-brickell/' }, { label: 'Association reserves', href: '/condo-reserves/' }]
+    links: [{ label: 'Investment ownership framework', href: '/investment-properties-brickell/' }, { label: 'Association reserves', href: '/brickell-condo-special-assessments/' }]
   },
   {
     id: 'hoa-and-assessments',
     question: 'What should I know before buying a condo in Brickell, including HOA fees and building assessments?',
     answer: 'Review recurring association charges alongside the adopted budget, financial statements, reserve study, applicable inspection reports, governing documents and assessment notices. Check what the regular fee covers and whether capital work has separate funding. Ask for the unit’s share and payment schedule of adopted assessments, and have counsel confirm how the contract allocates them. Include taxes, unit insurance, financing and a contingency in your ownership budget. Current association records and professional review are essential to evaluating the actual obligation.',
-    links: [{ label: 'HOA fee guide', href: '/hoa-fees/' }, { label: 'Special assessments', href: '/brickell-condo-special-assessments/' }, { label: 'Condo document checklist', href: '/condo-documents/' }, { label: 'Florida condominium resale disclosures', href: 'https://www.flsenate.gov/Laws/Statutes/2026/718.503' }]
+    links: [{ label: 'HOA fee guide', href: '/hoa-fees/' }, { label: 'Special assessments', href: '/brickell-condo-special-assessments/' }, { label: 'Condo document checklist', href: '/brickell-condo-buyer-questions/' }, { label: 'Florida condominium resale disclosures', href: 'https://www.flsenate.gov/Laws/Statutes/2026/718.503' }]
   }
 ];

@@ -8,7 +8,7 @@ import { budgetBand, isHouse, profilePath, profileScore, profileTitle } from '@/
 const pickers: Record<string, { heading: string; pick: (x: MarketExample) => boolean }> = {
   'brickell-condos-under-1m': { heading: 'Typical profiles under $1M', pick: x => !isHouse(x) && budgetBand(x) === 'under-1m' },
   'brickell-condos-1m-2m': { heading: 'Typical profiles from $1M to $2M', pick: x => budgetBand(x) === '1m-2m' },
-  'brickell-condos-2m-plus': { heading: 'Typical profiles above $2M', pick: x => !isHouse(x) && budgetBand(x) === '2m-plus' },
+  'luxury-condos': { heading: 'Typical profiles above $2M', pick: x => !isHouse(x) && budgetBand(x) === '2m-plus' },
   'brickell-core': { heading: 'Typical profiles in the financial core', pick: x => x.area === 'core' },
   'brickell-bay-drive': { heading: 'Typical profiles on the bay side', pick: x => x.area === 'bay' },
   'south-brickell': { heading: 'Typical profiles in South Brickell', pick: x => x.area === 'south' },

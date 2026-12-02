@@ -19,8 +19,7 @@ const commercialHubs = new Set([
 const primaryIntent = new Set([
   'brickell-key', 'brickell-avenue', 'brickell-core', 'south-brickell',
   'brickell-bay-drive', 'north-brickell-miami-river', 'ownership-costs', 'buying-a-home-in-brickell',
-  'buying-a-condo-in-brickell',
-  'brickell-condos-under-1m', 'brickell-condos-1m-2m', 'brickell-condos-2m-plus'
+  'brickell-condos-under-1m', 'brickell-condos-1m-2m'
 ]);
 const purchaseIntent = new Set([
   'brickell-condo-closing-process', 'brickell-condo-special-assessments',

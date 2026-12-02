@@ -18,10 +18,10 @@ import { latestRevision, revisionDate } from './seo';
 const groups: { heading: string; slugs: string[] }[] = [
   { heading: 'Property types', slugs: ['condos-for-sale', 'luxury-condos', 'waterfront-condos', 'penthouses', 'new-construction', 'branded-residences', 'high-rise-residences', 'resale-properties', 'pre-construction'] },
   { heading: 'Brickell areas', slugs: ['brickell-key', 'brickell-avenue', 'brickell-core', 'south-brickell', 'brickell-bay-drive', 'north-brickell-miami-river'] },
-  { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m', 'brickell-condos-2m-plus'] },
-  { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'condo-reserves', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
-  { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'buying-a-condo-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'condo-documents', 'condo-inspections', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules'] },
-  { heading: 'Buyer types', slugs: ['foreign-buyers', 'first-time-condo-buyer', 'primary-residence-brickell', 'second-home-brickell', 'investment-properties-brickell', 'brickell-condo-investment'] },
+  { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m'] },
+  { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
+  { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules'] },
+  { heading: 'Buyer types', slugs: ['foreign-buyers', 'primary-residence-brickell', 'second-home-brickell', 'investment-properties-brickell'] },
   { heading: 'Comparisons', slugs: ['brickell-vs-downtown-miami', 'brickell-key-vs-brickell', 'new-construction-vs-resale', 'waterfront-vs-inland-brickell', 'condo-vs-branded-residence'] }
 ];
 
