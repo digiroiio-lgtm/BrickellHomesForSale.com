@@ -1,15 +1,15 @@
 {
   "/": {
     "date": "2026-12-02",
-    "hash": "f4f58f274a62c0cbd4b0bde167a4d285d4e7ffca55342c5221b5f201b5cbdc2a"
+    "hash": "336a7bc72c3bfabe00eb943ea18fd19a5137dc9a7b35d9076084d0eca40537d6"
   },
   "/buildings/": {
     "date": "2026-10-01",
     "hash": "0944cf0ebf55e04f2c244a0f9556604763afdc6b49f7dbcb0c42b7d36920fb9b"
   },
   "/buyer-guides/": {
-    "date": "2026-10-30",
-    "hash": "39659818f126366366a2fe5d4b4b4499ebeb4281f5e65c83cd8f5e8666db18fd"
+    "date": "2026-12-02",
+    "hash": "5c61237536224fb8b61794ba7acb464a4c8e0b83cbd3f0b3268b78ae58ec2fbc"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -30,6 +30,10 @@
   "/privacy/": {
     "date": "2026-10-01",
     "hash": "9bf0f9ea45770c742136c3b41438c58676ff7db6b0381e7a4c5b784a1e06280d"
+  },
+  "/brickell-condo-buyer-questions/": {
+    "date": "2026-12-02",
+    "hash": "1e3fb0ed4a46b6e6962d2925f68ca051d4a8e67d2914090ad54cfb3b5ed72ed9"
   },
   "/condos-for-sale/": {
     "date": "2026-10-01",

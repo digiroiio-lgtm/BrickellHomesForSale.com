@@ -33,6 +33,7 @@ const pages = Object.fromEntries([
   ['/buyer-guides/', sha([fs.readFileSync(path.join(root, 'src/app/buyer-guides/page.tsx'), 'utf8'), guides.map(g => [g.slug, g.title, g.description])])],
   ...Object.entries(trust).map(([slug, value]) => [`/${slug}/`, sha(value)]),
   ['/privacy/', sha(fs.readFileSync(path.join(root, 'src/app/privacy/page.tsx'), 'utf8'))],
+  ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
   ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : [])])]),
   ...buildings.map(b => [`/buildings/${b.slug}/`, sha(b)])
 ]);

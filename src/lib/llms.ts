@@ -68,6 +68,7 @@ export function llmsTxt(): string {
   }
   lines.push('## Brickell building profiles', `- [All Brickell building profiles](${url('/buildings/')}): source-linked profiles of ${buildings.length} Brickell residential developments with buyer questions; no unit availability.`);
   for (const b of buildings) lines.push(`- [${b.name}](${url(`/buildings/${b.slug}/`)}): ${b.summary}`);
+  lines.push('## Before an offer', `- [Brickell condo buyer questions](${url('/brickell-condo-buyer-questions/')}): six pre-offer checks and eight decisions (route, view, monthly costs, reserves, assessments, lender review, pre-construction vs resale, rentals).`, '');
   lines.push('', '## Optional', `- [All buyer guides](${url('/buyer-guides/')}): index of every guide`);
   for (const [slug, item] of Object.entries(trust)) lines.push(`- [${item.title}](${url(`/${slug}/`)}): ${item.description}`);
   lines.push(`- [Privacy notice](${url('/privacy/')}): how inquiry data and analytics are handled`, '');

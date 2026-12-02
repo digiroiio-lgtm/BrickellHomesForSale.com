@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     entry('/buildings/', contentRevisions['/buildings/'].date, 0.75, 'monthly'),
     entry('/buyer-guides/', contentRevisions['/buyer-guides/'].date, 0.75, 'monthly'),
+    entry('/brickell-condo-buyer-questions/', contentRevisions['/brickell-condo-buyer-questions/'].date, 0.8, 'monthly'),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`, contentRevisions[`/buildings/${b.slug}/`].date, 0.7, 'monthly')),
     // /homes/ joins the sitemap while it has segments or budget profiles; segment pages only while published (3+ current options each).
     // Data pages by intent: matcher hub, neighbourhoods, needs, then individual profiles.
