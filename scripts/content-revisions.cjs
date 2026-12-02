@@ -24,6 +24,7 @@ const { buyerGuideContent } = require('../src/lib/buyer-guide-content.ts');
 const { residentialDetail, additionalDetails } = require('../src/lib/residential-content.ts');
 const { matrices } = require('../src/lib/decision-matrices.ts');
 const { trust } = require('../src/lib/trust-content.ts');
+const { guideFaqs } = require('../src/lib/guide-faqs.ts');
 const manifestPath = path.join(root, 'src/lib/content-revisions.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const sha = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -34,7 +35,7 @@ const pages = Object.fromEntries([
   ...Object.entries(trust).map(([slug, value]) => [`/${slug}/`, sha(value)]),
   ['/privacy/', sha(fs.readFileSync(path.join(root, 'src/app/privacy/page.tsx'), 'utf8'))],
   ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
-  ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : [])])]),
+  ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
   ...buildings.map(b => [`/buildings/${b.slug}/`, sha([b, fs.readFileSync(path.join(root, 'src/app/buildings/[slug]/page.tsx'), 'utf8')])])
 ]);
 let invalid = false;

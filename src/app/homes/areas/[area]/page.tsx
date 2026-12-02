@@ -10,6 +10,26 @@ import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
 import { buildingPath, buildingsInArea } from '@/lib/buildings';
+import { guideBySlug } from '@/lib/content';
+import type { AreaKey } from '@/lib/market-segments';
+
+// Neighbourhood -> comparison and how-to guides that fit buying there.
+const areaGuides: Partial<Record<AreaKey, string[]>> = {
+  core: ['brickell-vs-downtown-miami', 'where-to-find-brickell-condos', 'brickell-condo-rental-restrictions'],
+  bay: ['waterfront-vs-inland-brickell', 'brickell-avenue', 'brickell-condo-special-assessments'],
+  south: ['waterfront-vs-inland-brickell', 'primary-residence-brickell', 'brickell-condo-pet-rules'],
+  river: ['brickell-vs-downtown-miami', 'new-construction-vs-resale'],
+  key: ['brickell-key-vs-brickell', 'waterfront-vs-inland-brickell', 'second-home-brickell'],
+  roads: ['buying-a-home-in-brickell', 'primary-residence-brickell'],
+  grove: ['buying-a-home-in-brickell', 'primary-residence-brickell'],
+  gables: ['buying-a-home-in-brickell', 'property-taxes'],
+  beach: ['second-home-brickell', 'investment-properties-brickell', 'brickell-condo-rental-restrictions'],
+  sunny: ['second-home-brickell', 'condo-insurance'],
+  aventura: ['second-home-brickell', 'brickell-condo-special-assessments'],
+  keyb: ['second-home-brickell', 'condo-insurance'],
+  edgewater: ['new-construction-vs-resale', 'investment-properties-brickell'],
+  wynwood: ['buying-a-home-in-brickell', 'investment-properties-brickell']
+};
 import { publishedTags, tagPath } from '@/lib/tags';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
 
@@ -67,6 +87,8 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
           {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
+        {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
+        <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗</b></Link>)}</div></>}
         {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>
         <p>Source-linked notes and document questions for towers in this area. They are research notes, not listings.</p>
         <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗</b></Link>)}</div></>}
