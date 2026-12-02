@@ -45,7 +45,7 @@ export function NeedMatcher() {
       <h2 id="nm-title">What do you need?</h2>
     </div>
     <div className="nm-needs" role="group" aria-label="Your needs (choose one or more)">
-      {shown.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
+      {shown.map((t, i) => <button key={t.slug} type="button" className={`nm-need${t.slug === 'beach-life' ? ' nm-beach' : ''}`} style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
         <LineIcon name={t.icon} />{t.need}
       </button>)}
       {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><LineIcon name={signalDefs[k].icon} />{signalDefs[k].need}</Link>)}
