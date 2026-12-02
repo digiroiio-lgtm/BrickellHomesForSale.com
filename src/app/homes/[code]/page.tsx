@@ -7,6 +7,7 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { areas, budgetSteps, floorBands, layout, layoutWords, notice, priceRange, publishedSegments, segmentPath, segmentSignals, segmentTitle, signalDefs, sqftRange, type Segment } from '@/lib/market-segments';
 
 import { ProfilePage } from '@/components/ProfilePage';
+import { LineIcon } from '@/components/LineIcon';
 import { marketExamples } from '@/lib/market-examples';
 import { profileBySlug, profileDescription, profilePath, profileSlug, profileTitle } from '@/lib/profiles';
 
@@ -57,7 +58,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
     </div>
     <div className="wrap article-layout">
       <article>
-        {signals.length > 0 && <section className="tag-block signal-block" aria-labelledby="signals-heading"><h2 id="signals-heading">Buying signals in this segment</h2><ul>{signals.map(k => <li key={k}><b>{signalDefs[k].icon} {signalDefs[k].label}:</b> {signalDefs[k].explain}</li>)}</ul><p className="micro">Signals describe the segment, not a specific option. Ask for the details one-to-one.</p></section>}
+        {signals.length > 0 && <section className="tag-block signal-block" aria-labelledby="signals-heading"><h2 id="signals-heading">Buying signals in this segment</h2><ul>{signals.map(k => <li key={k}><b className="signal-label"><LineIcon name={signalDefs[k].icon} size={18} />{signalDefs[k].label}:</b> {signalDefs[k].explain}</li>)}</ul><p className="micro">Signals describe the segment, not a specific option. Ask for the details one-to-one.</p></section>}
         <div className="article-mark">01 — SEGMENT PROFILE</div>
         <div className="lm-card lm-table"><table><tbody>{facts.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
         {s.features.length > 0 && <><div className="article-mark">02 — COMMON FEATURES</div><ul className="lm-pills">{s.features.map(f => <li key={f}>{f}</li>)}</ul></>}

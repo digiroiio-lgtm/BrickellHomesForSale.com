@@ -6,6 +6,7 @@ import { profilePath, profileScore } from '@/lib/profiles';
 import { needTags, publishedTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
 import { criteriaToFormBudget, matchNote, matchProfile, queryToCriteria } from '@/lib/match';
 import { TagChip } from './TagChip';
+import { LineIcon } from './LineIcon';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
 import { areas, isBrickellArea, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
@@ -72,7 +73,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
       <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and nearby Miami neighbourhoods by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
       <p className="tag-row"><b>Browse by need:</b> {publishedTags().map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes-browse" />)}</p>
-      <div className="nm-needs nm-needs-inline" role="group" aria-label="Your needs (choose one or more)"><b>Your needs:</b> {needTags().map(t => <button key={t.slug} type="button" className="nm-need nm-static" aria-pressed={needs.includes(t.slug)} onClick={() => toggleNeed(t.slug)}><span aria-hidden="true">{t.icon}</span>{t.need}</button>)}</div>
+      <div className="nm-needs nm-needs-inline" role="group" aria-label="Your needs (choose one or more)"><b>Your needs:</b> {needTags().map(t => <button key={t.slug} type="button" className="nm-need nm-static" aria-pressed={needs.includes(t.slug)} onClick={() => toggleNeed(t.slug)}><LineIcon name={t.icon} />{t.need}</button>)}</div>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>

@@ -86,10 +86,10 @@ export const notice = 'This site does not list or advertise specific properties.
 // and never shows amounts, day counts or dates.
 export type SignalSlug = 'flexible-price' | 'negotiable' | 'new-this-month' | 'move-in-ready';
 export const signalDefs: Record<SignalSlug, { label: string; need: string; icon: string; explain: string }> = {
-  'flexible-price': { label: 'Flexible pricing', need: 'I want a flexible price', icon: '🏷️', explain: 'At least one option in this segment has had a price adjustment recently. Amounts and dates are not shown.' },
-  negotiable: { label: 'Room to negotiate', need: 'I want room to negotiate', icon: '🤝', explain: 'At least one option in this segment has been available for a while, which often leaves more room to negotiate.' },
-  'new-this-month': { label: 'New this month', need: 'I want new options', icon: '🆕', explain: 'At least one option in this segment became available this month.' },
-  'move-in-ready': { label: 'Move-in ready', need: 'I want to move in now', icon: '📦', explain: 'At least one option in this segment is ready to move in, with no construction wait.' }
+  'flexible-price': { label: 'Flexible pricing', need: 'I want a flexible price', icon: 'tag', explain: 'At least one option in this segment has had a price adjustment recently. Amounts and dates are not shown.' },
+  negotiable: { label: 'Room to negotiate', need: 'I want room to negotiate', icon: 'arrows', explain: 'At least one option in this segment has been available for a while, which often leaves more room to negotiate.' },
+  'new-this-month': { label: 'New this month', need: 'I want new options', icon: 'plus', explain: 'At least one option in this segment became available this month.' },
+  'move-in-ready': { label: 'Move-in ready', need: 'I want to move in now', icon: 'box', explain: 'At least one option in this segment is ready to move in, with no construction wait.' }
 };
 const currentMonth = () => new Date().toISOString().slice(0, 7);
 export function segmentSignals(s: Segment): SignalSlug[] {

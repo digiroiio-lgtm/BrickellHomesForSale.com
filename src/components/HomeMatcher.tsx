@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
+import { LineIcon } from './LineIcon';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, priceRange, segmentPath, segmentSignals, signalDefs, sqftRange, type Segment, type SignalSlug } from '@/lib/market-segments';
 
 type Filters = { min: string; max: string; area: string; beds: string; floor: string; signal: string };
@@ -49,7 +50,7 @@ export function HomeMatcher({ segments }: { segments: Segment[] }) {
         <span className="hm-facts">{layout(s)} · {floorBands[s.floorBand].label} · {sqftRange(s)}</span>
         <b className="hm-price">{priceRange(s)}</b>
         <span className="hm-count-badge">{s.count} options in this segment</span>
-        {segmentSignals(s).length > 0 && <span className="badge-row">{segmentSignals(s).map(k => <span key={k} className="signal-badge" title={signalDefs[k].explain}>{signalDefs[k].icon} {signalDefs[k].label}</span>)}</span>}
+        {segmentSignals(s).length > 0 && <span className="badge-row">{segmentSignals(s).map(k => <span key={k} className="signal-badge" title={signalDefs[k].explain}><LineIcon name={signalDefs[k].icon} size={16} />{signalDefs[k].label}</span>)}</span>}
         <span className="hm-cta">Send me matching options ↗</span>
       </Link>
     </li>)}</ul> : <div className="hm-empty"><strong>No market segment fits this exact brief yet.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}

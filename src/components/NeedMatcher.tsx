@@ -7,6 +7,7 @@ import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, whereOptions, 
 import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
+import { LineIcon } from './LineIcon';
 import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
@@ -45,9 +46,9 @@ export function NeedMatcher() {
     </div>
     <div className="nm-needs" role="group" aria-label="Your needs (choose one or more)">
       {shown.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
-        <span aria-hidden="true">{t.icon}</span>{t.need}
+        <LineIcon name={t.icon} />{t.need}
       </button>)}
-      {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><span aria-hidden="true">{signalDefs[k].icon}</span>{signalDefs[k].need}</Link>)}
+      {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><LineIcon name={signalDefs[k].icon} />{signalDefs[k].need}</Link>)}
       {needs.length + signals.length > 8 && <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer needs' : `More needs (${needs.length - 8 + signals.length})`}</button>}
     </div>
     <div className="nm-step"><span className="nm-num">2</span><h3>Where and your budget?</h3></div>

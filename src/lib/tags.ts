@@ -16,7 +16,7 @@ export type Tag = {
   slug: string;
   need: string; // first-person need shown on the homepage matcher
   needOrder: number; // need-strength order on the homepage
-  icon: string;
+  icon: string; // LineIcon name (thin-line icon set)
   group: 'Lifestyle' | 'Product' | 'Buyer profile';
   label: string;
   title: string; // page title (≤ 60 chars with suffix)
@@ -33,7 +33,7 @@ const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'B
 
 export const tags: Tag[] = [
   {
-    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 5, icon: '🚶', group: 'Lifestyle', label: 'Walkable core',
+    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 5, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
     title: 'Walkable Brickell condos in the financial core', h1: 'Walkable homes in the Brickell financial core',
     description: 'Typical Brickell financial-core profiles by budget for buyers who want offices, dining, shops and Metromover within walking distance.',
     meaning: 'These profiles sit in the financial core, where offices, restaurants, shopping and Metromover stations are usually a short walk away. Walkability depends on the exact block and route, not on the area label alone.',
@@ -46,7 +46,7 @@ export const tags: Tag[] = [
     test: x => x.area === 'core'
   },
   {
-    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 6, icon: '🌊', group: 'Lifestyle', label: 'Near the water',
+    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 6, icon: 'waves', group: 'Lifestyle', label: 'Near the water',
     title: 'Brickell homes near the water by budget', h1: 'Homes near the water in Brickell and nearby Miami',
     description: 'Typical Brickell profiles on the bay side, Brickell Key and the water’s edge, by budget, with the insurance and view checks to make before buying.',
     meaning: 'These profiles are on the bay side, on Brickell Key or otherwise close to the water. A view depends on the exact unit, floor and future construction, so it must be confirmed for the specific home.',
@@ -59,7 +59,7 @@ export const tags: Tag[] = [
     test: x => waterCodes.has(x.code)
   },
   {
-    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 7, icon: '🏙️', group: 'Product', label: 'High floor',
+    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 7, icon: 'towers', group: 'Product', label: 'High floor',
     title: 'High-floor Brickell condos and penthouses', h1: 'High-floor homes in Brickell and nearby Miami',
     description: 'Typical high-floor Brickell profiles by budget, from city-view 1-bedrooms to penthouse-level residences, with the checks that matter up high.',
     meaning: 'These profiles are on floor 26 or higher, including penthouse-level residences. Higher floors usually offer more light, outlook and privacy, but elevator capacity and wind exposure matter more.',
@@ -72,7 +72,7 @@ export const tags: Tag[] = [
     test: x => x.floorBand === 'high'
   },
   {
-    slug: 'family-friendly', need: 'I need room for my family', needOrder: 2, icon: '👨‍👩‍👧', group: 'Buyer profile', label: 'Family size',
+    slug: 'family-friendly', need: 'I need room for my family', needOrder: 2, icon: 'family', group: 'Buyer profile', label: 'Family size',
     title: 'Family-size Brickell homes: 3+ bedrooms', h1: 'Family-size homes in and around Brickell',
     description: 'Typical 3+ bedroom condos and houses in Brickell, South Brickell and The Roads by budget, with the school, space and cost checks families make.',
     meaning: 'These profiles have three or more bedrooms or are single-family houses. They suit families who need space; schools, play areas and building rules still need to be checked for the specific home.',
@@ -85,7 +85,7 @@ export const tags: Tag[] = [
     test: x => x.beds >= 3 || x.type === 'single-family'
   },
   {
-    slug: 'first-time-buyer', need: 'I want my first home', needOrder: 1, icon: '🔑', group: 'Buyer profile', label: 'First purchase',
+    slug: 'first-time-buyer', need: 'I want my first home', needOrder: 1, icon: 'key', group: 'Buyer profile', label: 'First purchase',
     title: 'First Brickell condo: profiles under $600K', h1: 'First-time buyer profiles in and near Brickell under $600K',
     description: 'Typical Brickell studio, 1-bedroom and 2-bedroom profiles up to $600K for first-time buyers, with the financing and cost checks to make first.',
     meaning: 'These profiles top out at $600K: studios, 1-bedrooms and entry-price 2-bedrooms. Lower prices often come with older buildings, so reserves, assessments and financing rules matter even more.',
@@ -98,7 +98,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 600_000 && x.type !== 'single-family'
   },
   {
-    slug: 'investor-interest', need: 'I want rental income', needOrder: 3, icon: '📈', group: 'Buyer profile', label: 'Investor interest',
+    slug: 'investor-interest', need: 'I want rental income', needOrder: 3, icon: 'chart', group: 'Buyer profile', label: 'Investor interest',
     title: 'Brickell condos investors consider, by budget', h1: 'Profiles investors often consider in and near Brickell',
     description: 'Typical Brickell profiles that investors often consider, by budget, with the rental-rule, cost and vacancy checks to make before buying.',
     meaning: 'Investors often consider these profiles. This is not a statement that renting is allowed: minimum lease terms, rental frequency and approval rules differ by building and must be confirmed in the association documents.',
@@ -111,7 +111,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('investment')
   },
   {
-    slug: 'second-home-lock-and-leave', need: 'I want a second home', needOrder: 4, icon: '✈️', group: 'Buyer profile', label: 'Second home',
+    slug: 'second-home-lock-and-leave', need: 'I want a second home', needOrder: 4, icon: 'sunHome', group: 'Buyer profile', label: 'Second home',
     title: 'Brickell second homes: lock-and-leave profiles', h1: 'Second-home and lock-and-leave profiles in and near Brickell',
     description: 'Typical Brickell profiles that suit second-home and lock-and-leave buyers, by budget, with the service, security and remote-ownership checks.',
     meaning: 'These profiles suit owners who spend part of the year in Miami. Lock-and-leave depends on building services, security and how the home is cared for while you are away.',
@@ -124,7 +124,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('second-home')
   },
   {
-    slug: 'house-with-yard', need: 'I want a house with a yard', needOrder: 8, icon: '🏡', group: 'Product', label: 'House with yard',
+    slug: 'house-with-yard', need: 'I want a house with a yard', needOrder: 8, icon: 'houseTree', group: 'Product', label: 'House with yard',
     title: 'Houses in and near Brickell by budget', h1: 'Single-family houses in Brickell and nearby Miami',
     description: 'Typical single-family house profiles in South Brickell, The Roads, Coconut Grove, Coral Gables and nearby Miami, with flood, insurance and upkeep checks.',
     meaning: 'These profiles are single-family houses with their own entry and outdoor space, in South Brickell, The Roads and nearby Miami neighbourhoods. Houses carry different costs from condos: insurance, upkeep and flood exposure are the owner’s responsibility.',
@@ -137,7 +137,7 @@ export const tags: Tag[] = [
     test: x => x.type === 'single-family'
   },
   {
-    slug: 'pre-construction', need: 'I want to buy pre-construction', needOrder: 9, icon: '🏗️', group: 'Product', label: 'Pre-construction',
+    slug: 'pre-construction', need: 'I want to buy pre-construction', needOrder: 9, icon: 'crane', group: 'Product', label: 'Pre-construction',
     title: 'Pre-construction condos in Brickell by budget', h1: 'Pre-construction and new-construction profiles in Brickell',
     description: 'Typical pre-construction and new-construction Brickell profiles by budget, with the deposit schedule, delivery and contract checks to make first.',
     meaning: 'These profiles are bought from plans or in a new tower. Pre-construction usually means a staged deposit schedule and delivery years later; the contract, deposit protection and delivery risk matter more than the view.',
@@ -150,7 +150,7 @@ export const tags: Tag[] = [
     test: x => !!x.preConstruction || x.type === 'new-construction'
   },
   {
-    slug: 'beach-life', need: 'I want beach life', needOrder: 10, icon: '🏖️', group: 'Lifestyle', label: 'Beach life',
+    slug: 'beach-life', need: 'I want beach life', needOrder: 10, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
     title: 'Beach-life condos near Miami by budget', h1: 'Beach-life homes in Miami Beach and Sunny Isles',
     description: 'Typical Miami Beach and Sunny Isles Beach profiles by budget, from starter studios to large 3-bedrooms, with the rental, insurance and building checks.',
     meaning: 'These profiles are in beach communities on the barrier islands. Building age, salt exposure, insurance and rental rules vary widely, so the building matters as much as the beach.',
@@ -163,7 +163,7 @@ export const tags: Tag[] = [
     test: x => x.area === 'beach' || x.area === 'sunny'
   },
   {
-    slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 11, icon: '🌳', group: 'Lifestyle', label: 'Leafy, low-rise',
+    slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 11, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',
     title: 'Leafy, low-rise Miami homes near Brickell', h1: 'Leafy, low-rise homes in Coconut Grove, Coral Gables and The Roads',
     description: 'Typical profiles in Coconut Grove, Coral Gables and The Roads by budget, for buyers who want tree-lined streets and a quieter pace near Brickell.',
     meaning: 'These profiles are in tree-lined, lower-rise neighbourhoods close to Brickell: Coconut Grove, Coral Gables and The Roads. Expect houses and smaller buildings rather than towers.',
@@ -176,7 +176,7 @@ export const tags: Tag[] = [
     test: x => ['grove', 'gables', 'roads'].includes(x.area)
   },
   {
-    slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 12, icon: '🎨', group: 'Lifestyle', label: 'Arts & design',
+    slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 12, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
     title: 'Homes near Wynwood and the Design District', h1: 'Homes near Wynwood, Midtown and the Design District',
     description: 'Typical Edgewater, Wynwood, Buena Vista and Upper East Side profiles by budget, for buyers who want galleries, dining and design on their doorstep.',
     meaning: 'These profiles are in Edgewater, Wynwood, Buena Vista and the Upper East Side, close to Miami’s arts, dining and design districts. Character varies block by block, from new bay-side towers to older houses.',
@@ -189,7 +189,7 @@ export const tags: Tag[] = [
     test: x => ['edgewater', 'wynwood', 'ues'].includes(x.area)
   },
   {
-    slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 13, icon: '💵', group: 'Buyer profile', label: 'Under $500K',
+    slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 13, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
     title: 'Miami condos under $500K near Brickell', h1: 'Entry-price homes under $500K in and near Brickell',
     description: 'Typical studios, 1-bedrooms and 2-bedrooms under $500K in Brickell and nearby Miami, with the building-condition and financing checks that matter most.',
     meaning: 'These profiles top out at $500K. Entry prices usually mean older buildings or smaller units, so reserves, assessments, insurance and lender rules decide whether a deal is good.',
@@ -202,7 +202,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 500_000
   },
   {
-    slug: 'luxury-1m-plus', need: 'I want luxury ($1M+)', needOrder: 14, icon: '✨', group: 'Buyer profile', label: '$1M+ luxury',
+    slug: 'luxury-1m-plus', need: 'I want luxury ($1M+)', needOrder: 14, icon: 'sparkle', group: 'Buyer profile', label: '$1M+ luxury',
     title: 'Luxury homes $1M+ in and near Brickell', h1: 'Luxury homes from $1M in Brickell and nearby Miami',
     description: 'Typical $1M+ condos, penthouses and houses in Brickell and nearby Miami by budget, with the service, cost and document checks luxury buyers make.',
     meaning: 'These profiles start at $1 million: larger condos, high floors, penthouses and houses. At this level, service, privacy, building finances and insurance shape the true cost.',
@@ -215,7 +215,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 1_000_000
   },
   {
-    slug: 'ultra-prime-5m-plus', need: 'I want ultra-prime ($5M+)', needOrder: 15, icon: '💎', group: 'Buyer profile', label: '$5M+ ultra-prime',
+    slug: 'ultra-prime-5m-plus', need: 'I want ultra-prime ($5M+)', needOrder: 15, icon: 'diamond', group: 'Buyer profile', label: '$5M+ ultra-prime',
     title: 'Ultra-prime $5M+ homes near Brickell', h1: 'Ultra-prime homes from $5M in and near Brickell',
     description: 'Typical $5M+ penthouses, new-construction residences and bay-side houses in Brickell and nearby Miami, with the privacy and due-diligence checks.',
     meaning: 'These profiles start at $5 million: penthouses, new-construction residences and large houses. At this level, privacy, discretion and professional due diligence matter most.',
@@ -228,7 +228,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 5_000_000
   },
   {
-    slug: 'penthouse-level', need: 'I want a penthouse', needOrder: 16, icon: '🌇', group: 'Product', label: 'Penthouse',
+    slug: 'penthouse-level', need: 'I want a penthouse', needOrder: 16, icon: 'penthouse', group: 'Product', label: 'Penthouse',
     title: 'Penthouse profiles in and near Brickell', h1: 'Penthouse-level homes in Brickell and nearby Miami',
     description: 'Typical penthouse-level profiles in Brickell and nearby Miami by budget, with the terrace, roof-rights and building checks penthouse buyers make.',
     meaning: 'These profiles are penthouse or top-level residences. Penthouse value depends on terraces, ceiling height, private access and rights written into the documents.',
@@ -241,7 +241,7 @@ export const tags: Tag[] = [
     test: x => x.type === 'penthouse'
   },
   {
-    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 17, icon: '🛎️', group: 'Product', label: 'Branded',
+    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 17, icon: 'bell', group: 'Product', label: 'Branded',
     title: 'Branded residences in Brickell by budget', h1: 'Branded residences in Brickell: hotel-style service by budget',
     description: 'Typical hotel- and lifestyle-branded Brickell residence profiles by budget, with the service-fee, rental-program and brand-agreement checks to make.',
     meaning: 'These profiles are in towers with a hotel or lifestyle brand, usually with hotel-style services and amenities. Brand names are not shown. Service levels, fees and rental programs depend on the building’s agreements.',
