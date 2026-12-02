@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
-import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, whereOptions, type Criteria, type Where } from '@/lib/match';
+import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
 import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
@@ -62,8 +62,8 @@ export function NeedMatcher() {
     <div aria-live="polite">
       {started ? <>
         <ol className="nm-results">{top.map(m => <li key={m.x.code}>
-          <Link href={profilePath(m.x)} className="nm-result">
-            <span className="nm-score" style={{ '--s': m.score } as React.CSSProperties} aria-label={`Match ${m.score} percent`}><b>{m.score}%</b><small>match</small></span>
+          <Link href={`${profilePath(m.x)}${query}`} className="nm-result">
+            <span className="nm-score" style={{ '--s': m.score } as React.CSSProperties} aria-label={`Your match ${m.score} percent`}><b>{m.score}%</b><small>your match</small></span>
             <span className="nm-body"><strong>{m.x.headline}</strong><span>{priceRange(m.x)} · {layout(m.x)}</span><em>{m.reasons.join(' · ')}</em></span>
           </Link>
         </li>)}</ol>
@@ -73,6 +73,7 @@ export function NeedMatcher() {
           <Link className="text-link" href={`/homes/${query}#matches`} onClick={() => event('match_cta', { action: 'see_all', needs: selected.join(','), budget })}>See all {ranked.length} ranked <span>→</span></Link>
         </div>
         <p className="nm-note">{matchNote}</p>
+        <p className="nm-note">{scoreLegend}</p>
       </> : <p className="nm-empty">Tap one or more needs above. Scoring starts instantly, with no sign-up.</p>}
     </div>
   </section>;

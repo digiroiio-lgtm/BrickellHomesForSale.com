@@ -18,6 +18,7 @@ const { fullTitle, richDescription, buildingTitle } = require('../src/lib/seo.ts
 const { marketExamples } = require('../src/lib/market-examples.ts');
 const { profileTitle, profileDescription, profilePath } = require('../src/lib/profiles.ts');
 const { publishedTags, tagPath } = require('../src/lib/tags.ts');
+const { publishedAreas, areaPath, areaTitle, areaDescription } = require('../src/lib/areas.ts');
 const problems = [];
 const seenTitles = new Map();
 const seenDescriptions = new Map();
@@ -35,4 +36,5 @@ for (const g of guides) check(`/${g.slug}/`, g.title, richDescription(g.descript
 for (const b of buildings) check(`/buildings/${b.slug}/`, buildingTitle(b.name), richDescription(b.summary, ['Source-linked facts and buyer questions; no listings or prices shown.', 'Source-linked facts and buyer questions; no listings.', 'No listings or prices shown.']));
 for (const x of marketExamples) check(profilePath(x), profileTitle(x), profileDescription(x));
 for (const t of publishedTags()) check(tagPath(t), t.title, t.description);
-if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; } else console.log(`SEO metadata OK for ${guides.length} guides and ${buildings.length} buildings and ${marketExamples.length} profiles and ${publishedTags().length} tag pages.`);
+for (const a of publishedAreas()) check(areaPath(a), areaTitle(a), areaDescription(a));
+if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; } else console.log(`SEO metadata OK for ${guides.length} guides and ${buildings.length} buildings and ${marketExamples.length} profiles and ${publishedTags().length} tag pages and ${publishedAreas().length} area pages.`);

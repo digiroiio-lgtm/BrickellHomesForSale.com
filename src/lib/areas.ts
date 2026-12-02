@@ -1,0 +1,64 @@
+// Neighbourhood pages for the typical profiles, ordered by search popularity.
+// Popularity: Semrush, US Google monthly searches for "<area> homes/condos for sale", December 2026;
+// score = 70% log search volume + 30% commercial value (volume × CPC), top = 100. Brickell sub-areas share
+// Brickell's score (small offsets keep a stable order). Used only for ordering, never shown as a rating.
+import { areas, isBrickellArea, priceRange, type AreaKey } from './market-segments';
+import { marketExamples, type MarketExample } from './market-examples';
+
+export const MIN_AREA_PROFILES = 3;
+
+type AreaInfo = { slug: string; name: string; popularity: number; intro: string; guide?: { href: string; label: string } };
+export const areaInfo: Record<AreaKey, AreaInfo> = {
+  beach: { slug: 'miami-beach', name: 'Miami Beach', popularity: 100, intro: 'South Beach and North Beach on the barrier island, from starter studios to high-floor bay-view condos, across the bay from Brickell; drive times depend on traffic.' },
+  gables: { slug: 'coral-gables', name: 'Coral Gables', popularity: 94, intro: 'Tree-lined streets, strict zoning and a mix of family houses and low-rise condos, a short drive south-west of Brickell.' },
+  grove: { slug: 'coconut-grove', name: 'Coconut Grove', popularity: 89, intro: 'A leafy bay-side village just south of Brickell, with parks, marinas, family houses and boutique buildings.' },
+  core: { slug: 'brickell-financial-core', name: 'Brickell financial core', popularity: 80, intro: 'High-rise condos, offices, Brickell City Centre and Metromover stations within a few blocks of each other.', guide: { href: '/brickell-core/', label: 'Brickell Core area guide' } },
+  bay: { slug: 'brickell-bay-side', name: 'Brickell bay side', popularity: 79.9, intro: 'Bay-facing towers along Brickell Avenue and Brickell Bay Drive, from older buildings to new residences.', guide: { href: '/brickell-bay-drive/', label: 'Brickell Bay Drive area guide' } },
+  south: { slug: 'south-brickell', name: 'South Brickell', popularity: 79.8, intro: 'The quieter, more residential end of Brickell, with bay-side towers and some houses.', guide: { href: '/south-brickell/', label: 'South Brickell area guide' } },
+  river: { slug: 'brickell-river-side', name: 'Brickell river side', popularity: 79.7, intro: 'Towers along the Miami River and its riverwalk, minutes from Downtown.', guide: { href: '/north-brickell-miami-river/', label: 'North Brickell and Miami River guide' } },
+  west: { slug: 'west-brickell', name: 'West Brickell', popularity: 79.6, intro: 'Near Metrorail and I-95, often with lower entry prices close to the core.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } },
+  sunny: { slug: 'sunny-isles-beach', name: 'Sunny Isles Beach', popularity: 70, intro: 'Oceanfront towers north of Miami Beach, known for large condos and resort-style buildings.' },
+  downtown: { slug: 'downtown-miami', name: 'Downtown Miami', popularity: 66, intro: 'New towers, the arena and Metromover, directly north of Brickell across the Miami River.', guide: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' } },
+  edgewater: { slug: 'edgewater', name: 'Edgewater', popularity: 58, intro: 'Bay-side towers north of Downtown, close to Wynwood and Midtown, often with more space for the money.' },
+  key: { slug: 'brickell-key', name: 'Brickell Key', popularity: 56, intro: 'A small island connected to Brickell, with towers surrounded by water and a walking loop.', guide: { href: '/brickell-key/', label: 'Brickell Key area guide' } },
+  wynwood: { slug: 'wynwood-buena-vista', name: 'Wynwood and Buena Vista', popularity: 51, intro: 'Art, dining and design districts with character houses and newer low-rise homes, north of Downtown.' },
+  ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.' },
+  roads: { slug: 'the-roads', name: 'The Roads', popularity: 31, intro: 'A leafy, low-rise neighbourhood of houses and small buildings right next to Brickell.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } }
+};
+
+export const profilesInArea = (a: AreaKey) => marketExamples.filter(x => x.area === a).sort((p, q) => p.priceMin - q.priceMin);
+export const publishedAreas = (): AreaKey[] => (Object.keys(areaInfo) as AreaKey[])
+  .filter(a => profilesInArea(a).length >= MIN_AREA_PROFILES)
+  .sort((a, b) => areaInfo[b].popularity - areaInfo[a].popularity);
+export const isAreaPublished = (a: AreaKey) => publishedAreas().includes(a);
+export const areaPath = (a: AreaKey) => `/homes/areas/${areaInfo[a].slug}/`;
+export const areaBySlug = (slug: string) => (Object.keys(areaInfo) as AreaKey[]).find(a => areaInfo[a].slug === slug);
+
+const isHouse = (x: MarketExample) => x.type === 'single-family';
+const span = (list: MarketExample[]) => list.length ? `${priceRange(list[0]).split('–')[0]} to ${priceRange(list[list.length - 1]).split('–')[1]}` : '';
+
+export const areaTitle = (a: AreaKey) => `${areaInfo[a].name} condos and homes by budget`;
+export function areaDescription(a: AreaKey) {
+  const list = profilesInArea(a);
+  return `${list.length} typical ${areaInfo[a].name} home profiles from ${span(list)}, each with a Profile Score, plus what to check before buying.`.slice(0, 160);
+}
+
+export function areaStats(a: AreaKey) {
+  const list = profilesInArea(a);
+  const condos = list.filter(x => !isHouse(x));
+  const houses = list.filter(isHouse);
+  return { list, condos, houses, range: span(list), condoRange: span(condos), houseRange: span(houses) };
+}
+
+export function areaFaqs(a: AreaKey) {
+  const { name } = areaInfo[a];
+  const s = areaStats(a);
+  const brickell = marketExamples.filter(x => isBrickellArea(x.area) && !isHouse(x)).sort((p, q) => p.priceMin - q.priceMin);
+  return [
+    { id: 'faq-area-condo', question: `What does a condo cost in ${name}?`, answer: s.condos.length ? `In these profiles, ${name} condos range from ${s.condoRange}, across ${s.condos.length} typical profile${s.condos.length > 1 ? 's' : ''}.` : `The profiles here for ${name} are houses; condos are less typical in this area.` },
+    { id: 'faq-area-house', question: `Are there houses in ${name}?`, answer: s.houses.length ? `Yes. House profiles in ${name} range from ${s.houseRange}.` : `The profiles here for ${name} are condos; houses are less typical in this part of the market.` },
+    { id: 'faq-area-brickell', question: `How does ${name} compare with Brickell?`, answer: isBrickellArea(a) ? `${name} is part of Brickell. Across Brickell, condo profiles range from ${span(brickell)}; compare blocks by commute, building age and monthly costs.` : `${areaInfo[a].intro} Across Brickell, condo profiles range from ${span(brickell)}, so compare commute, building age and total monthly costs side by side.` }
+  ];
+}
+
+export const areaLabel = (a: AreaKey) => areas[a].label;

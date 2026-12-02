@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { profilePath, profileScore } from '@/lib/profiles';
 import { needTags, publishedTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
-import { criteriaToFormBudget, matchNote, matchProfile, queryToCriteria } from '@/lib/match';
+import { criteriaToFormBudget, criteriaToQuery, matchNote, matchProfile, queryToCriteria, scoreLegend } from '@/lib/match';
 import { TagChip } from './TagChip';
+import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 import { LineIcon } from './LineIcon';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
@@ -50,6 +51,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
     if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }), 60);
   }, []);
   const ranking = needs.length > 0 || f.min !== 'any' || f.max !== 'any';
+  const q = criteriaToQuery({ needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max), where: f.area === 'brickell' ? 'brickell' : 'any' });
   const results = useMemo(() => {
     const list = marketExamples.filter(x => fits(x, f)).map(x => ({ x, m: matchProfile(x, { needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }) }));
     return ranking ? list.sort((a, b) => b.m.score - a.m.score || a.x.priceMin - b.x.priceMin) : list;
@@ -72,28 +74,29 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <span className="eyebrow">WHAT YOUR BUDGET BUYS · {snapshotLabel.toUpperCase()}</span>
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
       <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and nearby Miami neighbourhoods by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
+      <p className="tag-row"><b>Browse by neighbourhood:</b> {publishedAreas().map(a => <Link key={a} className="tag-chip" href={areaPath(a)}>{areaInfo[a].name}</Link>)}</p>
       <p className="tag-row"><b>Browse by need:</b> {publishedTags().map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes-browse" />)}</p>
       <div className="nm-needs nm-needs-inline" role="group" aria-label="Your needs (choose one or more)"><b>Your needs:</b> {needTags().map(t => <button key={t.slug} type="button" className="nm-need nm-static" aria-pressed={needs.includes(t.slug)} onClick={() => toggleNeed(t.slug)}><LineIcon name={t.icon} />{t.need}</button>)}</div>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
         <label>Bedrooms<select value={f.beds} onChange={set('beds')}><option value="any">Any</option><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
-        <label>Where<select value={f.area} onChange={set('area')}><option value="any">Brickell + nearby Miami</option><option value="brickell">Brickell only</option><option value="nearby">Nearby Miami only</option>{Object.entries(areas).filter(([k]) => marketExamples.some(x => x.area === k)).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
+        <label>Where<select value={f.area} onChange={set('area')}><option value="any">Brickell + nearby Miami</option><option value="brickell">Brickell only</option><option value="nearby">Nearby Miami only</option>{publishedAreas().concat((Object.keys(areas) as (keyof typeof areas)[]).filter(k => !publishedAreas().includes(k) && marketExamples.some(x => x.area === k))).map(k => <option key={k} value={k}>{areas[k].label}</option>)}</select></label>
         <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </form>
       <p className="hm-count" id="matches" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget{ranking ? ', ranked by match for your needs' : ''}.</p>
-      {ranking && <p className="nm-note">{matchNote}</p>}
+      {ranking && <p className="nm-note">{matchNote} {scoreLegend}</p>}
       {results.length ? <ul className="hm-grid">{results.map(({ x, m }) => { const s = profileScore(x); return <li key={x.code}>
         <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-          <strong><Link href={profilePath(x)} className="pf-title-link">{x.headline}</Link></strong>
+          <strong><Link href={`${profilePath(x)}${ranking ? q : ''}`} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
-          <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
+          <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Your match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
           {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           <span className="tag-row">{tagsFor(x).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
+          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
         </div>
       </li>; })}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
       <p className="micro">Typical profiles banded from the public Miami market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>

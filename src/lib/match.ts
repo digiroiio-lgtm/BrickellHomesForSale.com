@@ -19,11 +19,18 @@ export const budgetOptions: { key: string; label: string; min?: number; max?: nu
   { key: '5m', label: '$5M+', min: 5_000_000 }
 ];
 
-function budgetFit(x: MarketExample, c: Criteria) {
+// Only a real overlap counts as "in your budget". A band that merely touches a limit is flagged:
+// at the maximum it may exceed the budget, at the minimum it sits just under it.
+type BudgetFit = { fit: number; label: string };
+function budgetFit(x: MarketExample, c: Criteria): BudgetFit {
   const lo = c.min ?? 0, hi = c.max ?? Infinity;
-  if (x.priceMax > lo && x.priceMin < hi) return 1;
-  const gap = x.priceMin >= hi ? (x.priceMin - hi) / hi : (lo - x.priceMax) / Math.max(lo, 1);
-  return Math.max(0, 1 - gap * 2);
+  if (x.priceMax > lo && x.priceMin < hi) return { fit: 1, label: 'In your budget' };
+  if (x.priceMin >= hi) {
+    if (x.priceMin === hi) return { fit: 0.6, label: 'At your budget limit · may exceed' };
+    return { fit: Math.max(0, 0.5 - (x.priceMin - hi) / hi), label: 'Above your budget' };
+  }
+  if (x.priceMax === lo) return { fit: 0.8, label: 'Just under your budget' };
+  return { fit: Math.max(0, 0.6 - (lo - x.priceMax) / Math.max(lo, 1)), label: 'Below your budget range' };
 }
 
 export type Match = { x: MarketExample; score: number; needHits: number; inBudget: boolean; reasons: string[] };
@@ -33,18 +40,19 @@ export function matchProfile(x: MarketExample, c: Criteria): Match {
   const hits = wanted.filter(t => t.test(x));
   const needFit = wanted.length ? hits.length / wanted.length : 1;
   const bf = budgetFit(x, c);
-  const score = Math.round(100 * (0.5 * needFit + 0.3 * bf + 0.2 * profileScore(x).overall / 100));
+  const score = Math.round(100 * (0.5 * needFit + 0.3 * bf.fit + 0.2 * profileScore(x).overall / 100));
   const reasons = [
     ...(wanted.length ? [`Matches ${hits.length} of ${wanted.length} need${wanted.length > 1 ? 's' : ''}`] : []),
-    bf === 1 ? 'In your budget' : bf > 0 ? 'Close to your budget' : 'Outside your budget'
+    bf.label
   ];
-  return { x, score, needHits: hits.length, inBudget: bf === 1, reasons };
+  return { x, score, needHits: hits.length, inBudget: bf.fit === 1, reasons };
 }
 
 export const rankProfiles = (c: Criteria): Match[] =>
   marketExamples.filter(x => inWhere(x, c.where)).map(x => matchProfile(x, c)).sort((a, b) => b.score - a.score || a.x.priceMin - b.x.priceMin);
 
-export const matchNote = 'Match % = 50% how many of your needs a profile meets, 30% budget fit, 20% Profile Score. It ranks typical profiles, not specific homes.';
+export const matchNote = 'Your match % = 50% how many of your chosen needs a profile meets, 30% how well it fits your budget, 20% its Profile Score. It ranks typical profiles, not specific homes.';
+export const scoreLegend = 'Your match = fit to the needs and budget you chose, so it changes with your search. Profile Score = how a profile compares with all other profiles, the same for everyone.';
 
 export function criteriaToQuery(c: Criteria) {
   const q = new URLSearchParams();
