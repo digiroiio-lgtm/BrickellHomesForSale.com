@@ -8,7 +8,8 @@ import { ProfileRail } from '@/components/ProfileRail';
 
 // "Options first": a score-sorted profile rail directly under the H1 of guides and building notebooks,
 // so buyer-intent pages lead with what the budget buys before the editorial framework.
-type Picker = { heading: string; deck: string; pick: () => MarketExample[]; tag?: string; area?: AreaKey };
+// limit: area guides show a short price teaser and hand off to the area price page (avoids duplicating it).
+type Picker = { heading: string; deck: string; pick: () => MarketExample[]; tag?: string; area?: AreaKey; limit?: number };
 
 const MAX = 10;
 const brickellFirst = (list: MarketExample[]) => {
@@ -31,7 +32,7 @@ const spread = () => {
   return [...best.values()];
 };
 const tag = (slug: string, heading: string, deck: string): Picker => ({ heading, deck, pick: byTag(slug), tag: slug });
-const area = (a: AreaKey, heading: string): Picker => ({ heading, deck: `Typical ${areaDisplay(a)} profiles, highest Profile Score first.`, pick: where(x => x.area === a), area: a });
+const area = (a: AreaKey, heading: string): Picker => ({ heading, deck: `The three highest-scoring ${areaDisplay(a)} profiles; every profile and price band is on the ${areaDisplay(a)} price page.`, pick: where(x => x.area === a), area: a, limit: 3 });
 const costDeck = 'Each profile shows its price band, monthly costs to verify and a Profile Score out of 100.';
 
 const pickers: Record<string, Picker> = {
@@ -41,12 +42,12 @@ const pickers: Record<string, Picker> = {
   'buyer-guides': { heading: 'Start with what your budget buys', deck: 'One profile per budget band and Brickell neighbourhood, highest Profile Score first.', pick: spread },
   'condos-for-sale': { heading: 'Brickell condos for sale by budget: typical profiles', deck: 'One profile per budget band and neighbourhood, highest Profile Score first.', pick: spread },
   'buying-a-home-in-brickell': { heading: 'Houses near Brickell: typical profiles', deck: 'House profiles near Brickell, highest Profile Score first.', pick: () => marketExamples.filter(isHouse), tag: 'house-with-yard' },
-  'brickell-core': area('core', 'Brickell Financial Core condos: typical profiles'),
-  'brickell-bay-drive': area('bay', 'Brickell Bay Drive condos: typical profiles'),
-  'brickell-avenue': area('bay', 'Brickell Avenue condos: typical bay-side profiles'),
-  'south-brickell': area('south', 'South Brickell condos and homes: typical profiles'),
-  'north-brickell-miami-river': area('river', 'Brickell river-side condos: typical profiles'),
-  'brickell-key': area('key', 'Brickell Key condos: typical profiles'),
+  'brickell-core': area('core', 'Typical prices in the Financial Core'),
+  'brickell-bay-drive': area('bay', 'Typical prices on Brickell Bay Drive and the bay side'),
+  'brickell-avenue': area('bay', 'Typical prices along Brickell Avenue'),
+  'south-brickell': area('south', 'Typical prices in South Brickell'),
+  'north-brickell-miami-river': area('river', 'Typical prices by the Miami River'),
+  'brickell-key': area('key', 'Typical prices on Brickell Key'),
   'waterfront-condos': tag('waterfront-bay-views', 'Brickell waterfront condos: typical profiles', 'Profiles near the water, highest Profile Score first. View and exposure are checked unit by unit.'),
   'condo-insurance': tag('waterfront-bay-views', 'Waterfront profiles where insurance matters most', 'Bay-side profiles, where exposure drives insurance questions. ' + costDeck),
   'new-construction': tag('newly-built', 'New construction in Brickell: typical profiles', 'Newer-building profiles, highest Profile Score first.'),
@@ -67,8 +68,8 @@ const pickers: Record<string, Picker> = {
 
 export const hasProfileLinks = (slug: string) => Boolean(pickers[slug]?.pick().length);
 
-function Rail({ heading, deck, list, links }: { heading: string; deck: string; list: MarketExample[]; links: { href: string; label: string }[] }) {
-  const items = [...list].sort((a, b) => profileScore(b).overall - profileScore(a).overall).slice(0, MAX);
+function Rail({ heading, deck, list, links, limit = MAX }: { heading: string; deck: string; list: MarketExample[]; links: { href: string; label: string }[]; limit?: number }) {
+  const items = [...list].sort((a, b) => profileScore(b).overall - profileScore(a).overall).slice(0, limit);
   return <section className="wrap section pf-related pf-first" aria-labelledby="profiles-heading">
     <h2 id="profiles-heading" className="lm-h">{heading}</h2>
     <p className="pf-deck">{deck} Typical profiles banded from the public market, not specific homes.</p>
@@ -84,8 +85,11 @@ export function ProfileLinks({ slug }: { slug: string }) {
   const links: { href: string; label: string }[] = [];
   const t = p.tag ? publishedTags().find(x => x.slug === p.tag) : undefined;
   if (t) links.push({ href: tagPath(t), label: `All ${t.label.toLowerCase()} profiles` });
-  if (p.area && isAreaPublished(p.area)) links.push({ href: areaPath(p.area), label: `${areaDisplay(p.area)} by price` });
-  return <Rail heading={p.heading} deck={p.deck} list={list} links={links} />;
+  if (p.area && isAreaPublished(p.area)) {
+    const all = { href: areaPath(p.area), label: p.limit ? `All ${list.length} ${areaDisplay(p.area)} homes by price` : `${areaDisplay(p.area)} by price` };
+    if (p.limit) links.unshift(all); else links.push(all);
+  }
+  return <Rail heading={p.heading} deck={p.deck} list={list} links={links} limit={p.limit} />;
 }
 
 // Building notebooks: typical prices in the building's neighbourhood.
