@@ -38,7 +38,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <p className="page-deck">A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
       <Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link>
-      <p className="reviewed">Banded from the public Brickell market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
+      <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
     <div className="wrap article-layout">
       <article>
@@ -82,6 +82,6 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <span className="hm-cta">See full profile ↗</span>
       </Link></li>; })}</ul>
     </section>
-    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description="Budget range, home type and floor are prefilled from this profile. Add timing and funding, and we send you the options that match." submitLabel="Send me matching options" />
+    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description="Budget range, home type and floor are prefilled from this profile. Add timing and funding, and we send you the options that match." submitLabel="Send me matching options" />
   </>;
 }

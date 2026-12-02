@@ -12,6 +12,12 @@ The site does not list or advertise specific properties. `/homes/` shows **marke
 | Size | 200 sqft bands, e.g. 1,000–1,200 sqft | No exact size |
 | Price | Band of at least $100K ($100K under $1M, $250K to $2M, $500K to $5M, $1M above) | No exact price |
 | Price change | "Flexible pricing available" | No dates or amounts |
+| Time on market | "Room to negotiate" when any option has `daysOnMarket` ≥ 90 | No day counts |
+| New option | "New this month" from the month of the newest `listedOn`, only while that month is current | Month only, no date |
+| Move-in ready | "Move-in ready" when any option has `moveInReady: true` | — |
+| Parking | "Parking included" when any option has `parking: true` | Spaces confirmed one-to-one |
+| Pets | "Pet-friendly" when any option has `petsAllowed: true` | Limits confirmed in building rules |
+| Rental rules | "Flexible rental rules" when any option has `minLeaseMonths` ≤ 1 | Confirm in association documents |
 | Photos, MLS number, agent | Never | — |
 | Publication | Segment needs **3+ active options** checked within 45 days | Never points to one home |
 
@@ -27,10 +33,12 @@ Words to avoid in matching copy: "for sale", "listing". Use "match", "market seg
 [
   { "area": "bay", "beds": 2, "baths": 2, "sqft": 1085, "floor": 2, "price": 449000,
     "status": "active", "verifiedOn": "2026-11-28", "priceReduced": true,
+    "daysOnMarket": 120, "listedOn": "2026-08-04", "moveInReady": true,
+    "parking": true, "petsAllowed": true, "minLeaseMonths": 12,
     "hoaMonthly": 950, "features": ["Balcony", "Pool"] }
 ]
 ```
 
-   Areas: `bay`, `core`, `river`, `west`, `south`, `key`, `roads` (The Roads). The script rejects identifying fields such as `address`, `building`, `unit`, `mls`, `photos`, `agent`, `url`.
+   Areas: `bay`, `core`, `river`, `west`, `south`, `key`, `roads` (The Roads), `edgewater`, `wynwood`, `ues`, `grove`, `gables`, `beach`, `sunny`. Signal fields (`priceReduced`, `daysOnMarket`, `listedOn`, `moveInReady`, `parking`, `petsAllowed`, `minLeaseMonths`) are optional; the site only shows that *at least one option* in a 3+ segment has the signal. The script rejects identifying fields such as `address`, `building`, `unit`, `mls`, `photos`, `agent`, `url`.
 2. Run `node scripts/build-segments.cjs`. It writes only the aggregates to `src/lib/segments.json` and reports how many options were held back in segments with fewer than three.
 3. Commit `src/lib/segments.json` and deploy. Re-run at least every 45 days; older segments are hidden automatically at build time.

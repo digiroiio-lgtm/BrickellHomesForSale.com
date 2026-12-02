@@ -3,21 +3,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
-import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, type Criteria } from '@/lib/match';
+import { budgetOptions, criteriaToQuery, matchNote, rankProfiles, whereOptions, type Criteria, type Where } from '@/lib/match';
 import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
+import { LineIcon } from './LineIcon';
+import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
 export function NeedMatcher() {
   const needs = useMemo(() => needTags(), []);
   const [selected, setSelected] = useState<string[]>([]);
   const [budget, setBudget] = useState('any');
+  const [where, setWhere] = useState<Where>('any');
+  const [more, setMore] = useState(false);
   const viewed = useRef(false);
   const b = budgetOptions.find(o => o.key === budget)!;
-  const criteria: Criteria = { needs: selected, min: b.min, max: b.max };
-  const started = selected.length > 0 || budget !== 'any';
-  const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max }), [selected, b.min, b.max]);
+  const criteria: Criteria = { needs: selected, min: b.min, max: b.max, where };
+  const started = selected.length > 0 || budget !== 'any' || where !== 'any';
+  const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where }), [selected, b.min, b.max, where]);
+  const shown = more ? needs : needs.slice(0, 8);
+  // Buying-signal needs appear only when a published segment carries the signal.
+  const signals = useMemo(() => liveSignals(), []);
   const strong = ranked.filter(m => m.score >= 70);
   const top = ranked.slice(0, 3);
   const query = criteriaToQuery(criteria);
@@ -38,11 +45,16 @@ export function NeedMatcher() {
       <h2 id="nm-title">What do you need?</h2>
     </div>
     <div className="nm-needs" role="group" aria-label="Your needs (choose one or more)">
-      {needs.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
-        <span aria-hidden="true">{t.icon}</span>{t.need}
+      {shown.map((t, i) => <button key={t.slug} type="button" className="nm-need" style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
+        <LineIcon name={t.icon} />{t.need}
       </button>)}
+      {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><LineIcon name={signalDefs[k].icon} />{signalDefs[k].need}</Link>)}
+      {needs.length + signals.length > 8 && <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer needs' : `More needs (${needs.length - 8 + signals.length})`}</button>}
     </div>
-    <div className="nm-step"><span className="nm-num">2</span><h3>Your budget?</h3></div>
+    <div className="nm-step"><span className="nm-num">2</span><h3>Where and your budget?</h3></div>
+    <div className="nm-budgets nm-where" role="radiogroup" aria-label="Where">
+      {whereOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={where === o.key} className="nm-budget" onClick={() => { setWhere(o.key); event('where_select', { where: o.key }); }}>{o.label}</button>)}
+    </div>
     <div className="nm-budgets" role="radiogroup" aria-label="Budget range">
       {budgetOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={budget === o.key} className="nm-budget" onClick={() => { setBudget(o.key); event('budget_select', { budget: o.key }); }}>{o.label}</button>)}
     </div>
@@ -55,6 +67,7 @@ export function NeedMatcher() {
             <span className="nm-body"><strong>{m.x.headline}</strong><span>{priceRange(m.x)} · {layout(m.x)}</span><em>{m.reasons.join(' · ')}</em></span>
           </Link>
         </li>)}</ol>
+        {where === 'brickell' && selected.length > 0 && top[0] && top[0].needHits < selected.length && <p className="nm-hint">Not every need fits inside Brickell. <button type="button" className="nm-link" onClick={() => { setWhere('any'); event('where_select', { where: 'any', from: 'hint' }); }}>Try Brickell + nearby Miami</button></p>}
         <div className="nm-ctas">
           <Link className="button" href={`/homes/${query}#inquiry`} onClick={() => event('match_cta', { action: 'send', needs: selected.join(','), budget })}>Send me these matches <span aria-hidden="true">↗</span></Link>
           <Link className="text-link" href={`/homes/${query}#matches`} onClick={() => event('match_cta', { action: 'see_all', needs: selected.join(','), budget })}>See all {ranked.length} ranked <span>→</span></Link>

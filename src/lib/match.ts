@@ -3,8 +3,12 @@
 import { marketExamples, type MarketExample } from './market-examples';
 import { profileScore } from './profiles';
 import { tagBySlug } from './tags';
+import { isBrickellArea } from './market-segments';
 
-export type Criteria = { needs: string[]; min?: number; max?: number };
+export type Where = 'any' | 'brickell';
+export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where };
+export const whereOptions: { key: Where; label: string }[] = [{ key: 'brickell', label: 'Brickell only' }, { key: 'any', label: 'Brickell + nearby Miami' }];
+export const inWhere = (x: MarketExample, where: Where = 'any') => where === 'any' || isBrickellArea(x.area);
 
 export const budgetOptions: { key: string; label: string; min?: number; max?: number }[] = [
   { key: 'any', label: 'Any budget' },
@@ -38,7 +42,7 @@ export function matchProfile(x: MarketExample, c: Criteria): Match {
 }
 
 export const rankProfiles = (c: Criteria): Match[] =>
-  marketExamples.map(x => matchProfile(x, c)).sort((a, b) => b.score - a.score || a.x.priceMin - b.x.priceMin);
+  marketExamples.filter(x => inWhere(x, c.where)).map(x => matchProfile(x, c)).sort((a, b) => b.score - a.score || a.x.priceMin - b.x.priceMin);
 
 export const matchNote = 'Match % = 50% how many of your needs a profile meets, 30% budget fit, 20% Profile Score. It ranks typical profiles, not specific homes.';
 
@@ -47,6 +51,7 @@ export function criteriaToQuery(c: Criteria) {
   if (c.needs.length) q.set('needs', c.needs.join(','));
   if (c.min) q.set('min', String(c.min));
   if (c.max) q.set('max', String(c.max));
+  if (c.where === 'brickell') q.set('where', 'brickell');
   const s = q.toString();
   return s ? `?${s}` : '';
 }
@@ -54,7 +59,7 @@ export function criteriaToQuery(c: Criteria) {
 export function queryToCriteria(search: string): Criteria {
   const q = new URLSearchParams(search);
   const num = (k: string) => { const n = Number(q.get(k)); return Number.isFinite(n) && n > 0 ? n : undefined; };
-  return { needs: (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s)), min: num('min'), max: num('max') };
+  return { needs: (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s)), min: num('min'), max: num('max'), where: q.get('where') === 'brickell' ? 'brickell' : 'any' };
 }
 
 // Form budget fields use fixed steps; map a buyer range onto the nearest steps.
