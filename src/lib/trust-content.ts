@@ -1,7 +1,7 @@
 export const trust = {
  about: {
   title:'About Brickell Homes For Sale',description:'How Brickell Homes For Sale matches buyer needs and budgets with typical home profiles, neighbourhoods and one-to-one options.',
-  intro:'Brickell Homes For Sale is a need-first home matching website for Brickell and nearby Miami. A buyer chooses needs and a budget range, sees scored typical home profiles, neighbourhood pages and anonymized market segments, and can then ask for the options that fit. Buyer guides and building profiles support the decision.',
+  intro:'Brickell Homes For Sale is a need-first home matching website for Brickell and Greater Miami. A buyer chooses needs and a budget range, sees scored typical home profiles, neighbourhood pages and anonymized market segments, and can then ask for the options that fit. Buyer guides and building profiles support the decision.',
   sections:[
    {heading:'What you can do here',text:'Tap your needs and budget to see your match % for typical profiles, compare neighbourhoods and needs by price band, and use the guides to plan documents and total ownership costs. A form submission asks for follow-up based on your needs, budget and timing; it does not reserve a property or establish an agency relationship.'},
    {heading:'What this site does not supply',text:'There is no MLS or IDX feed, no listings, no verified unit availability and no individualized legal, tax, insurance or financing advice. Typical profiles describe what a budget usually buys, not specific homes. Building profiles use linked public project sources and ask you to verify current status and association records.'},

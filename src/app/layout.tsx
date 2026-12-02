@@ -15,7 +15,7 @@ const manrope = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font
 
 export const metadata:Metadata={
   metadataBase:new URL(site.origin),
-  title:{default:'Brickell Homes For Sale | Matched to Your Budget',template:'%s | Brickell Homes For Sale'},
+  title:{default:'Brickell & Greater Miami Homes for Sale | Matched to Budget',template:'%s | Brickell Homes For Sale'},
   description:site.description,
   applicationName:site.name,
   alternates:{types:{'application/rss+xml':'/feed.xml'}},

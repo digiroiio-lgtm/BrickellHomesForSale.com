@@ -44,7 +44,7 @@ export function llmsTxt(): string {
   // Curated map for AI assistants: what the site is, how scores work, then entry points by intent.
   if (homesLive()) {
     lines.push('## How matching works',
-      `- [Brickell and Miami condos and homes for sale by budget](${url('/homes/')}): pick needs and a budget range; typical profiles are ranked by "your match".`,
+      `- [Brickell and Greater Miami condos and homes for sale by budget](${url('/homes/')}): pick needs and a budget range; typical profiles are ranked by "your match".`,
       `- Your match % = ${'50% share of the chosen needs a profile meets, 30% budget fit (only a real price-band overlap counts as in budget), 20% Profile Score'}. It changes with each search.`,
       `- ${scoreNote}`,
       `- Typical profiles are banded from the public Miami market (${snapshotLabel}); they describe what a budget usually buys and are not specific homes or offers.`, '');
