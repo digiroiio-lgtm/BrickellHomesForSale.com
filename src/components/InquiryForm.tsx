@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { event } from './Analytics';
 import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
-import { criteriaToFormBudget, queryToCriteria } from '@/lib/match';
+import { criteriaToFormBudget, monthlyLabel, queryToCriteria } from '@/lib/match';
 
 // A buyer's needs in the URL map onto the form's purpose field.
 const needObjective: [string, string][] = [['investor-interest', 'investment'], ['second-home-lock-and-leave', 'second-home'], ['family-friendly', 'primary-residence'], ['first-time-buyer', 'primary-residence']];
@@ -18,7 +18,7 @@ const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_conten
 
 export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[],profileBand}:Props) {
   // The buyer's own search (URL needs and budget) wins over a profile's defaults.
-  const [prefill,setPrefill] = useState({min:budgetMin ?? legacyRange[budget]?.[0] ?? '', max:budgetMax ?? legacyRange[budget]?.[1] ?? '', objective, tags:matchTags, fromSearch:false});
+  const [prefill,setPrefill] = useState({min:budgetMin ?? legacyRange[budget]?.[0] ?? '', max:budgetMax ?? legacyRange[budget]?.[1] ?? '', objective, tags:matchTags, fromSearch:false, monthly:''});
   const {min:minDefault,max:maxDefault} = prefill;
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
@@ -39,7 +39,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
     if (c.min || c.max || c.needs.length) {
       const [min,max] = c.min || c.max ? criteriaToFormBudget(c, budgetSteps) : [prefill.min, prefill.max];
       const wanted = needObjective.find(([need]) => c.needs.includes(need))?.[1];
-      setPrefill({min, max, objective: wanted ?? objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true});
+      setPrefill({min, max, objective: wanted ?? objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true, monthly: monthlyLabel(c.monthly)});
     }
     startedAt.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,6 +85,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <input type="hidden" name="budget_segment" value="" />
       <input type="hidden" name="segment_code" value={segmentCode} />
       <input type="hidden" name="match_tags" value={prefill.tags.join(',')} />
+      <input type="hidden" name="monthly_budget" value={prefill.monthly} />
       <input type="hidden" name="profile_band" value={profileBand ? profileBand.join('-') : ''} />
       {profileBand && <p className="form-band wide">This profile: {money(String(profileBand[0]))}–{money(String(profileBand[1]))}{prefill.fromSearch && minDefault && maxDefault ? <> · Your search: {minDefault === 'any' ? 'no minimum' : money(minDefault)}–{maxDefault === 'any' ? 'no maximum' : money(maxDefault)}</> : null}</p>}
       <input type="hidden" name="submitted_after_ms" value="0" />

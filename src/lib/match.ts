@@ -6,7 +6,7 @@ import { tagBySlug } from './tags';
 import { isBrickellArea } from './market-segments';
 
 export type Where = 'any' | 'brickell';
-export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where };
+export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where; monthly?: string };
 export const whereOptions: { key: Where; label: string }[] = [{ key: 'brickell', label: 'Brickell only' }, { key: 'any', label: 'Brickell + Greater Miami' }];
 export const inWhere = (x: MarketExample, where: Where = 'any') => where === 'any' || isBrickellArea(x.area);
 
@@ -18,6 +18,17 @@ export const budgetOptions: { key: string; label: string; min?: number; max?: nu
   { key: '2-5m', label: '$2M–$5M', min: 2_000_000, max: 5_000_000 },
   { key: '5m', label: '$5M+', min: 5_000_000 }
 ];
+
+// Monthly budget → price range (monthly cost ≈ 0.86% of price), matched with the same price logic.
+export const monthlyOptions: { key: string; label: string; min?: number; max?: number }[] = [
+  { key: 'any', label: 'Any' },
+  { key: 'm35', label: 'Under $3.5K/mo', max: 400_000 },
+  { key: 'm35-5', label: '$3.5K–$5K/mo', min: 400_000, max: 600_000 },
+  { key: 'm5-85', label: '$5K–$8.5K/mo', min: 600_000, max: 1_000_000 },
+  { key: 'm85-17', label: '$8.5K–$17K/mo', min: 1_000_000, max: 2_000_000 },
+  { key: 'm17', label: '$17K+/mo', min: 2_000_000 }
+];
+export const monthlyLabel = (key?: string) => monthlyOptions.find(o => o.key === key && o.key !== 'any')?.label ?? '';
 
 // Only a real overlap counts as "in your budget". A band that merely touches a limit is flagged:
 // at the maximum it may exceed the budget, at the minimum it sits just under it.
@@ -60,6 +71,7 @@ export function criteriaToQuery(c: Criteria) {
   if (c.min) q.set('min', String(c.min));
   if (c.max) q.set('max', String(c.max));
   if (c.where === 'brickell') q.set('where', 'brickell');
+  if (c.monthly && monthlyLabel(c.monthly)) q.set('monthly', c.monthly);
   const s = q.toString();
   return s ? `?${s}` : '';
 }
@@ -67,7 +79,7 @@ export function criteriaToQuery(c: Criteria) {
 export function queryToCriteria(search: string): Criteria {
   const q = new URLSearchParams(search);
   const num = (k: string) => { const n = Number(q.get(k)); return Number.isFinite(n) && n > 0 ? n : undefined; };
-  return { needs: (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s)), min: num('min'), max: num('max'), where: q.get('where') === 'brickell' ? 'brickell' : 'any' };
+  return { needs: (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s)), min: num('min'), max: num('max'), where: q.get('where') === 'brickell' ? 'brickell' : 'any', monthly: monthlyLabel(q.get('monthly') ?? '') ? q.get('monthly')! : undefined };
 }
 
 // Form budget fields use fixed steps; map a buyer range onto the nearest steps.
