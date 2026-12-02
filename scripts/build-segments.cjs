@@ -3,7 +3,8 @@
 // Usage: node scripts/build-segments.cjs [data/units.private.json]
 // The input file is gitignored and must never be committed: this repository is public.
 // Input: JSON array of units { area, beds, baths, sqft, floor (0 = house), price, status, verifiedOn,
-//   priceReduced?, daysOnMarket?, listedOn? (YYYY-MM-DD), moveInReady?, hoaMonthly?, features? }. Do NOT include addresses, building names, unit numbers,
+//   priceReduced?, daysOnMarket?, listedOn? (YYYY-MM-DD), moveInReady?, parking?, petsAllowed?,
+//   minLeaseMonths?, hoaMonthly?, features? }. Do NOT include addresses, building names, unit numbers,
 //   MLS numbers, photos or agent names, even in the private file.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -35,7 +36,8 @@ units.forEach((u, i) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(u.verifiedOn || '')) fail(`${where}: verifiedOn must be YYYY-MM-DD.`);
   if (u.listedOn !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(u.listedOn)) fail(`${where}: listedOn must be YYYY-MM-DD.`);
   if (u.daysOnMarket !== undefined && !(Number(u.daysOnMarket) >= 0)) fail(`${where}: daysOnMarket must be a number.`);
-  for (const key of ['priceReduced', 'moveInReady']) if (u[key] !== undefined && typeof u[key] !== 'boolean') fail(`${where}: ${key} must be true or false.`);
+  if (u.minLeaseMonths !== undefined && !(Number(u.minLeaseMonths) >= 0)) fail(`${where}: minLeaseMonths must be a number.`);
+  for (const key of ['priceReduced', 'moveInReady', 'parking', 'petsAllowed']) if (u[key] !== undefined && typeof u[key] !== 'boolean') fail(`${where}: ${key} must be true or false.`);
   if (u.status !== 'active' || age(u.verifiedOn) > MAX_AGE_DAYS) return;
   const width = priceWidth(u.price);
   const priceMin = Math.floor(u.price / width) * width;
@@ -63,6 +65,9 @@ for (const g of groups.values()) {
     flexiblePricing: g.units.some(u => u.priceReduced === true),
     negotiable: g.units.some(u => Number(u.daysOnMarket) >= 90),
     moveInReady: g.units.some(u => u.moveInReady === true),
+    parking: g.units.some(u => u.parking === true),
+    petFriendly: g.units.some(u => u.petsAllowed === true),
+    flexibleRental: g.units.some(u => u.minLeaseMonths !== undefined && Number(u.minLeaseMonths) <= 1),
     ...(g.units.some(u => u.listedOn) ? { newMonth: g.units.map(u => u.listedOn).filter(Boolean).sort().at(-1).slice(0, 7) } : {}),
     ...(hoa.length >= MIN_UNITS ? { hoaMin: round100(Math.min(...hoa)), hoaMax: Math.max(round100(Math.max(...hoa)), round100(Math.min(...hoa)) + 100) } : {}),
     features: Object.entries(featureCounts).filter(([, n]) => n * 2 > g.units.length).map(([f]) => f).sort(),

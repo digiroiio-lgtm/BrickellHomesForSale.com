@@ -53,6 +53,9 @@ export type Segment = {
   flexiblePricing: boolean; // at least one option has had a price adjustment (no dates or amounts)
   negotiable?: boolean; // at least one option has been on the market 90+ days (no day counts)
   moveInReady?: boolean; // at least one option is ready to move in
+  parking?: boolean; // at least one option includes parking
+  petFriendly?: boolean; // at least one option is in a building that allows pets
+  flexibleRental?: boolean; // at least one option allows leases of a month or less
   newMonth?: string; // YYYY-MM of the newest option; shown only while that month is current
   hoaMin?: number; // monthly, rounded to $100
   hoaMax?: number;
@@ -84,12 +87,15 @@ export const notice = 'This site does not list or advertise specific properties.
 
 // Buying signals derived from segment aggregates. Each says "at least one option", never which one,
 // and never shows amounts, day counts or dates.
-export type SignalSlug = 'flexible-price' | 'negotiable' | 'new-this-month' | 'move-in-ready';
+export type SignalSlug = 'flexible-price' | 'negotiable' | 'new-this-month' | 'move-in-ready' | 'parking' | 'pet-friendly' | 'flexible-rental';
 export const signalDefs: Record<SignalSlug, { label: string; need: string; icon: string; explain: string }> = {
   'flexible-price': { label: 'Flexible pricing', need: 'I want a flexible price', icon: 'tag', explain: 'At least one option in this segment has had a price adjustment recently. Amounts and dates are not shown.' },
   negotiable: { label: 'Room to negotiate', need: 'I want room to negotiate', icon: 'arrows', explain: 'At least one option in this segment has been available for a while, which often leaves more room to negotiate.' },
   'new-this-month': { label: 'New this month', need: 'I want new options', icon: 'plus', explain: 'At least one option in this segment became available this month.' },
-  'move-in-ready': { label: 'Move-in ready', need: 'I want to move in now', icon: 'box', explain: 'At least one option in this segment is ready to move in, with no construction wait.' }
+  'move-in-ready': { label: 'Move-in ready', need: 'I want to move in now', icon: 'box', explain: 'At least one option in this segment is ready to move in, with no construction wait.' },
+  parking: { label: 'Parking included', need: 'I need parking', icon: 'car', explain: 'At least one option in this segment includes parking. Confirm the number of spaces and whether they are assigned.' },
+  'pet-friendly': { label: 'Pet-friendly', need: 'I need a pet-friendly building', icon: 'paw', explain: 'At least one option in this segment is in a building that allows pets. Confirm size, breed and number limits in the rules.' },
+  'flexible-rental': { label: 'Flexible rental rules', need: 'I need flexible rental rules', icon: 'calendar', explain: 'At least one option in this segment allows leases of a month or less, as reported in the data. Confirm current rules in the association documents.' },
 };
 const currentMonth = () => new Date().toISOString().slice(0, 7);
 export function segmentSignals(s: Segment): SignalSlug[] {
@@ -98,6 +104,9 @@ export function segmentSignals(s: Segment): SignalSlug[] {
   if (s.negotiable) out.push('negotiable');
   if (s.newMonth && s.newMonth === currentMonth()) out.push('new-this-month');
   if (s.moveInReady) out.push('move-in-ready');
+  if (s.parking) out.push('parking');
+  if (s.petFriendly) out.push('pet-friendly');
+  if (s.flexibleRental) out.push('flexible-rental');
   return out;
 }
 export const liveSignals = (): SignalSlug[] => (Object.keys(signalDefs) as SignalSlug[]).filter(k => publishedSegments().some(s => segmentSignals(s).includes(k)));

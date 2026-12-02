@@ -33,7 +33,7 @@ const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'B
 
 export const tags: Tag[] = [
   {
-    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 5, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
+    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 9, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
     title: 'Walkable Brickell condos in the financial core', h1: 'Walkable homes in the Brickell financial core',
     description: 'Typical Brickell financial-core profiles by budget for buyers who want offices, dining, shops and Metromover within walking distance.',
     meaning: 'These profiles sit in the financial core, where offices, restaurants, shopping and Metromover stations are usually a short walk away. Walkability depends on the exact block and route, not on the area label alone.',
@@ -46,7 +46,7 @@ export const tags: Tag[] = [
     test: x => x.area === 'core'
   },
   {
-    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 6, icon: 'waves', group: 'Lifestyle', label: 'Near the water',
+    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 7, icon: 'waves', group: 'Lifestyle', label: 'Near the water',
     title: 'Brickell homes near the water by budget', h1: 'Homes near the water in Brickell and nearby Miami',
     description: 'Typical Brickell profiles on the bay side, Brickell Key and the water’s edge, by budget, with the insurance and view checks to make before buying.',
     meaning: 'These profiles are on the bay side, on Brickell Key or otherwise close to the water. A view depends on the exact unit, floor and future construction, so it must be confirmed for the specific home.',
@@ -59,7 +59,7 @@ export const tags: Tag[] = [
     test: x => waterCodes.has(x.code)
   },
   {
-    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 7, icon: 'towers', group: 'Product', label: 'High floor',
+    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 10, icon: 'towers', group: 'Product', label: 'High floor',
     title: 'High-floor Brickell condos and penthouses', h1: 'High-floor homes in Brickell and nearby Miami',
     description: 'Typical high-floor Brickell profiles by budget, from city-view 1-bedrooms to penthouse-level residences, with the checks that matter up high.',
     meaning: 'These profiles are on floor 26 or higher, including penthouse-level residences. Higher floors usually offer more light, outlook and privacy, but elevator capacity and wind exposure matter more.',
@@ -98,7 +98,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 600_000 && x.type !== 'single-family'
   },
   {
-    slug: 'investor-interest', need: 'I want rental income', needOrder: 3, icon: 'chart', group: 'Buyer profile', label: 'Investor interest',
+    slug: 'investor-interest', need: 'I want a home I can rent out', needOrder: 4, icon: 'chart', group: 'Buyer profile', label: 'Investor interest',
     title: 'Brickell condos investors consider, by budget', h1: 'Profiles investors often consider in and near Brickell',
     description: 'Typical Brickell profiles that investors often consider, by budget, with the rental-rule, cost and vacancy checks to make before buying.',
     meaning: 'Investors often consider these profiles. This is not a statement that renting is allowed: minimum lease terms, rental frequency and approval rules differ by building and must be confirmed in the association documents.',
@@ -111,7 +111,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('investment')
   },
   {
-    slug: 'second-home-lock-and-leave', need: 'I want a second home', needOrder: 4, icon: 'sunHome', group: 'Buyer profile', label: 'Second home',
+    slug: 'second-home-lock-and-leave', need: 'I want a low-maintenance second home', needOrder: 6, icon: 'sunHome', group: 'Buyer profile', label: 'Second home',
     title: 'Brickell second homes: lock-and-leave profiles', h1: 'Second-home and lock-and-leave profiles in and near Brickell',
     description: 'Typical Brickell profiles that suit second-home and lock-and-leave buyers, by budget, with the service, security and remote-ownership checks.',
     meaning: 'These profiles suit owners who spend part of the year in Miami. Lock-and-leave depends on building services, security and how the home is cared for while you are away.',
@@ -252,6 +252,45 @@ export const tags: Tag[] = [
       { id: 'faq-brand-why', question: 'Why do branded residences cost more?', answer: 'Buyers pay for hotel-style services, design standards and the brand. Compare the monthly fee and services with a similar non-branded condo before deciding.' }
     ],
     test: x => x.type === 'branded-residence'
+  },
+  {
+    slug: 'close-to-work', need: 'I want to live close to work', needOrder: 3, icon: 'briefcase', group: 'Lifestyle', label: 'Close to work',
+    title: 'Live close to work: Brickell and Downtown homes', h1: 'Homes close to offices and transit in Brickell and Downtown',
+    description: 'Typical condo profiles in the Brickell financial core, river side, bay side and Downtown Miami, close to offices, Metrorail and Metromover, by budget.',
+    meaning: 'These profiles are condos in the financial core, the river and bay sides of Brickell, West Brickell and Downtown Miami, where offices and Metrorail or Metromover stations are usually close. Commute time depends on your exact office and route.',
+    verify: [{ text: 'Time the door-to-door commute at rush hour, on foot and by transit.', href: '/brickell-commute/' }, { text: 'Check parking cost if you will also drive.', href: '/ownership-costs/' }, { text: 'Compare Brickell with Downtown for your daily routine.', href: '/brickell-vs-downtown-miami/' }],
+    cta: 'Send me options close to work',
+    faqs: [
+      { id: 'faq-work-budget', question: 'What does a home close to work in Brickell cost in these profiles?', answer: `Close-to-work condo profiles start at ${lowest(x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x))} and reach ${highest(x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x))}.` },
+      { id: 'faq-work-transit', question: 'Which transit serves Brickell and Downtown?', answer: 'Metrorail and the free Metromover connect Brickell, Downtown and other parts of Miami. Check the nearest station to the specific building and walk the route.' }
+    ],
+    test: x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x)
+  },
+  {
+    slug: 'full-service-amenities', need: 'I want a building with great amenities', needOrder: 5, icon: 'pool', group: 'Product', label: 'Full-service building',
+    title: 'Full-service condos with amenities near Brickell', h1: 'Full-service buildings with amenities in Brickell and nearby Miami',
+    description: 'Luxury, branded, new-construction and penthouse profiles in Brickell and nearby Miami, where pools, gyms and concierge are common; confirm each building.',
+    meaning: 'These profiles are luxury, branded, new-construction or penthouse residences, building types where pools, fitness centres, concierge and shared lounges are common. Amenities and their monthly cost differ by building, so confirm the list for the specific home.',
+    verify: [{ text: 'Get the actual amenity list and opening rules for the building.', href: '/luxury-condos/' }, { text: 'Compare the monthly association fee with what it covers.', href: '/hoa-fees/' }, { text: 'Ask about planned amenity renovations or assessments.', href: '/brickell-condo-special-assessments/' }],
+    cta: 'Send me full-service options',
+    faqs: [
+      { id: 'faq-amen-cost', question: 'What do full-service buildings cost in these profiles?', answer: `Full-service profiles start at ${lowest(x => ['luxury-condo', 'branded-residence', 'new-construction', 'penthouse'].includes(x.type))} and reach ${highest(x => ['luxury-condo', 'branded-residence', 'new-construction', 'penthouse'].includes(x.type))}.` },
+      { id: 'faq-amen-fees', question: 'Do more amenities mean higher monthly fees?', answer: 'Usually yes. Pools, gyms, staff and concierge are paid through the association fee. Compare the fee per month with the services you will actually use.' }
+    ],
+    test: x => ['luxury-condo', 'branded-residence', 'new-construction', 'penthouse'].includes(x.type)
+  },
+  {
+    slug: 'newly-built', need: 'I want a newly built home', needOrder: 11, icon: 'newHome', group: 'Product', label: 'Newly built',
+    title: 'Newly built homes in and near Brickell', h1: 'Newly built homes in Brickell and nearby Miami',
+    description: 'Typical newly completed houses and new-tower condos in Brickell and nearby Miami by budget, with the warranty, permit and inspection checks to make.',
+    meaning: 'These profiles are newly completed houses or units in new towers, as opposed to pre-construction. Whether a specific home is available to move in now must be confirmed one-to-one.',
+    verify: [{ text: 'Ask for the certificate of occupancy and final permits.', href: '/new-construction/' }, { text: 'Check builder warranties and who handles defects.', href: '/new-construction-vs-resale/' }, { text: 'Still order an independent inspection.', href: '/condo-inspections/' }],
+    cta: 'Send me newly built options',
+    faqs: [
+      { id: 'faq-new-range', question: 'What do newly built homes cost in these profiles?', answer: `Newly built profiles range from ${lowest(x => !!x.newBuild || (x.type === 'new-construction' && !x.preConstruction))} to ${highest(x => !!x.newBuild || (x.type === 'new-construction' && !x.preConstruction))}.` },
+      { id: 'faq-new-vs-pre', question: 'What is the difference between newly built and pre-construction?', answer: 'Newly built homes are finished, so you can see what you buy. Pre-construction is bought from plans with staged deposits and delivery later. Compare price, risk and timing.' }
+    ],
+    test: x => !!x.newBuild || (x.type === 'new-construction' && !x.preConstruction)
   }
 ];
 

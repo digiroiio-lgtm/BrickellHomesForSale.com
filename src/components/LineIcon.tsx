@@ -21,6 +21,12 @@ const paths: Record<string, React.ReactNode> = {
   tag: <><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0Z" /><circle cx="8" cy="8" r="1.5" /></>,
   arrows: <><path d="M4 8.5h14l-3.5-3.5" /><path d="M20 15.5H6l3.5 3.5" /></>,
   plus: <><circle cx="12" cy="12" r="8.5" /><path d="M12 8v8M8 12h8" /></>,
+  briefcase: <><rect x="3.5" y="7.5" width="17" height="12" rx="1.5" /><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17M11 12.5v1.5h2v-1.5" /></>,
+  pool: <><path d="M8 15V5a2 2 0 0 1 4 0M14 15V5a2 2 0 0 1 4 0M8 8h6M8 11.5h6" /><path d="M3 18c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0" /></>,
+  newHome: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v10h14V10" /><path d="m9 14.5 2.2 2.2 4-4" /></>,
+  car: <><path d="M4.5 16.5V12l2-5h11l2 5v4.5" /><path d="M3.5 12h17M4.5 16.5h15" /><circle cx="7.5" cy="16.5" r="1.8" /><circle cx="16.5" cy="16.5" r="1.8" /></>,
+  paw: <><circle cx="7" cy="10" r="1.6" /><circle cx="10.5" cy="6.5" r="1.6" /><circle cx="14.5" cy="6.5" r="1.6" /><circle cx="18" cy="10" r="1.6" /><path d="M12.5 11c-2.6 0-5 3.2-5 5.6 0 1.6 1.2 2.4 2.6 2.4 1 0 1.6-.6 2.4-.6s1.4.6 2.4.6c1.4 0 2.6-.8 2.6-2.4 0-2.4-2.4-5.6-5-5.6Z" /></>,
+  calendar: <><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" /><path d="m9 14.5 2 2 4-4" /></>,
   box: <><path d="M3.5 7.8 12 3.5l8.5 4.3v8.4L12 20.5l-8.5-4.3Z" /><path d="M3.5 7.8 12 12l8.5-4.2M12 12v8.5" /></>
 };
 
