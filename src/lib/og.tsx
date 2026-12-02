@@ -15,7 +15,7 @@ export function ogImage({ eyebrow, title, note }: { eyebrow: string; title: stri
         <div style={{ display: 'flex', fontSize: 24, letterSpacing: 5, color: '#8fc7c3' }}>{eyebrow.toUpperCase()}</div>
         <div style={{ display: 'flex', fontSize, lineHeight: 1.12, fontWeight: 700, maxWidth: 1040 }}>{title}</div>
       </div>
-      <div style={{ display: 'flex', fontSize: 24, color: '#b9cdca' }}>{note ?? 'Independent buyer guides • No MLS listings or prices'}</div>
+      <div style={{ display: 'flex', fontSize: 24, color: '#b9cdca' }}>{note ?? 'Tell us the home you need • Matched to your budget range'}</div>
     </div>,
     ogSize
   );

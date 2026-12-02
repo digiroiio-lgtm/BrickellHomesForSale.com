@@ -1,8 +1,8 @@
 export const site = {
   name: 'Brickell Homes For Sale',
   origin: 'https://brickellhomesforsale.com',
-  description: 'Independent buyer guides for Brickell homes in Miami, Florida: compare property types, areas, buildings, ownership costs and purchase decisions.',
-  disclosure: 'Independent editorial buyer research and inquiry site. No MLS feed, live listings, prices or unit availability are displayed; request options matched to your brief.'
+  description: 'Brickell, Miami home matching: tell us the home type, floor, building, purpose and budget range, and get matched with homes from a licensed broker partner.',
+  disclosure: 'Buyer matching and research site for Brickell, Miami. No MLS or IDX feed is displayed. Masked home profiles appear only when supplied by a licensed broker partner with seller permission; price and availability are confirmed by the broker.'
 };
 
 export const buyerSources = {

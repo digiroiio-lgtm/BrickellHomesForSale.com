@@ -130,7 +130,7 @@ export default function LifestyleMatchPage() {
       </div>
     </section>
 
-    <InquiryForm intent="lifestyle-match" budget="under-1m" propertyType="condo" beds="2" objective="primary-residence" timeline="0-3-months" message={prioritiesMessage(lifestylePriorities)} heading="Find your ideal home in Brickell." description="Confirm your budget, timing and contact details. Your lifestyle priorities are already added to the request." submitLabel="Find My Ideal Home" />
+    <InquiryForm intent="lifestyle-match" budgetMin="750000" budgetMax="1000000" propertyType="condo" beds="2" objective="primary-residence" timeline="0-3-months" message={prioritiesMessage(lifestylePriorities)} heading="Find your ideal home in Brickell." description="Confirm your budget, timing and contact details. Your lifestyle priorities are already added to the request." submitLabel="Find My Ideal Home" />
     <div className="wrap disclosure" style={{ marginBottom: 40 }}>Interactive product demonstration. The property profile, price range and lifestyle scores are illustrative: not an active or verified listing and not measured neighbourhood ratings. Named places are public landmarks; no affiliation is implied. Illustrations are original artwork, not photographs.</div>
   </>;
 }

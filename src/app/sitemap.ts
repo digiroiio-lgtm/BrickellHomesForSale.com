@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
 import { guides } from '@/lib/content';
 import { buildings } from '@/lib/buildings';
+import { listingPath, publishedListings } from '@/lib/masked-listings';
 
 // Guide and building dates are validated against their editorial content fingerprints.
 import revisions from '@/lib/content-revisions.json';
@@ -40,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/buildings/', contentRevisions['/buildings/'].date, 0.75, 'monthly'),
     entry('/buyer-guides/', contentRevisions['/buyer-guides/'].date, 0.75, 'monthly'),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`, contentRevisions[`/buildings/${b.slug}/`].date, 0.7, 'monthly')),
+    // Matched homes join the sitemap only while verified, active masked profiles exist.
+    ...(publishedListings().length ? [entry('/homes/', publishedListings().map(l => l.verifiedOn).sort().at(-1)!, 0.9, 'weekly'), ...publishedListings().map(l => entry(listingPath(l), l.verifiedOn, 0.8, 'weekly'))] : []),
     entry('/about/', contentRevisions['/about/'].date, 0.55, 'monthly'),
     entry('/methodology/', contentRevisions['/methodology/'].date, 0.5, 'monthly'),
     entry('/editorial-standards/', contentRevisions['/editorial-standards/'].date, 0.5, 'monthly'),
