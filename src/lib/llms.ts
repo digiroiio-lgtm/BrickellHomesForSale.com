@@ -85,7 +85,7 @@ export function llmsFullTxt(): string {
       const detail = propertyTypeContent[slug] ?? buyerGuideContent[slug] ?? residentialDetail[slug] ?? additionalDetails[slug];
       const matrix = matrices[slug];
       out.push(`## ${g.title}`, '', `URL: ${url(`/${slug}/`)}`, `Last reviewed: ${revisionDate(`/${slug}/`) ?? latestRevision()}`, '', g.description, '');
-      out.push(detail ? `### ${detail.headline}` : '### Start with the decision, not the search result.', '', detail ? detail.intro : g.lead, '');
+      out.push(detail ? `### ${detail.headline}` : `### Where to start: ${g.title.split(':')[0]}`, '', detail ? detail.intro : g.lead, '');
       out.push('### Three checks', '', ...g.checks.map(c => `- ${c}`), '');
       for (const s of detail?.sections ?? []) out.push(`### ${s.heading}`, '', s.text, '', ...s.checks.map(c => `- ${c}`), '');
       if (matrix) {
