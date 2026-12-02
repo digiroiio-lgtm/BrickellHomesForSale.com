@@ -42,7 +42,7 @@ export type TagKey = keyof typeof tagDefs;
 
 const brickell: AreaKey[] = ['brickell-core', 'brickell-avenue', 'brickell-key', 'brickell-bay-drive', 'south-brickell', 'north-brickell'];
 const walkable: AreaKey[] = [...brickell, 'downtown', 'edgewater', 'coconut-grove', 'miami-beach'];
-const waterfront: AreaKey[] = ['downtown', 'brickell-key', 'brickell-bay-drive', 'brickell-avenue', 'edgewater', 'coconut-grove', 'miami-beach', 'sunny-isles', 'upper-east-side'];
+const waterfront: AreaKey[] = ['key-biscayne', 'aventura', 'downtown', 'brickell-key', 'brickell-bay-drive', 'brickell-avenue', 'edgewater', 'coconut-grove', 'miami-beach', 'sunny-isles', 'upper-east-side'];
 const village: AreaKey[] = ['coconut-grove', 'coral-gables', 'the-roads'];
 const arts: AreaKey[] = ['wynwood-buena-vista', 'upper-east-side', 'edgewater'];
 
@@ -55,7 +55,7 @@ export function tagsFor(x: MarketExample): TagKey[] {
   if (x.type === 'penthouse' || x.floorBand === 'penthouse') t.add('penthouse');
   if (x.type === 'single-family') t.add('house');
   if (walkable.includes(x.area) && x.type !== 'single-family') t.add('walkable-urban');
-  if (x.area === 'miami-beach' || x.area === 'sunny-isles') t.add('beach-life');
+  if (x.area === 'miami-beach' || x.area === 'sunny-isles' || x.area === 'key-biscayne') t.add('beach-life');
   if (waterfront.includes(x.area)) t.add('waterfront-area');
   if (village.includes(x.area)) t.add('village-feel');
   if (arts.includes(x.area)) t.add('arts-design');

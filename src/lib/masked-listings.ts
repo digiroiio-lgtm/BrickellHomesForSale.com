@@ -33,7 +33,9 @@ export const areas = {
   'coconut-grove': 'Coconut Grove',
   'coral-gables': 'Coral Gables',
   'miami-beach': 'Miami Beach',
-  'sunny-isles': 'Sunny Isles Beach'
+  'sunny-isles': 'Sunny Isles Beach',
+  aventura: 'Aventura',
+  'key-biscayne': 'Key Biscayne'
 } as const;
 export type AreaKey = keyof typeof areas;
 
