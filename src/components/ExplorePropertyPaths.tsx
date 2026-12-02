@@ -8,10 +8,10 @@ const groups = [
   { key: 'buying', title: 'Plan your purchase' }
 ] as const;
 
-export function ExplorePropertyPaths({ explore }: { explore: PropertyTypeContent['explore'] }) {
+export function ExplorePropertyPaths({ explore, topic }: { explore: PropertyTypeContent['explore']; topic: string }) {
   return <section className="property-paths" aria-labelledby="property-paths-title">
     <span className="eyebrow">CONTINUE YOUR BRICKELL SEARCH</span>
-    <h2 id="property-paths-title">Compare the next decision.</h2>
+    <h2 id="property-paths-title">Related decisions: {topic}</h2>
     <p>These editorial guides do not display current units or verify availability at a named building.</p>
     <div className="property-path-grid">
       {groups.map(({ key, title }) => <div className="property-path-group" key={key}>

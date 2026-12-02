@@ -66,7 +66,7 @@ export const residentialGuides: Guide[] = residentialPages.map(p => ({
 }));
 
 export const residentialDetail: Record<string,{ headline:string; intro:string; sections:Section[]; brief:string; related:Page['related'] }> = Object.fromEntries(residentialPages.map(p => [p.slug, {
-  headline:p.eyebrow==='Area guide'?'Start with the exact address.':p.eyebrow==='Buyer comparison'?'Compare two verifiable choices.':p.eyebrow==='Buyer objective'?'Work backward from your intended use.':p.eyebrow==='Ownership economics'?'Model the full cost of ownership.':'Define the residence before the shortlist.',intro:p.intro,sections:p.sections,brief:p.decision,related:p.related
+  headline:`${p.eyebrow==='Area guide'?'Start with the exact address':p.eyebrow==='Buyer comparison'?'Compare two verifiable choices':p.eyebrow==='Buyer objective'?'Work backward from your intended use':p.eyebrow==='Ownership economics'?'Model the full cost of ownership':'Define the residence before the shortlist'}: ${p.title.split(':')[0]}`,intro:p.intro,sections:p.sections,brief:p.decision,related:p.related
 }]));
 
 export const additionalDetails: typeof residentialDetail = {
