@@ -59,6 +59,24 @@ export const areaEditorial: Partial<Record<AreaKey, AreaEditorial>> = {
     access: 'The financial core is a few minutes by car or bike, and Metrorail and the I-95 ramps are close.',
     check: 'Flood zone and elevation, roof age and wind-mitigation features for insurance, permits for past renovations, and zoning if you plan to expand.'
   },
+  west: {
+    living: 'West Brickell sits just west of the financial core, around the Metrorail line and I-95, with mid- and high-rise towers, older low-rise blocks and quieter streets than Brickell Avenue.',
+    fits: 'Buyers who want Brickell access for less than the core, commuters who use Metrorail, and investors looking for two- and three-bedroom units.',
+    access: 'The financial core is a 5–15 minute walk east; the Brickell Metrorail station and I-95 are close by.',
+    check: 'Noise from the highway and rail line on lower floors, building age and reserves, parking rights, and the building’s minimum lease term.'
+  },
+  downtown: {
+    living: 'Downtown Miami is north of Brickell across the Miami River: new towers, Bayfront Park, the arena and museums along Biscayne Boulevard, linked by the free Metromover.',
+    fits: 'Professionals who want a central home near transit, buyers who want bay views for less than Brickell, and investors.',
+    access: 'Brickell is a few minutes south by Metromover, car or on foot across the river bridges.',
+    check: 'Event-night noise and traffic near the arena and parks, association fees in new towers, flood zone near the bay, and rental rules.'
+  },
+  ues: {
+    living: 'The Upper East Side runs along Biscayne Boulevard north of the Design District, with historic bayside districts, MiMo-era motels turned shops, parks on the bay and a mix of houses and small buildings.',
+    fits: 'Families who want a house or townhouse near the bay, and buyers who prefer a residential neighbourhood close to the Design District.',
+    access: 'Brickell is about a 15–25 minute drive south via Biscayne Boulevard or I-95, depending on traffic.',
+    check: 'Historic-district rules for renovations, flood zone and elevation near the bay, insurance for older houses, and permits for past work.'
+  },
   edgewater: {
     living: 'Edgewater runs along Biscayne Bay north of Downtown, with a mix of new towers and older low-rise blocks, Margaret Pace Park and quick access to Wynwood, Midtown and the Design District.',
     fits: 'Buyers who want bay views and newer buildings with more space for the money, professionals who work in Brickell or Downtown, and investors.',
