@@ -7,7 +7,8 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { TagChip } from '@/components/TagChip';
 import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { profileTypes, snapshotDate } from '@/lib/market-examples';
-import { profilePath, profileScore, snapshotLabel } from '@/lib/profiles';
+import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
+import { areaEditorial } from '@/lib/area-editorial';
 import { publishedTags, tagPath } from '@/lib/tags';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
 
@@ -29,6 +30,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, { name: areaDisplay(a), path }];
   const tagsHere = publishedTags().filter(t => s.list.some(t.test)).map(t => ({ t, n: s.list.filter(t.test).length })).sort((p, q) => q.n - p.n);
   const others = publishedAreas().filter(o => o !== a);
+  const ed = areaEditorial[a];
+  const bands = ([['under-1m', 'Under $1M'], ['1m-2m', '$1M to $2M'], ['2m-plus', 'Above $2M']] as const)
+    .map(([k, label]) => { const list = s.list.filter(x => budgetBand(x) === k); return { k, label, list, best: [...list].sort((p, q) => profileScore(q).overall - profileScore(p).overall)[0] }; })
+    .filter(b => b.list.length);
   return <>
     <StructuredData data={pageGraph({ path, name: areaH1(a), description: areaDescription(a), trail, faqs })} />
     <div className="wrap page-header">
@@ -49,6 +54,17 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
           {s.condos.length > 0 && <tr><th scope="row">Condos</th><td>{s.condos.length} · {s.condoRange}</td></tr>}
           {s.houses.length > 0 && <tr><th scope="row">Houses</th><td>{s.houses.length} · {s.houseRange}</td></tr>}
           {tagsHere.length > 0 && <tr><th scope="row">Common needs</th><td>{tagsHere.slice(0, 4).map(({ t }) => t.label).join(', ')}</td></tr>}
+        </tbody></table></div>
+        {ed && <><div className="article-mark">02 — LIVING HERE</div>
+        <h2>Daily life in {areaDisplay(a)}</h2>
+        <p>{ed.living}</p>
+        <h3>Who it suits</h3><p>{ed.fits}</p>
+        <h3>Getting to Brickell</h3><p>{ed.access}</p>
+        <h3>What to check before buying</h3><p>{ed.check}</p></>}
+        <div className="article-mark">{ed ? '03' : '02'} — BY BUDGET</div>
+        <h2>{areaDisplay(a)} by budget band</h2>
+        <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
+          {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
         {tagsHere.length > 0 && <p className="tag-row"><b>Needs met here:</b> {tagsHere.map(({ t }) => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`area-${info.slug}`} />)}</p>}
         <section className="search-faq" aria-labelledby="faq-heading">
@@ -73,6 +89,6 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       </Link></li>; })}</ul>
       <p className="tag-row"><b>Other neighbourhoods:</b> {others.map(o => <Link key={o} className="tag-chip" href={areaPath(o)}>{areaInfo[o].name}</Link>)}</p>
     </section>
-    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel="Send me matching options" />
+    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
   </>;
 }

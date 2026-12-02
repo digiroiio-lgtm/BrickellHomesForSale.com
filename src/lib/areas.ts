@@ -4,6 +4,7 @@
 // Brickell's score (small offsets keep a stable order). Used only for ordering, never shown as a rating.
 import { areas, isBrickellArea, priceRange, type AreaKey } from './market-segments';
 import { marketExamples, type MarketExample } from './market-examples';
+import { areaEditorial } from './area-editorial';
 
 export const MIN_AREA_PROFILES = 3;
 
@@ -63,7 +64,8 @@ export function areaFaqs(a: AreaKey) {
   return [
     { id: 'faq-area-condo', question: `What does a condo cost in ${name}?`, answer: s.condos.length ? `In these profiles, ${name} condos range from ${s.condoRange}, across ${s.condos.length} typical profile${s.condos.length > 1 ? 's' : ''}.` : `The profiles here for ${name} are houses; condos are less typical in this area.` },
     { id: 'faq-area-house', question: `Are there houses in ${name}?`, answer: s.houses.length ? `Yes. House profiles in ${name} range from ${s.houseRange}.` : `The profiles here for ${name} are condos; houses are less typical in this part of the market.` },
-    { id: 'faq-area-brickell', question: `How does ${name} compare with Brickell?`, answer: isBrickellArea(a) ? `${name} is part of Brickell. Across Brickell, condo profiles range from ${span(brickell)}; compare blocks by commute, building age and monthly costs.` : `${areaInfo[a].intro} Across Brickell, condo profiles range from ${span(brickell)}, so compare commute, building age and total monthly costs side by side.` }
+    { id: 'faq-area-brickell', question: `How does ${name} compare with Brickell?`, answer: isBrickellArea(a) ? `${name} is part of Brickell. Across Brickell, condo profiles range from ${span(brickell)}; compare blocks by commute, building age and monthly costs.` : `${areaInfo[a].intro} Across Brickell, condo profiles range from ${span(brickell)}, so compare commute, building age and total monthly costs side by side.` },
+    ...(areaEditorial[a] ? [{ id: 'faq-area-check', question: `What should I check before buying in ${name}?`, answer: areaEditorial[a]!.check }] : [])
   ];
 }
 
