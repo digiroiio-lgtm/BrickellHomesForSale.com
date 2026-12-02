@@ -1,7 +1,7 @@
 export const site = {
   name: 'Brickell Homes For Sale',
   origin: 'https://brickellhomesforsale.com',
-  description: 'Brickell, Miami home matching: tell us the home type, floor, building, purpose and budget range, and get matched with anonymized market segments of available options.',
+  description: 'Brickell and Miami homes for sale, matched to your needs and budget: tap what you need, get scored matches and the options that fit, one-to-one.',
   disclosure: 'This site does not list or advertise specific properties. It matches buyer needs with anonymized market segments. Qualified buyers are introduced to a licensed Florida real estate professional.'
 };
 

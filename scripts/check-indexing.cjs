@@ -62,7 +62,9 @@ async function main() {
         if (/^[A-Z]{2,4}-\d/.test(h1)) fail(`${route}: H1 starts with an internal code: ${h1}`);
         note('h1', h1, route);
         note('title', plain(head.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || ''), route);
-        note('description', [...head.matchAll(/<meta\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.name === 'description')?.content || '', route);
+        const description = [...head.matchAll(/<meta\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.name === 'description')?.content || '';
+        note('description', description, route);
+        if (description.length > 160 || description.length < 50) fail(`${route}: meta description is ${description.length} characters (50–160)`);
         const h2s = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => plain(m[1]));
         const dupH2 = h2s.filter((h, i) => h2s.indexOf(h) !== i);
         if (dupH2.length) fail(`${route}: duplicate H2 on the page: ${[...new Set(dupH2)].join(' | ')}`);
