@@ -30,6 +30,7 @@ const { publishedSegments } = require('../src/lib/market-segments.ts');
 const { profilePath } = require('../src/lib/profiles.ts');
 const { publishedAreas, areaPath, areaInfo, profilesInArea } = require('../src/lib/areas.ts');
 const { areaEditorial } = require('../src/lib/area-editorial.ts');
+const { areaBanners } = require('../src/lib/area-banners.ts');
 const { publishedTags, tagPath, profilesForTag } = require('../src/lib/tags.ts');
 const file = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const proximityData = JSON.parse(file('src/data/proximity.json'));
@@ -48,7 +49,7 @@ const pages = Object.fromEntries([
   ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
   ['/homes/', sha([marketExamples, publishedSegments(), file('src/app/homes/page.tsx'), file('src/components/MarketExamples.tsx')])],
   ...marketExamples.map(x => [profilePath(x), sha([x, file('src/components/ProfilePage.tsx'), file('src/lib/profiles.ts'), file('src/lib/rent-benchmarks.ts'), reach(x.area)])]),
-  ...publishedAreas().map(a => [areaPath(a), sha([profilesInArea(a), areaInfo[a], areaEditorial[a], reach(a), file('src/app/homes/areas/[area]/page.tsx')])]),
+  ...publishedAreas().map(a => [areaPath(a), sha([profilesInArea(a), areaInfo[a], areaEditorial[a], areaBanners[a] ?? null, reach(a), file('src/app/homes/areas/[area]/page.tsx')])]),
   ...publishedTags().map(t => [tagPath(t), sha([t, profilesForTag(t).map(x => x.code), file('src/app/homes/tags/[tag]/page.tsx')])]),
   ...buildings.map(b => [`/buildings/${b.slug}/`, sha([b, fs.readFileSync(path.join(root, 'src/app/buildings/[slug]/page.tsx'), 'utf8')])])
 ]);

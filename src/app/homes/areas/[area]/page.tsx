@@ -10,6 +10,8 @@ import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
 import { ProximitySection } from '@/components/ProximitySection';
+import { AreaBanner } from '@/components/AreaBanner';
+import { areaBanners } from '@/lib/area-banners';
 import { buildingPath, buildingsInArea } from '@/lib/buildings';
 import { guideBySlug } from '@/lib/content';
 import type { AreaKey } from '@/lib/market-segments';
@@ -58,6 +60,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
     .filter(b => b.list.length);
   return <>
     <StructuredData data={pageGraph({ path, name: areaH1(a), description: areaDescription(a), trail, faqs })} />
+    {areaBanners[a] && <AreaBanner b={areaBanners[a]!} />}
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">MIAMI NEIGHBOURHOODS / {info.name.toUpperCase()}</span>
