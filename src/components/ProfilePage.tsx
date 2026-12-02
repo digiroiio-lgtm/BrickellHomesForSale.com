@@ -5,6 +5,7 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
 import { TagChip } from '@/components/TagChip';
 import { tagPath, tagsFor } from '@/lib/tags';
+import { areaInfo, areaPath, isAreaPublished } from '@/lib/areas';
 import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, budgetGuide, isHouse, profileBracket, profileDescription, profileFaqs, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, scoreNote, snapshotLabel } from '@/lib/profiles';
@@ -23,7 +24,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const guide = areaGuide[x.area];
   const budget = budgetGuide(x);
   const tags = tagsFor(x);
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: x.code, path }];
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, ...(isAreaPublished(x.area) ? [{ name: areaInfo[x.area].name, path: areaPath(x.area) }] : []), { name: x.code, path }];
   const facts: [string, string][] = [
     ['Area', area], ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label],
     ['Interior size', sqftRange(x)], ['Price band', priceRange(x)], ['Best suited to', x.bestFor.map(p => purposes[p]).join(', ')], ['Market snapshot', snapshotLabel]
@@ -68,7 +69,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         </section>
         <div className="sources"><strong>About typical profiles</strong><p>{notice} Typical profiles are banded (area, floor band, 200–500 sqft bands, price bands of at least $100K) and are refreshed periodically.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong><Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) && <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
     </div>
     <section className="wrap section pf-related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>

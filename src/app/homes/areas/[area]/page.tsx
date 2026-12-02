@@ -1,0 +1,78 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
+import { Breadcrumb } from '@/components/PageMeta';
+import { InquiryForm } from '@/components/InquiryForm';
+import { TagChip } from '@/components/TagChip';
+import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
+import { profileTypes, snapshotDate } from '@/lib/market-examples';
+import { profilePath, profileScore, snapshotLabel } from '@/lib/profiles';
+import { publishedTags, tagPath } from '@/lib/tags';
+import { areaBySlug, areaDescription, areaFaqs, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
+
+export function generateStaticParams() { return publishedAreas().map(a => ({ area: areaInfo[a].slug })); }
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ area: string }> }): Promise<Metadata> {
+  const { area } = await params; const a = areaBySlug(area);
+  return a ? metadataFor(areaPath(a), areaTitle(a), areaDescription(a)) : {};
+}
+
+export default async function AreaPage({ params }: { params: Promise<{ area: string }> }) {
+  const { area } = await params; const a = areaBySlug(area);
+  if (!a || !publishedAreas().includes(a)) notFound();
+  const info = areaInfo[a];
+  const path = areaPath(a);
+  const s = areaStats(a);
+  const faqs = areaFaqs(a);
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: info.name, path }];
+  const tagsHere = publishedTags().filter(t => s.list.some(t.test)).map(t => ({ t, n: s.list.filter(t.test).length })).sort((p, q) => q.n - p.n);
+  const others = publishedAreas().filter(o => o !== a);
+  return <>
+    <StructuredData data={pageGraph({ path, name: areaTitle(a), description: areaDescription(a), trail, faqs })} />
+    <div className="wrap page-header">
+      <Breadcrumb trail={trail} />
+      <span className="eyebrow">MIAMI NEIGHBOURHOODS / {info.name.toUpperCase()}</span>
+      <h1>{info.name} condos and homes <em>by budget</em></h1>
+      <p className="page-deck">{info.intro} {s.list.length} typical profiles from {s.range}, each with a Profile Score.</p>
+      <Link className="button" href="#inquiry">Send me {info.name} options <span aria-hidden="true">↗</span></Link>
+      <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
+    </div>
+    <div className="wrap article-layout">
+      <article>
+        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer</h2><p>{faqs[0].answer} {s.houses.length ? faqs[1].answer : ''}</p></section>
+        <div className="article-mark">01 — AT A GLANCE</div>
+        <div className="lm-card lm-table"><table><tbody>
+          <tr><th scope="row">Typical profiles</th><td>{s.list.length}</td></tr>
+          <tr><th scope="row">Price range</th><td>{s.range}</td></tr>
+          {s.condos.length > 0 && <tr><th scope="row">Condos</th><td>{s.condos.length} · {s.condoRange}</td></tr>}
+          {s.houses.length > 0 && <tr><th scope="row">Houses</th><td>{s.houses.length} · {s.houseRange}</td></tr>}
+          {tagsHere.length > 0 && <tr><th scope="row">Common needs</th><td>{tagsHere.slice(0, 4).map(({ t }) => t.label).join(', ')}</td></tr>}
+        </tbody></table></div>
+        {tagsHere.length > 0 && <p className="tag-row"><b>Needs met here:</b> {tagsHere.map(({ t }) => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`area-${info.slug}`} />)}</p>}
+        <section className="search-faq" aria-labelledby="faq-heading">
+          <span className="eyebrow">{info.name.toUpperCase()} / QUESTIONS</span>
+          <h2 id="faq-heading">Questions about buying in {info.name}</h2>
+          {faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
+        </section>
+        <div className="sources"><strong>About these profiles</strong><p>{notice} Neighbourhood labels are broad areas, not legal boundaries.</p></div>
+      </article>
+      <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">Send me options ↗</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗</Link>)}</div></aside>
+    </div>
+    <section className="wrap section pf-related" aria-labelledby="profiles-heading">
+      <span className="eyebrow">{s.list.length} TYPICAL PROFILES</span>
+      <h2 id="profiles-heading" className="lm-h">{info.name} profiles by budget</h2>
+      <ul className="hm-grid">{s.list.map(x => { const sc = profileScore(x); return <li key={x.code}><Link className="hm-card" href={profilePath(x)}>
+        <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
+        <strong>{x.headline}</strong>
+        <b className="hm-price">{priceRange(x)}</b>
+        <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
+        <span className="pf-badge">Profile Score {sc.overall}/100 · {sc.label}</span>
+        <span className="hm-cta">See full profile ↗</span>
+      </Link></li>; })}</ul>
+      <p className="tag-row"><b>Other neighbourhoods:</b> {others.map(o => <Link key={o} className="tag-chip" href={areaPath(o)}>{areaInfo[o].name}</Link>)}</p>
+    </section>
+    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel="Send me matching options" />
+  </>;
+}

@@ -7,6 +7,7 @@ import { priceRange, publishedSegments, segmentPath, segmentTitle } from './mark
 import { homesLive } from './homes';
 import { marketExamples } from './market-examples';
 import { profilesForTag, publishedTags, tagPath } from './tags';
+import { areaDescription, areaFaqs, areaInfo, areaPath, areaTitle, publishedAreas } from './areas';
 import { profileDescription, profileFaqs, profilePath, profileScore, profileTitle, scoreNote, snapshotLabel } from './profiles';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
@@ -51,6 +52,7 @@ export function llmsTxt(): string {
   const segments = publishedSegments();
   if (homesLive()) lines.push('## Matching', `- [Matches](${url('/homes/')}): match needs and budget range with anonymized Brickell market segments and typical profiles by budget; not specific homes.`, '');
   if (marketExamples.length) {
+    lines.push('## Homes by neighbourhood', ...publishedAreas().map(a => `- [${areaTitle(a)}](${url(areaPath(a))}): ${areaDescription(a)}`), '');
     lines.push('## Homes by need', ...publishedTags().map(t => `- [${t.h1}](${url(tagPath(t))}): ${t.description}`), '');
     lines.push('## Typical home profiles by budget');
     for (const x of marketExamples) lines.push(`- [${profileTitle(x)}](${url(profilePath(x))}): ${profileDescription(x)}`);
@@ -92,6 +94,8 @@ export function llmsFullTxt(): string {
     }
   }
   if (marketExamples.length) {
+    out.push('# Homes by neighbourhood', '');
+    for (const a of publishedAreas()) out.push(`## ${areaTitle(a)}`, '', `URL: ${url(areaPath(a))}`, '', areaInfo[a].intro, '', ...areaFaqs(a).flatMap(f => [`### ${f.question}`, '', f.answer, '']));
     out.push('# Homes by need', '');
     for (const t of publishedTags()) out.push(`## ${t.h1}`, '', `URL: ${url(tagPath(t))}`, '', t.meaning, '', 'What to verify:', ...t.verify.map(v => `- ${v.text}`), '', `Profiles: ${profilesForTag(t).map(x => x.code).join(', ')}`, '', ...t.faqs.flatMap(f => [`### ${f.question}`, '', f.answer, '']));
     out.push('# Typical home profiles by budget', '', `Market snapshot: ${snapshotLabel}. ${scoreNote}`, '');
