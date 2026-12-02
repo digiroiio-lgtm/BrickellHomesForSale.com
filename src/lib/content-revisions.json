@@ -829,7 +829,7 @@
   },
   "/homes/tags/high-floor-views/": {
     "date": "2026-12-02",
-    "hash": "7ec1999e4d8c19c9d412502925eccf39ffe7678287310763e2faeb2f80bfa129"
+    "hash": "593a92f89f58d89b0423d20959b494116d7fedfca286fe9770b40137689ba950"
   },
   "/homes/tags/family-friendly/": {
     "date": "2026-12-02",
@@ -853,43 +853,43 @@
   },
   "/homes/tags/pre-construction/": {
     "date": "2026-12-02",
-    "hash": "4cfc96bf1d8770d3cc792c909962cb5f6d4a1936671def1e3d392d29cd8a6e91"
+    "hash": "50c9339fd92c1475b9164736f9f12612ec291464532b6898eb2518dc304e29ba"
   },
   "/homes/tags/beach-life/": {
     "date": "2026-12-02",
-    "hash": "1f51e6061c811985b4db219b6960e20f78e0099deb52cc64f9aee6395ffabbed"
+    "hash": "470c67a24d6ea8ae75d178f43ca7bcdb1651ea9ab71f32ca6047448e4c8a2f9e"
   },
   "/homes/tags/leafy-low-rise/": {
     "date": "2026-12-02",
-    "hash": "f22cbeacac00aa2039fbbb7280bbf8c2f452dc3baa4eebbc6ce8d16441ef1f8e"
+    "hash": "3701d1e2244f38ae3f2b38f042f2f502a464745527843a1208495b877bd4decf"
   },
   "/homes/tags/arts-design-districts/": {
     "date": "2026-12-02",
-    "hash": "223a11cbf614926a237b771e229d34a275db4945b1ab77eecf77f4b30ca2ca12"
+    "hash": "db6beba4a806ab785a7294a30a376615c7d816aebb50430ac06d0c35010d683b"
   },
   "/homes/tags/entry-under-500k/": {
     "date": "2026-12-02",
-    "hash": "78999d69c59f4564c526b42a3a14187cbbd3c0ff455c0bda6a53aa7af3d54399"
+    "hash": "04b465738db6fd75be090fd2181616694e67989aeb8166867e59fc52c9396c29"
   },
   "/homes/tags/luxury-1m-plus/": {
     "date": "2026-12-02",
-    "hash": "7ed40b78d24aad027c99860295ea38501f6c447392a27866238a5c872515a7d3"
+    "hash": "78e716c7af5719c74d7956ff2f0fd049e23017a456827788d44998accec3aad7"
   },
   "/homes/tags/ultra-prime-5m-plus/": {
     "date": "2026-12-02",
-    "hash": "e14aac7b4eb893b1025a370b459aa3b7b09d61c78d1d6af989c40d72a9aa559b"
+    "hash": "4d5d871e285aba71ec1d92968aa5d509538196165a0be9b6adc04654e2ba9acb"
   },
   "/homes/tags/penthouse-level/": {
     "date": "2026-12-02",
-    "hash": "b77e77edc6d30589e8294a4e3bb808c75cfbd0f9ad48851a49d47f5da569baa3"
+    "hash": "3accd120f2c858321392f23e8eb83db648853eb146b0df2c8605bff7af95fa05"
   },
   "/homes/tags/branded-residences/": {
     "date": "2026-12-02",
-    "hash": "9009d8e502a6d56051c18343b4499efe762df3783fa89c2b32ab8eefb0434869"
+    "hash": "642caf53227b30c8d967fde601775e1d34800ec4a65152b941271c41105bbdc5"
   },
   "/homes/tags/close-to-work/": {
     "date": "2026-12-02",
-    "hash": "cc488fe59c602b209573a7170b7b9c631b5058c5454054c5151a5a463f663e4a"
+    "hash": "51056857f60af5d22b4a297a76c1ae4e057a899ed5d335ccb17120cba613deba"
   },
   "/homes/tags/full-service-amenities/": {
     "date": "2026-12-02",
@@ -897,7 +897,19 @@
   },
   "/homes/tags/newly-built/": {
     "date": "2026-12-02",
-    "hash": "1a48ce15e412ec70953dc7f45d8a4f60c80d6c38eea797fe344abd01a0f8cc7e"
+    "hash": "3a1d7ed3e11d48f9f21e4aa807067083eee8dacf90c5941c60cf872494ee2f73"
+  },
+  "/homes/tags/studio/": {
+    "date": "2026-12-02",
+    "hash": "90b09abe779e7ab82354e2b46bd9cbe2802bd872008c9819b8b6c6c7d74a5c0c"
+  },
+  "/homes/tags/under-1m/": {
+    "date": "2026-12-02",
+    "hash": "6e3254a6b7b0ca165e251057e3cc70c91fc1e9f3792cf23f04bb37e6dfedb7f5"
+  },
+  "/homes/tags/bath-per-bedroom/": {
+    "date": "2026-12-02",
+    "hash": "6889d8017b8060a8431126c915c845b3f7ab1ca3367e384b6b1c8cffcb119b6d"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-02",

@@ -59,7 +59,7 @@ export const tags: Tag[] = [
     test: x => waterCodes.has(x.code)
   },
   {
-    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 10, icon: 'towers', group: 'Product', label: 'High floor',
+    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 11, icon: 'towers', group: 'Product', label: 'High floor',
     title: 'High-Floor Condos for Sale in Brickell and Miami', h1: 'High-Floor Condos for Sale in Brickell and Nearby Miami',
     description: 'Typical high-floor Brickell profiles by budget, from city-view 1-bedrooms to penthouse-level residences, with the checks that matter up high.',
     meaning: 'These profiles are on floor 26 or higher, including penthouse-level residences. Higher floors usually offer more light, outlook and privacy, but elevator capacity and wind exposure matter more.',
@@ -82,7 +82,7 @@ export const tags: Tag[] = [
       { id: 'faq-family-budget', question: 'What budget do I need for a 3-bedroom in Brickell?', answer: `In these profiles, 3+ bedroom condos start at ${lowest(x => x.beds >= 3 && !isHouseX(x))} and houses start at ${lowest(isHouseX)}. Exact options depend on area, floor and condition.` },
       { id: 'faq-family-house', question: 'Should a family choose a condo or a house near Brickell?', answer: 'A condo offers amenities and security with lower upkeep; a house in South Brickell or The Roads offers a yard and more space but more maintenance. Compare both on total monthly cost and daily routine.' }
     ],
-    test: x => x.beds >= 3 || x.type === 'single-family'
+    test: x => x.beds >= 3
   },
   {
     slug: 'first-time-buyer', need: 'I want my first home', needOrder: 1, icon: 'key', group: 'Buyer profile', label: 'First purchase',
@@ -137,20 +137,20 @@ export const tags: Tag[] = [
     test: x => x.type === 'single-family'
   },
   {
-    slug: 'pre-construction', need: 'I want to buy pre-construction', needOrder: 9, icon: 'crane', group: 'Product', label: 'Pre-construction',
-    title: 'Pre-Construction Condos for Sale in Brickell', h1: 'Pre-Construction and New Condos for Sale in Brickell',
-    description: 'Typical pre-construction and new-construction Brickell profiles by budget, with the deposit schedule, delivery and contract checks to make first.',
-    meaning: 'These profiles are bought from plans or in a new tower. Pre-construction usually means a staged deposit schedule and delivery years later; the contract, deposit protection and delivery risk matter more than the view.',
+    slug: 'pre-construction', need: 'I want to buy pre-construction', needOrder: 10, icon: 'crane', group: 'Product', label: 'Pre-construction',
+    title: 'Pre-Construction Condos for Sale in Brickell & Miami', h1: 'Pre-Construction Condos for Sale in Brickell and Miami',
+    description: 'Typical pre-construction condo profiles in Brickell and Miami by budget, with the deposit schedule, delivery and contract checks to make first.',
+    meaning: 'These profiles are bought from plans, before the tower is finished. Pre-construction usually means a staged deposit schedule and delivery years later; the contract, deposit protection and delivery risk matter more than the view.',
     verify: [{ text: 'Read the deposit schedule and how deposits are held and protected.', href: '/pre-construction-buying-process/' }, { text: 'Check the expected delivery window and what happens if it slips.', href: '/pre-construction/' }, { text: 'Compare with resale in the same budget.', href: '/new-construction-vs-resale/' }],
     cta: 'Send me pre-construction options',
     faqs: [
-      { id: 'faq-pre-deposit', question: 'How do deposits work on Brickell pre-construction?', answer: 'Deposits are usually paid in stages before delivery, with a balance at closing. Percentages and timing vary by project, so read the contract and how deposits are held before signing.' },
-      { id: 'faq-pre-budget', question: 'What does pre-construction cost in these profiles?', answer: `In these profiles, pre-construction and new-construction start at ${lowest(x => !!x.preConstruction || x.type === 'new-construction')} and reach ${highest(x => !!x.preConstruction || x.type === 'new-construction')}.` }
+      { id: 'faq-pre-deposit', question: 'How do deposits work on pre-construction in Brickell and Miami?', answer: 'Deposits are usually paid in stages before delivery, with a balance at closing. Percentages and timing vary by project, so read the contract and how deposits are held before signing.' },
+      { id: 'faq-pre-budget', question: 'What does pre-construction cost in these profiles?', answer: `In these profiles, pre-construction starts at ${lowest(x => !!x.preConstruction)} and reaches ${highest(x => !!x.preConstruction)}.` }
     ],
-    test: x => !!x.preConstruction || x.type === 'new-construction'
+    test: x => !!x.preConstruction
   },
   {
-    slug: 'beach-life', need: 'I want beach life', needOrder: 10, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
+    slug: 'beach-life', need: 'I want beach life', needOrder: 12, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
     title: 'Beach Condos for Sale Near Miami by Budget', h1: 'Beach Condos and Homes for Sale in Miami Beach, Sunny Isles and Key Biscayne',
     description: 'Miami Beach, Sunny Isles Beach and Key Biscayne profiles by budget, from starter studios to beachfront homes, with rental, insurance and building checks.',
     meaning: 'These profiles are in beach communities on the barrier islands. Building age, salt exposure, insurance and rental rules vary widely, so the building matters as much as the beach.',
@@ -163,7 +163,7 @@ export const tags: Tag[] = [
     test: x => ['beach', 'sunny', 'keyb'].includes(x.area)
   },
   {
-    slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 11, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',
+    slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 13, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',
     title: 'Coconut Grove, Gables & Roads Homes for Sale', h1: 'Leafy, Low-Rise Homes for Sale in Coconut Grove, Coral Gables and The Roads',
     description: 'Typical profiles in Coconut Grove, Coral Gables and The Roads by budget, for buyers who want tree-lined streets and a quieter pace near Brickell.',
     meaning: 'These profiles are in tree-lined, lower-rise neighbourhoods close to Brickell: Coconut Grove, Coral Gables and The Roads. Expect houses and smaller buildings rather than towers.',
@@ -173,10 +173,11 @@ export const tags: Tag[] = [
       { id: 'faq-leafy-budget', question: 'What budget do I need for a leafy neighbourhood near Brickell?', answer: `In these profiles, options start at ${lowest(x => ['grove', 'gables', 'roads'].includes(x.area))} for a condo and go up to ${highest(x => ['grove', 'gables', 'roads'].includes(x.area))} for a large house.` },
       { id: 'faq-leafy-commute', question: 'How far are these neighbourhoods from Brickell?', answer: 'The Roads borders Brickell; Coconut Grove and Coral Gables are a short drive or Metrorail ride away. Test the commute at the hours you would travel.' }
     ],
-    test: x => ['grove', 'gables', 'roads'].includes(x.area)
+    // Low-rise only: no high floors and no tower products (luxury condo, penthouse, branded, new construction).
+    test: x => ['grove', 'gables', 'roads'].includes(x.area) && x.floorBand !== 'high' && !['luxury-condo', 'penthouse', 'branded-residence', 'new-construction'].includes(x.type)
   },
   {
-    slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 12, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
+    slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 15, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
     title: 'Wynwood & Design District Homes for Sale', h1: 'Homes for Sale Near Wynwood, Edgewater and the Design District',
     description: 'Typical Edgewater, Wynwood, Buena Vista and Upper East Side profiles by budget, for buyers who want galleries, dining and design on their doorstep.',
     meaning: 'These profiles are in Edgewater, Wynwood, Buena Vista and the Upper East Side, close to Miami’s arts, dining and design districts. Character varies block by block, from new bay-side towers to older houses.',
@@ -189,7 +190,7 @@ export const tags: Tag[] = [
     test: x => ['edgewater', 'wynwood', 'ues'].includes(x.area)
   },
   {
-    slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 13, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
+    slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 16, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
     title: 'Miami Condos for Sale Under $500K Near Brickell', h1: 'Condos for Sale Under $500K in Brickell and Nearby Miami',
     description: 'Typical studios, 1-bedrooms and 2-bedrooms under $500K in Brickell and nearby Miami, with the building-condition and financing checks that matter most.',
     meaning: 'These profiles top out at $500K. Entry prices usually mean older buildings or smaller units, so reserves, assessments, insurance and lender rules decide whether a deal is good.',
@@ -202,7 +203,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 500_000
   },
   {
-    slug: 'luxury-1m-plus', need: 'I want luxury ($1M+)', needOrder: 14, icon: 'sparkle', group: 'Buyer profile', label: '$1M+ luxury',
+    slug: 'luxury-1m-plus', need: 'I want luxury ($1M+)', needOrder: 17, icon: 'sparkle', group: 'Buyer profile', label: '$1M+ luxury',
     title: 'Luxury Condos & Homes for Sale $1M+ Near Brickell', h1: 'Luxury Condos and Homes for Sale from $1M in Brickell and Miami',
     description: 'Typical $1M+ condos, penthouses and houses in Brickell and nearby Miami by budget, with the service, cost and document checks luxury buyers make.',
     meaning: 'These profiles start at $1 million: larger condos, high floors, penthouses and houses. At this level, service, privacy, building finances and insurance shape the true cost.',
@@ -215,7 +216,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 1_000_000
   },
   {
-    slug: 'ultra-prime-5m-plus', need: 'I want ultra-prime ($5M+)', needOrder: 15, icon: 'diamond', group: 'Buyer profile', label: '$5M+ ultra-prime',
+    slug: 'ultra-prime-5m-plus', need: 'I want ultra-prime ($5M+)', needOrder: 18, icon: 'diamond', group: 'Buyer profile', label: '$5M+ ultra-prime',
     title: 'Ultra-Luxury Homes for Sale $5M+ Near Brickell', h1: 'Ultra-Luxury Homes for Sale from $5M in Brickell and Miami',
     description: 'Typical $5M+ penthouses, new-construction residences and bay-side houses in Brickell and nearby Miami, with the privacy and due-diligence checks.',
     meaning: 'These profiles start at $5 million: penthouses, new-construction residences and large houses. At this level, privacy, discretion and professional due diligence matter most.',
@@ -228,7 +229,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 5_000_000
   },
   {
-    slug: 'penthouse-level', need: 'I want a penthouse', needOrder: 16, icon: 'penthouse', group: 'Product', label: 'Penthouse',
+    slug: 'penthouse-level', need: 'I want a penthouse', needOrder: 19, icon: 'penthouse', group: 'Product', label: 'Penthouse',
     title: 'Penthouses for Sale in Brickell and Miami', h1: 'Penthouses for Sale in Brickell and Nearby Miami by Budget',
     description: 'Typical penthouse-level profiles in Brickell and nearby Miami by budget, with the terrace, roof-rights and building checks penthouse buyers make.',
     meaning: 'These profiles are penthouse or top-level residences. Penthouse value depends on terraces, ceiling height, private access and rights written into the documents.',
@@ -241,9 +242,9 @@ export const tags: Tag[] = [
     test: x => x.type === 'penthouse'
   },
   {
-    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 17, icon: 'bell', group: 'Product', label: 'Branded',
-    title: 'Branded Residences for Sale in Brickell', h1: 'Branded Residences for Sale in Brickell: Hotel-Style Service by Budget',
-    description: 'Typical hotel- and lifestyle-branded Brickell residence profiles by budget, with the service-fee, rental-program and brand-agreement checks to make.',
+    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 20, icon: 'bell', group: 'Product', label: 'Branded',
+    title: 'Branded Residences for Sale in Brickell & Miami', h1: 'Branded Residences for Sale in Brickell and Miami: Hotel-Style Service by Budget',
+    description: 'Typical hotel- and lifestyle-branded profiles in Brickell and Miami by budget, with the service-fee, rental-program and brand-agreement checks to make.',
     meaning: 'These profiles are in towers with a hotel or lifestyle brand, usually with hotel-style services and amenities. Brand names are not shown. Service levels, fees and rental programs depend on the building’s agreements.',
     verify: [{ text: 'Ask which services are included in the fee and which are paid separately.', href: '/branded-residences/' }, { text: 'Check how long the brand agreement runs and what happens if it ends.', href: '/condo-vs-branded-residence/' }, { text: 'Confirm any rental program and its rules in writing.', href: '/brickell-condo-rental-restrictions/' }],
     cta: 'Send me branded options',
@@ -261,10 +262,10 @@ export const tags: Tag[] = [
     verify: [{ text: 'Time the door-to-door commute at rush hour, on foot and by transit.', href: '/homes/tags/close-to-work/' }, { text: 'Check parking cost if you will also drive.', href: '/ownership-costs/' }, { text: 'Compare Brickell with Downtown for your daily routine.', href: '/brickell-vs-downtown-miami/' }],
     cta: 'Send me options close to work',
     faqs: [
-      { id: 'faq-work-budget', question: 'What does a home close to work in Brickell cost in these profiles?', answer: `Close-to-work condo profiles start at ${lowest(x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x))} and reach ${highest(x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x))}.` },
+      { id: 'faq-work-budget', question: 'What does a home close to work in Brickell cost in these profiles?', answer: `Close-to-work condo profiles start at ${lowest(x => ['core', 'river', 'bay', 'west', 'downtown', 'key'].includes(x.area) && !isHouseX(x))} and reach ${highest(x => ['core', 'river', 'bay', 'west', 'downtown', 'key'].includes(x.area) && !isHouseX(x))}.` },
       { id: 'faq-work-transit', question: 'Which transit serves Brickell and Downtown?', answer: 'Metrorail and the free Metromover connect Brickell, Downtown and other parts of Miami. Check the nearest station to the specific building and walk the route.' }
     ],
-    test: x => ['core', 'river', 'bay', 'west', 'downtown'].includes(x.area) && !isHouseX(x)
+    test: x => ['core', 'river', 'bay', 'west', 'downtown', 'key'].includes(x.area) && !isHouseX(x)
   },
   {
     slug: 'full-service-amenities', need: 'I want a building with great amenities', needOrder: 5, icon: 'pool', group: 'Product', label: 'Full-service building',
@@ -280,7 +281,7 @@ export const tags: Tag[] = [
     test: x => ['luxury-condo', 'branded-residence', 'new-construction', 'penthouse'].includes(x.type)
   },
   {
-    slug: 'newly-built', need: 'I want a newly built home', needOrder: 11, icon: 'newHome', group: 'Product', label: 'Newly built',
+    slug: 'newly-built', need: 'I want a newly built home', needOrder: 14, icon: 'newHome', group: 'Product', label: 'Newly built',
     title: 'Newly Built Homes for Sale in and Near Brickell', h1: 'Newly Built Condos and Homes for Sale in Brickell and Miami',
     description: 'Typical newly completed houses and new-tower condos in Brickell and nearby Miami by budget, with the warranty, permit and inspection checks to make.',
     meaning: 'These profiles are newly completed houses or units in new towers, as opposed to pre-construction. Whether a specific home is available to move in now must be confirmed one-to-one.',
@@ -291,6 +292,45 @@ export const tags: Tag[] = [
       { id: 'faq-new-vs-pre', question: 'What is the difference between newly built and pre-construction?', answer: 'Newly built homes are finished, so you can see what you buy. Pre-construction is bought from plans with staged deposits and delivery later. Compare price, risk and timing.' }
     ],
     test: x => !!x.newBuild || (x.type === 'new-construction' && !x.preConstruction)
+  },
+  {
+    slug: 'studio', need: 'I want a studio', needOrder: 21, icon: 'box', group: 'Product', label: 'Studio',
+    title: 'Studio Condos for Sale in Brickell and Miami', h1: 'Studio Condos for Sale in Brickell and Miami by Budget',
+    description: 'Typical studio condo profiles in Brickell and Miami by budget, with the lease-rule, building-age and resale checks that matter for the smallest units.',
+    meaning: 'These profiles are studios: one open room with a kitchen and bath, usually the lowest entry price in a tower. They suit a first purchase, a pied-à-terre or a rental, but some buildings restrict short leases.',
+    verify: [{ text: 'Check the building’s minimum lease term before buying to rent.', href: '/brickell-condo-rental-restrictions/' }, { text: 'Review reserves and assessments; entry units are often in older towers.', href: '/brickell-condo-special-assessments/' }, { text: 'Ask a lender whether the building qualifies for a mortgage.', href: '/brickell-condo-mortgage-requirements/' }],
+    cta: 'Send me studio options',
+    faqs: [
+      { id: 'faq-studio-range', question: 'What does a studio cost in these profiles?', answer: `Studio profiles range from ${lowest(x => x.beds === 0)} to ${highest(x => x.beds === 0)}.` },
+      { id: 'faq-studio-rent', question: 'Can I rent out a studio in Brickell?', answer: 'Often yes, but each building sets a minimum lease term and the number of leases per year. Read the written rules before you buy to rent.' }
+    ],
+    test: x => x.beds === 0
+  },
+  {
+    slug: 'under-1m', need: 'I have under $1M', needOrder: 22, icon: 'coin', group: 'Buyer profile', label: 'Under $1M',
+    title: 'Condos & Homes for Sale Under $1M Near Brickell', h1: 'Condos and Homes for Sale Under $1M in Brickell and Greater Miami',
+    description: 'Typical condos and homes under $1M in Brickell and Greater Miami by budget, scored, with the building, insurance and closing-cost checks to make.',
+    meaning: 'These profiles top out at $1M, the busiest part of the Miami market. The range runs from studios to 3-bedroom family condos, so area, building age and monthly costs decide value more than the price alone.',
+    verify: [{ text: 'Compare monthly costs, not just price: HOA, taxes and insurance.', href: '/ownership-costs/' }, { text: 'Review reserves and any special assessments.', href: '/brickell-condo-special-assessments/' }, { text: 'Add closing costs to your budget.', href: '/closing-costs/' }],
+    cta: 'Send me options under $1M',
+    faqs: [
+      { id: 'faq-1m-brickell', question: 'What can I buy in Brickell under $1M?', answer: `In these profiles, Brickell options under $1M start at ${lowest(x => x.priceMax <= 1_000_000 && isBrickellArea(x.area))}, from studios to 3-bedroom condos.` },
+      { id: 'faq-1m-family', question: 'Can I find a 3-bedroom under $1M?', answer: `Yes. In these profiles, 3+ bedroom options under $1M start at ${lowest(x => x.priceMax <= 1_000_000 && x.beds >= 3)}; space per dollar is usually higher outside the Brickell core.` }
+    ],
+    test: x => x.priceMax <= 1_000_000
+  },
+  {
+    slug: 'bath-per-bedroom', need: 'I want a bath for every bedroom', needOrder: 23, icon: 'family', group: 'Product', label: 'Bath per bedroom',
+    title: '3+ Bedroom Condos with a Bath per Bedroom in Miami', h1: '3+ Bedroom Homes with a Bath for Every Bedroom in Brickell and Miami',
+    description: 'Typical 3+ bedroom profiles in Brickell and Miami where every bedroom has its own bathroom, by budget, with the layout and floor-plan checks to make.',
+    meaning: 'These profiles have at least three bedrooms and at least as many bathrooms, so each bedroom can have its own bath. It suits families with older children, guests or relatives living together.',
+    verify: [{ text: 'Ask for the official floor plan; some baths are shared or off the hall.', href: '/brickell-condo-buyer-questions/' }, { text: 'Compare monthly costs: larger units carry higher HOA and insurance.', href: '/ownership-costs/' }],
+    cta: 'Send me options with a bath per bedroom',
+    faqs: [
+      { id: 'faq-bath-range', question: 'What does a home with a bath per bedroom cost?', answer: `In these profiles, 3+ bedroom homes with a bath for every bedroom range from ${lowest(x => x.beds >= 3 && x.baths >= x.beds)} to ${highest(x => x.beds >= 3 && x.baths >= x.beds)}.` },
+      { id: 'faq-bath-why', question: 'Why does a bath per bedroom matter?', answer: 'It gives each person or guest privacy and helps resale with families. Check the floor plan: a bath counted for a bedroom may open to the hall.' }
+    ],
+    test: x => x.beds >= 3 && x.baths >= x.beds
   }
 ];
 
