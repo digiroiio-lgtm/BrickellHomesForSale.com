@@ -47,11 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/buyer-guides/', contentRevisions['/buyer-guides/'].date, 0.75, 'monthly'),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`, contentRevisions[`/buildings/${b.slug}/`].date, 0.7, 'monthly')),
     // /homes/ joins the sitemap while it has segments or budget profiles; segment pages only while published (3+ current options each).
+    // Data pages by intent: matcher hub, neighbourhoods, needs, then individual profiles.
     ...(homesLive() ? [entry('/homes/', homesLastmod()!, 0.9, 'weekly')] : []),
+    ...publishedAreas().map(a => entry(areaPath(a), snapshotDate, 0.85, 'monthly')),
     ...publishedSegments().map(s => entry(segmentPath(s), s.verifiedOn, 0.8, 'weekly')),
     ...publishedTags().map(t => entry(tagPath(t), snapshotDate, 0.8, 'monthly')),
-    ...publishedAreas().map(a => entry(areaPath(a), snapshotDate, 0.8, 'monthly')),
-    ...marketExamples.map(x => entry(profilePath(x), snapshotDate, 0.7, 'monthly')),
+    ...marketExamples.map(x => entry(profilePath(x), snapshotDate, 0.6, 'monthly')),
     entry('/about/', contentRevisions['/about/'].date, 0.55, 'monthly'),
     entry('/methodology/', contentRevisions['/methodology/'].date, 0.5, 'monthly'),
     entry('/editorial-standards/', contentRevisions['/editorial-standards/'].date, 0.5, 'monthly'),

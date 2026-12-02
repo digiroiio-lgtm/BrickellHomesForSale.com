@@ -9,7 +9,7 @@ import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/
 import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { profilePath, profileScore, snapshotLabel } from '@/lib/profiles';
 import { publishedTags, tagPath } from '@/lib/tags';
-import { areaBySlug, areaDescription, areaFaqs, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
+import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
 
 export function generateStaticParams() { return publishedAreas().map(a => ({ area: areaInfo[a].slug })); }
 export const dynamicParams = false;
@@ -26,22 +26,22 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   const path = areaPath(a);
   const s = areaStats(a);
   const faqs = areaFaqs(a);
-  const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: info.name, path }];
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, { name: areaDisplay(a), path }];
   const tagsHere = publishedTags().filter(t => s.list.some(t.test)).map(t => ({ t, n: s.list.filter(t.test).length })).sort((p, q) => q.n - p.n);
   const others = publishedAreas().filter(o => o !== a);
   return <>
-    <StructuredData data={pageGraph({ path, name: areaTitle(a), description: areaDescription(a), trail, faqs })} />
+    <StructuredData data={pageGraph({ path, name: areaH1(a), description: areaDescription(a), trail, faqs })} />
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">MIAMI NEIGHBOURHOODS / {info.name.toUpperCase()}</span>
-      <h1>{info.name} condos and homes <em>by budget</em></h1>
+      <h1>{areaH1(a)}</h1>
       <p className="page-deck">{info.intro} {s.list.length} typical profiles from {s.range}, each with a Profile Score.</p>
       <Link className="button" href="#inquiry">Send me {info.name} options <span aria-hidden="true">↗</span></Link>
       <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
     </div>
     <div className="wrap article-layout">
       <article>
-        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer</h2><p>{faqs[0].answer} {s.houses.length ? faqs[1].answer : ''}</p></section>
+        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: prices in {areaDisplay(a)}</h2><p>{faqs[0].answer} {s.houses.length ? faqs[1].answer : ''}</p></section>
         <div className="article-mark">01 — AT A GLANCE</div>
         <div className="lm-card lm-table"><table><tbody>
           <tr><th scope="row">Typical profiles</th><td>{s.list.length}</td></tr>
@@ -53,7 +53,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         {tagsHere.length > 0 && <p className="tag-row"><b>Needs met here:</b> {tagsHere.map(({ t }) => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`area-${info.slug}`} />)}</p>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{info.name.toUpperCase()} / QUESTIONS</span>
-          <h2 id="faq-heading">Questions about buying in {info.name}</h2>
+          <h2 id="faq-heading">Questions about buying in {areaDisplay(a)}</h2>
           {faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Neighbourhood labels are broad areas, not legal boundaries.</p></div>
@@ -62,7 +62,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
     </div>
     <section className="wrap section pf-related" aria-labelledby="profiles-heading">
       <span className="eyebrow">{s.list.length} TYPICAL PROFILES</span>
-      <h2 id="profiles-heading" className="lm-h">{info.name} profiles by budget</h2>
+      <h2 id="profiles-heading" className="lm-h">{areaDisplay(a)} condos and homes by price band</h2>
       <ul className="hm-grid">{s.list.map(x => { const sc = profileScore(x); return <li key={x.code}><Link className="hm-card" href={profilePath(x)}>
         <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
         <strong>{x.headline}</strong>

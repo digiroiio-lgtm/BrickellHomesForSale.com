@@ -7,8 +7,8 @@ import { priceRange, publishedSegments, segmentPath, segmentTitle } from './mark
 import { homesLive } from './homes';
 import { marketExamples } from './market-examples';
 import { profilesForTag, publishedTags, tagPath } from './tags';
-import { areaDescription, areaFaqs, areaInfo, areaPath, areaTitle, publishedAreas } from './areas';
-import { profileDescription, profileFaqs, profilePath, profileScore, profileTitle, scoreNote, snapshotLabel } from './profiles';
+import { areaDescription, areaFaqs, areaH1, areaInfo, areaPath, areaTitle, publishedAreas } from './areas';
+import { profileFaqs, profileH1, profilePath, profileScore, scoreNote, snapshotLabel } from './profiles';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
@@ -41,26 +41,29 @@ const caveats = [
 
 export function llmsTxt(): string {
   const lines = [`# ${site.name}`, '', summary, '', ...caveats.map(c => `- ${c}`), '', `Last updated: ${latestRevision()}`, `Sitemap: ${url('/sitemap.xml')}`, `Full text of every guide: ${url('/llms-full.txt')}`, `Feed: ${url('/feed.xml')}`, ''];
+  // Curated map for AI assistants: what the site is, how scores work, then entry points by intent.
+  if (homesLive()) {
+    lines.push('## How matching works',
+      `- [Brickell and Miami condos and homes for sale by budget](${url('/homes/')}): pick needs and a budget range; typical profiles are ranked by "your match".`,
+      `- Your match % = ${'50% share of the chosen needs a profile meets, 30% budget fit (only a real price-band overlap counts as in budget), 20% Profile Score'}. It changes with each search.`,
+      `- ${scoreNote}`,
+      `- Typical profiles are banded from the public Miami market (${snapshotLabel}); they describe what a budget usually buys and are not specific homes or offers.`, '');
+    lines.push('## Neighbourhoods (ordered by search popularity)', ...publishedAreas().map(a => `- [${areaTitle(a)}](${url(areaPath(a))}): ${areaDescription(a)}`), '');
+    lines.push('## Homes by need', ...publishedTags().map(t => `- [${t.title}](${url(tagPath(t))}): ${t.description}`), '');
+  }
+  const segments = publishedSegments();
+  if (segments.length) {
+    lines.push('## Anonymized market segments');
+    for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
+    lines.push('');
+  }
+  lines.push(`Profile pages (${marketExamples.length}) are listed with full text in ${url('/llms-full.txt')}.`, '');
   for (const group of orderedGroups()) {
     lines.push(`## ${group.heading}`);
     for (const slug of group.slugs) {
       const g = guideBySlug[slug];
       if (g) lines.push(`- [${g.title}](${url(`/${slug}/`)}): ${g.description}`);
     }
-    lines.push('');
-  }
-  const segments = publishedSegments();
-  if (homesLive()) lines.push('## Matching', `- [Matches](${url('/homes/')}): match needs and budget range with anonymized Brickell market segments and typical profiles by budget; not specific homes.`, '');
-  if (marketExamples.length) {
-    lines.push('## Homes by neighbourhood', ...publishedAreas().map(a => `- [${areaTitle(a)}](${url(areaPath(a))}): ${areaDescription(a)}`), '');
-    lines.push('## Homes by need', ...publishedTags().map(t => `- [${t.h1}](${url(tagPath(t))}): ${t.description}`), '');
-    lines.push('## Typical home profiles by budget');
-    for (const x of marketExamples) lines.push(`- [${profileTitle(x)}](${url(profilePath(x))}): ${profileDescription(x)}`);
-    lines.push('');
-  }
-  if (segments.length) {
-    lines.push('## Anonymized market segments');
-    for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
     lines.push('');
   }
   lines.push('## Brickell building profiles', `- [All Brickell building profiles](${url('/buildings/')}): source-linked profiles of ${buildings.length} Brickell residential developments with buyer questions; no unit availability.`);
@@ -95,13 +98,19 @@ export function llmsFullTxt(): string {
   }
   if (marketExamples.length) {
     out.push('# Homes by neighbourhood', '');
-    for (const a of publishedAreas()) out.push(`## ${areaTitle(a)}`, '', `URL: ${url(areaPath(a))}`, '', areaInfo[a].intro, '', ...areaFaqs(a).flatMap(f => [`### ${f.question}`, '', f.answer, '']));
+    for (const a of publishedAreas()) out.push(`## ${areaH1(a)}`, '', `URL: ${url(areaPath(a))}`, '', areaInfo[a].intro, '', ...areaFaqs(a).flatMap(f => [`### ${f.question}`, '', f.answer, '']));
     out.push('# Homes by need', '');
     for (const t of publishedTags()) out.push(`## ${t.h1}`, '', `URL: ${url(tagPath(t))}`, '', t.meaning, '', 'What to verify:', ...t.verify.map(v => `- ${v.text}`), '', `Profiles: ${profilesForTag(t).map(x => x.code).join(', ')}`, '', ...t.faqs.flatMap(f => [`### ${f.question}`, '', f.answer, '']));
-    out.push('# Typical home profiles by budget', '', `Market snapshot: ${snapshotLabel}. ${scoreNote}`, '');
-    for (const x of marketExamples) {
-      const s = profileScore(x);
-      out.push(`## ${profileTitle(x)}`, '', `URL: ${url(profilePath(x))}`, '', x.headline + '. ' + x.fitsWho, '', `Profile Score: ${s.overall}/100 (${s.label}). ` + s.parts.map(p => `${p.name} ${p.value}/100`).join(', ') + '.', '', ...profileFaqs(x).flatMap(f => [`### ${f.question}`, '', f.answer, '']));
+    out.push('# Typical home profiles by neighbourhood', '', `Market snapshot: ${snapshotLabel}. ${scoreNote}`, '');
+    const byArea = [...publishedAreas(), ...Array.from(new Set(marketExamples.map(x => x.area))).filter(a => !publishedAreas().includes(a))];
+    for (const a of byArea) {
+      const list = marketExamples.filter(x => x.area === a).sort((p, q) => p.priceMin - q.priceMin);
+      if (!list.length) continue;
+      out.push(`## ${areaInfo[a].name}`, '');
+      for (const x of list) {
+        const sc = profileScore(x);
+        out.push(`### ${profileH1(x)}`, '', `URL: ${url(profilePath(x))}`, '', `${x.headline}. ${x.fitsWho}`, '', `Profile Score: ${sc.overall}/100 (${sc.label}). ` + sc.parts.map(p => `${p.name} ${p.value}/100`).join(', ') + '.', '', ...profileFaqs(x).flatMap(f => [`#### ${f.question}`, '', f.answer, '']));
+      }
     }
   }
   out.push('# Brickell building profiles', '');

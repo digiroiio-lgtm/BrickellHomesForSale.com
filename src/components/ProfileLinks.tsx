@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { marketExamples, type MarketExample } from '@/lib/market-examples';
-import { isBrickellArea } from '@/lib/market-segments';
+import { isBrickellArea, type AreaKey } from '@/lib/market-segments';
+import { areaInfo, areaPath, isAreaPublished } from '@/lib/areas';
 import { budgetBand, isHouse, profilePath, profileScore, profileTitle } from '@/lib/profiles';
 
 // Guide slug → typical profiles to link from that guide (budget and area guides only).
@@ -17,6 +18,9 @@ const pickers: Record<string, { heading: string; pick: (x: MarketExample) => boo
   'condos-for-sale': { heading: 'Typical condo profiles by budget', pick: x => !isHouse(x) && ['BHM-01', 'BHM-04', 'BHM-07', 'BHM-08', 'BHM-09', 'BHM-29'].includes(x.code) }
 };
 
+// Brickell area guides link to their neighbourhood page.
+const guideArea: Record<string, AreaKey | undefined> = { 'brickell-core': 'core', 'brickell-bay-drive': 'bay', 'south-brickell': 'south', 'north-brickell-miami-river': 'river', 'brickell-key': 'key' };
+
 export function ProfileLinks({ slug }: { slug: string }) {
   const picker = pickers[slug];
   // Brickell guides only link Brickell-area profiles.
@@ -26,6 +30,6 @@ export function ProfileLinks({ slug }: { slug: string }) {
     <span className="eyebrow">WHAT YOUR BUDGET BUYS</span>
     <h2>{picker.heading}</h2>
     <p>Typical profiles banded from the public market, each with a Profile Score out of 100. They are not specific homes.</p>
-    <div className="index-links">{list.map(x => <Link key={x.code} href={profilePath(x)}><b>{profileTitle(x)} · {profileScore(x).overall}/100 ↗</b></Link>)}<Link href="/homes/"><b>All profiles and matches ↗</b></Link></div>
+    <div className="index-links">{list.map(x => <Link key={x.code} href={profilePath(x)}><b>{profileTitle(x)} · {profileScore(x).overall}/100 ↗</b></Link>)}{guideArea[slug] && isAreaPublished(guideArea[slug]!) && <Link href={areaPath(guideArea[slug]!)}><b>{areaInfo[guideArea[slug]!].name}: all condos and homes by price ↗</b></Link>}<Link href="/homes/"><b>All Brickell and Miami profiles by budget ↗</b></Link></div>
   </section>;
 }

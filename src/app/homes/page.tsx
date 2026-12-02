@@ -7,9 +7,9 @@ import { HomeMatcher } from '@/components/HomeMatcher';
 import { notice, publishedSegments, segmentPath, segmentTitle } from '@/lib/market-segments';
 
 const path = '/homes/';
-const title = 'Brickell home matches by budget range';
-const description = 'Match your needs and budget range with anonymized Brickell market segments and typical profiles by budget: area, layout, floor band, size and price band.';
-const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path }];
+const title = 'Brickell & Miami Condos and Homes for Sale by Budget';
+const description = 'Brickell and Miami condos and homes for sale by budget: match your needs to scored typical profiles, neighbourhood pages and market segments.';
+const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path }];
 const segments = publishedSegments();
 
 // Indexable when segments or typical budget profiles exist; an empty page is not a useful search result.
@@ -21,7 +21,7 @@ export default function HomesPage() {
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">BRICKELL / MARKET SEGMENTS</span>
-      <h1>Your needs. Your budget range. <em>Your matches.</em></h1>
+      <h1>Brickell and Miami Condos and Homes for Sale, <em>Matched to Your Budget</em></h1>
       <p className="page-deck">Choose the area, layout, floor and price range that fit you. Market segments summarise at least three comparable options; typical profiles show what a budget usually buys. Neither is a specific home. If one fits, ask for the options that match you.</p>
     </div>
     {segments.length > 0 && <section className="wrap section hm-section" aria-label="Segment matcher">
