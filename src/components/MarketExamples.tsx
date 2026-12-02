@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { profilePath, profileScore } from '@/lib/profiles';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
@@ -40,24 +42,25 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
     <section className="wrap section hm-section" aria-labelledby="mx-title">
       <span className="eyebrow">WHAT YOUR BUDGET BUYS · {snapshotLabel.toUpperCase()}</span>
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
-      <p className="lm-lead">Ten typical Brickell home profiles by budget, from studios to high-floor residences. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
+      <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and The Roads by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
-        <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.slice(0, -1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
+        <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
         <label>Bedrooms<select value={f.beds} onChange={set('beds')}><option value="any">Any</option><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
         <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </form>
       <p className="hm-count" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget and needs.</p>
-      {results.length ? <ul className="hm-grid">{results.map(x => <li key={x.code}>
-        <button type="button" className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`} onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>
+      {results.length ? <ul className="hm-grid">{results.map(x => { const s = profileScore(x); return <li key={x.code}>
+        <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-          <strong>{x.headline}</strong>
+          <strong><Link href={profilePath(x)} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
+          <span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="hm-cta">{picked?.code === x.code ? 'Selected: complete your needs below ↓' : 'Send me options like this ↗'}</span>
-        </button>
-      </li>)}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
+          <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
+        </div>
+      </li>; })}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
       <p className="micro">Typical profiles banded from the public Brickell market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>
     </section>
     <InquiryForm

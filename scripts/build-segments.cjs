@@ -2,7 +2,7 @@
 // Aggregates private unit data into anonymized market segments.
 // Usage: node scripts/build-segments.cjs [data/units.private.json]
 // The input file is gitignored and must never be committed: this repository is public.
-// Input: JSON array of units { area, beds, baths, sqft, floor, price, status, verifiedOn,
+// Input: JSON array of units { area, beds, baths, sqft, floor (0 = house), price, status, verifiedOn,
 //   priceReduced?, hoaMonthly?, features? }. Do NOT include addresses, building names, unit numbers,
 //   MLS numbers, photos or agent names, even in the private file.
 const fs = require('node:fs');
@@ -13,14 +13,14 @@ const input = path.resolve(root, process.argv[2] || 'data/units.private.json');
 const output = path.join(root, 'src/lib/segments.json');
 const MIN_UNITS = 3;
 const MAX_AGE_DAYS = 45;
-const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY' };
+const AREAS = { bay: 'BAY', core: 'CORE', river: 'RIV', west: 'WST', south: 'STH', key: 'KEY', roads: 'RDS' };
 const FORBIDDEN = ['address', 'street', 'building', 'unit', 'unitNumber', 'mls', 'mlsNumber', 'photos', 'agent', 'broker', 'url'];
 
 const fail = msg => { console.error(msg); process.exit(1); };
 const units = JSON.parse(fs.readFileSync(input, 'utf8'));
 if (!Array.isArray(units)) fail('Input must be a JSON array of units.');
 
-const floorBand = floor => floor <= 10 ? 'low' : floor <= 25 ? 'mid' : 'high';
+const floorBand = floor => floor === 0 ? 'ground' : floor <= 10 ? 'low' : floor <= 25 ? 'mid' : 'high';
 // Price bands are never narrower than $100K and widen with price.
 const priceWidth = price => price < 1_000_000 ? 100_000 : price < 2_000_000 ? 250_000 : price < 5_000_000 ? 500_000 : 1_000_000;
 const sqftBand = sqft => Math.floor(sqft / 200) * 200;
@@ -37,7 +37,7 @@ units.forEach((u, i) => {
   const width = priceWidth(u.price);
   const priceMin = Math.floor(u.price / width) * width;
   const band = floorBand(u.floor);
-  const code = `BHK-${AREAS[u.area]}-${u.beds === 0 ? 'ST' : `${u.beds}B`}${u.baths}-${band.toUpperCase()}-${priceMin / 1000}`;
+  const code = `BHK-${AREAS[u.area]}-${u.beds === 0 ? 'ST' : `${u.beds}B`}${u.baths}-${band === 'ground' ? 'GRD' : band.toUpperCase()}-${priceMin / 1000}`;
   if (!groups.has(code)) groups.set(code, { code, area: u.area, beds: u.beds, baths: u.baths, floorBand: band, priceMin, priceMax: priceMin + width, units: [] });
   groups.get(code).units.push(u);
 });
