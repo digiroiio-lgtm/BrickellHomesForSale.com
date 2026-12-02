@@ -105,3 +105,4 @@
 .area-card .home-card-title{display:block}.area-card .home-card-title:hover{color:var(--teal)}.area-guide-link{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){#areas .intent-grid,#needs .intent-grid{grid-template-columns:1fr 1fr}.area-card,#needs .intent-card{min-height:0;padding:14px}#areas .home-card-title,#needs .home-card-title{font-size:18px;margin-top:16px}.area-guide-link{font-size:11px}}
 @media(max-width:650px){#areas .intent-arrow,#needs .intent-arrow{display:none}#needs .section-tail .guide-links{grid-template-columns:1fr 1fr;column-gap:16px}#needs .section-tail .guide-links a{padding:12px 0;font-size:13px}}
+.area-aside{margin-top:16px;background:#fffaf0;border:1px solid #f0dcb4}

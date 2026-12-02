@@ -5,7 +5,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     // Retired concept demo (single sample property, conflicted with the masking standard).
-    return [{ source: '/brickell-lifestyle-match/', destination: '/homes/', permanent: true }];
+    return [
+      { source: '/brickell-lifestyle-match/', destination: '/homes/', permanent: true },
+      // Thin guides merged into stronger pages (no search impressions as of December 2026).
+      { source: '/best-condos-in-brickell/', destination: '/homes/', permanent: true },
+      { source: '/buying-a-condo-in-brickell/', destination: '/buying-a-home-in-brickell/', permanent: true },
+      { source: '/brickell-condos-2m-plus/', destination: '/luxury-condos/', permanent: true },
+      { source: '/condo-reserves/', destination: '/brickell-condo-special-assessments/', permanent: true },
+      { source: '/condo-inspections/', destination: '/brickell-condo-buyer-questions/', permanent: true },
+      { source: '/condo-documents/', destination: '/brickell-condo-buyer-questions/', permanent: true },
+      { source: '/brickell-commute/', destination: '/homes/tags/close-to-work/', permanent: true },
+      { source: '/first-time-condo-buyer/', destination: '/homes/tags/first-time-buyer/', permanent: true },
+      { source: '/brickell-condo-investment/', destination: '/investment-properties-brickell/', permanent: true }
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: [

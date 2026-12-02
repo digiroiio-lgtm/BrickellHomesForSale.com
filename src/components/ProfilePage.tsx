@@ -13,7 +13,7 @@ import { areaGuide, areaTitleName, budgetGuide, isHouse, profileBracket, profile
 
 const costLinks = (x: MarketExample) => isHouse(x)
   ? [{ href: '/property-taxes/', label: 'Property taxes' }, { href: '/closing-costs/', label: 'Closing costs' }, { href: '/financing/', label: 'Financing' }]
-  : [{ href: '/hoa-fees/', label: 'HOA fees' }, { href: '/brickell-condo-special-assessments/', label: 'Special assessments' }, { href: '/condo-reserves/', label: 'Reserves' }, { href: '/condo-insurance/', label: 'Insurance' }, { href: '/property-taxes/', label: 'Property taxes' }];
+  : [{ href: '/hoa-fees/', label: 'HOA fees' }, { href: '/brickell-condo-special-assessments/', label: 'Assessments and reserves' }, { href: '/condo-insurance/', label: 'Insurance' }, { href: '/property-taxes/', label: 'Property taxes' }];
 
 export function ProfilePage({ x }: { x: MarketExample }) {
   const path = profilePath(x);
