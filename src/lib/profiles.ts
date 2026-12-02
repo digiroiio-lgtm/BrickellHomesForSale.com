@@ -1,0 +1,87 @@
+// Profile pages for the typical budget profiles in market-examples.ts: URL, score, related profiles and FAQs.
+// Everything here is derived from the profile data; nothing describes or identifies a specific home.
+import { areas, budgetSteps, floorBands, layoutWords, notice, priceRange, sqftRange, type AreaKey, type FloorBand } from './market-segments';
+import { marketExamples, purposes, snapshotDate, type MarketExample, type ProfileType } from './market-examples';
+
+const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads' };
+const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house' };
+
+export const isHouse = (x: MarketExample) => x.type === 'single-family';
+export const profileKind = (x: MarketExample) => x.beds === 0 ? 'studio' : `${x.beds}-bed ${typeNoun[x.type]}`;
+export const profileSlug = (x: MarketExample) => `${x.code.toLowerCase()}-${profileKind(x).replace(/[^a-z0-9]+/g, '-')}-${areaSlugs[x.area]}`;
+export const profilePath = (x: MarketExample) => `/homes/${profileSlug(x)}/`;
+export const profileBySlug = (slug: string) => marketExamples.find(x => profileSlug(x) === slug);
+export const snapshotLabel = new Date(`${snapshotDate}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Profile Score: a relative comparison within this set of profiles, not an appraisal or a neighbourhood rating.
+const mid = (a: number, b: number) => (a + b) / 2;
+const pricePerSqft = (x: MarketExample) => mid(x.priceMin, x.priceMax) / mid(x.sqftMin, x.sqftMax);
+const sqftPerRoom = (x: MarketExample) => mid(x.sqftMin, x.sqftMax) / Math.max(x.beds, 1);
+const percentile = (value: number, all: number[], higherIsBetter: boolean) => {
+  const better = all.filter(v => (higherIsBetter ? v < value : v > value)).length;
+  return Math.round(40 + 60 * better / Math.max(all.length - 1, 1));
+};
+const outlookScore: Record<FloorBand, number> = { low: 55, mid: 75, high: 92, ground: 88 };
+
+export type ProfileScore = { overall: number; label: string; parts: { name: string; weight: number; value: number; explain: string }[] };
+export function profileScore(x: MarketExample): ProfileScore {
+  const value = percentile(pricePerSqft(x), marketExamples.map(pricePerSqft), false);
+  const space = percentile(sqftPerRoom(x), marketExamples.map(sqftPerRoom), true);
+  const outlook = outlookScore[x.floorBand];
+  const overall = Math.round(value * 0.4 + space * 0.35 + outlook * 0.25);
+  const label = overall >= 85 ? 'Excellent' : overall >= 70 ? 'Strong' : overall >= 55 ? 'Good' : 'Fair';
+  return { overall, label, parts: [
+    { name: 'Value for money', weight: 40, value, explain: `About $${Math.round(pricePerSqft(x)).toLocaleString('en-US')} per sqft at band midpoints, compared with the other profiles.` },
+    { name: 'Space', weight: 35, value: space, explain: `About ${Math.round(sqftPerRoom(x)).toLocaleString('en-US')} sqft per ${x.beds ? 'bedroom' : 'studio'}, compared with the other profiles.` },
+    { name: 'Outlook & privacy', weight: 25, value: outlook, explain: `${floorBands[x.floorBand].label}: higher floors and houses usually offer more outlook and privacy.` }
+  ] };
+}
+export const scoreNote = 'Profile Score compares this profile with the other typical profiles on this site: value for money 40%, space 35%, outlook and privacy 25%. It is not an appraisal, a price opinion or a neighbourhood rating.';
+
+export function relatedProfiles(x: MarketExample, limit = 6): MarketExample[] {
+  const band = (y: MarketExample) => budgetSteps.findIndex(n => n >= y.priceMax);
+  return marketExamples.filter(y => y.code !== x.code)
+    .map(y => ({ y, s: (y.area === x.area ? 2 : 0) + (y.beds === x.beds ? 2 : 0) + (y.type === x.type ? 1 : 0) - Math.abs(band(y) - band(x)) }))
+    .sort((a, b) => b.s - a.s || a.y.priceMin - b.y.priceMin).slice(0, limit).map(r => r.y);
+}
+
+export const areaGuide: Record<AreaKey, { href: string; label: string }> = {
+  core: { href: '/brickell-core/', label: 'Brickell Core area guide' },
+  bay: { href: '/brickell-bay-drive/', label: 'Brickell Bay Drive area guide' },
+  south: { href: '/south-brickell/', label: 'South Brickell area guide' },
+  river: { href: '/north-brickell-miami-river/', label: 'North Brickell and Miami River area guide' },
+  key: { href: '/brickell-key/', label: 'Brickell Key area guide' },
+  west: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' },
+  roads: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' }
+};
+export const budgetBand = (x: MarketExample): 'under-1m' | '1m-2m' | '2m-plus' => x.priceMax <= 1_000_000 ? 'under-1m' : x.priceMax <= 2_000_000 ? '1m-2m' : '2m-plus';
+const budgetGuides = { 'under-1m': { href: '/brickell-condos-under-1m/', label: 'Brickell condos under $1M' }, '1m-2m': { href: '/brickell-condos-1m-2m/', label: 'Brickell condos from $1M to $2M' }, '2m-plus': { href: '/brickell-condos-2m-plus/', label: 'Brickell condos above $2M' } };
+export const budgetGuide = (x: MarketExample) => isHouse(x) ? { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } : budgetGuides[budgetBand(x)];
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const fit = (s: string, max: number) => s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max - 2)).replace(/[,;:·]$/, '')}…`;
+export const profileTitle = (x: MarketExample) => `${x.code}: ${cap(profileKind(x))}, ${areas[x.area].label.replace('Brickell – ', '')}, ${priceRange(x)}`;
+export const profileDescription = (x: MarketExample) => fit(`${x.headline}: ${layoutWords(x)}, ${floorBands[x.floorBand].label.toLowerCase()}, ${sqftRange(x)}, ${priceRange(x)} in ${areas[x.area].label}. Profile Score ${profileScore(x).overall}/100.`, 160);
+
+export function profileFaqs(x: MarketExample) {
+  const area = areas[x.area].label;
+  const kind = profileKind(x);
+  const where = x.floorBand === 'ground' ? 'at ground level' : `on a ${floorBands[x.floorBand].label.toLowerCase()}`;
+  return [
+    { id: 'faq-budget', question: `What does ${priceRange(x)} buy in ${area}?`, answer: `In this profile, ${priceRange(x)} typically buys a ${layoutWords(x)} ${typeNoun[x.type]} of ${sqftRange(x)}, ${where}. ${x.fitsWho}` },
+    { id: 'faq-costs', question: `Which monthly costs should I check for a ${kind} at this budget?`, answer: isHouse(x)
+      ? 'For a house, budget for property taxes after purchase, homeowners and flood insurance, upkeep of the roof, systems and grounds, and any neighbourhood association fee. Check the flood zone and get insurance quotes before making an offer.'
+      : 'For a condo, check the monthly association fee and what it covers, any special assessments, the reserve position and recent inspections, unit insurance and property taxes after purchase. Ask for the current association documents before making an offer.' },
+    { id: 'faq-rent', question: `Is this ${kind} profile suited to renting it out?`, answer: x.bestFor.includes('investment')
+      ? `It is often considered for investment. Confirm minimum lease terms, rental frequency limits and approval rules in the ${isHouse(x) ? 'city, county and any association rules' : 'association documents'} before buying, and test the numbers with vacancy and all ownership costs.`
+      : `It is mainly suited to ${x.bestFor.map(p => purposes[p].toLowerCase()).join(' or ')}. If you may rent it later, confirm the rental rules before buying.` },
+    { id: 'faq-specific', question: `Is ${x.code} a specific home?`, answer: `No. ${x.code} is a typical profile banded from the public Brickell market in ${snapshotLabel}. It describes what this budget usually buys, not a specific home or an offer. ${notice}` },
+    { id: 'faq-next', question: 'How do I get options that match this profile?', answer: 'Send your needs with the form on this page. Budget range, home type and floor are prefilled from this profile and can be changed. Qualified buyers are introduced to a licensed Florida real estate professional, who shares matching options one-to-one.' }
+  ];
+}
+
+export const profileBracket = (x: MarketExample): [string, string] => {
+  const below = [...budgetSteps].reverse().find(n => n <= x.priceMin);
+  const above = budgetSteps.find(n => n >= x.priceMax);
+  return [below ? String(below) : 'any', above ? String(above) : 'any'];
+};

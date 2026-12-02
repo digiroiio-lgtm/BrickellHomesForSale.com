@@ -5,6 +5,8 @@ import { buyerSources, site } from './site';
 import { trust } from './trust-content';
 import { priceRange, publishedSegments, segmentPath, segmentTitle } from './market-segments';
 import { homesLive } from './homes';
+import { marketExamples } from './market-examples';
+import { profileDescription, profileFaqs, profilePath, profileScore, profileTitle, scoreNote, snapshotLabel } from './profiles';
 import { propertyTypeContent } from './property-type-content';
 import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
@@ -47,6 +49,11 @@ export function llmsTxt(): string {
   }
   const segments = publishedSegments();
   if (homesLive()) lines.push('## Matching', `- [Matches](${url('/homes/')}): match needs and budget range with anonymized Brickell market segments and typical profiles by budget; not specific homes.`, '');
+  if (marketExamples.length) {
+    lines.push('## Typical home profiles by budget');
+    for (const x of marketExamples) lines.push(`- [${profileTitle(x)}](${url(profilePath(x))}): ${profileDescription(x)}`);
+    lines.push('');
+  }
   if (segments.length) {
     lines.push('## Anonymized market segments');
     for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
@@ -80,6 +87,13 @@ export function llmsFullTxt(): string {
       out.push('### Before you decide', '', g.decision, '');
       if (detail?.brief) out.push(detail.brief, '');
       if (g.sourceKeys?.length) out.push('Primary sources:', ...g.sourceKeys.map(k => `- [${buyerSources[k].label}](${buyerSources[k].url})`), '');
+    }
+  }
+  if (marketExamples.length) {
+    out.push('# Typical home profiles by budget', '', `Market snapshot: ${snapshotLabel}. ${scoreNote}`, '');
+    for (const x of marketExamples) {
+      const s = profileScore(x);
+      out.push(`## ${profileTitle(x)}`, '', `URL: ${url(profilePath(x))}`, '', x.headline + '. ' + x.fitsWho, '', `Profile Score: ${s.overall}/100 (${s.label}). ` + s.parts.map(p => `${p.name} ${p.value}/100`).join(', ') + '.', '', ...profileFaqs(x).flatMap(f => [`### ${f.question}`, '', f.answer, '']));
     }
   }
   out.push('# Brickell building profiles', '');

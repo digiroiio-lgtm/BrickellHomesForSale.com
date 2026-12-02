@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { profilePath, profileScore } from '@/lib/profiles';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
@@ -48,16 +50,17 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
         <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </form>
       <p className="hm-count" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget and needs.</p>
-      {results.length ? <ul className="hm-grid">{results.map(x => <li key={x.code}>
-        <button type="button" className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`} onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>
+      {results.length ? <ul className="hm-grid">{results.map(x => { const s = profileScore(x); return <li key={x.code}>
+        <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-          <strong>{x.headline}</strong>
+          <strong><Link href={profilePath(x)} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
+          <span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="hm-cta">{picked?.code === x.code ? 'Selected: complete your needs below ↓' : 'Send me options like this ↗'}</span>
-        </button>
-      </li>)}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
+          <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
+        </div>
+      </li>; })}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
       <p className="micro">Typical profiles banded from the public Brickell market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>
     </section>
     <InquiryForm

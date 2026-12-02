@@ -6,8 +6,13 @@ import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { areas, budgetSteps, floorBands, layout, layoutWords, notice, priceRange, publishedSegments, segmentPath, segmentTitle, sqftRange, type Segment } from '@/lib/market-segments';
 
+import { ProfilePage } from '@/components/ProfilePage';
+import { marketExamples } from '@/lib/market-examples';
+import { profileBySlug, profileDescription, profilePath, profileSlug, profileTitle } from '@/lib/profiles';
+
+// One route serves both anonymized market segments (BHK-…) and typical budget profiles (bhm-…-slug).
 const byCode = (code: string) => publishedSegments().find(s => s.code.toLowerCase() === code);
-export function generateStaticParams() { return publishedSegments().map(s => ({ code: s.code.toLowerCase() })); }
+export function generateStaticParams() { return [...publishedSegments().map(s => ({ code: s.code.toLowerCase() })), ...marketExamples.map(x => ({ code: profileSlug(x) }))]; }
 export const dynamicParams = false;
 
 const titleFor = (s: Segment) => `${layout(s)} ${floorBands[s.floorBand].label.split(' (')[0].toLowerCase()}, ${areas[s.area].label} · ${priceRange(s)}`;
@@ -15,7 +20,9 @@ const descriptionFor = (s: Segment) => `Market segment ${s.code}: ${s.count} com
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const { code } = await params; const s = byCode(code);
-  return s ? metadataFor(segmentPath(s), titleFor(s), descriptionFor(s)) : {};
+  if (s) return metadataFor(segmentPath(s), titleFor(s), descriptionFor(s));
+  const x = profileBySlug(code);
+  return x ? metadataFor(profilePath(x), profileTitle(x), profileDescription(x), { article: true, image: `${profilePath(x)}opengraph-image/` }) : {};
 }
 
 const bracket = (s: Segment): [string, string] => {
@@ -26,7 +33,8 @@ const bracket = (s: Segment): [string, string] => {
 const formatDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export default async function SegmentPage({ params }: { params: Promise<{ code: string }> }) {
-  const { code } = await params; const s = byCode(code); if (!s) notFound();
+  const { code } = await params; const s = byCode(code);
+  if (!s) { const x = profileBySlug(code); if (!x) notFound(); return <ProfilePage x={x} />; }
   const path = segmentPath(s);
   const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: s.code, path }];
   const [min, max] = bracket(s);
