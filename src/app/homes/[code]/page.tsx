@@ -10,7 +10,7 @@ const byCode = (code: string) => publishedListings().find(l => l.code.toLowerCas
 export function generateStaticParams() { return publishedListings().map(l => ({ code: l.code.toLowerCase() })); }
 export const dynamicParams = false;
 
-const titleFor = (l: MaskedListing) => `${l.headline}, ${areas[l.area]} · ${priceRange(l)}`;
+const titleFor = (l: MaskedListing) => `${l.headline} · ${priceRange(l)}`;
 const descriptionFor = (l: MaskedListing) => `Masked ${homeTypes[l.type].toLowerCase()} profile ${l.code} in ${areas[l.area]}: ${bedsLabel(l.beds).toLowerCase()}, ${floorBands[l.floorBand].toLowerCase()}, ${priceRange(l)}. Request to speak with the seller’s side.`.slice(0, 160);
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
