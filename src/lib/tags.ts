@@ -29,8 +29,6 @@ export type Tag = {
   test: (x: MarketExample) => boolean;
 };
 
-const waterCodes = new Set(['BHM-04', 'BHM-09', 'BHM-14', 'BHM-18', 'BHM-20', 'BHM-29', 'BHM-31', 'BHM-34', 'BHM-42', 'BHM-48', 'BHM-55', 'BHM-58', 'BHM-59', 'BHM-61', 'BHM-64', 'BHM-66', 'BHM-67', 'BHM-70', 'BHM-75', 'BHM-76', 'BHM-82', 'BHM-88', 'BHM-92', 'BHM-93', 'BHM-95', 'BHM-101', 'BHM-106', 'BHM-107', 'BHM-108', 'BHM-112', 'BHM-113', 'BHM-116', 'BHM-119', 'BHM-130', 'BHM-132', 'BHM-137']);
-
 export const tags: Tag[] = [
   {
     slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 9, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
@@ -56,7 +54,7 @@ export const tags: Tag[] = [
       { id: 'faq-water-insure', question: 'Is insurance higher for homes near the water in Brickell?', answer: 'It can be. Flood zone, building age and construction affect insurance for both the building and the unit. Get quotes and check the flood zone before making an offer.' },
       { id: 'faq-water-view', question: 'Does near the water mean a guaranteed bay view?', answer: 'No. The view depends on the exact unit, floor and orientation, and can change with new construction. Confirm it for the specific home.' }
     ],
-    test: x => waterCodes.has(x.code)
+    test: x => !!x.water
   },
   {
     slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 11, icon: 'towers', group: 'Product', label: 'High floor',
@@ -331,6 +329,19 @@ export const tags: Tag[] = [
       { id: 'faq-bath-why', question: 'Why does a bath per bedroom matter?', answer: 'It gives each person or guest privacy and helps resale with families. Check the floor plan: a bath counted for a bedroom may open to the hall.' }
     ],
     test: x => x.beds >= 3 && x.baths >= x.beds
+  },
+  {
+    slug: 'oceanfront', need: 'I want to live right on the ocean', needOrder: 24, icon: 'umbrella', group: 'Lifestyle', label: 'Oceanfront',
+    title: 'Oceanfront Condos for Sale in Greater Miami by Budget', h1: 'Oceanfront Condos for Sale in Miami Beach, Sunny Isles and Key Biscayne',
+    description: 'Typical oceanfront condo profiles in Miami Beach, Sunny Isles and Key Biscayne by budget, with the beach-access, insurance and salt-air checks to make.',
+    meaning: 'These profiles are in buildings directly on the ocean, with the beach at the door. Oceanfront towers face more salt and storm exposure, so insurance, recent repairs and reserves matter as much as the view.',
+    verify: [{ text: 'Confirm how residents reach the beach and whether access is private.', href: '/waterfront-condos/' }, { text: 'Get insurance quotes and check the flood zone and elevation.', href: '/condo-insurance/' }, { text: 'Review recent inspections, concrete repairs and reserves.', href: '/brickell-condo-special-assessments/' }],
+    cta: 'Send me oceanfront options',
+    faqs: [
+      { id: 'faq-ocean-range', question: 'What does an oceanfront condo cost in these profiles?', answer: `Oceanfront profiles range from ${lowest(x => x.water === 'ocean')} to ${highest(x => x.water === 'ocean')}.` },
+      { id: 'faq-ocean-vs-near', question: 'Is oceanfront worth it over a few blocks from the beach?', answer: 'Oceanfront gives direct beach access and open views, but usually higher prices, insurance and maintenance. A building a few blocks back can cost much less for a short walk.' }
+    ],
+    test: x => x.water === 'ocean'
   }
 ];
 
