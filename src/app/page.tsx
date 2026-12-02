@@ -61,27 +61,27 @@ const faqs = [
   {
     id: 'faq-start',
     question: 'How do I start looking for a condo in Brickell?',
-    answer: 'Set a purchase budget and a separate monthly ownership limit. Choose two or three areas that fit your weekday routine, then compare exact units by layout, exposure, association dues and building records. Confirm the unit is still available with a listing source or broker before booking a tour.'
+    answer: 'Start with what you need and a budget range, not with listings. Tap your needs and budget in the matcher above to see scored typical profiles in Brickell and nearby Miami, then send your needs to receive the options that fit. Before an offer, compare exact units by layout, dues and building records.'
   },
   {
-    id: 'faq-hoa',
-    question: 'What do Brickell condo HOA fees include?',
-    answer: 'Coverage varies by association. Dues can include shared maintenance, building insurance, reserves and some utilities or services. Request the adopted budget and the current dues for the exact unit. Check for a separate master association, parking or service charge and confirm which expenses you still pay directly.'
+    id: 'faq-scores',
+    question: 'How does the matcher score homes?',
+    answer: 'Your match is personal: 50% how many of your chosen needs a profile meets, 30% how well its price band fits your budget and 20% its Profile Score. The Profile Score is the same for everyone: it compares value for money, space and outlook with the other profiles.'
   },
   {
-    id: 'faq-documents',
-    question: 'What documents should I ask for before buying a Brickell condo?',
-    answer: 'Ask for the declaration and amendments, rules, current budget, recent financial statements and meeting minutes, insurance information, and assessment notices. Request the reserve study and inspection or recertification records where applicable. Confirm who will provide each document and review it within your contract deadlines.'
+    id: 'faq-listings',
+    question: 'Is this a listing site?',
+    answer: 'No. This site does not list or advertise specific properties. It matches buyer needs with typical profiles and anonymized market segments of three or more comparable options. Specific homes are shared one-to-one after your request.'
+  },
+  {
+    id: 'faq-contact',
+    question: 'Who contacts me after I send my needs?',
+    answer: 'Qualified buyers are introduced to a licensed Florida real estate professional, who shares matching options one-to-one under their own name and license. There is no obligation, and your details are used as described in the privacy notice.'
   },
   {
     id: 'faq-rentals',
     question: 'Can I rent out my Brickell condo on Airbnb?',
     answer: 'It depends on the exact building, unit and applicable local requirements. Check the recorded declaration and amendments, association rules and City of Miami requirements before relying on short-term rental income. Ask about minimum lease terms, rental frequency, approvals and whether any advertised exception actually transfers to a new owner.'
-  },
-  {
-    id: 'faq-financing',
-    question: 'Can I get a mortgage for a Brickell condo?',
-    answer: 'Ask a lender to review both your financing profile and the exact condo project. Borrower preapproval can come before the lender reviews building records such as the budget, insurance or repair information. Share the legal association name and unit number early and ask which documents or project conditions could delay approval.'
   }
 ];
 
@@ -90,9 +90,9 @@ const homesLive=homesHasContent();
 export default function Home() {
   return <>
     <HeadStructuredData data={pageGraph({path:'/',name:'Brickell homes for sale | Matched to your budget',description:site.description,faqs})} />
-    <section className="hero hero-match wrap"><div className="hero-copy"><span className="eyebrow">TAP YOUR NEED · GET SCORED MATCHES</span><h1>Brickell homes for sale, <em>matched to your budget.</em></h1><p>Start with what you need, not with listings. Tap your needs and budget: our matcher scores typical home profiles in Brickell and nearby Miami in seconds and shows the best fits. When one fits, we send you the matching options.</p><div className="hero-actions"><Link className="button" href="#need-matcher">Find my match <span>↗</span></Link>{homesLive?<Link className="text-link" href="/homes/">See what your budget buys <span>→</span></Link>:<Link className="text-link" href="#how-it-works">How matching works <span>→</span></Link>}</div><p className="hero-note">Your needs • Your budget range • Matching options, one-to-one</p><ReviewedBy path="/" /></div><NeedMatcher /></section>
-    <div className="ticker"><div className="wrap">YOUR NEEDS <span>✳</span> YOUR BUDGET RANGE <span>✳</span> MASKED HOMES <span>✳</span> SELLER CONNECTION</div></div>
-    <section id="how-it-works" className="wrap section how-section" aria-labelledby="how-heading"><div className="section-heading"><div><span className="eyebrow">HOW MATCHING WORKS</span><h2 id="how-heading">From “what do I need?”<br/>to “I want this.”</h2></div><p>Brickell is the pilot. The same matching will extend to other Miami neighborhoods.</p></div><ol className="how-steps"><li><b>01</b><h3>Describe the home</h3><p>Condo, studio, penthouse or new construction; preferred floor, building or area; primary residence, second home or investment.</p></li><li><b>02</b><h3>Set your budget range</h3><p>A minimum and a maximum, not a single number. Matching uses the overlap between your range and each segment’s price band.</p></li><li><b>03</b><h3>See matching segments</h3><p>Each card is an anonymized market segment of three or more comparable options: area, layout, floor band, size band and price band. Never a single home.</p></li><li><b>04</b><h3>Ask for your options</h3><p>Say “I want this.” Leave your contact details, funding and timing. Qualified buyers are introduced to a licensed Florida real estate professional who shares the options one-to-one.</p></li></ol><div className="hero-actions"><Link className="button" href="#inquiry">Start with my needs <span>↗</span></Link>{homesLive?<Link className="text-link" href="/homes/">See what your budget buys <span>→</span></Link>:<Link className="text-link" href="#how-it-works">How matching works <span>→</span></Link>}</div></section>
+    <section className="hero hero-match wrap"><div className="hero-copy"><span className="eyebrow">TAP YOUR NEED · GET SCORED MATCHES</span><h1>Brickell homes for sale, <em>matched to your budget.</em></h1><p>Start with what you need, not with listings. Tap your needs and budget: our matcher scores typical home profiles in Brickell and nearby Miami in seconds and shows the best fits. When one fits, we send you the matching options.</p><div className="hero-actions"><Link className="button" href="#need-matcher">Find my match <span>↗</span></Link>{homesLive?<Link className="text-link" href="/homes/">See what your budget buys <span>→</span></Link>:<Link className="text-link" href="#how-it-works">How matching works <span>→</span></Link>}</div><p className="hero-note">Your needs • Your budget range • Matching options, one-to-one</p></div><NeedMatcher /></section>
+    <div className="ticker"><div className="wrap">YOUR NEEDS <span>✳</span> YOUR BUDGET RANGE <span>✳</span> SCORED MATCHES <span>✳</span> ONE-TO-ONE OPTIONS</div></div>
+    <section id="how-it-works" className="wrap section how-section" aria-labelledby="how-heading"><div className="section-heading"><div><span className="eyebrow">HOW MATCHING WORKS</span><h2 id="how-heading">From “what do I need?”<br/>to “I want this.”</h2></div><p>Brickell is the pilot. The same matching will extend to other Miami neighborhoods.</p></div><ol className="how-steps"><li><b>01</b><h3>Describe the home</h3><p>Condo, studio, penthouse or new construction; preferred floor, building or area; primary residence, second home or investment.</p></li><li><b>02</b><h3>Set your budget range</h3><p>A minimum and a maximum, not a single number. Matching uses the overlap between your range and each segment’s price band.</p></li><li><b>03</b><h3>See scored matches</h3><p>Typical profiles by budget, each with your match % and a Profile Score, plus anonymized market segments of three or more comparable options. Never a single home.</p></li><li><b>04</b><h3>Ask for your options</h3><p>Say “I want this.” Leave your contact details, funding and timing. Qualified buyers are introduced to a licensed Florida real estate professional who shares the options one-to-one.</p></li></ol><div className="hero-actions"><Link className="button" href="#inquiry">Start with my needs <span>↗</span></Link>{homesLive?<Link className="text-link" href="/homes/">See what your budget buys <span>→</span></Link>:<Link className="text-link" href="#how-it-works">How matching works <span>→</span></Link>}</div></section>
     <section id="property-types" className="wrap section"><div className="section-heading"><div><span className="eyebrow">01 / PROPERTY TYPES</span><h2>Start with the home<br/>you actually need.</h2></div><p>Choose the type of home first. Each guide asks different questions about location, rights, service, project stage and cost.</p></div><div className="intent-grid">{propertyTypes.map(({label,slug,caption},i)=><Link className="intent-card" href={`/${slug}/`} key={slug}><span className="intent-number">{String(i+1).padStart(2,'0')} / RESIDENTIAL TYPE</span><strong className="home-card-title">{label}</strong><p>{caption}</p><span className="intent-arrow" aria-hidden="true">↗</span></Link>)}</div><div className="section-tail"><h3>Match by budget range</h3><div className="guide-links"><Link href="/brickell-condos-under-1m/">Brickell condos under $1M <span>↗</span></Link><Link href="/brickell-condos-1m-2m/">Brickell condos $1M–$2M <span>↗</span></Link><Link href="/brickell-condos-2m-plus/">Brickell condos $2M+ <span>↗</span></Link></div></div></section>
     <section id="areas" className="wrap section area-section"><div className="section-heading"><div><span className="eyebrow">02 / BRICKELL SUBMARKETS</span><h2>Every address<br/>has a different routine.</h2></div><p>These practical search areas describe access and building context, not rigid legal neighborhood boundaries.</p></div><div className="intent-grid area-grid">{areas.map(({label,slug,caption},i)=><Link className="intent-card" href={`/${slug}/`} key={slug}><span className="intent-number">{String(i+1).padStart(2,'0')} / AREA</span><strong className="home-card-title">{label}</strong><p>{caption}</p><span className="intent-arrow" aria-hidden="true">↗</span></Link>)}</div></section>
     <section id="buildings" className="wrap section"><div className="section-heading"><div><span className="eyebrow">03 / FEATURED BUILDINGS</span><h2>Know the building.<br/>Then the residence.</h2></div><Link className="text-link" href="/buildings/">Explore all 23 building profiles ↗</Link></div><div className="building-preview">{featured.map((b,i)=><Link href={`/buildings/${b.slug}/`} key={b.slug}><span>{String(i+1).padStart(2,'0')} / {b.area}</span><strong className="home-card-title">{b.name}</strong><p>{b.profile}</p><b>Read the profile ↗</b></Link>)}</div><div className="guide-links">{buildings.filter(b=>!featuredSlugs.includes(b.slug)).map(b=><Link key={b.slug} href={`/buildings/${b.slug}/`}>{b.name}<span aria-hidden="true">↗</span></Link>)}</div></section>
@@ -178,7 +178,8 @@ export default function Home() {
     <section id="brickell-faq" className="wrap section">
       <div className="section-heading">
         <div><span className="eyebrow">10 / BUYER FAQ</span><h2>Brickell condo buyer FAQ</h2></div>
-        <p>Quick answers to questions about starting a search, budgeting and checking a building before you buy.</p>
+        <p>How matching works, what the scores mean and what to check before you buy.</p>
+        <ReviewedBy path="/" />
       </div>
       <div className="buyer-answers">
         {faqs.map(({ id, question, answer }) => (
