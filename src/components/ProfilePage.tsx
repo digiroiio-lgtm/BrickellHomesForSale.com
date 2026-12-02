@@ -3,6 +3,8 @@ import { pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
+import { TagChip } from '@/components/TagChip';
+import { tagPath, tagsFor } from '@/lib/tags';
 import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, budgetGuide, isHouse, profileBracket, profileDescription, profileFaqs, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, scoreNote, snapshotLabel } from '@/lib/profiles';
@@ -20,6 +22,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const [min, max] = profileBracket(x);
   const guide = areaGuide[x.area];
   const budget = budgetGuide(x);
+  const tags = tagsFor(x);
   const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, { name: x.code, path }];
   const facts: [string, string][] = [
     ['Area', area], ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label],
@@ -33,6 +36,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <h1>{x.headline} <em>in {area}</em></h1>
       <p className="lm-price">{priceRange(x)}</p>
       <p className="page-deck">A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
+      {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
       <Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link>
       <p className="reviewed">Banded from the public Brickell market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
@@ -50,7 +54,10 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <div className="article-mark">03 — WHO IT FITS</div>
         <h2>Who this {profileKind(x)} profile fits</h2>
         <p>{x.fitsWho} At {priceRange(x)}, it sits in the {budget.label.replace('Brickell condos ', '').replace('Buying a home in Brickell', 'house')} budget range{isHouse(x) ? ' for Brickell-area houses' : ''}. Read the <Link href={budget.href}>{budget.label}</Link> guide to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</p>
-        <div className="article-mark">04 — COSTS TO CONFIRM</div>
+        {tags.length > 0 && <><div className="article-mark">04 — WHAT THE TAGS MEAN</div>
+        <h2>What this profile’s tags mean</h2>
+        {tags.map(t => <section className="tag-block" key={t.slug} aria-label={t.label}><h3><Link href={tagPath(t)}>{t.label}</Link></h3><p>{t.meaning}</p><ul>{t.verify.slice(0, 2).map(v => <li key={v.text}>{v.text}{v.href && <> <Link href={v.href}>Guide ↗</Link></>}</li>)}</ul><Link className="hm-cta" href={tagPath(t)}>{t.cta} ↗</Link></section>)}</>}
+        <div className="article-mark">{tags.length ? '05' : '04'} — COSTS TO CONFIRM</div>
         <h2>Costs to confirm before an offer</h2>
         <p>{faqs[1].answer}</p>
         <div className="index-links pf-links">{costLinks(x).map(l => <Link key={l.href} href={l.href}><b>{l.label} ↗</b></Link>)}</div>
@@ -75,6 +82,6 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <span className="hm-cta">See full profile ↗</span>
       </Link></li>; })}</ul>
     </section>
-    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description="Budget range, home type and floor are prefilled from this profile. Add timing and funding, and we send you the options that match." submitLabel="Send me matching options" />
+    <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description="Budget range, home type and floor are prefilled from this profile. Add timing and funding, and we send you the options that match." submitLabel="Send me matching options" />
   </>;
 }
