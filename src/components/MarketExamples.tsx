@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { profilePath, profileScore } from '@/lib/profiles';
 import { needTags, publishedTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
-import { criteriaToFormBudget, matchNote, matchProfile, queryToCriteria } from '@/lib/match';
+import { criteriaToFormBudget, criteriaToQuery, matchNote, matchProfile, queryToCriteria, scoreLegend } from '@/lib/match';
 import { TagChip } from './TagChip';
 import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 import { LineIcon } from './LineIcon';
@@ -51,6 +51,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
     if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }), 60);
   }, []);
   const ranking = needs.length > 0 || f.min !== 'any' || f.max !== 'any';
+  const q = criteriaToQuery({ needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max), where: f.area === 'brickell' ? 'brickell' : 'any' });
   const results = useMemo(() => {
     const list = marketExamples.filter(x => fits(x, f)).map(x => ({ x, m: matchProfile(x, { needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }) }));
     return ranking ? list.sort((a, b) => b.m.score - a.m.score || a.x.priceMin - b.x.priceMin) : list;
@@ -84,18 +85,18 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
         <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </form>
       <p className="hm-count" id="matches" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget{ranking ? ', ranked by match for your needs' : ''}.</p>
-      {ranking && <p className="nm-note">{matchNote}</p>}
+      {ranking && <p className="nm-note">{matchNote} {scoreLegend}</p>}
       {results.length ? <ul className="hm-grid">{results.map(({ x, m }) => { const s = profileScore(x); return <li key={x.code}>
         <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-          <strong><Link href={profilePath(x)} className="pf-title-link">{x.headline}</Link></strong>
+          <strong><Link href={`${profilePath(x)}${ranking ? q : ''}`} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
-          <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
+          <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Your match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
           {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           <span className="tag-row">{tagsFor(x).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
+          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
         </div>
       </li>; })}</ul> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
       <p className="micro">Typical profiles banded from the public Miami market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>

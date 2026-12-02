@@ -3,10 +3,11 @@ import { pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
+import { YourMatch } from '@/components/YourMatch';
 import { TagChip } from '@/components/TagChip';
 import { tagPath, tagsFor } from '@/lib/tags';
 import { areaInfo, areaPath, isAreaPublished } from '@/lib/areas';
-import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
+import { areas, floorBands, isBrickellArea, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, budgetGuide, isHouse, profileBracket, profileDescription, profileFaqs, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, scoreNote, snapshotLabel } from '@/lib/profiles';
 
@@ -24,6 +25,9 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const guide = areaGuide[x.area];
   const budget = budgetGuide(x);
   const tags = tagsFor(x);
+  // Avoid 'in Sunny Isles in Sunny Isles Beach': only add the area when the headline doesn't name it.
+  const areaWords = area.replace('Brickell – ', '').split(/[\s/]+/).filter(w => w.length > 3);
+  const headlineNamesArea = areaWords.some(w => x.headline.includes(w));
   const trail = [{ name: 'Home', path: '/' }, { name: 'Matches', path: '/homes/' }, ...(isAreaPublished(x.area) ? [{ name: areaInfo[x.area].name, path: areaPath(x.area) }] : []), { name: x.code, path }];
   const facts: [string, string][] = [
     ['Area', area], ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label],
@@ -34,7 +38,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">TYPICAL PROFILE · {x.code} · {area.toUpperCase()}</span>
-      <h1>{x.headline} <em>in {area}</em></h1>
+      <h1>{x.headline}{headlineNamesArea ? null : <> <em>in {area}</em></>}</h1>
       <p className="lm-price">{priceRange(x)}</p>
       <p className="page-deck">A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
@@ -44,9 +48,10 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     <div className="wrap article-layout">
       <article>
         <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer</h2><p>{faqs[0].answer}</p></section>
+        <YourMatch code={x.code} />
         <div className="article-mark">01 — PROFILE SCORE</div>
         <section className="lm-card pf-score" aria-labelledby="score-heading">
-          <div className="lm-result"><ScoreRing value={score.overall} caption="Profile Score" /><div><h2 id="score-heading">{score.label}: {score.overall}/100</h2><p>Relative to the other typical profiles on this site.</p></div></div>
+          <div className="lm-result"><ScoreRing value={score.overall} caption="Profile Score" /><div><h2 id="score-heading">{score.label}: {score.overall}/100</h2><p>How this profile compares with all other profiles. The same for every visitor; not your personal match.</p></div></div>
           <ul className="lm-scores">{score.parts.map(p => <li key={p.name}><div><span>{p.name} <small>({p.weight}%)</small></span><b>{p.value}/100</b></div><div className="lm-bar" aria-hidden="true"><i style={{ width: `${p.value}%` }} /></div><p className="pf-explain">{p.explain}</p></li>)}</ul>
           <p className="micro">{scoreNote}</p>
         </section>
@@ -54,7 +59,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <div className="lm-card lm-table"><table><tbody>{facts.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
         <div className="article-mark">03 — WHO IT FITS</div>
         <h2>Who this {profileKind(x)} profile fits</h2>
-        <p>{x.fitsWho} At {priceRange(x)}, it sits in the {budget.label.replace('Brickell condos ', '').replace('Buying a home in Brickell', 'house')} budget range{isHouse(x) ? ' for Brickell-area houses' : ''}. Read the <Link href={budget.href}>{budget.label}</Link> guide to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</p>
+        <p>{x.fitsWho} {isBrickellArea(x.area) ? <>At {priceRange(x)}, it sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>At {priceRange(x)}, compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
         {tags.length > 0 && <><div className="article-mark">04 — WHAT THE TAGS MEAN</div>
         <h2>What this profile’s tags mean</h2>
         {tags.map(t => <section className="tag-block" key={t.slug} aria-label={t.label}><h3><Link href={tagPath(t)}>{t.label}</Link></h3><p>{t.meaning}</p><ul>{t.verify.slice(0, 2).map(v => <li key={v.text}>{v.text}{v.href && <> <Link href={v.href}>Guide ↗</Link></>}</li>)}</ul><Link className="hm-cta" href={tagPath(t)}>{t.cta} ↗</Link></section>)}</>}
