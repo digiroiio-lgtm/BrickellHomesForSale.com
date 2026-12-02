@@ -1,3 +1,4 @@
+import type { AreaKey } from './market-segments';
 export type Building = {
   slug: string;
   name: string;
@@ -38,4 +39,9 @@ export const buildings: Building[] = [
   { slug:'baccarat-residences-miami', name:'Baccarat Residences Miami', profile:'Waterfront residential development', area:'Brickell riverfront', summary:'A Baccarat branded residential project positioned by its materials near the Miami River and Biscayne Bay.', confirmed:['The developer project site describes a Brickell waterfront residence collection where the river meets the bay.','Its legal notice says the offering is governed by the developer prospectus; website descriptions are not contractual.'], questions:['What is the confirmed construction and delivery status?','How will waterfront exposure and insurance affect ownership cost?','Which amenities and rights are contractual for the unit?'], source:{label:'Baccarat Residences Miami developer site',url:'https://baccaratresidencesmiami.com/'} }
 ];
 
+// Building area label -> neighbourhood key used by the typical-profile pages.
+const buildingAreaKeys: Record<string, AreaKey> = { 'Brickell Avenue': 'bay', 'Brickell City Centre': 'core', 'Brickell Key': 'key', 'Brickell core': 'core', 'Brickell riverfront': 'river', 'Brickell': 'core', 'Central Brickell': 'core', 'South Brickell waterfront': 'south', 'South Brickell': 'south', 'South Miami Avenue': 'core' };
+export const buildingAreaKey = (b: Building): AreaKey | undefined => buildingAreaKeys[b.area];
+export const buildingsInArea = (a: AreaKey) => buildings.filter(b => buildingAreaKey(b) === a);
+export const buildingPath = (b: Building) => `/buildings/${b.slug}/`;
 export const buildingBySlug = Object.fromEntries(buildings.map(b => [b.slug, b])) as Record<string, Building>;

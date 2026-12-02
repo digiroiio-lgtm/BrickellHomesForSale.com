@@ -9,6 +9,7 @@ import { areas, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/
 import { profileTypes, snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
+import { buildingPath, buildingsInArea } from '@/lib/buildings';
 import { publishedTags, tagPath } from '@/lib/tags';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
 
@@ -66,6 +67,9 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
           {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
+        {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>
+        <p>Source-linked notes and document questions for towers in this area. They are research notes, not listings.</p>
+        <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗</b></Link>)}</div></>}
         {tagsHere.length > 0 && <p className="tag-row"><b>Needs met here:</b> {tagsHere.map(({ t }) => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`area-${info.slug}`} />)}</p>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{info.name.toUpperCase()} / QUESTIONS</span>
