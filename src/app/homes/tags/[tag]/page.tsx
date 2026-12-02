@@ -57,10 +57,16 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
       <Breadcrumb trail={trail} />
       <span className="eyebrow">BRICKELL / {t.group.toUpperCase()} / {t.label.toUpperCase()}</span>
       <h1>{t.h1}</h1>
-      <p className="page-deck">{list.length} typical profiles from {priceRange(low).split('–')[0]} to {priceRange(high).split('–')[1]}. {t.meaning}</p>
-      <Link className="button" href="#inquiry">{t.cta} <span aria-hidden="true">↗</span></Link>
+      <p className="page-deck">{list.length} typical profiles from {priceRange(low).split('–')[0]} to {priceRange(high).split('–')[1]}, highest Profile Score first.</p>
       <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
     </div>
+    <section className="wrap section pf-related pf-first" aria-labelledby="profiles-heading">
+      <span className="eyebrow">{list.length} TYPICAL PROFILES</span>
+      <h2 id="profiles-heading" className="lm-h">{t.label} profiles ranked by Profile Score</h2>
+      <ProfileRail items={list.map(railItem)} ariaLabel={`${t.label} profiles, highest Profile Score first`} />
+      {areasWith.length > 0 && <p className="tag-row"><b>Where to find this:</b> {areasWith.map(a => <Link key={a} className="tag-chip" href={areaPath(a)}>{areaInfo[a].name}</Link>)}</p>}
+      <p className="tag-row">Browse other needs: {others.map(o => <TagChip key={o.slug} slug={o.slug} label={o.label} href={tagPath(o)} from={`tag-${t.slug}`} />)}</p>
+    </section>
     <div className="wrap article-layout">
       <article>
         <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: {t.label.toLowerCase()} prices</h2><p>{t.faqs[0].answer}</p></section>
@@ -80,13 +86,6 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{t.label.toUpperCase()}</span><h3>{t.cta}.</h3><p>Tell us your budget range and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{t.cta} ↗</Link></div><div className="aside-link"><strong>OTHER NEEDS</strong>{others.map(o => <Link key={o.slug} href={tagPath(o)}>{o.label} ↗</Link>)}</div></aside>
     </div>
-    <section className="wrap section pf-related" aria-labelledby="profiles-heading">
-      <span className="eyebrow">{list.length} TYPICAL PROFILES</span>
-      <h2 id="profiles-heading" className="lm-h">{t.label} profiles ranked by Profile Score</h2>
-      {areasWith.length > 0 && <p className="tag-row"><b>Where to find this:</b> {areasWith.map(a => <Link key={a} className="tag-chip" href={areaPath(a)}>{areaInfo[a].name}</Link>)}</p>}
-      <ProfileRail items={list.map(railItem)} ariaLabel={`${t.label} profiles, highest Profile Score first`} />
-      <p className="tag-row">Browse other needs: {others.map(o => <TagChip key={o.slug} slug={o.slug} label={o.label} href={tagPath(o)} from={`tag-${t.slug}`} />)}</p>
-    </section>
     <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={t.cta} />
   </>;
 }
