@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { profilePath, profileScore } from '@/lib/profiles';
-import { publishedTags, tagPath, tagsFor } from '@/lib/tags';
+import { needTags, publishedTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
+import { criteriaToFormBudget, matchNote, matchProfile, queryToCriteria } from '@/lib/match';
 import { TagChip } from './TagChip';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
@@ -31,7 +32,29 @@ const snapshotLabel = new Date(`${snapshotDate}T00:00:00Z`).toLocaleDateString('
 export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
   const [f, setF] = useState<Filters>(empty);
   const [picked, setPicked] = useState<MarketExample | null>(null);
-  const results = useMemo(() => marketExamples.filter(x => fits(x, f)), [f]);
+  const [needs, setNeeds] = useState<string[]>([]);
+  const [formKey, setFormKey] = useState('brief');
+  // Arriving from the homepage matcher: apply needs and budget from the URL, then honour #matches / #inquiry.
+  useEffect(() => {
+    const c = queryToCriteria(window.location.search);
+    if (!c.needs.length && !c.min && !c.max) return;
+    const [min, max] = criteriaToFormBudget(c, budgetSteps);
+    setNeeds(c.needs);
+    setF(prev => ({ ...prev, min, max }));
+    setFormKey(`url-${c.needs.join(',')}-${min}-${max}`);
+    const hash = window.location.hash.slice(1);
+    if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }), 60);
+  }, []);
+  const ranking = needs.length > 0 || f.min !== 'any' || f.max !== 'any';
+  const results = useMemo(() => {
+    const list = marketExamples.filter(x => fits(x, f)).map(x => ({ x, m: matchProfile(x, { needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }) }));
+    return ranking ? list.sort((a, b) => b.m.score - a.m.score || a.x.priceMin - b.x.priceMin) : list;
+  }, [f, needs, ranking]);
+  const toggleNeed = (slug: string) => {
+    const on = !needs.includes(slug);
+    setNeeds(on ? [...needs, slug] : needs.filter(n => n !== slug));
+    event('need_select', { need: slug, selected: String(on), from: 'homes' });
+  };
   const set = (key: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement>) => { setF({ ...f, [key]: e.target.value }); event('market_example_filter', { filter: key, value: e.target.value }); };
   const pick = (x: MarketExample) => {
     setPicked(x);
@@ -46,20 +69,23 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
       <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and The Roads by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
       <p className="tag-row"><b>Browse by need:</b> {publishedTags().map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes-browse" />)}</p>
+      <div className="nm-needs nm-needs-inline" role="group" aria-label="Your needs (choose one or more)"><b>Your needs:</b> {needTags().map(t => <button key={t.slug} type="button" className="nm-need nm-static" aria-pressed={needs.includes(t.slug)} onClick={() => toggleNeed(t.slug)}><span aria-hidden="true">{t.icon}</span>{t.need}</button>)}</div>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
         <label>Bedrooms<select value={f.beds} onChange={set('beds')}><option value="any">Any</option><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
         <label>Purpose<select value={f.purpose} onChange={set('purpose')}><option value="any">Any purpose</option>{Object.entries(purposes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </form>
-      <p className="hm-count" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget and needs.</p>
-      {results.length ? <ul className="hm-grid">{results.map(x => { const s = profileScore(x); return <li key={x.code}>
+      <p className="hm-count" id="matches" aria-live="polite">{results.length} of {marketExamples.length} profiles fit your budget{ranking ? ', ranked by match for your needs' : ''}.</p>
+      {ranking && <p className="nm-note">{matchNote}</p>}
+      {results.length ? <ul className="hm-grid">{results.map(({ x, m }) => { const s = profileScore(x); return <li key={x.code}>
         <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
           <strong><Link href={profilePath(x)} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
-          <span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span>
+          <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
+          {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           <span className="tag-row">{tagsFor(x).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}</span>
           <span className="hm-facts">{x.fitsWho}</span>
           <span className="pf-actions"><Link className="hm-cta" href={profilePath(x)}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
@@ -68,19 +94,19 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <p className="micro">Typical profiles banded from the public Brickell market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>
     </section>
     <InquiryForm
-      key={picked?.code ?? 'brief'}
-      intent={picked ? `market-example-${picked.code.toLowerCase()}` : 'matched-homes'}
-      matchTags={picked ? tagsFor(picked).map(t => t.slug) : []}
+      key={picked?.code ?? formKey}
+      intent={picked ? `market-example-${picked.code.toLowerCase()}` : needs.length ? 'need-matcher' : 'matched-homes'}
+      matchTags={picked ? tagsFor(picked).map(t => t.slug) : needs}
       segmentCode={picked?.code ?? ''}
-      budgetMin={min}
-      budgetMax={max}
+      budgetMin={min ?? (f.min === 'any' && f.max === 'any' ? undefined : f.min)}
+      budgetMax={max ?? (f.min === 'any' && f.max === 'any' ? undefined : f.max)}
       propertyType={picked ? profileTypes[picked.type].form : ''}
       beds={picked ? (picked.beds === 0 ? 'studio' : picked.beds >= 4 ? '4-plus' : String(picked.beds)) : ''}
       floor={picked?.floorBand ?? ''}
       objective={picked?.bestFor[0] ?? ''}
       building={picked ? areas[picked.area].label : ''}
-      message={picked ? `I want options like profile ${picked.code} (${priceRange(picked)}, ${layout(picked)}, ${floorBands[picked.floorBand].label}).` : ''}
-      heading={picked ? `Options like ${picked.code}: confirm your needs.` : 'Tell us what you need.'}
+      message={picked ? `I want options like profile ${picked.code} (${priceRange(picked)}, ${layout(picked)}, ${floorBands[picked.floorBand].label}).` : needs.length ? `My needs: ${needs.map(n => tagBySlug(n)?.need).filter(Boolean).join('; ')}.` : ''}
+      heading={picked ? `Options like ${picked.code}: confirm your needs.` : needs.length ? 'Send me these matches.' : 'Tell us what you need.'}
       description={picked ? 'We prefilled your needs from the profile you picked. Adjust anything, add timing and payment, and we send you the options that match.' : 'Home type, floor, area, purpose and budget range. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional.'}
       submitLabel="Send me matching options"
     />
