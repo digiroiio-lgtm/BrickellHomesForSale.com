@@ -24,7 +24,15 @@ export const areas = {
   'brickell-bay-drive': 'Brickell Bay Drive',
   'south-brickell': 'South Brickell',
   'north-brickell': 'North Brickell / Miami River',
-  'the-roads': 'The Roads (next to Brickell)'
+  'the-roads': 'The Roads (next to Brickell)',
+  // Nearby Miami neighborhoods used by market examples (matching expands beyond Brickell).
+  edgewater: 'Edgewater',
+  'wynwood-buena-vista': 'Wynwood / Buena Vista',
+  'upper-east-side': 'Upper East Side',
+  'coconut-grove': 'Coconut Grove',
+  'coral-gables': 'Coral Gables',
+  'miami-beach': 'Miami Beach',
+  'sunny-isles': 'Sunny Isles Beach'
 } as const;
 export type AreaKey = keyof typeof areas;
 
@@ -46,7 +54,8 @@ export const floorBands = {
   high: 'High floor (26–40)',
   upper: 'Upper floor (41+)',
   penthouse: 'Penthouse level',
-  ground: 'Ground level (house)'
+  ground: 'Ground level (house)',
+  various: 'Several floors offered'
 } as const;
 export type FloorBand = keyof typeof floorBands;
 
