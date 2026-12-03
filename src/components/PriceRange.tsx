@@ -54,14 +54,17 @@ export function PriceRange({ profiles, value, onChange, onCommit }: { profiles: 
 
   const [minText, setMinText] = useState('');
   const [maxText, setMaxText] = useState('');
-  useEffect(() => { setMinText(lo > 0 ? fmt(PRICE_STEPS[lo], mode) : ''); setMaxText(hi < LAST ? fmt(PRICE_STEPS[hi], mode) : ''); }, [lo, hi, mode]);
+  const sync = (i: number, j: number) => { setMinText(i > 0 ? fmt(PRICE_STEPS[i], mode) : ''); setMaxText(j < LAST ? fmt(PRICE_STEPS[j], mode) : ''); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => sync(lo, hi), [lo, hi, mode]);
   const applyText = (which: 'min' | 'max') => {
     const v = parse(which === 'min' ? minText : maxText, mode);
-    if (Number.isNaN(v)) { setMinText(lo > 0 ? fmt(PRICE_STEPS[lo], mode) : ''); setMaxText(hi < LAST ? fmt(PRICE_STEPS[hi], mode) : ''); return; }
+    if (Number.isNaN(v)) { sync(lo, hi); return; }
     let i = lo, j = hi;
     if (which === 'min') i = v === undefined ? 0 : Math.min(nearest(v), hi - 1);
     else j = v === undefined ? LAST : Math.max(nearest(v), lo + 1);
     set(i, j);
+    sync(i, j); // re-format even when the snapped range did not change
     onCommit?.({ min: i <= 0 ? undefined : PRICE_STEPS[i], max: j >= LAST ? undefined : PRICE_STEPS[j], mode });
   };
   const commit = () => onCommit?.({ ...value, mode });
