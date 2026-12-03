@@ -16,7 +16,9 @@ const nextConfig: NextConfig = {
       { source: '/condo-documents/', destination: '/brickell-condo-buyer-questions/', permanent: true },
       { source: '/brickell-commute/', destination: '/homes/tags/close-to-work/', permanent: true },
       { source: '/first-time-condo-buyer/', destination: '/homes/tags/first-time-buyer/', permanent: true },
-      { source: '/brickell-condo-investment/', destination: '/investment-properties-brickell/', permanent: true }
+      { source: '/brickell-condo-investment/', destination: '/investment-properties-brickell/', permanent: true },
+      // BHM-160 re-classified as pre-construction (December 2026); its slug includes the type.
+      { source: '/homes/bhm-160-4-bed-luxury-condo-brickell-financial-core/', destination: '/homes/bhm-160-4-bed-new-construction-condo-brickell-financial-core/', permanent: true }
     ];
   },
   async headers() {
