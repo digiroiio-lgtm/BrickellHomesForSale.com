@@ -58,7 +58,7 @@ test('profile pages show only scores above 80; null is hidden', () => {
 });
 
 test('missing data gives null (hidden), never a guessed score', () => {
-  for (const id of ['nightlife', 'coworking', 'arts', 'hotels', 'padel', 'pets']) assert.equal(score.zoneScore(categoryById(id), dense), null, id);
+  for (const id of ['nightlife', 'coworking', 'arts', 'hotels', 'padel', 'pets', 'healthy-living']) assert.equal(score.zoneScore(categoryById(id), dense), null, id);
   assert.equal(score.zoneScore(categoryById('dining'), { ...dense, cats: {} }), null);
   assert.equal(score.featuredScore('nightlife-entertainment', [dense]), null, 'primary missing hides the composite');
 });
@@ -112,10 +112,10 @@ test('straight-line distance is never presented as a time', () => {
   }
 });
 
-test('registry: 20 categories with the brief’s priorities, images and credits for each', () => {
-  const brief = { dining: 98, walkability: 98, coffee: 97, transit: 97, schools: 96, fitness: 96, nightlife: 95, shopping: 94, groceries: 94, waterfront: 93, parks: 93, business: 92, healthcare: 91, childcare: 90, padel: 89, pets: 88, airport: 87, arts: 86, coworking: 85, hotels: 84 };
-  assert.equal(lifestyleCategories.length, 20);
-  assert.equal(new Set(lifestyleCategories.map(c => c.id)).size, 20);
+test('registry: 21 categories with the brief’s priorities, images and credits for each', () => {
+  const brief = { dining: 98, walkability: 98, coffee: 97, transit: 97, schools: 96, fitness: 96, nightlife: 95, shopping: 94, groceries: 94, waterfront: 93, parks: 93, business: 92, healthcare: 91, childcare: 90, padel: 89, pets: 88, airport: 87, arts: 86, coworking: 85, hotels: 84, 'healthy-living': 92 };
+  assert.equal(lifestyleCategories.length, 21);
+  assert.equal(new Set(lifestyleCategories.map(c => c.id)).size, 21);
   for (const c of lifestyleCategories) assert.equal(c.priority, brief[c.id], c.id);
   assert.equal(featuredCards.length, 8);
   for (const key of [...lifestyleCategories.map(c => c.id), ...featuredCards.map(f => f.image)]) {
@@ -127,6 +127,13 @@ test('registry: 20 categories with the brief’s priorities, images and credits 
       assert.ok(fs.statSync(file).size <= 70 * 1024, `${file} over 70 KB`);
     }
   }
+});
+
+test('healthy living: own category, icon and photo; makes no health claims', () => {
+  const c = categoryById('healthy-living');
+  assert.ok(c && c.feeds.some(f => f.cat === 'wellness'));
+  assert.match(fs.readFileSync(path.join(root, 'src/components/LineIcon.tsx'), 'utf8'), /\bleaf:/);
+  assert.doesNotMatch(`${c.label} ${c.description} ${c.noun}`, /heal(s|ing)|boost|immun|cure|improv|healthiest|best/i);
 });
 
 test('structured data has no rating or review markup', () => {

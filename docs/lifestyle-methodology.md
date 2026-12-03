@@ -7,7 +7,7 @@ Code: `src/lib/lifestyle/` (registry, scoring, data), `scripts/build-proximity.c
 
 | Input | Source | Refresh |
 |---|---|---|
-| Places (restaurants, cafés, shops, gyms, bars, transit stops, beaches, marinas, coworking, hotels, vets…) | OpenStreetMap (Geofabrik Florida extract, ODbL) | Monthly, `.github/workflows/proximity-refresh.yml` |
+| Places (restaurants, cafés, shops, gyms, bars, transit stops, beaches, marinas, coworking, hotels, vets, supplement and organic stores, juice bars, spas…) | OpenStreetMap (Geofabrik Florida extract, ODbL) | Monthly, `.github/workflows/proximity-refresh.yml` |
 | Schools, hospitals, parks, libraries | Miami-Dade County Open Data (ArcGIS REST) | Monthly, same run |
 | Walking and driving times | OSRM (foot and car profiles), self-hosted on the same OSM extract | Monthly, same run |
 | Reference points | `src/lib/area-anchors.ts`: 1–4 public places per neighbourhood (parks, stations, named bus-stop intersections) with fixed coordinates from OpenStreetMap | When an area is added |
@@ -24,8 +24,8 @@ Stored per reference point (`src/data/proximity.json`): for each category and su
 Scores measure **access to places**. They are not quality, safety, demand or price signals, not reviews, and not
 `AggregateRating` in structured data.
 
-**Density categories** (dining, coffee, transit, schools, fitness, nightlife, shopping, groceries, waterfront, parks,
-healthcare, childcare, padel & tennis, pets, arts, coworking, hotels):
+**Density categories** (dining, coffee, transit, schools, fitness, healthy living, nightlife, shopping, groceries,
+waterfront, parks, healthcare, childcare, padel & tennis, pets, arts, coworking, hotels):
 
 ```
 score = 100 × (0.60 × density + 0.25 × nearest + 0.15 × diversity)
@@ -35,7 +35,7 @@ diversity = subcategories present in the window / subcategories the taxonomy def
 ```
 
 Reference windows and targets live in `src/lib/lifestyle/categories.ts` (for example dining: 10-min walk, target 60;
-schools: 10-min drive, target 25). A category with nothing within a 15-min walk **and** nothing within a 20-min drive,
+schools: 15-min walk, target 15). A category with nothing within a 15-min walk **and** nothing within a 20-min drive,
 or with no data, has no score and its card is hidden.
 
 **Walkability**: `100 × (0.45 × essentials within 10-min walk / 7 + 0.25 × essentials within 15-min walk / 7 + 0.30 × density)`,
@@ -46,8 +46,8 @@ groceries and places to eat within a 10-min walk against a target of 150.
 **Business district access**: walk to the Brickell financial core when ≤ 35 min (`(35 − minutes) / 30`), else drive
 (`0.85 × (40 − minutes) / 35`), whichever is higher.
 
-**Area-page composite cards** are weighted means of category scores (dining & social = dining 0.75 + nightlife 0.25,
-and so on in `featuredCards`). If the first (primary) category has no score, the card is hidden.
+**Area-page composite cards** are weighted means of category scores (dining & social = dining 0.75 + nightlife 0.25;
+fitness & wellness = fitness 0.6 + healthy living 0.25 + padel & tennis 0.15; and so on in `featuredCards`). If the first (primary) category has no score, the card is hidden.
 
 **Neighbourhood score** = mean over the area's reference points. **Profile score** = the profile's reference point, or
 the mean over the area's points when the profile has no zone (the page says which).
@@ -64,6 +64,27 @@ the mean over the area's points when the profile has no zone (the page says whic
 
 Profile pages show only factors scoring **above 80**, highest first; the first eight are visible and the rest sit
 under "Explore all lifestyle advantages". The category `priority` in the registry is a product priority, never shown.
+
+**Calibration 2026-12-03.** On the first real data, four categories scored 85–100 in every neighbourhood because their
+windows were too wide to separate areas. They were narrowed: schools 10-min drive → 15-min walk (target 15), healthcare
+10-min drive → 5-min drive (target 15), padel & tennis 10-min drive → 15-min walk (target 10), hotels target 15 → 30.
+
+## Healthy Living
+
+Counts places people use for a health-focused routine, from OpenStreetMap tags:
+
+| Type | OSM tags |
+|---|---|
+| Supplement and vitamin stores (vitamins, protein, collagen…) | `shop=nutrition_supplements`, `shop=herbalist` |
+| Health-food and organic markets | `shop=health_food`, `shop=organic`, organic supermarkets (`organic=only/yes`) |
+| Juice, smoothie and açaí bars | `cuisine` contains juice / smoothie / acai |
+| Plant-based eateries | `diet:vegan=only`, `diet:vegetarian=only`, vegan or vegetarian cuisine |
+| Spa, sauna and massage | `leisure=sauna/spa`, `amenity=spa/public_bath`, `shop=massage` |
+
+Measured in a 15-min walk. Health-food and organic shops moved here from Groceries, so nothing is counted twice.
+The card states counts and walk times only: no health, product or "healthiest area" claims. Yoga and Pilates stay
+in Fitness; med-spas and IV clinics are not counted (rarely mapped). Supplement shops are unevenly mapped in OSM, so
+this score may understate access.
 
 ## Card text
 

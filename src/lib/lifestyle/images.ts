@@ -19,6 +19,7 @@ export const lifestyleImages: Record<string, LifestyleImage> = {
   groceries: L('Grocery shelves stacked with oranges, apples, lemons and limes', 'Gemma C', 'stpjHJGqZyw'),
   waterfront: L('Aerial view of Biscayne Bay with a marina, a causeway bridge and the Miami Beach skyline', 'Oskar Kadaksoo', 'T9p8JzWzVNU', 'Biscayne Bay'),
   parks: L('Waterfront walkway lined with palm trees beside residential towers', 'Austin Hervias', 'hla61oF8mto', 'Miami'),
+  'healthy-living': L('Orange and lime slices with soft-gel supplements and capsules on a wooden table', 'Madara', '6IfOjsRKtCg'),
   business: L('High-rise towers across the water under a blue sky', 'Zoshua Colah', 'X_jVmZDlc5E', 'Miami'),
   healthcare: L('A stethoscope on a light blue background', 'Etactics Inc', 'g3PsF4_y7ZY'),
   childcare: L('Empty wooden playground equipment on a sunny lawn', 'Jonathan Cosens Photography', 'maeiJ4YI93c'),

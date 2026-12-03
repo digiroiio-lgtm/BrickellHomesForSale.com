@@ -29,7 +29,7 @@ export const poiCategories: PoiCategory[] = [
   ] },
   { key: 'groceries', label: 'Groceries and daily shopping', priority: 1, subs: [
     { key: 'supermarket', label: 'Supermarket', osm: ['nwr["shop"="supermarket"]'] },
-    { key: 'grocery', label: 'Grocery and convenience', osm: ['nwr["shop"~"^(convenience|greengrocer|organic|health_food)$"]'] },
+    { key: 'grocery', label: 'Grocery and convenience', osm: ['nwr["shop"~"^(convenience|greengrocer)$"]'] },
     { key: 'specialty', label: 'Butcher, deli and wine shop', osm: ['nwr["shop"~"^(butcher|deli|seafood|cheese|wine)$"]'] }
   ] },
   { key: 'health', label: 'Health', priority: 1, subs: [
@@ -68,6 +68,14 @@ export const poiCategories: PoiCategory[] = [
     { key: 'studio', label: 'Yoga and Pilates', osm: ['nwr["sport"~"yoga|pilates"]'] },
     { key: 'pool', label: 'Public pool', osm: ['nwr["leisure"="swimming_pool"]["access"~"yes|public"]'] },
     { key: 'sports-centre', label: 'Sports centre', osm: ['nwr["leisure"="sports_centre"]'] }
+  ] },
+  // Healthy living: shops and places people use for a health-focused routine. Counts only; no health claims.
+  { key: 'wellness', label: 'Healthy living', priority: 2, subs: [
+    { key: 'supplements', label: 'Supplement and vitamin store', osm: ['nwr["shop"~"^(nutrition_supplements|herbalist)$"]'] },
+    { key: 'organic-market', label: 'Health-food and organic market', osm: ['nwr["shop"~"^(health_food|organic)$"]', 'nwr["shop"="supermarket"]["organic"~"^(only|yes)$"]'] },
+    { key: 'juice-bar', label: 'Juice, smoothie and açaí bar', osm: ['nwr["cuisine"~"juice|smoothie|acai|açaí"]["amenity"~"^(cafe|fast_food|restaurant|ice_cream)$"]', 'nwr["shop"="beverages"]["cuisine"~"juice|smoothie"]'] },
+    { key: 'plant-based', label: 'Plant-based eatery', osm: ['nwr["diet:vegan"="only"]', 'nwr["diet:vegetarian"="only"]', 'nwr["cuisine"~"vegan|vegetarian"]["amenity"~"^(cafe|fast_food|restaurant)$"]'] },
+    { key: 'spa-recovery', label: 'Spa, sauna and massage', osm: ['nwr["leisure"~"^(sauna|spa)$"]', 'nwr["amenity"~"^(spa|public_bath)$"]', 'nwr["shop"="massage"]'] }
   ] },
   { key: 'racket', label: 'Padel and tennis', priority: 2, subs: [
     { key: 'tennis', label: 'Tennis court', osm: ['nwr["leisure"="pitch"]["sport"~"tennis"]'] },
