@@ -1,0 +1,43 @@
+# Performance
+
+How speed is measured and what has been optimised. Rule: no visible quality loss; every change is measured before and
+after.
+
+## Measuring
+
+- **Real users (the number that matters):** `src/components/WebVitals.tsx` sends one GA4 event `web_vitals` per
+  metric per page view: `metric_name` (LCP, INP, CLS, FCP, TTFB), `metric_value` (milliseconds; CLS × 1000),
+  `metric_rating` (good / needs-improvement / poor), `page_type` (home, homes, area, profile, tag, other). No personal
+  data. In GA4: Explore → free form, dimension `metric_name` + `page_type`, metric = average or 75th percentile of
+  `metric_value` (register `metric_value` as a custom metric and the others as custom dimensions first).
+- **Lab:** `node scripts/perf-baseline.cjs <baseUrl> --runs=3 --out=report.json` runs Lighthouse per page type,
+  mobile and desktop, and keeps the median. Bytes, requests and audits are reliable anywhere; timings depend on the
+  machine (the cloud container's CPU is slow, so LCP/TBT there are much worse than real devices). Compare runs from the
+  same machine only.
+
+## Baseline, live site, 2026-12-03 (lab, one run; timings from the slow container)
+
+| Page | Device | Total | Images | JS | Requests | DOM |
+|---|---|---|---|---|---|---|
+| Home | mobile | 375 KB | 127 KB | 149 KB | 15 | 829 |
+| Home | desktop | 782 KB | 511 KB | 158 KB | 24 | 829 |
+| /homes/ | desktop | 976 KB | 0 | 162 KB | 69 | 1,119 |
+| Area (Miami Beach) | mobile | 348 KB | 52 KB | 159 KB | 20 | 2,511 |
+| Area (Miami Beach) | desktop | 413 KB | 106 KB | 160 KB | 22 | 2,511 |
+| Profile (BHM-174) | mobile | 436 KB | 57 KB | 162 KB | 32 | 1,537 |
+| Tag | desktop | 801 KB | 0 | 164 KB | 51 | 868 |
+
+Findings and the sprint plan:
+
+| # | Finding | Sprint |
+|---|---|---|
+| 1 | Home hero and area banners: one 2400px WebP for every screen, no AVIF (126 KB wasted on desktop home) | 1 |
+| 2 | Photos in `public/` served with `max-age=0` (re-checked on every visit) | 1 |
+| 3 | Link prefetching downloads the data of every visible linked page (about 740 KB on `/homes/` desktop) | 2 |
+| 4 | All 197 profiles' data (33 KB compressed) loads on every profile page for `YourMatch` | 2 |
+| 5 | About 11 KB of old-browser JavaScript | 2 |
+| 6 | Large DOM on area pages (2,511 elements) | 3 |
+| 7 | One render-blocking global CSS file (16 KB, about 11 KB unused per page) | 3 |
+
+Already good: Brotli on all text, one-year cache on `_next/static`, AVIF/WebP lifestyle photos with lazy loading,
+`next/font` with swap, gtag loaded after interaction, CLS 0.

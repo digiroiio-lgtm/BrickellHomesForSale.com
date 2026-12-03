@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DM_Sans, Manrope } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
+import { WebVitals } from '@/components/WebVitals';
 import { TrackLink } from '@/components/TrackLink';
 import { StructuredData, siteGraph } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -33,6 +34,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
   return <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}><body>
     <a className="skip-link" href="#main">Skip to content</a><StructuredData data={siteGraph()} />
     <Analytics />
+    <WebVitals />
     <NavAutoClose />
     <header className="header"><div className="wrap nav"><Link className="brand" href="/" aria-label="Brickell Homes For Sale home"><span className="brand-icon">B<span>.</span></span><span>BRICKELL <b>HOMES</b><small>BUYER INTELLIGENCE</small></span></Link><nav className="desktop-nav" aria-label="Primary">{homesLive&&<Link href="/homes/">Matches</Link>}<Link href="/homes/#neighbourhoods">Neighbourhoods</Link><Link href="/#needs">Needs</Link><Link href="/buyer-guides/">Buyer guides</Link><details className="trust-nav"><summary>Trust</summary><div className="trust-menu"><Link href="/about/">About</Link><Link href="/methodology/">Methodology</Link><Link href="/editorial-standards/">Editorial standards</Link><Link href="/disclosures/">Disclosures</Link><Link href="/privacy/">Privacy</Link></div></details></nav><details className="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile primary"><Link className="mobile-nav-cta" href="/#inquiry">Find my home ↗</Link>{homesLive&&<Link href="/homes/">Matches</Link>}<Link href="/homes/#neighbourhoods">Neighbourhoods</Link><Link href="/#needs">Needs</Link><Link href="/buyer-guides/">Buyer guides</Link><Link href="/about/">About</Link><Link href="/methodology/">Methodology</Link><Link href="/editorial-standards/">Editorial standards</Link><Link href="/disclosures/">Disclosures</Link><Link href="/privacy/">Privacy</Link></nav></details><Link className="nav-cta" href="/#inquiry">Find my home <span>↗</span></Link></div></header>
     <main id="main">{children}</main>
