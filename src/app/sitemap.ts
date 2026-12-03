@@ -25,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/buildings/'),
     entry('/buyer-guides/'),
     entry('/brickell-condo-buyer-questions/'),
+    entry('/research/'),
+    entry('/research/miami-car-free-living-index/'),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`)),
     // /homes/ joins the sitemap while it has segments or budget profiles; segment pages only while published (3+ current options each).
     ...(homesLive() ? [entry('/homes/')] : []),

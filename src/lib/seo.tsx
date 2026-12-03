@@ -110,6 +110,8 @@ export function pageGraph(input: {
   items?: Crumb[];
   sourceKeys?: SourceKey[];
   faqs?: { id: string; question: string; answer: string }[];
+  // Original research: a Dataset node for a report computed from open data (no ratings or reviews).
+  dataset?: { name: string; description: string; date: string | null; variables: string[]; license: string; basedOn: { name: string; url: string }[] };
 }) {
   const url = abs(input.path);
   const kind = input.kind ?? 'page';
@@ -144,6 +146,25 @@ export function pageGraph(input: {
       about: place,
       ...(modified ? { dateModified: modified } : {}),
       ...(input.sourceKeys?.length ? { citation: input.sourceKeys.map(k => ({ '@type': 'CreativeWork', name: buyerSources[k].label, url: buyerSources[k].url })) } : {})
+    });
+  }
+  if (input.dataset) {
+    const d = input.dataset;
+    graph.push({
+      '@type': 'Dataset',
+      '@id': `${url}#dataset`,
+      name: d.name,
+      description: d.description,
+      url,
+      inLanguage: 'en-US',
+      creator: { '@id': orgId },
+      publisher: { '@id': orgId },
+      license: d.license,
+      isAccessibleForFree: true,
+      spatialCoverage: { '@type': 'Place', name: 'Miami-Dade County, Florida' },
+      ...(d.date ? { dateModified: d.date, temporalCoverage: d.date } : {}),
+      variableMeasured: d.variables,
+      isBasedOn: d.basedOn.map(b => ({ '@type': 'CreativeWork', name: b.name, url: b.url }))
     });
   }
   if (kind === 'collection' && input.items) {

@@ -14,9 +14,11 @@ import { buyerGuideContent } from './buyer-guide-content';
 import { residentialDetail, additionalDetails } from './residential-content';
 import { matrices } from './decision-matrices';
 import { latestRevision, revisionDate } from './seo';
+import { CAR_FREE_PATH, RESEARCH_PATH, carFreeAreas, carFreeMeta, weights } from './research/car-free';
 
 const groups: { heading: string; slugs: string[] }[] = [
   { heading: 'Property types', slugs: ['condos-for-sale', 'luxury-condos', 'waterfront-condos', 'penthouses', 'new-construction', 'branded-residences', 'high-rise-residences', 'resale-properties', 'pre-construction'] },
+  { heading: 'Daily life and access', slugs: ['living-in-brickell-without-a-car'] },
   { heading: 'Brickell areas', slugs: ['brickell-key', 'brickell-avenue', 'brickell-core', 'south-brickell', 'brickell-bay-drive', 'north-brickell-miami-river'] },
   { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m'] },
   { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
@@ -56,6 +58,11 @@ export function llmsTxt(): string {
     lines.push('## Anonymized market segments');
     for (const s of segments) lines.push(`- [${s.code}: ${segmentTitle(s)}](${url(segmentPath(s))}): ${s.count} comparable options, ${priceRange(s)}, checked ${s.verifiedOn}.`);
     lines.push('');
+  }
+  {
+    const cf = carFreeAreas(), meta = carFreeMeta();
+    lines.push('## Original research', `- [Research index](${url(RESEARCH_PATH)}): reports computed from open data, with method, sources and data date.`,
+      `- [Miami Car-Free Living Index](${url(CAR_FREE_PATH)}): ${meta.areaCount} areas ranked (data ${meta.date}) by routed walk times from ${meta.pointCount} public reference points; ${weights.needs.share}% six daily needs within a 10-minute walk, ${weights.rail.share}% walk to rail. Top: ${cf.slice(0, 3).map(r => `${r.label} ${r.index}/100`).join(', ')}.`, '');
   }
   lines.push(`Profile pages (${marketExamples.length}) are listed with full text in ${url('/llms-full.txt')}.`, '');
   for (const group of orderedGroups()) {

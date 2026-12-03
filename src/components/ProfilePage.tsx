@@ -17,6 +17,7 @@ import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
 import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
 import { areaDisplay, areaInfo, areaPath, isAreaPublished, profilesInArea } from '@/lib/areas';
 import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqftRange } from '@/lib/market-segments';
+import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea } from '@/lib/research/car-free';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileSearch, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem } from '@/lib/profiles';
 
@@ -44,6 +45,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const tags = tagsFor(x);
   const trail = [{ name: 'Home', path: '/' }, { name: 'Homes by budget', path: '/homes/' }, ...(isAreaPublished(x.area) ? [{ name: areaDisplay(x.area), path: areaPath(x.area) }] : []), { name: profileCrumb(x), path }];
   const where = areaTitleName(x);
+  const cf = carFreeArea(x.area);
   const rb = x.bestFor.includes('investment') ? rentBenchmark(x) : undefined;
   const inArea = profilesInArea(x.area);
   const rank = inArea.findIndex(y => y.code === x.code) + 1;
@@ -108,6 +110,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <h2>Who a {priceRange(x)} {where} {noun} fits</h2>
         <p>Best suited to {x.bestFor.map(p => purposes[p].toLowerCase()).join(', ')}. {isBrickellArea(x.area) ? <>At {priceRange(x)}, it sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>At {priceRange(x)}, compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
         <p className="pf-purpose">{x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label} ↗</Link></span>)}</p>
+        {cf && cf.index >= 70 && <p className="cf-area-line">Car-Free Living Index for {areas[x.area].label}: <b>{cf.index}/100</b>, from routed walk times to rail and daily needs at public reference points. <Link href={isBrickellArea(x.area) ? `/${CAR_FREE_GUIDE}/` : CAR_FREE_PATH}>{isBrickellArea(x.area) ? 'Living in Brickell without a car' : 'See the ranking'} ↗</Link></p>}
         {tags.length > 0 && <><div className="article-mark">04 — NEEDS IT MEETS</div>
         <h2>Needs this {where} {noun} meets</h2>
         <ul className="pf-needs">{tags.map(t => <li key={t.slug}><Link href={tagPath(t)}><b>{t.label}</b></Link><span>“{t.need}” · {profilesForTag(t).length} profiles</span></li>)}</ul></>}

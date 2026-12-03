@@ -5,7 +5,7 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { TagChip } from '@/components/TagChip';
-import { areas, notice, priceRange } from '@/lib/market-segments';
+import { areas, isBrickellArea, notice, priceRange } from '@/lib/market-segments';
 import { snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel, railItem } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
@@ -38,6 +38,7 @@ const areaGuides: Partial<Record<AreaKey, string[]>> = {
   midtown: ['new-construction-vs-resale', 'investment-properties-brickell']
 };
 import { publishedTags, tagPath } from '@/lib/tags';
+import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea, carFreeAreas, describeBand } from '@/lib/research/car-free';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
 
 export function generateStaticParams() { return publishedAreas().map(a => ({ area: areaInfo[a].slug })); }
@@ -59,6 +60,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   const tagsHere = publishedTags().filter(t => s.list.some(t.test)).map(t => ({ t, n: s.list.filter(t.test).length })).sort((p, q) => q.n - p.n);
   const others = publishedAreas().filter(o => o !== a);
   const ed = areaEditorial[a];
+  const cf = carFreeArea(a);
   const bands = ([['under-1m', 'Under $1M'], ['1m-2m', '$1M to $2M'], ['2m-plus', 'Above $2M']] as const)
     .map(([k, label]) => { const list = s.list.filter(x => budgetBand(x) === k); return { k, label, list, best: [...list].sort((p, q) => profileScore(q).overall - profileScore(p).overall)[0] }; })
     .filter(b => b.list.length);
@@ -103,6 +105,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
           {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
+        {cf && <p className="cf-area-line">Car-Free Living Index: <b>{cf.index}/100</b> ({describeBand(cf.index).toLowerCase()}), rank {cf.rank} of {carFreeAreas().length} Miami areas, from routed walk times to rail and daily needs. <Link href={CAR_FREE_PATH}>See the ranking ↗</Link>{isBrickellArea(a) && <> · <Link href={`/${CAR_FREE_GUIDE}/`}>Living in Brickell without a car ↗</Link></>}</p>}
         {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
         <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗</b></Link>)}</div></>}
         {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>

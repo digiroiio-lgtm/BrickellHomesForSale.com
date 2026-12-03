@@ -25,6 +25,8 @@ const { residentialDetail, additionalDetails } = require('../src/lib/residential
 const { matrices } = require('../src/lib/decision-matrices.ts');
 const { trust } = require('../src/lib/trust-content.ts');
 const { guideFaqs } = require('../src/lib/guide-faqs.ts');
+const carFree = require('../src/lib/research/car-free.ts');
+const carFreeGuide = require('../src/lib/research/car-free-guide.ts');
 const { marketExamples } = require('../src/lib/market-examples.ts');
 const { publishedSegments } = require('../src/lib/market-segments.ts');
 const { profilePath } = require('../src/lib/profiles.ts');
@@ -48,7 +50,10 @@ const pages = Object.fromEntries([
   ...Object.entries(trust).map(([slug, value]) => [`/${slug}/`, sha(value)]),
   ['/privacy/', sha(fs.readFileSync(path.join(root, 'src/app/privacy/page.tsx'), 'utf8'))],
   ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
-  ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
+  // Research pages: dated by their template and the computed index (moves when the monthly proximity data changes).
+  ['/research/', sha([file('src/app/research/page.tsx'), carFree.carFreeAreas().map(r => [r.area, r.index])])],
+  ['/research/miami-car-free-living-index/', sha([file('src/app/research/miami-car-free-living-index/page.tsx'), file('src/components/CarFreeFindings.tsx'), carFree.carFreeAreas()])],
+  ...guides.map(g => [`/${g.slug}/`, sha([...(g.slug === carFree.CAR_FREE_GUIDE ? [carFreeGuide.carFreeDetail, carFreeGuide.carFreeFaqs, carFree.carFreeAreas(), file('src/components/CarFreeFindings.tsx')] : []), g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
   ['/homes/', sha([marketExamples, publishedSegments(), file('src/app/homes/page.tsx'), file('src/components/MarketExamples.tsx')])],
   ...marketExamples.map(x => [profilePath(x), sha([x, file('src/components/ProfilePage.tsx'), file('src/lib/profiles.ts'), file('src/lib/rent-benchmarks.ts'), reach(x.area), x.zone ?? null])]),
   ...publishedAreas().map(a => [areaPath(a), sha([profilesInArea(a), areaInfo[a], areaEditorial[a], areaBanners[a] ?? null, reach(a), file('src/app/homes/areas/[area]/page.tsx')])]),

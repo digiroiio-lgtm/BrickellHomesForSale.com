@@ -11,6 +11,7 @@ const groups = [
   { heading:'Search websites and buyer questions', slugs:['where-to-find-brickell-condos'] },
   { heading:'Compare condos by budget', slugs:['brickell-condos-under-1m','brickell-condos-1m-2m'] },
   { heading:'Property types and objectives', slugs:['condos-for-sale','waterfront-condos','luxury-condos','penthouses','new-construction','branded-residences','high-rise-residences','resale-properties','pre-construction','primary-residence-brickell','second-home-brickell','investment-properties-brickell'] },
+  { heading:'Daily life and access', slugs:['living-in-brickell-without-a-car'] },
   { heading:'Brickell areas', slugs:['brickell-key','brickell-avenue','brickell-core','south-brickell','brickell-bay-drive','north-brickell-miami-river'] },
   { heading:'Ownership economics', slugs:['ownership-costs','hoa-fees','property-taxes','condo-insurance','brickell-condo-special-assessments','closing-costs','financing','brickell-condo-mortgage-requirements'] },
   { heading:'Compare your options', slugs:['brickell-vs-downtown-miami','brickell-key-vs-brickell','new-construction-vs-resale','waterfront-vs-inland-brickell','condo-vs-branded-residence','cash-vs-financing-brickell-condo'] },
