@@ -252,3 +252,28 @@ test('lifestyle orbit (real data): cards above 80, at most 8, no duplicates, mat
   }
   assert.ok(shown >= marketExamples.length / 2, `orbit shown on ${shown} profiles`);
 });
+
+test('profile lifestyle (real data): wellness cards included above 80, no duplicates', () => {
+  const { proximity, profileLifestyle } = require('../src/lib/lifestyle/data.ts');
+  if (!proximity.generated_at) return;
+  const { marketExamples } = require('../src/lib/market-examples.ts');
+  const wellIds = new Set(wellnessCards.map(c => c.id));
+  let withWellness = 0;
+  for (const x of marketExamples) {
+    const r = profileLifestyle(x.area, x.zone);
+    if (!r) continue;
+    assert.equal(new Set(r.cards.map(c => c.id)).size, r.cards.length, x.code);
+    for (const c of r.cards) assert.ok(c.score > 80, `${x.code}/${c.id}: ${c.score}`);
+    if (r.cards.some(c => wellIds.has(c.id))) withWellness++;
+  }
+  assert.ok(withWellness > 0, 'no profile shows a wellness card');
+});
+
+test('profile page order: lifestyle before score, similar profiles before FAQ, FAQ before inquiry', () => {
+  const src = fs.readFileSync(path.join(root, 'src/components/ProfilePage.tsx'), 'utf8');
+  const at = s => { const i = src.indexOf(s); assert.ok(i > 0, `missing ${s}`); return i; };
+  const order = ['<LifestyleOrbit ', 'className="quick-answer"', 'id="lifestyle-proximity"', 'id="profile-score"', 'id="costs"', 'id="related"', 'id="faq"', '<InquiryForm '].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.match(src, /variant="profile"/);
+  assert.match(src, /cards=\{life\.cards\.slice\(0, 4\)\}/);
+});

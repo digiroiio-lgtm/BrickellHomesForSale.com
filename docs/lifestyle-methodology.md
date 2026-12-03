@@ -62,8 +62,17 @@ the mean over the area's points when the profile has no zone (the page says whic
 | 50–69 | Moderate (area pages only) |
 | < 50 | Limited (area pages only) |
 
-Profile pages show only factors scoring **above 80**, highest first; the first eight are visible and the rest sit
-under "Explore all lifestyle advantages". The category `priority` in the registry is a product priority, never shown.
+Profile pages show only factors scoring **above 80** (categories and Healthy Living sub-cards), highest first. The
+section sits right after the quick answer and Your Match, as compact cards: small photo, score and label, and the
+filter-aware headline; description and insights open under "Details" (native `<details>`, in the HTML). Four are
+visible (4 columns on desktop, 3 on tablets, 2 on phones, 1 below 360px); the rest sit under "Explore all lifestyle
+advantages". The reference-point note is under the subtitle. Area pages keep the full cards. The category `priority`
+in the registry is a product priority, never shown.
+
+Profile pages also have a quick section nav (Overview, Lifestyle, Score, Costs, Similar, FAQ; sticky on desktop) and,
+on phones, a bottom "Send me options like this" bar shown only after the header button has scrolled away and hidden
+while the inquiry form or an Orbit detail is open. Analytics: `profile_section_nav_click`, `profile_section_view`
+(once per section), `sticky_cta_click`; parameters are the profile code, area and section only.
 
 **Calibration 2026-12-03.** On the first real data, four categories scored 85–100 in every neighbourhood because their
 windows were too wide to separate areas. They were narrowed: schools 10-min drive → 15-min walk (target 15), healthcare

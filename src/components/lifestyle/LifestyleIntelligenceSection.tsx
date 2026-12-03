@@ -11,24 +11,41 @@ type Props = {
   cards: Card[]; more?: Card[]; moreLabel?: string;
   themes?: ThemeGroup[]; themesIntro?: string;
   panelTitle: string; measuredFrom: string;
+  variant?: 'full' | 'profile';
 };
 
 // Header, filter pills, card grid, optional expandable cards and a "Why … stands out" panel.
+// variant 'profile' (home-profile pages): compact cards, reference note under the subtitle, a one-line "stands out"
+// summary instead of the side panel.
 // Everything is in the server HTML; the filter island only toggles which pre-rendered count is visible.
 export function LifestyleIntelligenceSection(p: Props) {
   if (!p.cards.length) return null;
   const top = [...p.cards, ...(p.more ?? [])].sort((a, b) => b.score - a.score).slice(0, 4);
   const shown = [...p.cards, ...(p.more ?? []), ...(p.themes ?? []).filter(g => g.theme.id === 'healthy-living').flatMap(g => g.cards)];
   const credits = [...new Set(shown.map(c => c.image))].map(k => lifestyleImages[k]).filter(Boolean);
-  return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
-    <div className="ls-top">
-      <div>
-        <span className="eyebrow">{p.eyebrow}</span>
-        <h2 id={`${p.id}-heading`}>{p.title}</h2>
-        <p className="ls-sub">{p.subtitle}</p>
-      </div>
-      <LifestyleFilters target={p.id} topLabel={p.topLabel} />
+  const foot = <p className="micro ls-foot">Scores (0–100) measure access to places, not quality, safety or demand, and are not reviews or ratings. Counts and times are routed on the road and path network ({proximity.attribution}); driving excludes live traffic. Places as of {proximityDate()}; businesses open and close, so confirm before relying on any one place. <Link href="/methodology/">How the scores work</Link>. Photos are illustrative ({credits.map((c, i) => <span key={c.url}>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener noreferrer">{c.author}</a></span>)} on Unsplash).</p>;
+  const profile = p.variant === 'profile';
+  const head = <div className="ls-top">
+    <div>
+      <span className="eyebrow">{p.eyebrow}</span>
+      <h2 id={`${p.id}-heading`}>{p.title}</h2>
+      <p className="ls-sub">{p.subtitle}</p>
+      {profile && <p className="micro ls-measured">{p.measuredFrom}</p>}
     </div>
+    <LifestyleFilters target={p.id} topLabel={p.topLabel} />
+  </div>;
+  if (profile) return <section className="ls-section ls-profile wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
+    {head}
+    <div className="ls-grid">{p.cards.map(c => <LifestyleCard key={c.id} c={c} variant="profile" />)}</div>
+    {p.more && p.more.length > 0 && <details className="ls-more">
+      <summary>{p.moreLabel} <span>({p.more.length})</span></summary>
+      <div className="ls-grid">{p.more.map(c => <LifestyleCard key={c.id} c={c} variant="profile" />)}</div>
+    </details>}
+    <p className="ls-stands"><b>{p.panelTitle}:</b> {top.slice(0, 3).map(c => `${c.label} (${c.score}/100)`).join(' · ')}.</p>
+    {foot}
+  </section>;
+  return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
+    {head}
     <div className="ls-layout">
       <div>
         <div className="ls-grid">{p.cards.map(c => <LifestyleCard key={c.id} c={c} />)}</div>
@@ -57,6 +74,6 @@ export function LifestyleIntelligenceSection(p: Props) {
         <p className="micro">{p.measuredFrom}</p>
       </aside>
     </div>
-    <p className="micro ls-foot">Scores (0–100) measure access to places, not quality, safety or demand, and are not reviews or ratings. Counts and times are routed on the road and path network ({proximity.attribution}); driving excludes live traffic. Places as of {proximityDate()}; businesses open and close, so confirm before relying on any one place. <Link href="/methodology/">How the scores work</Link>. Photos are illustrative ({credits.map((c, i) => <span key={c.url}>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener noreferrer">{c.author}</a></span>)} on Unsplash).</p>
+    {foot}
   </section>;
 }

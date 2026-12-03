@@ -104,7 +104,8 @@ export function profileLifestyle(area: AreaKey, zone?: string): Reach | null {
   const pts = z && z.area === area ? [z] : areaZones[area] ?? [];
   const zones = zonesFor(pts.map(p => p.key));
   if (!zones.length) return null;
-  const cards = categoryCards(zones).filter(c => showOnProfile(c.score)).sort((a, b) => b.score - a.score || b.priority - a.priority);
+  // Categories plus wellness sub-cards (the same scoring and threshold as everywhere else).
+  const cards = categoryCards(zones, undefined, [...lifestyleCategories, ...wellnessCards.filter(c => reachable(c, zones))]).filter(c => showOnProfile(c.score)).sort((a, b) => b.score - a.score || b.priority - a.priority);
   return { points: pts, cards, zoneLevel: !!(z && z.area === area) };
 }
 

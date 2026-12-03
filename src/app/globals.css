@@ -261,3 +261,61 @@
   .lo-slot[data-slot="4"]{left:19%;top:13%}.lo-slot[data-slot="5"]{left:81%;top:13%}.lo-slot[data-slot="6"]{left:28%;top:90%}.lo-slot[data-slot="7"]{left:72%;top:90%}
   .lo-pop{margin:auto auto 16px}}
 @media(prefers-reduced-motion:reduce){.lo-card,.lo-trail{animation:none}.lo-slot{transition:none}.lo-card:hover,.lo-card:focus-visible{scale:1}}
+/* Home-profile page: quick section nav, compact Lifestyle & Proximity cards, sticky phone CTA */
+.pf-nav{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.pf-nav ul{list-style:none;margin:0;padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pf-nav ul::-webkit-scrollbar{display:none}
+.pf-nav li{flex:none}
+.pf-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;background:var(--paper);white-space:nowrap}
+.pf-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.pf-nav a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pf-nav a.pf-nav-life{border:2px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--miami-orbit-gradient,linear-gradient(120deg,#A879F5,#50DCD4,#A1E6A6)) border-box}
+#quick-answer,#lifestyle-proximity,#profile-score,#costs,#related,#faq{scroll-margin-top:80px}
+.pf-overview{padding-top:40px}
+.pf-overview .quick-answer{margin-top:0}
+.pf-faq{padding-top:20px;padding-bottom:10px}
+.pf-faq>h2{font:600 31px/1.26 var(--font-manrope),Arial,sans-serif;letter-spacing:-.04em;margin:14px 0 18px}
+.ls-measured{margin:10px 0 0;max-width:640px}
+.ls-profile .ls-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ls-profile .ls-body{padding:20px 12px 12px;gap:6px}
+.ls-profile .ls-head{flex-direction:column;gap:4px}
+.ls-profile .ls-head h3{font-size:15px}
+.ls-profile .ls-score{justify-content:flex-start;text-align:left}
+.ls-profile .ls-score b{font-size:18px}
+.ls-profile .ls-score span{flex-basis:auto;margin:0 0 0 6px}
+.ls-line{margin:0;font-size:12.5px;line-height:1.45}
+.ls-details{margin-top:2px}
+.ls-details summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--teal);min-height:32px;display:flex;align-items:center}
+.ls-details summary::-webkit-details-marker{display:none}
+.ls-details summary:after{content:'+';margin-left:6px}
+.ls-details[open] summary:after{content:'–'}
+.ls-details summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ls-details>*+*{margin-top:8px}
+.ls-stands{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.ls-stands b{color:var(--ink)}
+.sticky-cta{display:none}
+@media(max-width:1099px){.ls-profile .ls-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  .ls-profile .ls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ls-profile .ls-chip{width:30px;height:30px;bottom:-13px;left:8px}
+  .ls-profile .ls-body{padding:18px 10px 10px}
+  .ls-profile .ls-head h3{font-size:14px}
+  .ls-profile .ls-score span{margin:2px 0 0;flex-basis:100%;font-size:9px;padding:2px 6px}
+  .ls-profile.ls-section{padding-top:36px}
+  .ls-profile .ls-top{margin-bottom:18px;gap:14px}
+  .pf-nav{position:static}
+  .pf-nav ul{padding:8px 0}
+  .pf-header{padding-top:28px;padding-bottom:28px}
+  .pf-header .breadcrumb{margin-bottom:20px}
+  .pf-header h1{font-size:clamp(30px,9vw,36px);line-height:1.12;margin:16px 0 10px}
+  .pf-header .page-deck{font-size:16px;margin:12px 0}
+  .pf-overview{padding-top:28px}
+  .pf-faq>h2{font-size:25px}
+  .pf-overview~.article-layout aside{grid-row:auto}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 17px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 16px #102f351a;transform:translateY(110%);transition:transform .2s}
+  .sticky-cta[data-show=true]{transform:none}
+  .sticky-cta .button{width:100%}
+  body:has(.lo-pop:popover-open) .sticky-cta{transform:translateY(110%)}
+}
+@media(max-width:359px){.ls-profile .ls-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
