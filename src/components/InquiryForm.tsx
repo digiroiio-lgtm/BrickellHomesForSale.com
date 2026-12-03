@@ -100,10 +100,10 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <label>Preferred area / building <input name="preferred_area_building" defaultValue={building} maxLength={160} placeholder="Brickell Key, Echo Brickell…" /></label>
       <label>Timeline <select name="timeline" required defaultValue={timeline}><option value="">Select timeline</option><option value="0-3-months">0–3 months</option><option value="3-6-months">3–6 months</option><option value="6-12-months">6–12 months</option><option value="exploring">Exploring</option></select></label>
       <label>Payment <select name="payment" required defaultValue=""><option value="">Select payment</option><option value="cash">Cash</option><option value="mortgage">Mortgage</option><option value="undecided">Undecided</option></select></label>
-      <label>Name <input name="name" autoComplete="name" required maxLength={100} /></label>
-      <label>Email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-      <label>Phone / WhatsApp <input name="phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
-      <label>Country <input name="country" autoComplete="country-name" required maxLength={80} /></label>
+      <label className="field--contact"><span>Name<b className="req" aria-hidden="true">*</b></span><input name="name" autoComplete="name" required maxLength={100} /></label>
+      <label className="field--contact"><span>Email<b className="req" aria-hidden="true">*</b></span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+      <label className="field--contact"><span>Phone / WhatsApp<b className="req" aria-hidden="true">*</b></span><input name="phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
+      <fieldset className="field-choice"><legend>Are you buying from:</legend><div className="choice-pills"><label><input type="radio" name="country" value="US" /><span>US</span></label><label><input type="radio" name="country" value="Outside the US" /><span>Outside the US</span></label></div></fieldset>
       <label className="wide">Anything else? <textarea name="message" rows={3} maxLength={1000} defaultValue={defaultMessage} placeholder="Must-haves, preferred buildings or questions" /></label>
       <label className="consent wide"><input name="consent" type="checkbox" value="yes" required /> I agree to be contacted about my request and have read the <Link href="/privacy/">privacy notice</Link>.</label>
       <button className="button wide" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':(submitLabel??'Send me matching options')} <span aria-hidden="true">↗</span></button>
