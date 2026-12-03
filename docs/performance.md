@@ -41,3 +41,17 @@ Findings and the sprint plan:
 
 Already good: Brotli on all text, one-year cache on `_next/static`, AVIF/WebP lifestyle photos with lazy loading,
 `next/font` with swap, gtag loaded after interaction, CLS 0.
+
+## Sprint 3 — rendering work (done)
+
+Lab, local production build, phone 390 px, CPU slowed 4×, median of 5 (Slow 4G for the CSS test):
+
+| Change | Before | After |
+|---|---|---|
+| `content-visibility: auto` on Lifestyle themes, FAQ (not on profiles), inquiry form and footer: style + layout time | area 252 ms, profile 267 ms | area 181 ms (−28%), profile 194 ms (−27%) |
+| `experimental.inlineCss` (CSS inside each page): first visit, first paint | profile 1,092 ms, tag 1,008 ms | profile 624 ms (−43%), tag 548 ms (−46%) |
+| Same, a second page with a warm cache | 312 ms | 384 ms (+72 ms; each page about 29 KB heavier) |
+
+Most visits land from search on one or two pages, so inlining is a net gain; check the GA4 `web_vitals` FCP/LCP by
+page type after release and revert `inlineCss` if repeat-page timings get worse overall. Section-nav jumps were
+checked: content-visibility is not used above a nav target, so jumps still land 80 px below the top.

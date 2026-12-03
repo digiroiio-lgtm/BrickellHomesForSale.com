@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  // CSS inlined into each page: first visit on slow mobile FCP about 1.09 s -> 0.62 s (lab); later pages are about
+  // 29 KB heavier and about 70 ms slower with a warm cache. Watch the GA4 web_vitals data (docs/performance.md).
+  experimental: { inlineCss: true },
   async redirects() {
     // Retired concept demo (single sample property, conflicted with the masking standard).
     return [
