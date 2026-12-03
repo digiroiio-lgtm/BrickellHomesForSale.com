@@ -4,7 +4,7 @@
 // Tags that need verification (short-term rental, warrantable, inspections, assessments) come in phase 2
 // with a "to be confirmed" badge. A tag page is published only when 3+ profiles carry the tag.
 import { marketExamples, type MarketExample } from './market-examples';
-import { isBrickellArea, priceRange } from './market-segments';
+import { areas, isBrickellArea, priceRange } from './market-segments';
 import lifestyleProfiles from '../data/lifestyle-profiles.json';
 
 // Live figures for FAQ answers, so they stay true whenever profiles change.
@@ -51,6 +51,43 @@ const themeTags: Tag[] = [
   themeTag({ theme: 'everyday', slug: 'everyday-essentials', label: 'Everyday essentials', need: 'I want groceries and transit on foot', needOrder: 36, icon: 'basket', title: 'Homes for Sale Near Groceries and Transit in Miami', h1: 'Homes for Sale Near Groceries, Pharmacies and Transit in Miami', description: 'Typical Miami home profiles in areas with groceries, pharmacies, transit and banking within a short walk, by budget.', places: 'grocery stores, pharmacies, transit stops, banks and ATMs' })
 ];
 
+// Brickell condos by bedroom count: category pages for "N-bedroom condos for sale in Brickell".
+// Every figure is computed from the profiles, so the answers stay true when profiles change.
+// These are browse pages, not needs: they stay out of the homepage need matcher (matcher: false). needOrder
+// stays below 25, the start of the lifestyle range.
+const isBrickellCondo = (x: MarketExample) => isBrickellArea(x.area) && x.type !== 'single-family' && x.type !== 'townhouse';
+const money = (n: number) => n >= 1_000_000 ? `$${+(n / 1_000_000).toFixed(2)}M` : `$${Math.round(n / 1000)}K`;
+const bedroomTag = (beds: 1 | 2 | 3, icon: string, needOrder: number, meaning: string): Tag => {
+  const test = (x: MarketExample) => isBrickellCondo(x) && x.beds === beds;
+  const word = `${beds}-bedroom`;
+  const list = pool(test);
+  const span = list.length ? `${money(list[0].priceMin)} to ${money(Math.max(...list.map(x => x.priceMax)))}` : 'n/a';
+  const sizes = list.length ? `${Math.min(...list.map(x => x.sqftMin)).toLocaleString('en-US')} to ${Math.max(...list.map(x => x.sqftMax)).toLocaleString('en-US')} sqft` : 'n/a';
+  const groups = new Map<string, MarketExample[]>();
+  for (const x of list) groups.set(areas[x.area].label, [...(groups.get(areas[x.area].label) ?? []), x]);
+  const byArea = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([name, l]) => `${name} (${l.length}, from ${money(l[0].priceMin)})`).join(', ');
+  return {
+    slug: `brickell-${beds}-bedroom-condos`, need: `I want a ${word} condo in Brickell`, needOrder, icon, group: 'Product', label: `${word} Brickell condos`, matcher: false,
+    title: `${beds}-Bedroom Condos for Sale in Brickell by Budget`, h1: `${beds}-Bedroom Condos for Sale in Brickell: Typical Prices by Budget`,
+    description: `${beds}-bedroom condos for sale in Brickell by budget: ${list.length} typical profiles from ${span}, by sub-area, size and floor, with the costs to check.`,
+    meaning,
+    verify: [{ text: 'Compare total monthly costs (association fee, taxes, insurance), not only the price.', href: '/ownership-costs/' }, { text: 'Review reserves and any special assessments before an offer.', href: '/brickell-condo-special-assessments/' }, { text: 'Ask whether the building meets lender requirements if you need a mortgage.', href: '/brickell-condo-mortgage-requirements/' }],
+    cta: `Send me ${word} Brickell options`,
+    faqs: [
+      { id: `faq-${beds}bed-price`, question: `How much does a ${word} condo cost in Brickell?`, answer: `Across ${list.length} typical ${word} Brickell profiles, prices run from ${span}. Floor, view, building age and the exact block move a home within that range.` },
+      { id: `faq-${beds}bed-where`, question: `Where in Brickell are ${word} condos?`, answer: `By profile count: ${byArea}.` },
+      { id: `faq-${beds}bed-size`, question: `How big is a typical ${word} condo in Brickell?`, answer: `These profiles range from ${sizes}. Check the interior figure in the documents; balconies and terraces are often counted separately.` },
+      { id: `faq-${beds}bed-listing`, question: `Are these ${word} condos current listings?`, answer: 'No. Each profile is a typical price band from the public market, not a specific home or an offer. Use the form to get current options that match your budget from a licensed Florida real estate professional.' }
+    ],
+    test
+  };
+};
+const bedroomTags: Tag[] = [
+  bedroomTag(1, 'key', 24.1, 'These profiles are 1-bedroom condos in Brickell, from older towers near Metrorail to new full-service buildings. Price follows floor, view and building age more than size, so compare monthly costs side by side.'),
+  bedroomTag(2, 'towers', 24.2, 'These profiles are 2-bedroom condos in Brickell, the most common layout among the profiles. They suit couples, a home office or a guest room; if you may rent later, check the lease rules of the specific building.'),
+  bedroomTag(3, 'family', 24.3, 'These profiles are 3-bedroom condos in Brickell, from bay-side towers to luxury and branded residences. They suit families and buyers who need space; schools, amenities and building rules need checking for the specific home.')
+];
+
 export type Tag = {
   slug: string;
   need: string; // first-person need shown on the homepage matcher
@@ -66,6 +103,7 @@ export type Tag = {
   cta: string; // tag-specific call to action
   faqs: { id: string; question: string; answer: string }[];
   test: (x: MarketExample) => boolean;
+  matcher?: false; // false: a browse page that stays out of the homepage need matcher
 };
 
 export const tags: Tag[] = [
@@ -395,7 +433,8 @@ export const tags: Tag[] = [
     ],
     test: isHealthyLiving
   },
-  ...themeTags
+  ...themeTags,
+  ...bedroomTags
 ];
 
 export const MIN_TAG_PROFILES = 3;
@@ -404,4 +443,4 @@ export const profilesForTag = (t: Tag) => marketExamples.filter(t.test);
 export const publishedTags = () => tags.filter(t => profilesForTag(t).length >= MIN_TAG_PROFILES);
 export const tagsFor = (x: MarketExample) => publishedTags().filter(t => t.test(x));
 export const tagPath = (t: Tag) => `/homes/tags/${t.slug}/`;
-export const needTags = () => [...publishedTags()].sort((a, b) => a.needOrder - b.needOrder);
+export const needTags = () => publishedTags().filter(t => t.matcher !== false).sort((a, b) => a.needOrder - b.needOrder);
