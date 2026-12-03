@@ -7,7 +7,7 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 
-export const metadata: Metadata = metadataFor('/buildings/', 'Brickell residential building guides', `${buildings.length} editorial Brickell building profiles, grouped by neighbourhood, with typical nearby prices and a document checklist.`);
+export const metadata: Metadata = metadataFor('/buildings/', `Brickell Condo Buildings: ${buildings.length} Guides, Fees & Documents`, `Compare ${buildings.length} Brickell condo buildings by neighbourhood, with typical nearby prices, association fee notes and the documents to ask for before you make an offer.`);
 
 // Group the building notebooks by the neighbourhood used on the typical-profile pages (most popular area first).
 function byArea() {
