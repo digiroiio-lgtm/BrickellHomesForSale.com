@@ -1,13 +1,12 @@
 import type { AreaBanner as Banner } from '@/lib/area-banners';
+import { BannerPicture } from './BannerPicture';
 
 // Editorial neighbourhood banner shown directly below the global header.
 // The title is a styled paragraph so the page keeps its single SEO H1.
 export function AreaBanner({ b }: { b: Banner }) {
   return <section className="ab" aria-label={`${b.title} at a glance`}>
-    <picture className="ab-media">
-      <source media="(max-width: 650px)" srcSet={b.images.mobile} width={900} height={1000} />
-      <img src={b.images.wide} width={2400} height={900} alt={b.images.alt} fetchPriority="high" decoding="async" />
-    </picture>
+    <BannerPicture className="ab-media" alt={b.images.alt} sizes="100vw"
+      wide={{ src: b.images.wide, width: 2400, height: 900 }} mobile={{ src: b.images.mobile, width: 900, height: 1000, media: '(max-width: 650px)' }} />
     <div className="ab-copy wrap">
       <p className="ab-label">{b.label}</p>
       <p className="ab-title">{b.title}</p>
