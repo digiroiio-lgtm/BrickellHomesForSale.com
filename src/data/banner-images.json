@@ -1,0 +1,411 @@
+{
+  "/areas/aventura-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/aventura-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/brickell-bay-side-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/brickell-bay-side-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/brickell-financial-core-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/brickell-financial-core-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/brickell-key-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/brickell-key-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/brickell-river-side-mobile.webp": {
+    "width": 900,
+    "avif": [],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/brickell-river-side-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/coconut-grove-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/coconut-grove-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/coral-gables-mobile.webp": {
+    "width": 900,
+    "avif": [],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/coral-gables-wide.webp": {
+    "width": 2400,
+    "avif": [],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/downtown-miami-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/downtown-miami-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/edgewater-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/edgewater-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/key-biscayne-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/key-biscayne-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/miami-beach-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/miami-beach-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/midtown-design-district-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/midtown-design-district-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/south-brickell-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/south-brickell-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/sunny-isles-beach-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/sunny-isles-beach-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/the-roads-mobile.webp": {
+    "width": 900,
+    "avif": [],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/the-roads-wide.webp": {
+    "width": 2400,
+    "avif": [],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/upper-east-side-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/upper-east-side-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/west-brickell-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600,
+      900
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/west-brickell-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/areas/wynwood-buena-vista-mobile.webp": {
+    "width": 900,
+    "avif": [],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/areas/wynwood-buena-vista-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "/home/hero-mobile.webp": {
+    "width": 900,
+    "avif": [
+      600
+    ],
+    "webp": [
+      600,
+      900
+    ]
+  },
+  "/home/hero-wide.webp": {
+    "width": 2400,
+    "avif": [
+      1200,
+      1600
+    ],
+    "webp": [
+      1200,
+      1600,
+      2400
+    ]
+  }
+}

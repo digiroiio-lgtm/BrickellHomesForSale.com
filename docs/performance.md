@@ -42,6 +42,22 @@ Findings and the sprint plan:
 Already good: Brotli on all text, one-year cache on `_next/static`, AVIF/WebP lifestyle photos with lazy loading,
 `next/font` with swap, gtag loaded after interaction, CLS 0.
 
+## Sprint 1 — banner photos and caching (done)
+
+- `scripts/build-banner-images.cjs` makes 1200/1600 px desktop and 600 px mobile versions (AVIF and WebP) of the home
+  hero and the 18 area banners, from the existing files. A version is kept only if SSIM ≥ 0.98 against the source
+  resized to the same width (lowest passing quality); AVIF only where it is smaller. The original files stay as the
+  largest size, so no screen gets a lower-resolution image than before (checked with Playwright `currentSrc` at
+  390@3x to 1920@1x).
+- `src/components/BannerPicture.tsx` renders the `<picture>`; widths come from `src/data/banner-images.json`.
+- Photos in `/areas/`, `/home/` and `/lifestyle/` are cached for a week, then refreshed in the background.
+
+| All banners together | Before | After |
+|---|---|---|
+| Desktop 1440 px | 4,216 KB | 2,728 KB (−35%) |
+| Desktop 1024 px | 4,216 KB | 2,073 KB (−51%) |
+| Phones | 1,936 KB | 1,789 KB (−8%; the 900 px mobile crops are already small) |
+
 ## Sprint 3 — rendering work (done)
 
 Lab, local production build, phone 390 px, CPU slowed 4×, median of 5 (Slow 4G for the CSS test):

@@ -25,7 +25,14 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: '/:path*', headers: [
+    // Photos in public/ have no content hash in their names, so they are cached for a week and then refreshed in
+    // the background (not "immutable"); Next's own /_next/static files keep their one-year cache.
+    const photos = { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' };
+    return [
+      { source: '/areas/:file*', headers: [photos] },
+      { source: '/home/:file*', headers: [photos] },
+      { source: '/lifestyle/:file*', headers: [photos] },
+      { source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'X-Frame-Options', value: 'DENY' }
