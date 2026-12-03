@@ -129,3 +129,16 @@
 /* Hero H1: "Brickell & Greater Miami / homes for sale, / matched to your budget." */
 .hh .hero-copy h1{font-size:clamp(40px,3.9vw,60px);max-width:none}.hh .hero-copy h1 .hh-l1,.hh .hero-copy h1 em{display:block;white-space:nowrap}
 @media(max-width:650px){.hh .hero-copy h1{font-size:clamp(32px,9vw,44px)}.hh .hero-copy h1 .hh-l1,.hh .hero-copy h1 em{white-space:normal}}
+/* Homepage price range: histogram + dual-thumb slider + inputs (preview) */
+.prr{border:1px solid #cfdbd5;background:#fff;border-radius:16px;padding:14px 16px 16px;margin-bottom:22px}
+.prr-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px}.prr-tab{border:0;background:none;padding:6px 0 10px;font-size:13px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.prr-tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.prr-hist{display:flex;align-items:flex-end;gap:2px;height:72px;padding:0 9px}.prr-hist span{flex:1;background:#d9dfdb;border-radius:3px 3px 0 0;min-height:2px;transition:background .15s}.prr-hist span.in{background:var(--teal)}
+.prr-slider{position:relative;height:22px;margin-top:-2px}.prr-track,.prr-fill{position:absolute;top:9px;height:4px;border-radius:4px}.prr-track{left:9px;right:9px;background:#dfe5e1}.prr-fill{background:var(--teal);margin:0 9px}
+.prr-slider input{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:22px}
+.prr-slider input::-webkit-slider-runnable-track{background:none;height:22px}.prr-slider input::-moz-range-track{background:none}
+.prr-slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--teal);box-shadow:0 1px 4px #16333a33;cursor:grab;margin-top:1px}
+.prr-slider input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--teal);cursor:grab}
+.prr-slider input:focus-visible::-webkit-slider-thumb{outline:3px solid #17706b55}
+.prr-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:2px 0 12px}
+.prr-inputs{display:flex;align-items:flex-end;gap:8px}.prr-inputs label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}.prr-inputs input{border:1px solid #cfdbd5;background:#fafbf7;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700;color:var(--ink);min-width:0;width:100%}.prr-inputs input:focus{outline:2px solid var(--teal);outline-offset:-1px}.prr-dash{padding-bottom:10px;color:var(--muted)}
+.prr-slider input:focus{outline:none}
