@@ -324,3 +324,22 @@
    blocks above a section-nav target (similar profiles, profile FAQ): a placeholder height there would make the nav
    land in the wrong place. */
 .ls-themes,.search-faq:not(.pf-faq),.inquiry,.footer{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
+/* Signature frames: Branded (black & platinum) and Penthouse (midnight stars). Beach and Arts frames are unchanged.
+   Motion is transform/opacity only on a pseudo-element or small SVG paths; no JS; off for reduced motion. */
+.intent-card.ic-branded,.intent-card.ic-penthouse{border:1.5px solid transparent;overflow:hidden;isolation:isolate}
+.intent-card.ic-branded{background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,#0b0b0c 0%,#3b3c40 28%,#d9dce1 52%,#8f9297 72%,#151517 100%) border-box}
+.intent-card.ic-penthouse{background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,#0a1735 0%,#1d3d9b 42%,#c8d2e6 70%,#0a1735 100%) border-box}
+.intent-card.ic-branded:hover,.intent-card.ic-penthouse:hover{border-color:transparent}
+.ic-mark{position:absolute;top:18px;right:18px;width:24px;height:24px;pointer-events:none}
+.ic-branded .ic-mark{color:#2a2b2f}
+.ic-penthouse .ic-star{fill:#1d3d9b;transform-box:fill-box;transform-origin:center}
+.ic-penthouse .ic-star.s2{fill:#5f78c4}.ic-penthouse .ic-star.s3{fill:#9aa7c0}
+.ic-branded .intent-arrow{color:#2a2b2f}.ic-penthouse .intent-arrow{color:#1d3d9b}
+.ic-branded::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(176,182,192,.18) 35%,rgba(150,156,168,.32) 50%,rgba(176,182,192,.18) 65%,transparent);opacity:0;transform:translateX(-140%) skewX(-18deg);animation:ic-sheen 10s ease-in-out 2s infinite;will-change:transform,opacity}
+@keyframes ic-sheen{0%,86%{opacity:0;transform:translateX(-140%) skewX(-18deg)}89%{opacity:1}97%{opacity:1}100%{opacity:0;transform:translateX(320%) skewX(-18deg)}}
+.ic-penthouse .ic-star{animation:ic-twinkle 6s ease-in-out infinite}
+.ic-penthouse .ic-star.s2{animation-duration:7.5s;animation-delay:1.8s}
+.ic-penthouse .ic-star.s3{animation-duration:5.2s;animation-delay:3.1s}
+@keyframes ic-twinkle{0%,78%,100%{opacity:1;transform:scale(1)}86%{opacity:.3;transform:scale(.72)}93%{opacity:1;transform:scale(1.08)}}
+@media(max-width:650px){.ic-mark{top:12px;right:12px;width:18px;height:18px}}@media(max-width:400px){.ic-mark{top:3px;right:3px;width:12px;height:12px}}
+@media(prefers-reduced-motion:reduce){.ic-branded::after{animation:none;opacity:0}.ic-penthouse .ic-star{animation:none}}
