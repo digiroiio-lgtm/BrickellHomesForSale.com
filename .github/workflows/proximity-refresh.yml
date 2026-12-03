@@ -63,9 +63,17 @@ jobs:
           if git diff --quiet -- src/data/proximity.json; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Move onto the latest branch tip (others may have pushed during the ~25-min build), keep the freshly
+          # built data, then regenerate the derived files there so they never conflict.
+          cp src/data/proximity.json /tmp/proximity.json
+          git checkout -- .
+          git fetch origin "${{ github.ref_name }}"
+          git checkout -B data-refresh FETCH_HEAD
+          cp /tmp/proximity.json src/data/proximity.json
+          node scripts/build-lifestyle-profiles.cjs
+          node scripts/content-revisions.cjs --snapshot --date=$(date -u +%F)
           git add src/data/proximity.json src/data/lifestyle-profiles.json src/lib/content-revisions.json
           git commit -m "Proximity data refresh $(date -u +%F)"
-          git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"
       - name: Open a pull request
         if: github.ref_name == 'main'
