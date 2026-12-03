@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { DM_Sans, Manrope } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
 import { WebVitals } from '@/components/WebVitals';

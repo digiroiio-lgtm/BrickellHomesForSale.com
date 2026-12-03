@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { event } from './Analytics';
 import { criteriaToQuery, inWhere, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
 import { marketExamples } from '@/lib/market-examples';

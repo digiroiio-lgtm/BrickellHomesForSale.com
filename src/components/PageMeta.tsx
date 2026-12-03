@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { revisionDate } from '@/lib/seo';
 
 export function Breadcrumb({trail}:{trail:{name:string;path:string}[]}) {

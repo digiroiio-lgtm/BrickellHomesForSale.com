@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { profilePath, profileScore } from '@/lib/profiles';
 import { needTags, publishedTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
 import { criteriaToFormBudget, criteriaToQuery, matchNote, matchProfile, queryToCriteria, scoreLegend } from '@/lib/match';
