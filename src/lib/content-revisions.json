@@ -205,7 +205,7 @@
   },
   "/homes/": {
     "date": "2026-12-03",
-    "hash": "c3acc8e37927b247e1f79b7a599810471331d06890e7ca0d6a26d4395224574e"
+    "hash": "643d0c4cf02ab2a0ce2593e6b3af0fde165d674253095ded4a5abc95c940d83a"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-03",
@@ -931,6 +931,70 @@
     "date": "2026-12-03",
     "hash": "992776bbc071850d7309cb6e4035066f8fef04d51bf77810091ba753b8c9dbe2"
   },
+  "/homes/bhm-184-1-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "8153e03b40456942c7cd93e091261a8b11a655badb6f579010b6439e56a5ab8e"
+  },
+  "/homes/bhm-185-2-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "665851d130faa8bcf0ec903deb598652f7edc2b8de95daa0a366517ec2c11a4b"
+  },
+  "/homes/bhm-186-2-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "796aeba4b8f9308c691b61cc707514989adc60d5d56307d89580486c273240ac"
+  },
+  "/homes/bhm-187-2-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "0b81576ed5337126ec0c54a90b891f2934c3128934c9ca6e7844a69bf8e4a26f"
+  },
+  "/homes/bhm-188-2-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "eba9aa7871ef0b635d8518d6564d1ddac8966badd286347af7e5d385e46cab50"
+  },
+  "/homes/bhm-189-2-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "2712fbae09c4f0aa7a0eafb719d0837c74ce14ef17efad747dcc9ebcd4df54d6"
+  },
+  "/homes/bhm-190-3-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "117d7a70eaa88a6b54bb2146dfada16d6434a99c5e4b6a1a7f03ffab197c5a3e"
+  },
+  "/homes/bhm-191-3-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "4fc0592a2606ba5053f690383582dda780ebad557931f980ea8c24c45b6cfa62"
+  },
+  "/homes/bhm-192-3-bed-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "98d3d55ed76b08c17197f7ee1c7a0053d6b33d279c0509087126cce702647520"
+  },
+  "/homes/bhm-193-3-bed-luxury-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "892c5cba997fa9dd20acd258649f875e6fee5e9c4ccc256f8b7422b2d34665d2"
+  },
+  "/homes/bhm-194-3-bed-luxury-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "db1c4d18eef72552674117d973744fbc04f09386bfc6e4346512b3d98f639d5d"
+  },
+  "/homes/bhm-195-4-bed-luxury-condo-aventura/": {
+    "date": "2026-12-03",
+    "hash": "436769eb6c7206b9f8c6b35666a37c04828aa55fa81e43b5227b8cc8313d77e5"
+  },
+  "/homes/bhm-196-3-bed-townhouse-aventura/": {
+    "date": "2026-12-03",
+    "hash": "d9a05ade1907eef478fabf8a2961620230b9b2235d249661ec7fec63aac86568"
+  },
+  "/homes/bhm-197-3-bed-townhouse-aventura/": {
+    "date": "2026-12-03",
+    "hash": "6bc5f7a4d08fe37d9e29a8ee64d5dc00ee57a374e73cde3a018f8c71a0ee09a3"
+  },
+  "/homes/bhm-198-3-bed-house-aventura/": {
+    "date": "2026-12-03",
+    "hash": "18f58a2b8887950b52190982b69718672a7a69c0e43ddbef0f192b735ef0011f"
+  },
+  "/homes/bhm-199-4-bed-house-aventura/": {
+    "date": "2026-12-03",
+    "hash": "255f00388738d548c8be4dbd23f489515e8c6af152675a2a59a74a0635c17a5e"
+  },
   "/homes/areas/miami-beach/": {
     "date": "2026-12-03",
     "hash": "e62f029c0cce36a95545b8d4a67073dcba58c43d2d681ff4f35329c5dc3f117d"
@@ -945,7 +1009,7 @@
   },
   "/homes/areas/aventura/": {
     "date": "2026-12-03",
-    "hash": "a58a71c776ac6fbfa811e0ceaebfa5f57030ea7d31120c599aaf7f03c29f9c8b"
+    "hash": "b6171ced57fb44ef1e66da54fb3489b94572e778715f3a2ee70d4f89d1e0245c"
   },
   "/homes/areas/brickell-financial-core/": {
     "date": "2026-12-03",
@@ -1009,31 +1073,31 @@
   },
   "/homes/tags/waterfront-bay-views/": {
     "date": "2026-12-03",
-    "hash": "e0171a02e8e163ae25298895da0252a49f0a799dad78599c820269015c1c5d9c"
+    "hash": "97d61d61f6e29f60fb23bd4a900995b98137d0d3b4d2b6540d2b090a9fade6cc"
   },
   "/homes/tags/high-floor-views/": {
     "date": "2026-12-03",
-    "hash": "329c16c1cc3c34ef73427ee3f0aeb400cd4481f7088ecb9cddf778c0fd73afac"
+    "hash": "df5b45084019557dd8393e70514459c14d44d66e78d5e692e87c58ca9dd1e414"
   },
   "/homes/tags/family-friendly/": {
     "date": "2026-12-03",
-    "hash": "40d8eb702a97ef61175aab73b9894e9c4c1cc568af57c501113789b386867425"
+    "hash": "84aa09ee017f4b1ec1f0637af17271271eb6643cee71657615858ae5c0b3e4bf"
   },
   "/homes/tags/first-time-buyer/": {
     "date": "2026-12-03",
-    "hash": "42be7a41125076d7c48f263a3f643093c28f28d57b24c10155426eb7c9ce72de"
+    "hash": "035c176b8ff32b8cf52f98779a53bbbded571d03faf69520c3a4abf80d8f24a7"
   },
   "/homes/tags/investor-interest/": {
     "date": "2026-12-03",
-    "hash": "2babf27f749fadb4813c6881bc761d0de9223b4a379f431d8060d6895d377b51"
+    "hash": "11026b86e60ebdde1f5bc3484f49760f9a7aeb2de25662331f5bea0d86af985b"
   },
   "/homes/tags/second-home-lock-and-leave/": {
     "date": "2026-12-03",
-    "hash": "23192eba388dd27d6c05ae80c429b079e8be37e8544e6d8d5c783f51fb28d7ae"
+    "hash": "8c6098226c12bd2573b8a751f33d010be830a0a921946e54c48eff83d965df23"
   },
   "/homes/tags/house-with-yard/": {
     "date": "2026-12-03",
-    "hash": "0205ef4cbf15acf8e3a0376ed405f37234aa01636f5787b5744f50a433db0dbe"
+    "hash": "61cb2bcda9973c98f9fd91248df22520ac9419ca1af8bb4c1a4141d76219f01c"
   },
   "/homes/tags/pre-construction/": {
     "date": "2026-12-03",
@@ -1053,11 +1117,11 @@
   },
   "/homes/tags/entry-under-500k/": {
     "date": "2026-12-03",
-    "hash": "9e51c422b3dca91c96635312e6a184c6bc04eef44e1104e98af1427cf97a3bb9"
+    "hash": "3724ffd171282f3c30ec2d663275f01bfa7de1773bce5100c9a3ec85115e8302"
   },
   "/homes/tags/luxury-1m-plus/": {
     "date": "2026-12-03",
-    "hash": "523a99868158472fadac1979fd06f3432d452e7df592cd297dff96bf0e96ce91"
+    "hash": "172f8b392531b9177b58a842c9854a4eb8c3968e834efa513d22b17823f8b218"
   },
   "/homes/tags/ultra-prime-5m-plus/": {
     "date": "2026-12-03",
@@ -1077,7 +1141,7 @@
   },
   "/homes/tags/full-service-amenities/": {
     "date": "2026-12-03",
-    "hash": "5a9ddf285aed0cdafddb5e1d22a9b04752b668da745f29152f103d17c262a30d"
+    "hash": "47e93cb5144da3cae1d2f59e19b13f6fdb160409af1b1a96b591530330f136d3"
   },
   "/homes/tags/newly-built/": {
     "date": "2026-12-03",
@@ -1089,11 +1153,11 @@
   },
   "/homes/tags/under-1m/": {
     "date": "2026-12-03",
-    "hash": "eb363da0ef5578eb6bca4cbf7b34ee70aa087ce6c7c83cd1a5fd3dd1c7ba94af"
+    "hash": "91bf9f9859c41663be1c7da5dea4c49b56d9bdc7729c9f6fc10999fa21e3445d"
   },
   "/homes/tags/bath-per-bedroom/": {
     "date": "2026-12-03",
-    "hash": "2fa4721dfad655c8ade6e6c234121469c358034531f82a17499326be15561cb1"
+    "hash": "469433b1d93c5316d408842555d8366dafef9e42f9e4bedc73fb9bf52a20954e"
   },
   "/homes/tags/oceanfront/": {
     "date": "2026-12-03",
