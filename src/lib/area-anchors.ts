@@ -15,6 +15,7 @@ export const areaAnchors: Partial<Record<AreaKey, Anchor[]>> = {
   roads: [{ name: 'The Roads (SW 3rd Ave and SW 15th Rd)', query: 'SW 15th Road & SW 3rd Avenue, Miami, Florida' }],
   edgewater: [{ name: 'Margaret Pace Park', query: 'Margaret Pace Park, Miami, Florida' }],
   wynwood: [{ name: 'Wynwood Walls', query: 'Wynwood Walls, Miami, Florida' }],
+  midtown: [{ name: 'Miami Design District', query: 'Palm Court, Miami Design District, Miami, Florida' }],
   grove: [{ name: 'CocoWalk', query: 'CocoWalk, Miami, Florida' }],
   gables: [{ name: 'Miracle Mile', query: 'Miracle Mile, Coral Gables, Florida' }],
   beach: [{ name: 'Lincoln Road', query: 'Lincoln Road, Miami Beach, Florida' }],

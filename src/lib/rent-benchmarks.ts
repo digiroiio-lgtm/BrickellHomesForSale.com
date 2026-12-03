@@ -34,7 +34,7 @@ const areaBench: Record<AreaKey, { zip: string; jurisdiction: string }> = {
   key: { zip: '33131', jurisdiction: 'City of Miami' }, river: { zip: '33131', jurisdiction: 'City of Miami' },
   south: { zip: '33129', jurisdiction: 'City of Miami' }, roads: { zip: '33129', jurisdiction: 'City of Miami' },
   west: { zip: '33130', jurisdiction: 'City of Miami' }, downtown: { zip: '33132', jurisdiction: 'City of Miami' },
-  edgewater: { zip: '33137', jurisdiction: 'City of Miami' }, wynwood: { zip: '33127', jurisdiction: 'City of Miami' },
+  edgewater: { zip: '33137', jurisdiction: 'City of Miami' }, wynwood: { zip: '33127', jurisdiction: 'City of Miami' }, midtown: { zip: '33137', jurisdiction: 'City of Miami' },
   ues: { zip: '33138', jurisdiction: 'City of Miami' }, grove: { zip: '33133', jurisdiction: 'City of Miami' },
   gables: { zip: '33134', jurisdiction: 'City of Coral Gables' }, beach: { zip: '33139', jurisdiction: 'City of Miami Beach' },
   sunny: { zip: '33160', jurisdiction: 'City of Sunny Isles Beach' }, aventura: { zip: '33180', jurisdiction: 'City of Aventura' },

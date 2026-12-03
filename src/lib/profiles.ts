@@ -6,7 +6,7 @@ import { areaInfo } from './areas';
 
 const areaNames: Record<AreaKey, string> = Object.fromEntries(Object.entries(areaInfo).map(([k, v]) => [k, v.name])) as Record<AreaKey, string>;
 
-const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami', aventura: 'aventura', keyb: 'key-biscayne' };
+const areaSlugs: Record<AreaKey, string> = { core: 'brickell-financial-core', bay: 'brickell-bay-side', river: 'brickell-river-side', west: 'west-brickell', south: 'south-brickell', key: 'brickell-key', roads: 'the-roads', edgewater: 'edgewater', wynwood: 'wynwood-buena-vista', midtown: 'midtown-design-district', ues: 'upper-east-side', grove: 'coconut-grove', gables: 'coral-gables', beach: 'miami-beach', sunny: 'sunny-isles-beach', downtown: 'downtown-miami', aventura: 'aventura', keyb: 'key-biscayne' };
 export const typeNoun: Record<ProfileType, string> = { studio: 'studio', condo: 'condo', 'luxury-condo': 'luxury condo', townhouse: 'townhouse', penthouse: 'penthouse', 'new-construction': 'new-construction condo', 'single-family': 'house', 'branded-residence': 'branded condo' };
 
 export const isHouse = (x: MarketExample) => x.type === 'single-family';
@@ -58,6 +58,7 @@ export const areaGuide: Record<AreaKey, { href: string; label: string }> = {
   roads: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' },
   edgewater: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
   wynwood: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
+  midtown: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
   ues: { href: '/homes/tags/arts-design-districts/', label: 'Homes near the arts districts' },
   grove: { href: '/homes/tags/leafy-low-rise/', label: 'Leafy, low-rise neighbourhoods' },
   gables: { href: '/homes/tags/leafy-low-rise/', label: 'Leafy, low-rise neighbourhoods' },
@@ -94,6 +95,7 @@ const searchPlace: Partial<Record<AreaKey, { place: string; near?: string }>> = 
   west: { place: 'West Brickell' },
   roads: { place: 'The Roads', near: 'Near Brickell' },
   wynwood: { place: 'Wynwood and Buena Vista' },
+  midtown: { place: 'Midtown Miami', near: 'by the Design District' },
   sunny: { place: 'Sunny Isles Beach' }
 };
 const placeOf = (x: MarketExample) => searchPlace[x.area] ?? { place: titleCase(areaNames[x.area]) };

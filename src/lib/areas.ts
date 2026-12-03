@@ -26,6 +26,7 @@ export const areaInfo: Record<AreaKey, AreaInfo> = {
   edgewater: { slug: 'edgewater', name: 'Edgewater', popularity: 58, intro: 'Bay-side towers north of Downtown, close to Wynwood and Midtown, often with more space for the money.' },
   key: { slug: 'brickell-key', name: 'Brickell Key', popularity: 56, intro: 'A small island connected to Brickell, with towers surrounded by water and a walking loop.', guide: { href: '/brickell-key/', label: 'Living on Brickell Key: buyer’s guide' } },
   wynwood: { slug: 'wynwood-buena-vista', name: 'Wynwood and Buena Vista', popularity: 51, intro: 'Art, dining and design districts with character houses and newer low-rise homes, north of Downtown.' },
+  midtown: { slug: 'midtown-design-district', name: 'Midtown & Design District', popularity: 54, intro: 'Mid-rise towers, shopping and the Design District’s galleries and boutiques, between Edgewater and Wynwood.' },
   ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.', nearby: 'wynwood' },
   roads: { slug: 'the-roads', name: 'The Roads', popularity: 31, intro: 'A leafy, low-rise neighbourhood of houses and small buildings right next to Brickell.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } }
 };

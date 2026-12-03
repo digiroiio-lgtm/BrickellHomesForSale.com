@@ -178,14 +178,14 @@ export const tags: Tag[] = [
     slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 15, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
     title: 'Wynwood & Design District Homes for Sale', h1: 'Homes for Sale Near Wynwood, Edgewater and the Design District',
     description: 'Typical Edgewater, Wynwood, Buena Vista and Upper East Side profiles by budget, for buyers who want galleries, dining and design on their doorstep.',
-    meaning: 'These profiles are in Edgewater, Wynwood, Buena Vista and the Upper East Side, close to Miami’s arts, dining and design districts. Character varies block by block, from new bay-side towers to older houses.',
+    meaning: 'These profiles are in Edgewater, Midtown, Wynwood, Buena Vista and the Upper East Side, close to Miami’s arts, dining and design districts. Character varies block by block, from new bay-side towers to older houses.',
     verify: [{ text: 'Visit the block at night and on weekends for noise and activity.' }, { text: 'For older houses, check permits, roof and systems.', href: '/brickell-condo-buyer-questions/' }, { text: 'Check flood zone and insurance near the bay.', href: '/condo-insurance/' }],
     cta: 'Send me arts-district options',
     faqs: [
       { id: 'faq-arts-budget', question: 'What does a home near Wynwood or the Design District cost in these profiles?', answer: `Options start at ${lowest(x => ['edgewater', 'wynwood', 'ues'].includes(x.area))} and reach ${highest(x => ['edgewater', 'wynwood', 'ues'].includes(x.area))} for a bay-side estate.` },
       { id: 'faq-arts-vs-brickell', question: 'How does Edgewater compare with Brickell?', answer: 'Edgewater offers newer bay-side towers with more space for the money and quick access to Wynwood; Brickell offers the financial district and more transit. Compare by daily routine.' }
     ],
-    test: x => ['edgewater', 'wynwood', 'ues'].includes(x.area)
+    test: x => ['edgewater', 'wynwood', 'midtown', 'ues'].includes(x.area)
   },
   {
     slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 16, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
