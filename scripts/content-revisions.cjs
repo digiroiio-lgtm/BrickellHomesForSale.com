@@ -34,7 +34,9 @@ const { areaBanners } = require('../src/lib/area-banners.ts');
 const { publishedTags, tagPath, profilesForTag } = require('../src/lib/tags.ts');
 const file = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const proximityData = JSON.parse(file('src/data/proximity.json'));
-const reach = a => proximityData.generated_at ? [proximityData.generated_at, proximityData.areas[a]] : null;
+const { areaZones } = require('../src/lib/area-anchors.ts');
+// Lifestyle & Proximity inputs for an area: data date plus the stored values of its reference points.
+const reach = a => proximityData.generated_at ? [proximityData.generated_at, (areaZones[a] ?? []).map(z => proximityData.zones?.[z.key] ?? null)] : null;
 // Data pages: dated by their own inputs (records + page template), so one changed profile does not move every date.
 const manifestPath = path.join(root, 'src/lib/content-revisions.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -48,7 +50,7 @@ const pages = Object.fromEntries([
   ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
   ...guides.map(g => [`/${g.slug}/`, sha([g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
   ['/homes/', sha([marketExamples, publishedSegments(), file('src/app/homes/page.tsx'), file('src/components/MarketExamples.tsx')])],
-  ...marketExamples.map(x => [profilePath(x), sha([x, file('src/components/ProfilePage.tsx'), file('src/lib/profiles.ts'), file('src/lib/rent-benchmarks.ts'), reach(x.area)])]),
+  ...marketExamples.map(x => [profilePath(x), sha([x, file('src/components/ProfilePage.tsx'), file('src/lib/profiles.ts'), file('src/lib/rent-benchmarks.ts'), reach(x.area), x.zone ?? null])]),
   ...publishedAreas().map(a => [areaPath(a), sha([profilesInArea(a), areaInfo[a], areaEditorial[a], areaBanners[a] ?? null, reach(a), file('src/app/homes/areas/[area]/page.tsx')])]),
   ...publishedTags().map(t => [tagPath(t), sha([t, profilesForTag(t).map(x => x.code), file('src/app/homes/tags/[tag]/page.tsx')])]),
   ...buildings.map(b => [`/buildings/${b.slug}/`, sha([b, fs.readFileSync(path.join(root, 'src/app/buildings/[slug]/page.tsx'), 'utf8')])])

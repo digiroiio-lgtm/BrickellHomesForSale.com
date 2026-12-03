@@ -5,12 +5,51 @@
 // with a "to be confirmed" badge. A tag page is published only when 3+ profiles carry the tag.
 import { marketExamples, type MarketExample } from './market-examples';
 import { isBrickellArea, priceRange } from './market-segments';
+import lifestyleProfiles from '../data/lifestyle-profiles.json';
 
 // Live figures for FAQ answers, so they stay true whenever profiles change.
 const pool = (test: (x: MarketExample) => boolean) => marketExamples.filter(test).sort((a, b) => a.priceMin - b.priceMin);
 const lowest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[0]) : 'n/a'; };
 const highest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[l.length - 1]) : 'n/a'; };
 const isHouseX = (x: MarketExample) => x.type === 'single-family';
+// Healthy living: the profile's measured Healthy Living access score (src/lib/lifestyle) is above 80.
+// Lifestyle scores above 80 per profile, precomputed by scripts/build-lifestyle-profiles.cjs (small file; the
+// large proximity data never reaches the browser).
+const lifestyleScores: Record<string, Record<string, number>> = (lifestyleProfiles as { scores: Record<string, Record<string, number>> }).scores;
+const lifestyleAbove80 = (x: MarketExample, id: string) => (lifestyleScores[x.code]?.[id] ?? 0) > 80;
+const isHealthyLiving = (x: MarketExample) => lifestyleAbove80(x, 'healthy-living');
+
+// Lifestyle theme tags (src/lib/lifestyle/themes.ts): a profile qualifies when its measured theme score is above 80.
+// Same wording rules as the cards: access to places only, no quality, health or "who lives here" claims.
+type ThemeTagInput = { theme: string; slug: string; label: string; need: string; needOrder: number; icon: string; title: string; h1: string; description: string; places: string };
+const themeTag = (t: ThemeTagInput): Tag => {
+  const test = (x: MarketExample) => lifestyleAbove80(x, `theme:${t.theme}`);
+  return {
+    slug: t.slug, need: t.need, needOrder: t.needOrder, icon: t.icon, group: 'Lifestyle', label: t.label,
+    title: t.title, h1: t.h1, description: t.description,
+    meaning: `These profiles are measured from a public reference point where ${t.places} are within reach, and score above 80 for ${t.label} access. Scores count places from OpenStreetMap and Miami-Dade County Open Data with routed walk and drive times; they say nothing about quality or prices, and businesses open and close.`,
+    verify: [{ text: 'Walk or drive from the exact building to the places you would use every week.', href: '/methodology/' }, { text: 'Check opening hours and whether a place you rely on is still open.' }, { text: 'Compare monthly ownership costs, not only the price.', href: '/ownership-costs/' }],
+    cta: `Send me ${t.label.toLowerCase()} options`,
+    faqs: [
+      { id: `faq-${t.slug}-range`, question: `What do these ${t.label.toLowerCase()} profiles cost?`, answer: `They range from ${lowest(test)} to ${highest(test)}.` },
+      { id: `faq-${t.slug}-measure`, question: `How is ${t.label.toLowerCase()} access measured?`, answer: `We count ${t.places} within a routed walk or drive of a public reference point in each neighbourhood and score access from 0 to 100. It measures access to places, not their quality.` }
+    ],
+    test
+  };
+};
+const themeTags: Tag[] = [
+  themeTag({ theme: 'sports-active', slug: 'sports-active-life', label: 'Sports & active life', need: 'I want gyms and courts nearby', needOrder: 26, icon: 'fitness', title: 'Homes for Sale Near Gyms, Courts and Pools in Miami', h1: 'Homes for Sale Near Gyms, Padel Courts and Pools in Miami', description: 'Typical Miami home profiles in areas with gyms, padel, pickleball and tennis courts, public pools and bike share within easy reach.', places: 'gyms, padel, pickleball and tennis courts, public pools, sports centres and bike-share stations' }),
+  themeTag({ theme: 'dining-coffee', slug: 'dining-and-coffee', label: 'Dining & coffee', need: 'I want restaurants and cafés on foot', needOrder: 27, icon: 'dining', title: 'Homes for Sale Near Restaurants and Cafés in Miami', h1: 'Homes for Sale Within Walking Distance of Restaurants and Cafés', description: 'Typical Miami home profiles in areas with restaurants, cafés, bakeries and quick bites within a short walk, by budget.', places: 'restaurants, cafés, bakeries and quick-bite places' }),
+  themeTag({ theme: 'nightlife', slug: 'nightlife-nearby', label: 'Nightlife', need: 'I want nightlife close by', needOrder: 28, icon: 'glass', title: 'Homes for Sale Near Bars and Nightlife in Miami', h1: 'Homes for Sale Near Bars, Clubs and Live Music in Miami', description: 'Typical Miami home profiles in areas with bars, nightclubs and live-music venues within walking distance, with noise checks to make.', places: 'bars, pubs, nightclubs and live-music venues' }),
+  themeTag({ theme: 'work-business', slug: 'work-and-coworking', label: 'Work & coworking', need: 'I want coworking and the office nearby', needOrder: 29, icon: 'briefcase', title: 'Homes for Sale Near Coworking and Offices in Miami', h1: 'Homes for Sale Near Coworking Spaces and the Financial Core', description: 'Typical Miami home profiles with coworking spaces, the Brickell financial core, banks and visitor hotels within reach, by budget.', places: 'coworking spaces, the Brickell financial core, bank branches and hotels' }),
+  themeTag({ theme: 'waterfront', slug: 'yachting-and-waterfront', label: 'Yachting & waterfront', need: 'I want marinas and beaches nearby', needOrder: 30, icon: 'waves', title: 'Homes for Sale Near Marinas and Beaches in Miami', h1: 'Homes for Sale Near Marinas, Beaches and Piers in Miami', description: 'Typical Miami home profiles in areas with marinas, beach access, piers and boat ramps within a short drive or walk, by budget.', places: 'marinas, beach access points, piers, boardwalks and boat ramps' }),
+  themeTag({ theme: 'shopping', slug: 'shopping-and-style', label: 'Shopping & style', need: 'I want boutiques and shopping nearby', needOrder: 31, icon: 'bag', title: 'Homes for Sale Near Boutiques and Shopping in Miami', h1: 'Homes for Sale Near Boutiques, Jewellers and Shopping Centres', description: 'Typical Miami home profiles in areas with shopping centres, fashion boutiques, jewellers and home stores within reach, by budget.', places: 'shopping centres, fashion boutiques, jewellers and home and design stores' }),
+  themeTag({ theme: 'arts-culture', slug: 'arts-and-culture', label: 'Arts & culture', need: 'I want museums and galleries nearby', needOrder: 32, icon: 'palette', title: 'Homes for Sale Near Museums and Galleries in Miami', h1: 'Homes for Sale Near Museums, Galleries and Theatres in Miami', description: 'Typical Miami home profiles in areas with museums, art galleries, theatres and cinemas within a short walk or drive, by budget.', places: 'museums, art galleries, theatres, concert halls and cinemas' }),
+  themeTag({ theme: 'family', slug: 'family-life', label: 'Family life', need: 'I want schools and playgrounds nearby', needOrder: 33, icon: 'family', title: 'Homes for Sale Near Schools and Playgrounds in Miami', h1: 'Homes for Sale Near Schools, Childcare and Playgrounds in Miami', description: 'Typical Miami home profiles in areas with schools, childcare and playgrounds within reach. Nearby schools are not attendance boundaries.', places: 'schools, childcare and preschools, and playgrounds' }),
+  themeTag({ theme: 'pets', slug: 'pet-friendly-living', label: 'Pet-friendly living', need: 'I want dog parks and vets nearby', needOrder: 34, icon: 'paw', title: 'Homes for Sale Near Dog Parks and Vets in Miami', h1: 'Homes for Sale Near Dog Parks, Vets and Pet Shops in Miami', description: 'Typical Miami home profiles in areas with dog parks, veterinarians and pet shops within reach. Building pet rules must be checked separately.', places: 'dog parks, veterinarians, pet shops and groomers' }),
+  themeTag({ theme: 'parks-outdoors', slug: 'parks-and-outdoors', label: 'Parks & outdoors', need: 'I want parks and green space nearby', needOrder: 35, icon: 'tree', title: 'Homes for Sale Near Parks and Green Space in Miami', h1: 'Homes for Sale Near Parks, Gardens and Nature Areas in Miami', description: 'Typical Miami home profiles in areas with city and county parks, gardens and nature areas within a short walk or drive, by budget.', places: 'city and county parks, gardens and nature areas' }),
+  themeTag({ theme: 'everyday', slug: 'everyday-essentials', label: 'Everyday essentials', need: 'I want groceries and transit on foot', needOrder: 36, icon: 'basket', title: 'Homes for Sale Near Groceries and Transit in Miami', h1: 'Homes for Sale Near Groceries, Pharmacies and Transit in Miami', description: 'Typical Miami home profiles in areas with groceries, pharmacies, transit and banking within a short walk, by budget.', places: 'grocery stores, pharmacies, transit stops, banks and ATMs' })
+];
 
 export type Tag = {
   slug: string;
@@ -342,7 +381,21 @@ export const tags: Tag[] = [
       { id: 'faq-ocean-vs-near', question: 'Is oceanfront worth it over a few blocks from the beach?', answer: 'Oceanfront gives direct beach access and open views, but usually higher prices, insurance and maintenance. A building a few blocks back can cost much less for a short walk.' }
     ],
     test: x => x.water === 'ocean'
-  }
+  },
+  {
+    slug: 'healthy-living', need: 'I want healthy living close by', needOrder: 25, icon: 'leaf', group: 'Lifestyle', label: 'Healthy living',
+    title: 'Homes for Sale Near Healthy-Living Spots in Miami', h1: 'Homes for Sale Near Organic Markets, Juice Bars and Studios in Miami',
+    description: 'Typical home profiles in Miami areas with supplement stores, organic markets, juice bars, plant-based eateries and spas within a 15-minute walk.',
+    meaning: 'These profiles are measured from a public reference point where supplement and vitamin stores, organic markets, juice and smoothie bars, plant-based eateries and spas are within a 15-minute walk, scoring above 80 for Healthy Living access. The score counts places from OpenStreetMap; it says nothing about quality, prices or health benefits, and businesses open and close.',
+    verify: [{ text: 'Walk from the exact building to the places you would use every week.', href: '/methodology/' }, { text: 'Check opening hours and whether a favourite store is still open.' }, { text: 'Compare monthly ownership costs, not only the price.', href: '/ownership-costs/' }],
+    cta: 'Send me healthy-living options',
+    faqs: [
+      { id: 'faq-healthy-range', question: 'What do homes near healthy-living spots cost in these profiles?', answer: `These profiles range from ${lowest(isHealthyLiving)} to ${highest(isHealthyLiving)}.` },
+      { id: 'faq-healthy-measure', question: 'How is “healthy living close by” measured?', answer: 'We count supplement and vitamin stores, organic and health-food markets, juice and smoothie bars, plant-based eateries and spas within a 15-minute routed walk of a public reference point, using OpenStreetMap. It measures access to places, not their quality or any health benefit.' }
+    ],
+    test: isHealthyLiving
+  },
+  ...themeTags
 ];
 
 export const MIN_TAG_PROFILES = 3;
