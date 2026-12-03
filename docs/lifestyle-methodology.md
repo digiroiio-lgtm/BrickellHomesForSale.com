@@ -135,3 +135,28 @@ range across them ("24–38 restaurants and eateries within a 10-min walk"). The
 - Measured from public reference points, not from a home's address; profile values are point-level at best.
 - No live traffic, transit timetables or opening hours.
 - No map in this phase.
+
+## Miami Lifestyle Orbit (profile pages)
+
+An animated module under a profile's headline and price: an original SVG illustration of the profile's property
+type with up to eight lifestyle cards around it (`src/components/lifestyle/LifestyleOrbit.tsx`).
+
+- **Cards are the profile's measured cards above 80** (the same rule as the Lifestyle & Proximity section), taken
+  from categories, Healthy Living cards and theme sub-cards (`src/lib/lifestyle/orbit.ts`, `profileOrbit` in
+  `data.ts`). Ordering per neighbourhood follows a fixed editorial list (`areaOrbitOrder`), then score. The order never
+  adds a card: an area's priority card without a score above 80 is not shown.
+- **Shown only with three or more cards**; otherwise the module is omitted (no padding with weak data).
+- **Details** open in a native popover (no JavaScript needed): the measured counts, nearest named places with route
+  times, the reference point ("not this home's address"), sources and data date, plus links to the full section, the
+  matching lifestyle tag (only one the profile is listed in), the neighbourhood page and the inquiry form.
+- **Personalisation:** when the buyer arrives from the home matcher (`?needs=`), cards that answer a chosen need move
+  to the first slots and get a stronger gradient outline. No compatibility percentage is shown.
+- **Illustration** follows the profile type and floor band; the waterside variant is used only when the profile's own
+  text mentions water. It is captioned "Illustrative property concept · Neighborhood-level lifestyle information."
+  Beach access, waterfront proximity, water views and beachfront are different things: the orbit's beach card counts
+  public beach access points within a 5-minute drive and never implies a view or beachfront.
+- **Analytics** (existing gtag consent path): `lifestyle_orbit_view`, `_card_click`, `_details_open`,
+  `_category_interest`, `_neighborhood_click`, `_inquiry_click`, `_link_click` with profile code, neighbourhood,
+  property type, price band, category, interaction type and placement. No personal data.
+- **Motion:** CSS only (6 px float, 5–7.4 s, staggered; 24 s gradient trail), paused off screen and disabled under
+  `prefers-reduced-motion`.

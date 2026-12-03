@@ -6,7 +6,10 @@ import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
 import { ProfileRail } from '@/components/ProfileRail';
 import { LifestyleIntelligenceSection } from '@/components/lifestyle/LifestyleIntelligenceSection';
-import { profileLifestyle } from '@/lib/lifestyle/data';
+import { profileLifestyle, profileOrbit, proximityDate } from '@/lib/lifestyle/data';
+import { LifestyleOrbit, type OrbitLink } from '@/components/lifestyle/LifestyleOrbit';
+import { illustrationFor, ORBIT_MIN } from '@/lib/lifestyle/orbit';
+import { zoneByKey } from '@/lib/area-anchors';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
 import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
@@ -55,6 +58,12 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     ['Interior size', sqftRange(x)], ['Price band', priceRange(x)], ['Best suited to', x.bestFor.map(p => purposes[p]).join(', ')], ['Market snapshot', snapshotLabel]
   ];
   const life = profileLifestyle(x.area, x.zone);
+  const orbit = profileOrbit(x.area, x.zone);
+  const zone = x.zone ? zoneByKey(x.zone) : undefined;
+  const orbitTags: Record<string, OrbitLink | undefined> = Object.fromEntries(orbit.map(c => {
+    const t = tags.find(tg => c.entry.tags.includes(tg.slug));
+    return [c.entry.id, t ? { href: tagPath(t), label: `Profiles: ${t.label}` } : undefined];
+  }));
   return <>
     <StructuredData data={pageGraph({ path, name: profileH1(x), description: profileDescription(x), trail, kind: 'article', faqs })} />
     <div className="wrap page-header">
@@ -62,6 +71,11 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <span className="eyebrow">TYPICAL PROFILE · {x.code} · {area.toUpperCase()}</span>
       <h1>{profileH1(x)}</h1>
       <p className="lm-price">{priceRange(x)}</p>
+      {orbit.length >= ORBIT_MIN && <LifestyleOrbit code={x.code} area={area} areaKey={x.area} type={x.type} priceBand={priceRange(x)} illustration={illustrationFor(x)} cards={orbit}
+        referenceNote={zone && zone.area === x.area ? `Measured from ${zone.name}, a public reference point in ${area}, not this home's address.` : `Measured from the public reference points in ${area}, not this home's address.`}
+        sourceNote={`Sources: OpenStreetMap contributors, Miami-Dade County Open Data; routes by OSRM; ${proximityDate()}.`}
+        tagLinks={orbitTags} areaLink={isAreaPublished(x.area) ? { href: areaPath(x.area), label: `${areaInfo[x.area].name} neighbourhood` } : undefined}
+        sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
       <p className="page-deck"><strong>{x.headline}.</strong> A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
       <Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link>
