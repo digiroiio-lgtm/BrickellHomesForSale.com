@@ -319,3 +319,6 @@
 }
 @media(max-width:359px){.ls-profile .ls-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+/* Rendering work: below-the-fold blocks are laid out only when they come near the screen (still in the HTML,
+   searchable and reachable by anchors). `auto` remembers each block's real height after its first render. */
+.ls-themes,.pf-related,.search-faq,.inquiry,.footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
