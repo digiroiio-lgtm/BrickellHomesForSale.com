@@ -1,6 +1,6 @@
 import { ProfileLinks } from '@/components/ProfileLinks';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { guides } from '@/lib/content';
 import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';

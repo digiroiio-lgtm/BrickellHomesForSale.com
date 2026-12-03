@@ -1,7 +1,7 @@
 import { BuildingProfiles } from '@/components/ProfileLinks';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { buildings, buildingBySlug, buildingAreaKey, buildingPath, buildingsInArea } from '@/lib/buildings';
 import { metadataFor, pageGraph, richDescription, buildingTitle, StructuredData } from '@/lib/seo';
 import { InquiryForm } from '@/components/InquiryForm';

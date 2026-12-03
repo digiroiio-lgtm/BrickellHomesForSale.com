@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { buildings, buildingAreaKey, buildingPath, type Building } from '@/lib/buildings';
 import { areaDisplay, areaPath, areaStats, isAreaPublished, publishedAreas } from '@/lib/areas';
 import type { AreaKey } from '@/lib/market-segments';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { LifestyleCard } from './LifestyleCard';
 import { LifestyleFilters } from './LifestyleFilters';
 import type { Card, ThemeGroup } from '@/lib/lifestyle/data';
