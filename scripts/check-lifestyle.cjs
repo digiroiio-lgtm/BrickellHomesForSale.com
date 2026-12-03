@@ -212,3 +212,68 @@ test('real data (when generated): profile cards all above 80, featured cards pre
   const { zoneByKey } = require('../src/lib/area-anchors.ts');
   for (const x of marketExamples) if (x.zone) assert.equal(zoneByKey(x.zone)?.area, x.area, `${x.code}: zone ${x.zone} not in ${x.area}`);
 });
+
+test('lifestyle orbit: every entry maps to a measured card and an icon; no claim words', () => {
+  const { orbitEntries, orbitOrder, illustrationFor, illustrationLabels } = require('../src/lib/lifestyle/orbit.ts');
+  const { lifestyleThemes } = require('../src/lib/lifestyle/themes.ts');
+  const ids = new Set([...lifestyleCategories, ...wellnessCards, ...lifestyleThemes.flatMap(t => t.cards)].map(c => c.id));
+  const icons = fs.readFileSync(path.join(root, 'src/components/LineIcon.tsx'), 'utf8');
+  for (const e of orbitEntries) {
+    assert.ok(ids.has(e.card), `${e.id}: unknown card ${e.card}`);
+    assert.match(icons, new RegExp(`\\n  ${e.icon}: `), `${e.id}: missing icon ${e.icon}`);
+    assert.doesNotMatch(`${e.label} ${e.short}`, /\bbest\b|luxury|exclusive|private|members|rooftop|michelin|beachfront/i, e.id);
+  }
+  assert.equal(new Set(orbitEntries.map(e => e.id)).size, orbitEntries.length);
+  assert.equal(new Set(orbitOrder('core')).size, orbitOrder('core').length);
+  // Illustrations follow the profile type; waterfront only when the profile itself mentions water.
+  const base = { priceMin: 600000, headline: 'High-floor 1-bedroom', fitsWho: 'Buyers' };
+  assert.equal(illustrationFor({ ...base, type: 'penthouse', floorBand: 'high' }), 'penthouse');
+  assert.equal(illustrationFor({ ...base, type: 'townhouse', floorBand: 'low' }), 'townhouse');
+  assert.equal(illustrationFor({ ...base, type: 'single-family', floorBand: 'ground' }), 'single-family');
+  assert.equal(illustrationFor({ ...base, priceMin: 4000000, type: 'single-family', floorBand: 'ground' }), 'villa');
+  assert.equal(illustrationFor({ ...base, type: 'condo', floorBand: 'high' }), 'high-rise');
+  assert.equal(illustrationFor({ ...base, headline: 'High-floor 1-bedroom on the Miami River', type: 'condo', floorBand: 'high' }), 'waterfront-condo');
+  assert.equal(illustrationFor({ ...base, type: 'condo', floorBand: 'mid' }), 'mid-rise');
+  assert.equal(illustrationFor({ ...base, type: 'condo', floorBand: 'low' }), 'boutique');
+  for (const v of Object.values(illustrationLabels)) assert.doesNotMatch(v, /view|amenit|pool deck|for sale/i);
+});
+
+test('lifestyle orbit (real data): cards above 80, at most 8, no duplicates, matches the profile section rule', () => {
+  const { proximity, profileOrbit } = require('../src/lib/lifestyle/data.ts');
+  if (!proximity.generated_at) return;
+  const { marketExamples } = require('../src/lib/market-examples.ts');
+  let shown = 0;
+  for (const x of marketExamples) {
+    const cards = profileOrbit(x.area, x.zone);
+    assert.ok(cards.length <= 8, x.code);
+    assert.equal(new Set(cards.map(c => c.entry.id)).size, cards.length, x.code);
+    for (const c of cards) assert.ok(c.score > 80, `${x.code}/${c.entry.id}: ${c.score}`);
+    if (cards.length >= 3) shown++;
+  }
+  assert.ok(shown >= marketExamples.length / 2, `orbit shown on ${shown} profiles`);
+});
+
+test('profile lifestyle (real data): wellness cards included above 80, no duplicates', () => {
+  const { proximity, profileLifestyle } = require('../src/lib/lifestyle/data.ts');
+  if (!proximity.generated_at) return;
+  const { marketExamples } = require('../src/lib/market-examples.ts');
+  const wellIds = new Set(wellnessCards.map(c => c.id));
+  let withWellness = 0;
+  for (const x of marketExamples) {
+    const r = profileLifestyle(x.area, x.zone);
+    if (!r) continue;
+    assert.equal(new Set(r.cards.map(c => c.id)).size, r.cards.length, x.code);
+    for (const c of r.cards) assert.ok(c.score > 80, `${x.code}/${c.id}: ${c.score}`);
+    if (r.cards.some(c => wellIds.has(c.id))) withWellness++;
+  }
+  assert.ok(withWellness > 0, 'no profile shows a wellness card');
+});
+
+test('profile page order: lifestyle before score, similar profiles before FAQ, FAQ before inquiry', () => {
+  const src = fs.readFileSync(path.join(root, 'src/components/ProfilePage.tsx'), 'utf8');
+  const at = s => { const i = src.indexOf(s); assert.ok(i > 0, `missing ${s}`); return i; };
+  const order = ['<LifestyleOrbit ', 'className="quick-answer"', 'id="lifestyle-proximity"', 'id="profile-score"', 'id="costs"', 'id="related"', 'id="faq"', '<InquiryForm '].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.match(src, /variant="profile"/);
+  assert.match(src, /cards=\{life\.cards\.slice\(0, 4\)\}/);
+});

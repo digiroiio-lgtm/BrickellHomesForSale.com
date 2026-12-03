@@ -6,7 +6,12 @@ import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
 import { ProfileRail } from '@/components/ProfileRail';
 import { LifestyleIntelligenceSection } from '@/components/lifestyle/LifestyleIntelligenceSection';
-import { profileLifestyle } from '@/lib/lifestyle/data';
+import { profileLifestyle, profileOrbit, proximityDate } from '@/lib/lifestyle/data';
+import { ProfileSectionNav } from '@/components/ProfileSectionNav';
+import { StickyCta } from '@/components/StickyCta';
+import { LifestyleOrbit, type OrbitLink } from '@/components/lifestyle/LifestyleOrbit';
+import { illustrationFor, ORBIT_MIN } from '@/lib/lifestyle/orbit';
+import { zoneByKey } from '@/lib/area-anchors';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
 import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
@@ -55,23 +60,43 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     ['Interior size', sqftRange(x)], ['Price band', priceRange(x)], ['Best suited to', x.bestFor.map(p => purposes[p]).join(', ')], ['Market snapshot', snapshotLabel]
   ];
   const life = profileLifestyle(x.area, x.zone);
+  const orbit = profileOrbit(x.area, x.zone);
+  const zone = x.zone ? zoneByKey(x.zone) : undefined;
+  const orbitTags: Record<string, OrbitLink | undefined> = Object.fromEntries(orbit.map(c => {
+    const t = tags.find(tg => c.entry.tags.includes(tg.slug));
+    return [c.entry.id, t ? { href: tagPath(t), label: `Profiles: ${t.label}` } : undefined];
+  }));
   return <>
     <StructuredData data={pageGraph({ path, name: profileH1(x), description: profileDescription(x), trail, kind: 'article', faqs })} />
-    <div className="wrap page-header">
+    <div className="wrap page-header pf-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">TYPICAL PROFILE · {x.code} · {area.toUpperCase()}</span>
       <h1>{profileH1(x)}</h1>
       <p className="lm-price">{priceRange(x)}</p>
+      {orbit.length >= ORBIT_MIN && <LifestyleOrbit code={x.code} area={area} areaKey={x.area} type={x.type} priceBand={priceRange(x)} illustration={illustrationFor(x)} cards={orbit}
+        referenceNote={zone && zone.area === x.area ? `Measured from ${zone.name}, a public reference point in ${area}, not this home's address.` : `Measured from the public reference points in ${area}, not this home's address.`}
+        sourceNote={`Sources: OpenStreetMap contributors, Miami-Dade County Open Data; routes by OSRM; ${proximityDate()}.`}
+        tagLinks={orbitTags} areaLink={isAreaPublished(x.area) ? { href: areaPath(x.area), label: `${areaInfo[x.area].name} neighbourhood` } : undefined}
+        sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
       <p className="page-deck"><strong>{x.headline}.</strong> A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
       <Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link>
       <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
+    <ProfileSectionNav code={x.code} area={x.area} items={[['quick-answer', 'Overview'], ...(life && life.cards.length > 0 ? [['lifestyle-proximity', 'Lifestyle'] as [string, string]] : []), ['profile-score', 'Score'], ['costs', 'Costs'], ['related', 'Similar'], ['faq', 'FAQ']]} />
+    <div className="wrap pf-overview">
+      <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: {where} {noun} at {priceRange(x)}</h2><p>{quick}</p></section>
+      <YourMatch code={x.code} />
+    </div>
+    {life && life.cards.length > 0 && <LifestyleIntelligenceSection variant="profile" id="lifestyle-proximity" eyebrow={`${x.code} / LIFESTYLE & PROXIMITY`} title="Lifestyle & Proximity"
+      subtitle="Discover the lifestyle advantages within reach of this home." topLabel="Best Match"
+      cards={life.cards.slice(0, 4)} more={life.cards.slice(4)} moreLabel="Explore all lifestyle advantages" panelTitle="Why this home stands out"
+      measuredFrom={life.zoneLevel
+        ? `Measured from a public reference point in ${areaDisplay(x.area)} (${life.points[0].name}), not the exact address. Only factors scoring above 80 are shown.`
+        : `Measured from the ${areaDisplay(x.area)} public reference points (${life.points.map(p => p.name).join('; ')}), not the exact address; ranges cover all of them. Only factors scoring above 80 are shown.`} />}
     <div className="wrap article-layout">
       <article>
-        <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Quick answer: {where} {noun} at {priceRange(x)}</h2><p>{quick}</p></section>
-        <YourMatch code={x.code} />
-        <div className="article-mark">01 — PROFILE SCORE</div>
+        <div className="article-mark" id="profile-score">01 — PROFILE SCORE</div>
         <section className="lm-card pf-score" aria-labelledby="score-heading">
           <div className="lm-result"><ScoreRing value={score.overall} caption="Profile Score" /><div><h2 id="score-heading">Profile Score for this {noun}: {score.overall}/100 ({score.label})</h2><p>Ranked against all {marketExamples.length} typical profiles; the same for every visitor.</p></div></div>
           <ul className="lm-scores">{score.parts.map(p => <li key={p.name}><div><span>{p.name} <small>({p.weight}%)</small></span><b>{p.value}/100</b></div><div className="lm-bar" aria-hidden="true"><i style={{ width: `${p.value}%` }} /></div><p className="pf-explain">{p.explain}</p></li>)}</ul>
@@ -87,7 +112,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <h2>Needs this {where} {noun} meets</h2>
         <ul className="pf-needs">{tags.map(t => <li key={t.slug}><Link href={tagPath(t)}><b>{t.label}</b></Link><span>“{t.need}” · {profilesForTag(t).length} profiles</span></li>)}</ul></>}
         <div className="article-mark">{tags.length ? '05' : '04'} — COSTS TO CONFIRM</div>
-        <h2>Costs to check for a {where} {noun}</h2>
+        <h2 id="costs">Costs to check for a {where} {noun}</h2>
         <p>{isHouse(x) ? <>On a {priceRange(x)} house, budget for property taxes, insurance and closing costs on top of the price.</> : <>On a {priceRange(x)} {noun}, monthly HOA fees, any special assessment, insurance and property taxes sit on top of the price.</>} The guides below show what to ask for.</p>
         <div className="index-links pf-links">{costLinks(x).map(l => <Link key={l.href} href={l.href}><b>{l.label} ↗</b></Link>)}</div>
         {rb && <section className="pf-rental" aria-labelledby="rental-heading">
@@ -103,22 +128,10 @@ export function ProfilePage({ x }: { x: MarketExample }) {
           <ul className="pf-checks"><li>Minimum lease term and leases allowed per year</li><li>Association approval of tenants and any leasing fee</li><li>Short-term rental rules of the city and the building</li></ul>
           <p className="micro">Sources: <a href={safmr.url} target="_blank" rel="noopener noreferrer">{safmr.label}</a>, effective {new Date(`${safmr.effective}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}; <a href={millage.url} target="_blank" rel="noopener noreferrer">{millage.label}</a>. See <Link href="/brickell-condo-rental-restrictions/">rental restrictions</Link> and <Link href="/investment-properties-brickell/">buying to invest</Link>.</p>
         </section>}
-        <section className="search-faq" aria-labelledby="faq-heading">
-          <span className="eyebrow">{x.code} / QUESTIONS</span>
-          <h2 id="faq-heading">{where} {noun} questions</h2>
-          {faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
-        </section>
-        <div className="sources"><strong>About typical profiles</strong><p>Typical profiles are banded (area, floor band, 200–500 sqft bands, price bands of at least $100K) and are refreshed periodically.</p></div>
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) ? <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link> : areaInfo[x.area].nearby && isAreaPublished(areaInfo[x.area].nearby!) && <Link href={areaPath(areaInfo[x.area].nearby!)}>Nearby: {areaInfo[areaInfo[x.area].nearby!].name} ↗</Link>}<Link href={`/homes/?min=${x.priceMin}&max=${x.priceMax}#matches`}>All profiles at {priceRange(x)} ↗</Link><Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
     </div>
-    {life && life.cards.length > 0 && <LifestyleIntelligenceSection id="lifestyle-proximity" eyebrow={`${x.code} / LIFESTYLE & PROXIMITY`} title="Lifestyle & Proximity"
-      subtitle="Discover the lifestyle advantages within reach of this home." topLabel="Best Match"
-      cards={life.cards.slice(0, 8)} more={life.cards.slice(8)} moreLabel="Explore all lifestyle advantages" panelTitle="Why this home stands out"
-      measuredFrom={life.zoneLevel
-        ? `Measured from a public reference point in ${areaDisplay(x.area)} (${life.points[0].name}), not the exact address. Only factors scoring above 80 are shown.`
-        : `Measured from the ${areaDisplay(x.area)} public reference points (${life.points.map(p => p.name).join('; ')}), not the exact address; ranges cover all of them. Only factors scoring above 80 are shown.`} />}
-    <section className="wrap section pf-related" aria-labelledby="related-heading">
+    <section className="wrap section pf-related" id="related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>
       <h2 id="related-heading" className="lm-h">Similar profiles in {where} and at this budget</h2>
       <div className="lm-card lm-table pf-compare"><table><caption>Closest profiles side by side (banded, {snapshotLabel})</caption><thead><tr><th scope="col">Profile</th><th scope="col">Price band</th><th scope="col">Size</th><th scope="col">Floor</th><th scope="col">Score</th></tr></thead><tbody>
@@ -130,6 +143,13 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         {sameBudget.length > 0 && <section aria-labelledby="more-budget"><h3 id="more-budget">At a similar budget in other areas</h3><div className="index-links">{sameBudget.map(y => <Link key={y.code} href={profilePath(y)}><b>{profileTitle(y)} · {profileScore(y).overall}/100 ↗</b></Link>)}</div></section>}
       </div>
     </section>
+    <section className="wrap search-faq pf-faq" id="faq" aria-labelledby="faq-heading">
+      <span className="eyebrow">{x.code} / QUESTIONS</span>
+      <h2 id="faq-heading">{where} {noun} questions</h2>
+      {faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
+      <div className="sources"><strong>About typical profiles</strong><p>Typical profiles are banded (area, floor band, 200–500 sqft bands, price bands of at least $100K) and are refreshed periodically.</p></div>
+    </section>
     <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} profileBand={[x.priceMin, x.priceMax]} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description={`Prefilled: ${priceRange(x)}, ${profileTypes[x.type].label.toLowerCase()}, ${floorBands[x.floorBand].label.toLowerCase()}. Add timing and funding.`} submitLabel="Send me matching options" />
+    <StickyCta code={x.code} />
   </>;
 }

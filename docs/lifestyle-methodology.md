@@ -62,8 +62,17 @@ the mean over the area's points when the profile has no zone (the page says whic
 | 50–69 | Moderate (area pages only) |
 | < 50 | Limited (area pages only) |
 
-Profile pages show only factors scoring **above 80**, highest first; the first eight are visible and the rest sit
-under "Explore all lifestyle advantages". The category `priority` in the registry is a product priority, never shown.
+Profile pages show only factors scoring **above 80** (categories and Healthy Living sub-cards), highest first. The
+section sits right after the quick answer and Your Match, as compact cards: small photo, score and label, and the
+filter-aware headline; description and insights open under "Details" (native `<details>`, in the HTML). Four are
+visible (4 columns on desktop, 3 on tablets, 2 on phones, 1 below 360px); the rest sit under "Explore all lifestyle
+advantages". The reference-point note is under the subtitle. Area pages keep the full cards. The category `priority`
+in the registry is a product priority, never shown.
+
+Profile pages also have a quick section nav (Overview, Lifestyle, Score, Costs, Similar, FAQ; sticky on desktop) and,
+on phones, a bottom "Send me options like this" bar shown only after the header button has scrolled away and hidden
+while the inquiry form or an Orbit detail is open. Analytics: `profile_section_nav_click`, `profile_section_view`
+(once per section), `sticky_cta_click`; parameters are the profile code, area and section only.
 
 **Calibration 2026-12-03.** On the first real data, four categories scored 85–100 in every neighbourhood because their
 windows were too wide to separate areas. They were narrowed: schools 10-min drive → 15-min walk (target 15), healthcare
@@ -135,3 +144,28 @@ range across them ("24–38 restaurants and eateries within a 10-min walk"). The
 - Measured from public reference points, not from a home's address; profile values are point-level at best.
 - No live traffic, transit timetables or opening hours.
 - No map in this phase.
+
+## Miami Lifestyle Orbit (profile pages)
+
+An animated module under a profile's headline and price: an original SVG illustration of the profile's property
+type with up to eight lifestyle cards around it (`src/components/lifestyle/LifestyleOrbit.tsx`).
+
+- **Cards are the profile's measured cards above 80** (the same rule as the Lifestyle & Proximity section), taken
+  from categories, Healthy Living cards and theme sub-cards (`src/lib/lifestyle/orbit.ts`, `profileOrbit` in
+  `data.ts`). Ordering per neighbourhood follows a fixed editorial list (`areaOrbitOrder`), then score. The order never
+  adds a card: an area's priority card without a score above 80 is not shown.
+- **Shown only with three or more cards**; otherwise the module is omitted (no padding with weak data).
+- **Details** open in a native popover (no JavaScript needed): the measured counts, nearest named places with route
+  times, the reference point ("not this home's address"), sources and data date, plus links to the full section, the
+  matching lifestyle tag (only one the profile is listed in), the neighbourhood page and the inquiry form.
+- **Personalisation:** when the buyer arrives from the home matcher (`?needs=`), cards that answer a chosen need move
+  to the first slots and get a stronger gradient outline. No compatibility percentage is shown.
+- **Illustration** follows the profile type and floor band; the waterside variant is used only when the profile's own
+  text mentions water. It is captioned "Illustrative property concept · Neighborhood-level lifestyle information."
+  Beach access, waterfront proximity, water views and beachfront are different things: the orbit's beach card counts
+  public beach access points within a 5-minute drive and never implies a view or beachfront.
+- **Analytics** (existing gtag consent path): `lifestyle_orbit_view`, `_card_click`, `_details_open`,
+  `_category_interest`, `_neighborhood_click`, `_inquiry_click`, `_link_click` with profile code, neighbourhood,
+  property type, price band, category, interaction type and placement. No personal data.
+- **Motion:** CSS only (6 px float, 5–7.4 s, staggered; 24 s gradient trail), paused off screen and disabled under
+  `prefers-reduced-motion`.

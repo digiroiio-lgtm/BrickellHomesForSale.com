@@ -3,7 +3,8 @@
 import raw from '../../data/proximity.json';
 import { areaZones, zoneByKey } from '../area-anchors';
 import type { AreaKey } from '../market-segments';
-import { featuredCards, lifestyleCategories, wellnessCards, type LifestyleCategory } from './categories';
+import { BUCKET_LABELS, featuredCards, lifestyleCategories, wellnessCards, type LifestyleCategory } from './categories';
+import { ORBIT_MAX, orbitEntries, orbitOrder, type OrbitEntry } from './orbit';
 import { lifestyleThemes, type LifestyleTheme } from './themes';
 import { categoryStats, classify, featuredScore, featuredStats, inputs, meanScore, showOnProfile, type CardStats, type Classification, type ZoneData } from './score';
 
@@ -103,6 +104,30 @@ export function profileLifestyle(area: AreaKey, zone?: string): Reach | null {
   const pts = z && z.area === area ? [z] : areaZones[area] ?? [];
   const zones = zonesFor(pts.map(p => p.key));
   if (!zones.length) return null;
-  const cards = categoryCards(zones).filter(c => showOnProfile(c.score)).sort((a, b) => b.score - a.score || b.priority - a.priority);
+  // Categories plus wellness sub-cards (the same scoring and threshold as everywhere else).
+  const cards = categoryCards(zones, undefined, [...lifestyleCategories, ...wellnessCards.filter(c => reachable(c, zones))]).filter(c => showOnProfile(c.score)).sort((a, b) => b.score - a.score || b.priority - a.priority);
   return { points: pts, cards, zoneLevel: !!(z && z.area === area) };
+}
+
+// Miami Lifestyle Orbit (profile pages): up to eight measured cards above the profile threshold, ordered by the
+// neighbourhood's editorial order, then score. Each carries its own stats for the detail popover.
+export type OrbitCard = Card & { entry: OrbitEntry; reach: string | null };
+const orbitSource = (id: string) => [...lifestyleCategories, ...wellnessCards, ...lifestyleThemes.flatMap(t => t.cards)].find(c => c.id === id);
+export function profileOrbit(area: AreaKey, zone?: string): OrbitCard[] {
+  if (!proximity.generated_at) return [];
+  const z = zone ? zoneByKey(zone) : undefined;
+  const zones = zonesFor((z && z.area === area ? [z] : areaZones[area] ?? []).map(p => p.key));
+  if (!zones.length) return [];
+  const order = orbitOrder(area);
+  const cards = orbitEntries.flatMap(entry => {
+    const src = orbitSource(entry.card);
+    if (!src) return [];
+    const [card] = categoryCards(zones, undefined, [src]);
+    if (!card || !showOnProfile(card.score)) return [];
+    // Short proximity indicator: the fewest places any reference point has within the card's own window.
+    const n = src.kind === 'density' ? Math.min(...zones.map(zz => inputs(src, zz)?.counts[src.window] ?? 0)) : null;
+    return [{ ...card, entry, reach: n ? `${n}${zones.length > 1 ? '+' : ''} within a ${BUCKET_LABELS[src.window]}` : null }];
+  });
+  const rank = (c: OrbitCard) => { const i = order.indexOf(c.entry.id); return i < 0 ? 999 : i; };
+  return cards.sort((a, b) => rank(a) - rank(b) || b.score - a.score).slice(0, ORBIT_MAX);
 }
