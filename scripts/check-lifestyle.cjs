@@ -145,6 +145,15 @@ test('wellness group: walk windows, no claims, hidden without walkable places', 
   assert.equal(wellnessGroup([sparse]).length, 0, 'no wellness data, no cards');
 });
 
+test('client-side code never imports the large proximity data', () => {
+  for (const f of ['src/lib/tags.ts', 'src/lib/match.ts', 'src/components/NeedMatcher.tsx']) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.doesNotMatch(src, /lifestyle\/data|proximity\.json/, f);
+  }
+  const small = fs.statSync(path.join(root, 'src/data/lifestyle-profiles.json')).size;
+  assert.ok(small < 60 * 1024, `lifestyle-profiles.json is ${small} bytes`);
+});
+
 test('structured data has no rating or review markup', () => {
   const cards = [{ id: 'dining', label: 'Dining', score: 90, classification: 'Excellent', stats: { primary: { top: '72 restaurants within a 10-min walk' }, insights: [] } }];
   const json = JSON.stringify(lifestyleGraph('/homes/areas/x/', 'X', [{ key: 'k', name: 'P', lat: 1, lon: 2 }], cards));

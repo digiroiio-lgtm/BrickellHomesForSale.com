@@ -5,7 +5,7 @@
 // with a "to be confirmed" badge. A tag page is published only when 3+ profiles carry the tag.
 import { marketExamples, type MarketExample } from './market-examples';
 import { isBrickellArea, priceRange } from './market-segments';
-import { healthyLivingScore } from './lifestyle/data';
+import lifestyleProfiles from '../data/lifestyle-profiles.json';
 
 // Live figures for FAQ answers, so they stay true whenever profiles change.
 const pool = (test: (x: MarketExample) => boolean) => marketExamples.filter(test).sort((a, b) => a.priceMin - b.priceMin);
@@ -13,7 +13,11 @@ const lowest = (test: (x: MarketExample) => boolean) => { const l = pool(test); 
 const highest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[l.length - 1]) : 'n/a'; };
 const isHouseX = (x: MarketExample) => x.type === 'single-family';
 // Healthy living: the profile's measured Healthy Living access score (src/lib/lifestyle) is above 80.
-const isHealthyLiving = (x: MarketExample) => (healthyLivingScore(x.area, x.zone) ?? 0) > 80;
+// Lifestyle scores above 80 per profile, precomputed by scripts/build-lifestyle-profiles.cjs (small file; the
+// large proximity data never reaches the browser).
+const lifestyleScores: Record<string, Record<string, number>> = (lifestyleProfiles as { scores: Record<string, Record<string, number>> }).scores;
+const lifestyleAbove80 = (x: MarketExample, id: string) => (lifestyleScores[x.code]?.[id] ?? 0) > 80;
+const isHealthyLiving = (x: MarketExample) => lifestyleAbove80(x, 'healthy-living');
 
 export type Tag = {
   slug: string;

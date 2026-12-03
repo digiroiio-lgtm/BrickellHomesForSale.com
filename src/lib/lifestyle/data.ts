@@ -34,13 +34,19 @@ const walkable = (c: LifestyleCategory, zones: ZoneData[]) => zones.some(z => (i
 export const wellnessGroup = (zones: ZoneData[]): Card[] =>
   categoryCards(zones, undefined, wellnessCards.filter(c => walkable(c, zones))).sort((a, b) => b.score - a.score || b.priority - a.priority);
 
-/** Healthy Living score for a home profile (its reference point, or its area's points), or null. */
-export function healthyLivingScore(area: AreaKey, zone?: string): number | null {
+/** Scores above 80 for a home profile (its reference point, or its area's points), by card id. Build-time only:
+ * scripts/build-lifestyle-profiles.cjs writes them to src/data/lifestyle-profiles.json for tags and the matcher. */
+export function profileScores(area: AreaKey, zone?: string): Record<string, number> | null {
   if (!proximity.generated_at) return null;
   const z = zone ? zoneByKey(zone) : undefined;
   const zones = zonesFor((z && z.area === area ? [z] : areaZones[area] ?? []).map(p => p.key));
-  const cat = lifestyleCategories.find(c => c.id === 'healthy-living');
-  return zones.length && cat ? meanScore(cat, zones) : null;
+  if (!zones.length) return null;
+  const out: Record<string, number> = {};
+  for (const c of [...lifestyleCategories, ...wellnessCards]) {
+    const v = meanScore(c, zones);
+    if (showOnProfile(v)) out[c.id] = v;
+  }
+  return out;
 }
 
 // Neighbourhood page: 8 featured composite cards + the other categories (for "More lifestyle factors").
