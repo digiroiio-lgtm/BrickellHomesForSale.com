@@ -1,6 +1,6 @@
 import { searchGuide, searchFaqs } from '@/lib/search-guide';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import type { Metadata } from 'next';
 import { guides, guideBySlug } from '@/lib/content';
 import { buyerSources, site } from '@/lib/site';

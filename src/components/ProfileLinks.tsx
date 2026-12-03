@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { marketExamples, type MarketExample } from '@/lib/market-examples';
 import { isBrickellArea, type AreaKey } from '@/lib/market-segments';
 import { areaDisplay, areaPath, isAreaPublished } from '@/lib/areas';

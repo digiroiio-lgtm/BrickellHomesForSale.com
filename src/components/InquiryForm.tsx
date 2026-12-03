@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { event } from './Analytics';
 import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
-import { criteriaToFormBudget, monthlyLabel, queryToCriteria } from '@/lib/match';
 
 // A buyer's needs in the URL map onto the form's purpose field.
 const needObjective: [string, string][] = [['investor-interest', 'investment'], ['second-home-lock-and-leave', 'second-home'], ['family-friendly', 'primary-residence'], ['first-time-buyer', 'primary-residence']];
@@ -35,12 +34,14 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       saved[key] = (value || sessionStorage.getItem(key) || '').slice(0,200);
     }
     setUtm(saved);
-    const c = queryToCriteria(window.location.search);
-    if (c.min || c.max || c.needs.length) {
+    // The matcher module carries every profile's data, so it loads only when the visitor arrives from a search.
+    if (/[?&](needs|min|max|monthly)=/.test(window.location.search)) import('@/lib/match').then(({ criteriaToFormBudget, monthlyLabel, queryToCriteria }) => {
+      const c = queryToCriteria(window.location.search);
+      if (!c.min && !c.max && !c.needs.length) return;
       const [min,max] = c.min || c.max ? criteriaToFormBudget(c, budgetSteps) : [prefill.min, prefill.max];
       const wanted = needObjective.find(([need]) => c.needs.includes(need))?.[1];
       setPrefill({min, max, objective: wanted ?? objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true, monthly: monthlyLabel(c.monthly)});
-    }
+    });
     startedAt.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);

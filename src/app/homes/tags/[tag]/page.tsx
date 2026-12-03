@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { ProfileRail } from '@/components/ProfileRail';
 import { guideBySlug } from '@/lib/content';
 
