@@ -19,6 +19,7 @@ export const areas = {
   // Nearby Miami neighbourhoods (matching expands beyond Brickell).
   edgewater: { label: 'Edgewater', short: 'EDG' },
   wynwood: { label: 'Wynwood / Buena Vista', short: 'WYN' },
+  midtown: { label: 'Midtown / Design District', short: 'MDT' },
   ues: { label: 'Upper East Side', short: 'UES' },
   grove: { label: 'Coconut Grove', short: 'CGV' },
   gables: { label: 'Coral Gables', short: 'CGB' },

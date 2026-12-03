@@ -32,7 +32,8 @@ const areaGuides: Partial<Record<AreaKey, string[]>> = {
   aventura: ['second-home-brickell', 'brickell-condo-special-assessments'],
   keyb: ['second-home-brickell', 'condo-insurance'],
   edgewater: ['new-construction-vs-resale', 'investment-properties-brickell'],
-  wynwood: ['buying-a-home-in-brickell', 'investment-properties-brickell']
+  wynwood: ['buying-a-home-in-brickell', 'investment-properties-brickell'],
+  midtown: ['new-construction-vs-resale', 'investment-properties-brickell']
 };
 import { publishedTags, tagPath } from '@/lib/tags';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';

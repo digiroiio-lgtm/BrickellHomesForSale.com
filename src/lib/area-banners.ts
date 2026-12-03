@@ -130,5 +130,12 @@ export const areaBanners: Partial<Record<AreaKey, AreaBanner>> = {
     description: 'Leafy, low-rise streets of houses right next to Brickell',
     images: { wide: '/areas/the-roads-wide.webp', mobile: '/areas/the-roads-mobile.webp', alt: 'A quiet Miami residential street under a dense canopy of mature shade trees, with cars parked along the curb' },
     credit: { author: 'Faith Crabtree', source: 'Unsplash', licence: 'Unsplash License', url: 'https://unsplash.com/photos/6ROWaq9mdew' }
+  },
+  midtown: {
+    label: 'Design District',
+    title: 'Midtown & Design District',
+    description: 'Galleries, public art and boutiques, with mid-rise towers next door',
+    images: { wide: '/areas/midtown-design-district-wide.webp', mobile: '/areas/midtown-design-district-mobile.webp', alt: 'A street in Miami’s Design District under an overcast sky, with a bright yellow “Design District” wall behind trees and a white-and-magenta building with large circular cut-outs' },
+    credit: { author: 'Daniel', source: 'Unsplash', licence: 'Unsplash License', url: 'https://unsplash.com/photos/hyYjAg6l57M' }
   }
 };

@@ -83,6 +83,12 @@ export const areaEditorial: Partial<Record<AreaKey, AreaEditorial>> = {
     access: 'Brickell is about a 10–20 minute drive south via Biscayne Boulevard or I-95, depending on traffic.',
     check: 'Construction around new towers, association fees and reserve plans in new buildings, flood zone near the bay, and rental rules.'
   },
+  midtown: {
+    living: 'Midtown Miami is a compact grid of mid-rise towers, shops and restaurants between Edgewater and Wynwood; the Design District next door adds galleries, public art and flagship boutiques.',
+    fits: 'Buyers who want a walkable, newer-building neighbourhood with design, dining and shopping on foot, and second-home buyers who value lock-and-leave towers.',
+    access: 'Brickell is about a 10–20 minute drive south via I-95 or Biscayne Boulevard, depending on traffic.',
+    check: 'Association fees and amenities in newer towers, noise near nightlife and event streets, parking rights, and the building’s rental rules.'
+  },
   wynwood: {
     living: 'Wynwood and Buena Vista mix galleries, street art, restaurants and design shops with character houses and newer low-rise homes. Evenings can be lively close to the arts district.',
     fits: 'Buyers who want character homes and a creative neighbourhood, and owners who value restaurants and culture over a quiet suburb.',
