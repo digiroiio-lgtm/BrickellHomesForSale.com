@@ -143,7 +143,7 @@
 .prr-slider input:focus{outline:none}
 /* Lead form: highlighted contact fields and the optional "buying from" radio pills */
 .form-grid .field--contact{font-weight:700;color:var(--ink)}.form-grid .field--contact .req{color:var(--teal);margin-left:3px;font-weight:800}
-.form-grid .field--contact input{border:2px solid var(--accent)}.form-grid .field--contact input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,110,107,.15);outline:none}
+.form-grid .field--contact input:not([type=checkbox]){border:2px solid transparent;background:linear-gradient(#fafbf7,#fafbf7) padding-box,linear-gradient(120deg,#7b2ff7 0%,#c13fd8 45%,#16c6c9 100%) border-box}.form-grid .field--contact input:focus{box-shadow:0 0 0 3px rgba(123,47,247,.16);outline:none}
 .form-grid .field-choice{grid-column:1/-1;border:0;padding:0;margin:0;min-width:0}.form-grid .field-choice legend{font-size:11px;font-weight:700;color:#476269;padding:0;margin-bottom:8px}
 .choice-pills{display:flex;gap:10px}.choice-pills label{flex:1;display:block;position:relative}.choice-pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
 .choice-pills span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 11px;background:#fafbf7;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
