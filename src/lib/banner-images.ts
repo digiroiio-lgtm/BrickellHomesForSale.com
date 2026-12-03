@@ -6,11 +6,14 @@ import manifest from '@/data/banner-images.json';
 type Entry = { width: number; avif: number[]; webp: number[] };
 const entries = manifest as Record<string, Entry>;
 
+// Every width in the WebP list is offered in both sets, so the browser never picks a smaller image than before.
+// The AVIF set uses the AVIF file where one passed the quality check and the WebP file otherwise (every browser
+// that reads AVIF also reads WebP). Returns undefined for AVIF when no width has an AVIF.
 export function bannerSrcSet(src: string, format: 'avif' | 'webp'): string | undefined {
   const e = entries[src];
   if (!e) return format === 'webp' ? src : undefined;
+  if (format === 'avif' && !e.avif.length) return undefined;
   const base = src.replace(/\.webp$/, '');
-  const widths = e[format];
-  if (!widths.length) return undefined;
-  return widths.map(w => `${format === 'webp' && w === e.width ? src : `${base}-${w}.${format}`} ${w}w`).join(', ');
+  const file = (w: number) => format === 'avif' && e.avif.includes(w) ? `${base}-${w}.avif` : w === e.width ? src : `${base}-${w}.webp`;
+  return e.webp.map(w => `${file(w)} ${w}w`).join(', ');
 }
