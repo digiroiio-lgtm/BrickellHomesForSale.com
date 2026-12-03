@@ -205,7 +205,7 @@
   },
   "/homes/": {
     "date": "2026-12-03",
-    "hash": "e83c36edaf163767b7b87685c30c0c5fca6b4e98952d8d905894252744b59388"
+    "hash": "6688fcb724387afeeb041f04399358d2b30fe3f4bbdae601186980c6883485fa"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-02",
@@ -863,6 +863,58 @@
     "date": "2026-12-03",
     "hash": "6f98a22c20a7a19eee229a322f1ceadcc7ef69987b60020f0df568e2b99969db"
   },
+  "/homes/bhm-167-3-bed-condo-west-brickell/": {
+    "date": "2026-12-03",
+    "hash": "326e62fa1a394b10b2236f4403288fa920e1c14b3c7accffe8ceabce81dd7b8e"
+  },
+  "/homes/bhm-168-2-bed-condo-west-brickell/": {
+    "date": "2026-12-03",
+    "hash": "3d8a2d24843484d840128dd4a140faae4e9b454fad7913e42e2abad5234e2270"
+  },
+  "/homes/bhm-169-2-bed-condo-west-brickell/": {
+    "date": "2026-12-03",
+    "hash": "bf99ad7fb66278ad5772635c66874e064cefa4a1c83b58a7a0a1f1d72a607a65"
+  },
+  "/homes/bhm-170-2-bed-condo-west-brickell/": {
+    "date": "2026-12-03",
+    "hash": "cfb6ee7712f8e349d2c103bac17de1fdb09c9d845e5ed70011d146d13b71c556"
+  },
+  "/homes/bhm-171-2-bed-condo-brickell-key/": {
+    "date": "2026-12-03",
+    "hash": "40e196382d896045e963ff42f93e9e38d4f851a3e15943cd0df0a86ea5d89c48"
+  },
+  "/homes/bhm-172-2-bed-luxury-condo-brickell-key/": {
+    "date": "2026-12-03",
+    "hash": "1d64371ae6ebbb4e450433809222add91a134be7952855d57719fc53b644da3b"
+  },
+  "/homes/bhm-173-1-bed-condo-brickell-key/": {
+    "date": "2026-12-03",
+    "hash": "c5520d9b2d485749f5d140c5799dcf76ab82a43b64e03f681eeb1b8f02db038a"
+  },
+  "/homes/bhm-174-1-bed-condo-brickell-river-side/": {
+    "date": "2026-12-03",
+    "hash": "168360021cb567f70d11f5d30b5ea8935557ecfba732f69f462107d03b678183"
+  },
+  "/homes/bhm-175-2-bed-condo-brickell-river-side/": {
+    "date": "2026-12-03",
+    "hash": "4a3b03086226155ab1cc3e2b3824ce0eb3b833c0da933a7bf4b7f46468d64e3d"
+  },
+  "/homes/bhm-176-2-bed-condo-brickell-river-side/": {
+    "date": "2026-12-03",
+    "hash": "8bb8520ef5c39bc4409f3ba74fb63ac1f2a30209a1db6590712c5d8fe54f8a34"
+  },
+  "/homes/bhm-177-4-bed-townhouse-brickell-financial-core/": {
+    "date": "2026-12-03",
+    "hash": "dc468d4bf1018269214db027a89f8706a4a8f1c09fb6672888f0b37b19d9072d"
+  },
+  "/homes/bhm-178-3-bed-branded-condo-brickell-financial-core/": {
+    "date": "2026-12-03",
+    "hash": "0571af5aea5dce34c290a2d00270b4eb66f23b5c9b5b75ea0a35f34f1e5acd9b"
+  },
+  "/homes/bhm-179-2-bed-new-construction-condo-brickell-financial-core/": {
+    "date": "2026-12-03",
+    "hash": "6d0065e530c8f7f0c17c56be8518b29c68e929446145a523ccb46226441a1364"
+  },
   "/homes/areas/miami-beach/": {
     "date": "2026-12-03",
     "hash": "e7aa95e43d6f23483151b9e429dfe7d371a711508a8d327120b97031fd7f2329"
@@ -881,7 +933,7 @@
   },
   "/homes/areas/brickell-financial-core/": {
     "date": "2026-12-03",
-    "hash": "40b2cc209082efb112f8d2b921bb891e948995a4f7be526b004d3e62872a919a"
+    "hash": "89c5a8015e588dbfa0127400973bb3fe2a2b08f3a4c85946ef712071ff457030"
   },
   "/homes/areas/brickell-bay-side/": {
     "date": "2026-12-02",
@@ -893,11 +945,11 @@
   },
   "/homes/areas/brickell-river-side/": {
     "date": "2026-12-03",
-    "hash": "e8f18328a2903c8d6a86cad180d3b152c3a990fa44a9c571837ab0dd5e0b1682"
+    "hash": "16e9accf172b3f202a2ca53bcaf93b5012468dc0295f8309e32324b30c916c62"
   },
   "/homes/areas/west-brickell/": {
-    "date": "2026-12-02",
-    "hash": "a009182e29e01a3583a800ec212f4d0914b405f4f0ef9520f4237950a09578bd"
+    "date": "2026-12-03",
+    "hash": "4eee27a0b297358cbaf3603c146d60ec977d888f83acbd060dde5ee3a629513e"
   },
   "/homes/areas/key-biscayne/": {
     "date": "2026-12-03",
@@ -917,7 +969,7 @@
   },
   "/homes/areas/brickell-key/": {
     "date": "2026-12-03",
-    "hash": "fb888bfabbc6b5771cbaed7b395148a016b1e8ec164254cd15373db3ef817e73"
+    "hash": "2a71bf8302110921cac51c0b8d1adf0c5e57f501a8d272d3a1d6b3b2aa6e26c8"
   },
   "/homes/areas/wynwood-buena-vista/": {
     "date": "2026-12-03",
@@ -933,31 +985,31 @@
   },
   "/homes/tags/walkable-financial-core/": {
     "date": "2026-12-03",
-    "hash": "b51ad869bc1e71e211d30ee8400715a5620364f6ed2aa3bd904c136fadc01410"
+    "hash": "4d3593e0e956258914aad8bfe4b205306003b0a725ad095f4e04b6e913cc1bf1"
   },
   "/homes/tags/waterfront-bay-views/": {
     "date": "2026-12-03",
-    "hash": "8de8afeb4132d923198ad7cfb3a45775b4e619fb2f9a6299718bce6181d71ba8"
+    "hash": "e0171a02e8e163ae25298895da0252a49f0a799dad78599c820269015c1c5d9c"
   },
   "/homes/tags/high-floor-views/": {
     "date": "2026-12-03",
-    "hash": "7b506ba1a059539bda579a2ecc5204f584de1f43ab234f9c792012849ce0e5f2"
+    "hash": "329c16c1cc3c34ef73427ee3f0aeb400cd4481f7088ecb9cddf778c0fd73afac"
   },
   "/homes/tags/family-friendly/": {
     "date": "2026-12-03",
-    "hash": "54e1e1d67049c7072af0addd52596f7a35cba1a29f71471e68e23a4d670f38bf"
+    "hash": "fb150d94ed354a2919a95056b62726e87d39790e8360d542579de847bf0899e8"
   },
   "/homes/tags/first-time-buyer/": {
     "date": "2026-12-03",
-    "hash": "3adfa163798740819294ea1d60f992ccf64222feab52d68a200ca6aa2f6410c6"
+    "hash": "662dad1e68456692773c03a3b8ed1ac6a89a270b9b51ac90e0787e4716f7ee29"
   },
   "/homes/tags/investor-interest/": {
     "date": "2026-12-03",
-    "hash": "8893c107f15a7bf6aa7d7ff5d880a24d967d12ae045566fad03ba677f1e39d53"
+    "hash": "78072a8c7f036eeee6d99799bf0341e951398478175404da4045e6322e6d754a"
   },
   "/homes/tags/second-home-lock-and-leave/": {
     "date": "2026-12-03",
-    "hash": "30b9705307a4cd6ff5dbb7ca8ee546dc95fa088e63122d81eaaa444be6da2efe"
+    "hash": "45dd03bab7dc7e324f374f9d0989bb7d6e0c348261cb9eee62a718736043e9d9"
   },
   "/homes/tags/house-with-yard/": {
     "date": "2026-12-03",
@@ -965,7 +1017,7 @@
   },
   "/homes/tags/pre-construction/": {
     "date": "2026-12-03",
-    "hash": "de34a6384ef3f03581b7ae15dcaa20350bd6962bb65be262398903b126aea566"
+    "hash": "b6be17d963c586439496ac3a5a21a4ef44e276c04085292131cbb59375c8976b"
   },
   "/homes/tags/beach-life/": {
     "date": "2026-12-03",
@@ -981,11 +1033,11 @@
   },
   "/homes/tags/entry-under-500k/": {
     "date": "2026-12-03",
-    "hash": "9de6376602716e7be6aef0a83a558c9e1cddcdc67e1f3e00ed0c8d559ec8bfbe"
+    "hash": "9e51c422b3dca91c96635312e6a184c6bc04eef44e1104e98af1427cf97a3bb9"
   },
   "/homes/tags/luxury-1m-plus/": {
     "date": "2026-12-03",
-    "hash": "1f8b7ebeeedf91919af01259c538e10ddfdf419d0ae7144d0320aeafc674a896"
+    "hash": "523a99868158472fadac1979fd06f3432d452e7df592cd297dff96bf0e96ce91"
   },
   "/homes/tags/ultra-prime-5m-plus/": {
     "date": "2026-12-03",
@@ -997,15 +1049,15 @@
   },
   "/homes/tags/branded-residences/": {
     "date": "2026-12-03",
-    "hash": "48fe68579d518754703ac277eaa28dd0ffe60909e81f3dbb6c6f1920a95de200"
+    "hash": "8e3e8cf1ffc3b4a0956da2aaf5caf8a01caddb930e31b74c92a2fdda10257841"
   },
   "/homes/tags/close-to-work/": {
     "date": "2026-12-03",
-    "hash": "eb4d0bfd6bde7a9313f1328ca7591ffbd52d1f6215f8dcc147e90fb740eb6366"
+    "hash": "a5fcbf2a74299645205afaf800dfaaaefe454c9b9206b9d647cfee84f74e7d1a"
   },
   "/homes/tags/full-service-amenities/": {
     "date": "2026-12-03",
-    "hash": "9fea329c27975277678ba7a1c3fbebae31cbb980090300190aa86af8625e5fa7"
+    "hash": "5a9ddf285aed0cdafddb5e1d22a9b04752b668da745f29152f103d17c262a30d"
   },
   "/homes/tags/newly-built/": {
     "date": "2026-12-03",
@@ -1017,11 +1069,11 @@
   },
   "/homes/tags/under-1m/": {
     "date": "2026-12-03",
-    "hash": "f6b52f62a7dc2036a08e05b030f9e5ca6737bce54873aa621075335c5aedcf4f"
+    "hash": "bb50b66d8f67772485acfd995aa3075fe6cf2cbb0e33926cba9187917901b2c2"
   },
   "/homes/tags/bath-per-bedroom/": {
     "date": "2026-12-03",
-    "hash": "b356e3a5f96b2dd34ac0237fd5bcfd7079f6e827c585559977a64ee5abc90bed"
+    "hash": "1290b042393ec9e20d857e184d3be271af91a07bbcd078d3744e30c3eb7a57ad"
   },
   "/homes/tags/oceanfront/": {
     "date": "2026-12-03",
