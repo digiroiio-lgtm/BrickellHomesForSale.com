@@ -1,6 +1,7 @@
 import Link from '@/components/SmartLink';
 import { marketExamples, type MarketExample } from '@/lib/market-examples';
 import { isBrickellArea, type AreaKey } from '@/lib/market-segments';
+import { CAR_FREE_GUIDE, carFreeArea } from '@/lib/research/car-free';
 import { areaDisplay, areaPath, isAreaPublished } from '@/lib/areas';
 import { budgetBand, isHouse, profileScore, railItem } from '@/lib/profiles';
 import { profilesForTag, publishedTags, tagPath } from '@/lib/tags';
@@ -63,6 +64,7 @@ const pickers: Record<string, Picker> = {
   'brickell-condo-special-assessments': { heading: 'Profiles by budget to check for assessments', deck: 'One profile per budget band and neighbourhood. ' + costDeck, pick: spread },
   'property-taxes': { heading: 'Profiles by budget to estimate property taxes', deck: 'One profile per budget band and neighbourhood, each with a tax estimate to verify. ' + costDeck, pick: spread },
   'closing-costs': { heading: 'Profiles by budget to price closing costs', deck: 'One profile per budget band and neighbourhood. ' + costDeck, pick: spread },
+  [CAR_FREE_GUIDE]: { heading: 'Brickell homes where a car is optional: typical profiles', deck: 'Profiles in the Brickell areas scoring 80 or more on the Car-Free Living Index, highest Profile Score first.', pick: where(x => isBrickellArea(x.area) && (carFreeArea(x.area)?.index ?? 0) >= 80), tag: 'walkable-financial-core' },
   'brickell-vs-downtown-miami': { heading: 'Brickell and Downtown Miami profiles side by side', deck: 'Financial Core and Downtown Miami profiles, highest Profile Score first.', pick: () => marketExamples.filter(x => x.area === 'core' || x.area === 'downtown'), area: 'downtown' }
 };
 

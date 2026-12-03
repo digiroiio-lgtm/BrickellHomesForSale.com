@@ -16,13 +16,17 @@ export const countyLayers: Record<string, { url: string; name: string; label: st
   countyLibrary: { url: `${COUNTY}/Library_gdb/FeatureServer/0`, name: 'BRANCH', label: 'Miami-Dade County Open Data: County Library' },
   municipalLibrary: { url: `${COUNTY}/MunicipalLibrary_gdb/FeatureServer/0`, name: 'BRANCH', label: 'Miami-Dade County Open Data: Municipal Library' },
   municipalPark: { url: `${COUNTY}/MunicipalPark_gdb/FeatureServer/0`, name: 'NAME', label: 'Miami-Dade County Open Data: Municipal Park' },
+  // Official station layers: OpenStreetMap tags most Metrorail stations inconsistently, so rail access is
+  // measured from the County's own station list (23 Metrorail, 21 Metromover stations).
+  metrorailStation: { url: `${COUNTY}/MetroRailStations_gdb/FeatureServer/0`, name: 'NAME', label: 'Miami-Dade County Open Data: Metrorail Station' },
+  metromoverStation: { url: `${COUNTY}/MetroMoverStations_gdb/FeatureServer/0`, name: 'NAME', label: 'Miami-Dade County Open Data: Metromover Station' },
   countyPark: { url: `${COUNTY}/CountyParkCenterpoints_PROS_View_for_ALWAYS_ON/FeatureServer/0`, name: 'NAME', label: 'Miami-Dade County Open Data: County Operated Park' }
 };
 
 export const poiCategories: PoiCategory[] = [
   { key: 'transit', label: 'Transit', priority: 1, subs: [
-    { key: 'metrorail', label: 'Metrorail', osm: ['node["railway"="station"]["network"~"Metrorail"]', 'node["railway"="station"]["operator"~"Miami-Dade"]["station"!="monorail"]'] },
-    { key: 'metromover', label: 'Metromover', osm: ['node["railway"="station"]["station"="monorail"]', 'node["public_transport"="station"]["network"~"Metromover"]'] },
+    { key: 'metrorail', label: 'Metrorail', county: 'metrorailStation' },
+    { key: 'metromover', label: 'Metromover', county: 'metromoverStation' },
     { key: 'commuter-rail', label: 'Brightline / Tri-Rail', osm: ['node["railway"="station"]["operator"~"Brightline|Tri-Rail|South Florida Regional"]'] },
     { key: 'bus', label: 'Bus and trolley stop', osm: ['node["highway"="bus_stop"]'] },
     { key: 'bike-share', label: 'Bike share', osm: ['node["amenity"="bicycle_rental"]'] }

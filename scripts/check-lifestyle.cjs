@@ -277,3 +277,32 @@ test('profile page order: lifestyle before score, similar profiles before FAQ, F
   assert.match(src, /variant="profile"/);
   assert.match(src, /cards=\{life\.cards\.slice\(0, 4\)\}/);
 });
+
+test('car-free index: recomputed from proximity data, 0–100, every area present, weights sum to 100', () => {
+  const cf = require('../src/lib/research/car-free.ts');
+  const { areaZones } = require('../src/lib/area-anchors.ts');
+  const rows = cf.carFreeAreas();
+  assert.equal(cf.weights.needs.share + cf.weights.rail.share, 100);
+  assert.equal(rows.length, Object.keys(areaZones).length);
+  for (const r of rows) {
+    for (const p of r.points) {
+      assert.ok(p.index >= 0 && p.index <= 100, `${p.key}: ${p.index}`);
+      const rail = p.rail ? Math.max(0, Math.min(1, (cf.weights.rail.zero - p.rail.minutes) / (cf.weights.rail.zero - cf.weights.rail.full))) : 0;
+      assert.equal(p.index, Math.round(cf.weights.needs.share * p.needs.length / cf.dailyNeeds.length + cf.weights.rail.share * rail), p.key);
+    }
+    assert.equal(r.index, Math.round(r.points.reduce((s, p) => s + p.index, 0) / r.points.length), r.area);
+  }
+  for (let i = 1; i < rows.length; i++) assert.ok(rows[i - 1].index >= rows[i].index, 'ranking is sorted');
+});
+
+test('car-free pages: no hard-coded scores, no illustrative data, routed times from reference points', () => {
+  const files = ['src/components/CarFreeFindings.tsx', 'src/app/research/miami-car-free-living-index/page.tsx', 'src/lib/research/car-free-guide.ts', 'src/app/research/page.tsx'];
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.doesNotMatch(src, /illustrative|temsili|representative|mock/i, f);
+    assert.doesNotMatch(src, /\b\d{1,3}\s*\/\s*100\b/, `${f}: literal score`);
+  }
+  const page = fs.readFileSync(path.join(root, 'src/app/research/miami-car-free-living-index/page.tsx'), 'utf8');
+  assert.match(page, /reference points/); assert.match(page, /routed/i); assert.match(page, /straight-line distance is never used/);
+  assert.doesNotMatch(page, /AggregateRating|ratingValue/);
+});

@@ -5,7 +5,7 @@ import { guideBySlug } from '@/lib/content';
 
 // Need tag -> buyer guides that go deeper on that need.
 const tagGuides: Record<string, string[]> = {
-  'walkable-financial-core': ['brickell-core', 'primary-residence-brickell', 'brickell-condo-pet-rules'],
+  'walkable-financial-core': ['living-in-brickell-without-a-car', 'brickell-core', 'primary-residence-brickell', 'brickell-condo-pet-rules'],
   'waterfront-bay-views': ['waterfront-vs-inland-brickell', 'waterfront-condos', 'brickell-key-vs-brickell'],
   'high-floor-views': ['high-rise-residences', 'penthouses'],
   'family-friendly': ['primary-residence-brickell', 'brickell-condo-pet-rules', 'brickell-key-vs-brickell'],
@@ -19,7 +19,7 @@ const tagGuides: Record<string, string[]> = {
   'ultra-prime-5m-plus': ['penthouses', 'condo-vs-branded-residence'],
   'penthouse-level': ['penthouses', 'high-rise-residences'],
   'entry-under-500k': ['brickell-condos-under-1m', 'where-to-find-brickell-condos', 'brickell-condo-mortgage-requirements'],
-  'close-to-work': ['brickell-core', 'brickell-vs-downtown-miami'],
+  'close-to-work': ['living-in-brickell-without-a-car', 'brickell-core', 'brickell-vs-downtown-miami'],
   'full-service-amenities': ['hoa-fees', 'condo-vs-branded-residence'],
   'house-with-yard': ['buying-a-home-in-brickell', 'property-taxes']
 };

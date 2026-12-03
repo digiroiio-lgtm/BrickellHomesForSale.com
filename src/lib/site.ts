@@ -12,5 +12,7 @@ export const buyerSources = {
   flood: { label: 'FEMA Flood Map Service Center', url: 'https://msc.fema.gov/portal/home' },
   cfpb: { label: 'CFPB homebuying and Loan Estimate resources', url: 'https://www.consumerfinance.gov/owning-a-home/' },
   fannie: { label: 'Fannie Mae condominium project standards', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-01/general-information-project-standards' },
-  dda: { label: 'Miami Downtown Development Authority, district maps', url: 'https://www.miamidda.com/Business-Development/Data-Research/Maps' }
+  dda: { label: 'Miami Downtown Development Authority, district maps', url: 'https://www.miamidda.com/Business-Development/Data-Research/Maps' },
+  osm: { label: 'OpenStreetMap contributors (ODbL), places and walking network', url: 'https://www.openstreetmap.org/copyright' },
+  county: { label: 'Miami-Dade County Open Data: Metrorail and Metromover stations', url: 'https://gis-mdc.opendata.arcgis.com/' }
 };
