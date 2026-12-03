@@ -146,6 +146,9 @@ export const PROFILE_THRESHOLD = 80;
 export const showOnProfile = (score: number | null): score is number => score != null && score > PROFILE_THRESHOLD;
 
 // ---- Insight text (max 3 per card), built only from data
+// "1 bakeries" → "1 bakery"; nouns that list several kinds read "1 place (…)".
+const one = (noun: string) => /,| and /.test(noun) ? `place (${noun})` : noun.replace(/ies$/, 'y').replace(/(ch|sh|x)es$/, '$1').replace(/s$/, '');
+const counted = (xs: number[], noun: string) => { const r = range(xs); return `${r} ${r === '1' ? one(noun) : noun}`; };
 const range = (xs: number[]) => { const lo = Math.min(...xs), hi = Math.max(...xs); return lo === hi ? `${lo}` : `${lo}–${hi}`; };
 const minutes = (n: Near) => n.walkMin != null ? `${n.walkMin}-min walk` : n.driveMin != null ? `${n.driveMin}-min drive` : '';
 
@@ -188,14 +191,14 @@ export function categoryStats(cat: LifestyleCategory, zones: ZoneData[]): CardSt
     return {
       primary: { top: `${range(e10)} of ${ESSENTIALS.length} daily essentials within a 10-min walk` },
       insights: [
-        `${range(counts.map(c => c[1]))} ${cat.noun} within a 10-min walk`,
+        `${counted(counts.map(c => c[1]), cat.noun)} within a 10-min walk`,
         missing.length ? `Not within a 15-min walk: ${missing.join(', ')}` : `${range(e15)} of ${ESSENTIALS.length} essentials within a 15-min walk`
       ]
     };
   }
   const ins = zones.map(z => inputs(cat, z)).filter((x): x is Inputs => !!x);
   if (!ins.length) return null;
-  const line = (b: number) => `${range(ins.map(i => i.counts[b]))} ${cat.noun} within a ${BUCKET_LABELS[b]}`;
+  const line = (b: number) => `${counted(ins.map(i => i.counts[b]), cat.noun)} within a ${BUCKET_LABELS[b]}`;
   const primary: CardStats['primary'] = { top: line(cat.window) };
   for (const f of FILTERS) if (f.bucket != null) primary[f.key] = line(f.bucket);
   const insights: string[] = [];
