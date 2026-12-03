@@ -49,7 +49,13 @@ export const areaTitle = (a: AreaKey) => `${areaDisplay(a)} Condos & Homes for S
 export const areaH1 = (a: AreaKey) => `${areaDisplay(a)} Condos and Homes for Sale: Typical Prices by Budget`;
 export function areaDescription(a: AreaKey) {
   const list = profilesInArea(a);
-  return `${areaDisplay(a)} condos and homes for sale, by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check before buying.`.slice(0, 155);
+  // Shorter variants instead of cutting a sentence mid-word.
+  const options = [
+    `${areaDisplay(a)} condos and homes for sale, by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check before buying.`,
+    `${areaDisplay(a)} condos and homes for sale by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check.`,
+    `${areaDisplay(a)} homes for sale by budget: ${list.length} typical profiles from ${span(list)}, with costs to check.`
+  ];
+  return options.find(t => t.length <= 160) ?? options[options.length - 1];
 }
 
 export function areaStats(a: AreaKey) {
@@ -63,9 +69,14 @@ export function areaFaqs(a: AreaKey) {
   const { name } = areaInfo[a];
   const s = areaStats(a);
   const brickell = marketExamples.filter(x => isBrickellArea(x.area) && !isHouse(x)).sort((p, q) => p.priceMin - q.priceMin);
+  // Bedrooms × budget, only for bedroom counts with at least two condo profiles here.
+  const byBeds = [0, 1, 2, 3, 4].map(b => ({ b, list: s.condos.filter(x => (b === 4 ? x.beds >= 4 : x.beds === b)).sort((p, q) => p.priceMin - q.priceMin) })).filter(r => r.list.length >= 2);
+  const bedName = (b: number) => b === 0 ? 'studios' : b === 4 ? '4+ bedroom condos' : `${b}-bedroom condos`;
+  const bedRange = (l: MarketExample[]) => `${priceRange(l[0]).split('–')[0]} to ${priceRange(l.reduce((m, x) => x.priceMax > m.priceMax ? x : m)).split('–')[1]}`;
   return [
     { id: 'faq-area-condo', question: `What does a condo cost in ${name}?`, answer: s.condos.length ? `In these profiles, ${name} condos range from ${s.condoRange}, across ${s.condos.length} typical profile${s.condos.length > 1 ? 's' : ''}.` : `The profiles here for ${name} are houses; condos are less typical in this area.` },
     { id: 'faq-area-house', question: `Are there houses in ${name}?`, answer: s.houses.length ? `Yes. House profiles in ${name} range from ${s.houseRange}.` : `The profiles here for ${name} are condos; houses are less typical in this part of the market.` },
+    ...(byBeds.length >= 2 ? [{ id: 'faq-area-beds', question: `How much are ${byBeds.slice(0, 3).map(r => r.b === 0 ? 'studio' : r.b === 4 ? '4+ bedroom' : `${r.b}-bedroom`).join(', ').replace(/, ([^,]*)$/, ' and $1')} condos for sale in ${name}?`, answer: `In these typical profiles: ${byBeds.map(r => `${bedName(r.b)} ${bedRange(r.list)} (${r.list.length} profiles)`).join('; ')}. Prices are typical bands from the public market, not listings.` }] : []),
     { id: 'faq-area-brickell', question: `How does ${name} compare with Brickell?`, answer: isBrickellArea(a) ? `${name} is part of Brickell. Across Brickell, condo profiles range from ${span(brickell)}; compare blocks by commute, building age and monthly costs.` : `${areaInfo[a].intro} Across Brickell, condo profiles range from ${span(brickell)}, so compare commute, building age and total monthly costs side by side.` },
     ...(areaEditorial[a] ? [{ id: 'faq-area-check', question: `What should I check before buying in ${name}?`, answer: areaEditorial[a]!.check }] : [])
   ];

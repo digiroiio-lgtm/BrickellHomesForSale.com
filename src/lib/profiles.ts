@@ -129,23 +129,33 @@ for (const v of [0, 1, 2] as Variant[]) {
 const variantOf = (x: MarketExample) => variants.get(x.code) ?? 0;
 
 export const profileTitle = (x: MarketExample) => titleAt(x, variantOf(x));
-// H1: "What $X–$Y Typically Buys in {Place}: A {Kind} {Near}".
+// H1: "{Floor?} {N}-Bedroom {Type}s in {Place} {Near}, $X–$Y" — the kind first, in the plural a buyer searches for.
+// A profile stands for a class of homes, never one listing, so the H1 names the class and its typical price band.
 export const profileH1 = (x: MarketExample) => {
   const v = variantOf(x);
   const { place, near } = placeOf(x);
-  const kind = kindAt(x, v, true);
-  return `What ${priceRange(x)} Typically Buys in ${place}: ${/^[AEIOU]/.test(kind) ? 'An' : 'A'} ${kind}${near ? ` ${near}` : ''}${v === 2 ? ` (${sqftRange(x)})` : ''}`;
+  const at = near?.startsWith('in the ') ? `${place}’s ${near.slice(7)}` : `${place}${near ? ` ${near}` : ''}`;
+  return `${kindAt(x, v, true)}s in ${at}, ${priceRange(x)}${v === 2 ? ` (${sqftRange(x)})` : ''}`;
 };
 export const profileCrumb = (x: MarketExample) => `${shortKind(x)}, ${priceRange(x)}`;
-const describe = (x: MarketExample, withScore: boolean) => {
+// "Where" in running text: "Brickell’s Financial District", "Brickell near the Miami River", "Coral Gables".
+const placeText = (x: MarketExample, withNear = true) => {
   const { place, near } = placeOf(x);
-  const kind = x.beds === 0 ? (x.type === 'studio' ? 'studio' : `studio ${typeNoun[x.type]}`) : `${x.beds}-bedroom ${typeNoun[x.type]}`;
+  return withNear && near ? (near.startsWith('in the ') ? `${place}’s ${near.slice(7)}` : `${place} ${near.charAt(0).toLowerCase()}${near.slice(1)}`) : place;
+};
+const kindWords = (x: MarketExample) => x.beds === 0 ? (x.type === 'studio' ? 'studio' : `studio ${typeNoun[x.type]}`) : `${x.beds}-bedroom ${typeNoun[x.type]}`;
+// The buyer's search in their own words. "For sale" describes what they are looking for; the page answers with a
+// typical profile and never presents itself as a listing.
+export const profileSearch = (x: MarketExample) => `${kindWords(x)}s for sale in ${placeText(x)}`;
+const describe = (x: MarketExample, withScore: boolean) => {
   const floor = floorBands[x.floorBand].label.split(' (')[0].toLowerCase();
   const checks = x.bestFor.includes('investment') ? 'ownership costs and rental-rule checks' : 'ownership costs and buyer checks';
   const score = withScore ? ` Profile Score ${profileScore(x).overall}/100.` : '';
-  const at = (n: boolean) => n && near ? (near.startsWith('in the ') ? `${place}’s ${near.slice(7)}` : `${place} ${near.charAt(0).toLowerCase()}${near.slice(1)}`) : place;
-  const text = (n: boolean) => `Explore a typical ${kind} profile in ${at(n)} at ${priceRange(x)}: ${sqftRange(x)}, ${floor}, ${checks}.${score}`;
-  return [text(true), text(false), text(false).replace('ownership costs and ', '')].find(t => t.length <= 160) ?? fit(text(false), 160);
+  const look = (n: boolean) => `Looking for ${kindWords(x)}s for sale in ${placeText(x, n)}? `;
+  const body = (c: string) => `See what ${priceRange(x)} typically buys: ${sqftRange(x)}, ${floor}, ${c}.${score}`;
+  const shortChecks = checks.replace('ownership costs and ', '');
+  return [look(true) + body(checks), look(true) + body(shortChecks), look(false) + body(checks), look(false) + body(shortChecks), body(checks)]
+    .find(t => t.length <= 160) ?? fit(look(false) + body(shortChecks), 160);
 };
 const descClash = new Set(marketExamples.filter(x => marketExamples.some(y => y.code !== x.code && describe(y, false) === describe(x, false))).map(x => x.code));
 export const profileDescription = (x: MarketExample) => describe(x, descClash.has(x.code));
