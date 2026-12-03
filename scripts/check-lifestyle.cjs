@@ -154,6 +154,43 @@ test('client-side code never imports the large proximity data', () => {
   assert.ok(small < 60 * 1024, `lifestyle-profiles.json is ${small} bytes`);
 });
 
+test('lifestyle themes: 12 themes, unique ids, walk/drive windows, no claim words, every theme image exists', () => {
+  const { lifestyleThemes } = require('../src/lib/lifestyle/themes.ts');
+  assert.equal(lifestyleThemes.length, 12);
+  assert.equal(new Set(lifestyleThemes.map(t => t.id)).size, 12);
+  for (const t of lifestyleThemes) {
+    assert.ok(lifestyleImages[t.image], `image for theme ${t.id}`);
+    assert.ok(t.cards.length >= 2, t.id);
+    assert.equal(new Set(t.cards.map(c => c.id)).size, t.cards.length, `unique card ids in ${t.id}`);
+    for (const c of t.cards) {
+      assert.ok(c.window >= 0 && c.window <= 6 && c.target > 0 || c.kind !== 'density', c.id);
+      assert.doesNotMatch(`${c.label} ${c.description}`, /heal(s|ing)|boost|cure|improv|healthiest|\bbest\b|luxury|premium|safe(st)?\b/i, c.id);
+    }
+    assert.doesNotMatch(`${t.label} ${t.description}`, /\bbest\b|healthiest|luxury|premium|safe(st)?\b/i, t.id);
+  }
+});
+
+test('lifestyle themes: a theme with fewer than two reachable cards is hidden; weak cards still count in the score', () => {
+  const { themeGroups } = require('../src/lib/lifestyle/data.ts');
+  assert.equal(themeGroups([sparse]).length, 0, 'sparse fixture has too little for any theme');
+  for (const g of themeGroups([dense])) {
+    assert.ok(g.cards.length >= 2);
+    assert.ok(g.score >= 0 && g.score <= 100);
+    assert.ok(g.score <= Math.max(...g.cards.map(c => c.score)), 'theme score never exceeds its best card');
+  }
+});
+
+test('lifestyle tags: published only with 3+ profiles and tested from the small precomputed file', () => {
+  const tags = require('../src/lib/tags.ts');
+  const life = tags.tags.filter(t => t.needOrder >= 25);
+  assert.ok(life.length >= 12);
+  for (const t of tags.publishedTags()) assert.ok(tags.profilesForTag(t).length >= tags.MIN_TAG_PROFILES, t.slug);
+  for (const t of life) {
+    assert.ok(t.title.length <= 60 && t.description.length >= 70 && t.description.length <= 160, t.slug);
+    assert.doesNotMatch(`${t.title} ${t.h1} ${t.meaning}`, /\bbest\b|healthiest|safe(st)?\b|luxury/i, t.slug);
+  }
+});
+
 test('structured data has no rating or review markup', () => {
   const cards = [{ id: 'dining', label: 'Dining', score: 90, classification: 'Excellent', stats: { primary: { top: '72 restaurants within a 10-min walk' }, insights: [] } }];
   const json = JSON.stringify(lifestyleGraph('/homes/areas/x/', 'X', [{ key: 'k', name: 'P', lat: 1, lon: 2 }], cards));

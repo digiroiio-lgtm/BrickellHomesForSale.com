@@ -5,11 +5,11 @@ import { FILTERS } from '@/lib/lifestyle/score';
 
 // One lifestyle factor: photo, icon, title, score out of 100 with its label (never colour alone),
 // a one-line description and up to three data-derived insights. Server-rendered.
-export function LifestyleCard({ c, headingLevel = 3 }: { c: Card; headingLevel?: 3 | 4 }) {
-  const img = lifestyleImages[c.image];
+export function LifestyleCard({ c, headingLevel = 3, compact = false }: { c: Card; headingLevel?: 3 | 4; compact?: boolean }) {
+  const img = compact ? undefined : lifestyleImages[c.image];
   const H = headingLevel === 3 ? 'h3' : 'h4';
   const perFilter = Object.keys(c.stats.primary).length > 1;
-  return <article className="ls-card" data-card={c.id}>
+  return <article className={compact ? 'ls-card ls-compact' : 'ls-card'} data-card={c.id}>
     <div className="ls-media">
       {img && <picture>
         <source type="image/avif" srcSet={`${imageSrc(c.image, 480, 'avif')} 480w, ${imageSrc(c.image, 720, 'avif')} 720w`} sizes="(max-width: 650px) 92vw, 320px" />

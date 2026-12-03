@@ -86,15 +86,32 @@ The card states counts and walk times only: no health, product or "healthiest ar
 in Fitness; med-spas and IV clinics are not counted (rarely mapped). Supplement shops are unevenly mapped in OSM, so
 this score may understate access.
 
-### Wellness & Healthy Living group (area pages)
+### Lifestyle themes (area pages, tags, homepage)
 
-Neighbourhood pages also show one card per kind of wellness place, scored the same way in a 15-min walk:
-Supplements & Vitamins, Organic & Healthy Grocery, Healthy Cafés & Juice Bars (juice bars + plant-based),
-Pilates & Yoga (Fitness studios), Recovery & Spa, Beauty & Self-care (beauty shops). A card is shown only when at least
-one such place is within a 15-min walk of a reference point. Boutique fitness and meal-prep stores are not separate
-cards: OpenStreetMap has no reliable tag for them. The homepage "Live well, live close" card and the
-`/homes/tags/healthy-living/` page list home profiles whose Healthy Living score is above 80; they appear only when
-three or more profiles qualify.
+Twelve themes (`src/lib/lifestyle/themes.ts`): Healthy Living, Sports & Active Life, Dining & Coffee, Nightlife, Work &
+Business, Yachting & Waterfront, Shopping & Style, Arts & Culture, Family Life, Pet-Friendly Living, Parks & Outdoors,
+Everyday Essentials. Each theme is a set of sub-cards scored exactly like the categories above, from the same data.
+
+- A sub-card is shown only when at least one place is within its reference window at some reference point.
+- **Theme score** = mean over all of the theme's sub-cards (a sub-card with no data counts as 0), so hiding weak cards
+  never inflates a theme. A theme with fewer than two shown sub-cards is hidden.
+- **"Stands out"** = the area's theme score is above the median of that theme across all neighbourhoods on the site.
+  It is computed from data, not chosen editorially.
+- Themes are ordered by score; the four strongest are open.
+- **Lifestyle tags** (`/homes/tags/healthy-living/`, `/homes/tags/dining-and-coffee/` and so on) list home profiles
+  whose theme score is above 80 (Healthy Living uses its category score). A tag page is published only with three or
+  more profiles; the homepage "Find a home that fits your lifestyle" section shows published lifestyle tags only, and
+  the home matcher offers them as needs.
+- Profile scores for tags are precomputed by `scripts/build-lifestyle-profiles.cjs` into the small
+  `src/data/lifestyle-profiles.json`, so the browser never loads the full proximity data.
+
+Healthy Living sub-cards: Supplements & Vitamins, Organic & Healthy Grocery, Healthy Cafés & Juice Bars, Pilates & Yoga,
+Recovery & Spa, Beauty & Self-care. Boutique fitness, meal prep and similar have no reliable open-data tag and are not
+shown (see `docs/backlog.md`).
+
+**Calibration 2026-12-03 (themes).** Drive-window sub-cards (marinas, beaches, boat ramps, shopping centres,
+museums, theatres, cinemas, gardens) use a 5-min drive, and parks a target of 20 within a 15-min walk; with a 10-min
+drive most of Miami qualified, which separated nothing.
 
 ## Card text
 

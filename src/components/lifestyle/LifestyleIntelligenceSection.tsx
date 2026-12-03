@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { LifestyleCard } from './LifestyleCard';
 import { LifestyleFilters } from './LifestyleFilters';
-import type { Card } from '@/lib/lifestyle/data';
+import type { Card, ThemeGroup } from '@/lib/lifestyle/data';
+import { LineIcon } from '@/components/LineIcon';
 import { proximity, proximityDate } from '@/lib/lifestyle/data';
 import { lifestyleImages } from '@/lib/lifestyle/images';
 
 type Props = {
   id: string; eyebrow: string; title: string; subtitle: string; topLabel: string;
   cards: Card[]; more?: Card[]; moreLabel?: string;
-  group?: { title: string; subtitle: string; cards: Card[] };
+  themes?: ThemeGroup[]; themesIntro?: string;
   panelTitle: string; measuredFrom: string;
 };
 
@@ -17,7 +18,7 @@ type Props = {
 export function LifestyleIntelligenceSection(p: Props) {
   if (!p.cards.length) return null;
   const top = [...p.cards, ...(p.more ?? [])].sort((a, b) => b.score - a.score).slice(0, 4);
-  const shown = [...p.cards, ...(p.more ?? []), ...(p.group?.cards ?? [])];
+  const shown = [...p.cards, ...(p.more ?? []), ...(p.themes ?? []).filter(g => g.theme.id === 'healthy-living').flatMap(g => g.cards)];
   const credits = [...new Set(shown.map(c => c.image))].map(k => lifestyleImages[k]).filter(Boolean);
   return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
     <div className="ls-top">
@@ -35,10 +36,19 @@ export function LifestyleIntelligenceSection(p: Props) {
           <summary>{p.moreLabel} <span>({p.more.length})</span></summary>
           <div className="ls-grid">{p.more.map(c => <LifestyleCard key={c.id} c={c} />)}</div>
         </details>}
-        {p.group && p.group.cards.length > 0 && <div className="ls-group" aria-labelledby={`${p.id}-group`}>
-          <h3 id={`${p.id}-group`}>{p.group.title}</h3>
-          <p className="ls-sub">{p.group.subtitle}</p>
-          <div className="ls-grid">{p.group.cards.map(c => <LifestyleCard key={c.id} c={c} />)}</div>
+        {p.themes && p.themes.length > 0 && <div className="ls-themes" aria-labelledby={`${p.id}-themes`}>
+          <h3 id={`${p.id}-themes`}>Lifestyle themes</h3>
+          {p.themesIntro && <p className="ls-sub">{p.themesIntro}</p>}
+          {p.themes.map((g, i) => <details className="ls-theme" key={g.theme.id} open={i < 4}>
+            <summary>
+              <LineIcon name={g.theme.icon} size={18} />
+              <span className="ls-theme-name">{g.theme.label}</span>
+              <span className="ls-theme-score" aria-label={`Theme score ${g.score} out of 100`}>{g.score}/100</span>
+              {g.standsOut && <span className="ls-theme-flag">Stands out</span>}
+            </summary>
+            <p className="ls-theme-desc">{g.theme.description}</p>
+            <div className="ls-grid">{g.cards.map(c => <LifestyleCard key={c.id} c={c} headingLevel={4} compact={g.theme.id !== 'healthy-living'} />)}</div>
+          </details>)}
         </div>}
       </div>
       <aside className="ls-panel" aria-labelledby={`${p.id}-panel`}>

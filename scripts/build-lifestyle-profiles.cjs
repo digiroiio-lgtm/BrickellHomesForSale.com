@@ -21,8 +21,9 @@ const { marketExamples } = require('../src/lib/market-examples.ts');
 
 const scores = {};
 for (const x of marketExamples) {
-  const s = profileScores(x.area, x.zone);
-  if (s && Object.keys(s).length) scores[x.code] = s;
+  // Keep only what tags use (Healthy Living and theme scores) so the client file stays small.
+  const s = Object.fromEntries(Object.entries(profileScores(x.area, x.zone) ?? {}).filter(([k]) => k === 'healthy-living' || k.startsWith('theme:')));
+  if (Object.keys(s).length) scores[x.code] = s;
 }
 const out = { generated_at: proximity.generated_at, threshold: 80, scores };
 const file = path.join(root, 'src/data/lifestyle-profiles.json');

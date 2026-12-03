@@ -121,7 +121,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
     {life && <LifestyleIntelligenceSection id="neighborhood-intelligence" eyebrow={`${info.name.toUpperCase()} / LIFESTYLE`} title="Neighborhood Intelligence"
       subtitle={`Discover the places, energy, and everyday essentials that shape life in ${areaDisplay(a)}.`} topLabel="Top lifestyle factors"
       cards={life.featured} more={life.more} moreLabel="More lifestyle factors"
-      group={{ title: 'Wellness & Healthy Living', subtitle: `Supplement stores, organic markets, healthy cafés, studios and spas within a 15-min walk in ${areaDisplay(a)}.`, cards: life.wellness }} panelTitle={`Why ${areaDisplay(a)} stands out`}
+      themes={life.themes} themesIntro={`Twelve ways to live in ${areaDisplay(a)}, each scored from the places within reach. “Stands out” means above the median of all neighbourhoods on this site.`} panelTitle={`Why ${areaDisplay(a)} stands out`}
       measuredFrom={`Measured from ${life.points.length} public reference point${life.points.length > 1 ? 's' : ''} in ${areaDisplay(a)} (${life.points.map(p => p.name).join('; ')}); ranges cover all of them.`} />}
     <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
   </>;
