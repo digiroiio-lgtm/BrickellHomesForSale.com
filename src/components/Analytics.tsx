@@ -7,7 +7,7 @@ declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unkn
 const id = 'G-KRJFRNMYM5';
 const interactionEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
 
-export function event(name: string, params?: Record<string,string>) {
+export function event(name: string, params?: Record<string, string | number>) {
   if (typeof window !== 'undefined' && window.gtag) window.gtag('event',name,params ?? {});
 }
 
