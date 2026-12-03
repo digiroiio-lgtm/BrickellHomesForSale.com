@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type RailItem = { href: string; code: string; meta: string; headline: string; price: string; priceMin: number; facts: string; score: number; label: string };

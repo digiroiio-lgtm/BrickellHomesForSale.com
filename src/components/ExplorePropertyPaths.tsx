@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import type { PropertyTypeContent } from '@/lib/property-type-content';
 
 const groups = [

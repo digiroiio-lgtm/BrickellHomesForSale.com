@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 
 // Moved from the homepage (Sprint 2): the full pre-offer checklist and buyer decision answers.
 export function BuyerQuestions() {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { InquiryForm } from '@/components/InquiryForm';
 import { NeedMatcher } from '@/components/NeedMatcher';
 import { Diagram } from '@/components/Diagrams';

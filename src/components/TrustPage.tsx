@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { InquiryForm } from '@/components/InquiryForm';
 import { pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';

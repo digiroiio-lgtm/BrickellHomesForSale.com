@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { event } from './Analytics';
 import { LineIcon } from './LineIcon';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, priceRange, segmentPath, segmentSignals, signalDefs, sqftRange, type Segment, type SignalSlug } from '@/lib/market-segments';

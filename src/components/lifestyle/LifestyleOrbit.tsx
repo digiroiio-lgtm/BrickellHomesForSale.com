@@ -1,7 +1,7 @@
 // Miami Lifestyle Orbit: an original architectural illustration with measured lifestyle cards floating around it,
 // placed under a home profile's headline. Server-rendered; card details open in native popovers (no JavaScript
 // needed), and a tiny client island adds analytics, matcher personalisation and off-screen animation pausing.
-import Link from 'next/link';
+import Link from '@/components/SmartLink';
 import { LineIcon } from '@/components/LineIcon';
 import { LifestyleOrbitIllustration } from './LifestyleOrbitIllustration';
 import { LifestyleOrbitClient } from './LifestyleOrbitClient';
