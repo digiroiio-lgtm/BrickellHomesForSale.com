@@ -21,7 +21,7 @@ const schema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(7).max(40).regex(/^[+()\d\s.\-]+$/),
-  country: z.string().trim().min(2).max(80),
+  country: z.enum(['US', 'Outside the US', '']).default(''), // optional radio: empty when not chosen
   message: z.string().trim().max(1000).default(''),
   consent: z.literal('yes'),
   website: z.string().max(100).default(''),
