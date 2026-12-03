@@ -51,6 +51,7 @@ const pages = Object.fromEntries([
   ['/privacy/', sha(fs.readFileSync(path.join(root, 'src/app/privacy/page.tsx'), 'utf8'))],
   ['/brickell-condo-buyer-questions/', sha([fs.readFileSync(path.join(root, 'src/app/brickell-condo-buyer-questions/page.tsx'), 'utf8'), fs.readFileSync(path.join(root, 'src/components/BuyerQuestions.tsx'), 'utf8')])],
   // Research pages: dated by their template and the computed index (moves when the monthly proximity data changes).
+  ['/value-intelligence/', sha([file('src/app/value-intelligence/page.tsx')])],
   ['/research/', sha([file('src/app/research/page.tsx'), carFree.carFreeAreas().map(r => [r.area, r.index])])],
   ['/research/miami-car-free-living-index/', sha([file('src/app/research/miami-car-free-living-index/page.tsx'), file('src/components/CarFreeFindings.tsx'), carFree.carFreeAreas()])],
   ...guides.map(g => [`/${g.slug}/`, sha([...(g.slug === carFree.CAR_FREE_GUIDE ? [carFreeGuide.carFreeDetail, carFreeGuide.carFreeFaqs, carFree.carFreeAreas(), file('src/components/CarFreeFindings.tsx')] : []), g, propertyTypeContent[g.slug], buyerGuideContent[g.slug], residentialDetail[g.slug], additionalDetails[g.slug], matrices[g.slug], ...(g.slug === searchGuide.slug ? [searchFaqs] : []), ...(guideFaqs[g.slug] ? [guideFaqs[g.slug]] : [])])]),
