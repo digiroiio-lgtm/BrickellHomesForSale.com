@@ -9,7 +9,7 @@ export type AreaReach = { anchors: { name: string; lat: number; lon: number; mat
 type ProximityFile = { generated_at: string | null; method: string; attribution: string; sources: Record<string, string>; areas: Record<string, AreaReach> };
 
 export const proximity = data as unknown as ProximityFile;
-export const areaReach = (a: AreaKey): AreaReach | undefined => proximity.generated_at ? proximity.areas[a] : undefined;
+export const areaReach = (a: AreaKey): AreaReach | undefined => proximity.generated_at ? proximity.areas?.[a] : undefined;
 export const proximityDate = () => proximity.generated_at ? new Date(`${proximity.generated_at}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
 export const subLabel = (cat: string, sub: string) => poiCategories.find(c => c.key === cat)?.subs.find(s => s.key === sub)?.label ?? sub;
 // Short category names for the one-line profile summary.

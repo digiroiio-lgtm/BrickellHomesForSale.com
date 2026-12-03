@@ -1,4 +1,4 @@
-// Proximity taxonomy (v1 = P1 categories). Each subcategory is fed by OpenStreetMap tags or a
+// Proximity taxonomy. Each subcategory is fed by OpenStreetMap tags or a
 // Miami-Dade County Open Data layer; scripts/build-proximity.mjs turns these into src/data/proximity.json.
 // A place may match several categories (e.g. a mall with a food hall and a Metromover stop).
 
@@ -30,8 +30,7 @@ export const poiCategories: PoiCategory[] = [
   { key: 'groceries', label: 'Groceries and daily shopping', priority: 1, subs: [
     { key: 'supermarket', label: 'Supermarket', osm: ['nwr["shop"="supermarket"]'] },
     { key: 'grocery', label: 'Grocery and convenience', osm: ['nwr["shop"~"^(convenience|greengrocer|organic|health_food)$"]'] },
-    { key: 'mall', label: 'Shopping centre', osm: ['nwr["shop"="mall"]'] },
-    { key: 'hardware', label: 'Home and hardware', osm: ['nwr["shop"~"^(doityourself|hardware)$"]'] }
+    { key: 'specialty', label: 'Butcher, deli and wine shop', osm: ['nwr["shop"~"^(butcher|deli|seafood|cheese|wine)$"]'] }
   ] },
   { key: 'health', label: 'Health', priority: 1, subs: [
     { key: 'hospital', label: 'Hospital', county: 'hospital' },
@@ -51,21 +50,60 @@ export const poiCategories: PoiCategory[] = [
     { key: 'park', label: 'Park', county: 'municipalPark' },
     { key: 'county-park', label: 'County park', county: 'countyPark' },
     { key: 'playground', label: 'Playground', osm: ['nwr["leisure"="playground"]'] },
-    { key: 'dog-park', label: 'Dog park', osm: ['nwr["leisure"="dog_park"]'] },
+    { key: 'garden', label: 'Garden and nature area', osm: ['nwr["leisure"~"^(garden|nature_reserve)$"]["access"!="private"]'] }
+  ] },
+  { key: 'waterfront', label: 'Waterfront', priority: 2, subs: [
     { key: 'beach', label: 'Beach access', osm: ['nwr["natural"="beach"]'] },
-    { key: 'marina', label: 'Marina', osm: ['nwr["leisure"="marina"]'] }
+    { key: 'marina', label: 'Marina', osm: ['nwr["leisure"="marina"]'] },
+    { key: 'boat-ramp', label: 'Boat ramp', osm: ['nwr["leisure"="slipway"]'] },
+    { key: 'pier', label: 'Pier and boardwalk', osm: ['nwr["man_made"="pier"]'] }
+  ] },
+  { key: 'pets', label: 'Pets', priority: 2, subs: [
+    { key: 'dog-park', label: 'Dog park', osm: ['nwr["leisure"="dog_park"]'] },
+    { key: 'vet', label: 'Veterinarian', osm: ['nwr["amenity"="veterinary"]'] },
+    { key: 'pet-shop', label: 'Pet shop and grooming', osm: ['nwr["shop"~"^(pet|pet_grooming)$"]'] }
   ] },
   { key: 'fitness', label: 'Fitness and wellness', priority: 1, subs: [
     { key: 'gym', label: 'Gym', osm: ['nwr["leisure"="fitness_centre"]'] },
     { key: 'studio', label: 'Yoga and Pilates', osm: ['nwr["sport"~"yoga|pilates"]'] },
     { key: 'pool', label: 'Public pool', osm: ['nwr["leisure"="swimming_pool"]["access"~"yes|public"]'] },
-    { key: 'courts', label: 'Tennis and padel', osm: ['nwr["leisure"="pitch"]["sport"~"tennis|padel"]'] }
+    { key: 'sports-centre', label: 'Sports centre', osm: ['nwr["leisure"="sports_centre"]'] }
+  ] },
+  { key: 'racket', label: 'Padel and tennis', priority: 2, subs: [
+    { key: 'tennis', label: 'Tennis court', osm: ['nwr["leisure"="pitch"]["sport"~"tennis"]'] },
+    { key: 'padel', label: 'Padel court', osm: ['nwr["sport"~"padel"]'] },
+    { key: 'pickleball', label: 'Pickleball court', osm: ['nwr["leisure"="pitch"]["sport"~"pickleball"]'] }
   ] },
   { key: 'dining', label: 'Food and drink', priority: 1, subs: [
     { key: 'restaurant', label: 'Restaurant', osm: ['nwr["amenity"="restaurant"]'] },
-    { key: 'cafe', label: 'Café and bakery', osm: ['nwr["amenity"="cafe"]', 'nwr["shop"="bakery"]'] },
-    { key: 'fast-food', label: 'Quick bite', osm: ['nwr["amenity"="fast_food"]'] },
-    { key: 'bar', label: 'Bar', osm: ['nwr["amenity"~"^(bar|pub)$"]'] }
+    { key: 'cafe', label: 'Café', osm: ['nwr["amenity"="cafe"]'] },
+    { key: 'bakery', label: 'Bakery', osm: ['nwr["shop"~"^(bakery|pastry)$"]'] },
+    { key: 'fast-food', label: 'Quick bite', osm: ['nwr["amenity"~"^(fast_food|ice_cream)$"]'] }
+  ] },
+  { key: 'nightlife', label: 'Nightlife', priority: 2, subs: [
+    { key: 'bar', label: 'Bar and pub', osm: ['nwr["amenity"~"^(bar|pub|biergarten)$"]'] },
+    { key: 'nightclub', label: 'Nightclub', osm: ['nwr["amenity"="nightclub"]'] },
+    { key: 'live-music', label: 'Live music venue', osm: ['nwr["amenity"="music_venue"]'] }
+  ] },
+  { key: 'arts', label: 'Arts and culture', priority: 2, subs: [
+    { key: 'museum', label: 'Museum', osm: ['nwr["tourism"="museum"]'] },
+    { key: 'gallery', label: 'Art gallery', osm: ['nwr["tourism"="gallery"]', 'nwr["shop"="art"]'] },
+    { key: 'theatre', label: 'Theatre and concert hall', osm: ['nwr["amenity"~"^(theatre|arts_centre|concert_hall)$"]'] },
+    { key: 'cinema', label: 'Cinema', osm: ['nwr["amenity"="cinema"]'] }
+  ] },
+  { key: 'retail', label: 'Shopping', priority: 2, subs: [
+    { key: 'mall', label: 'Shopping centre', osm: ['nwr["shop"~"^(mall|department_store)$"]'] },
+    { key: 'fashion', label: 'Fashion and boutiques', osm: ['nwr["shop"~"^(clothes|boutique|shoes|fashion_accessories|bag)$"]'] },
+    { key: 'jewelry', label: 'Jewellery and watches', osm: ['nwr["shop"~"^(jewelry|watches)$"]'] },
+    { key: 'beauty', label: 'Beauty and cosmetics', osm: ['nwr["shop"~"^(cosmetics|perfumery|beauty)$"]'] },
+    { key: 'home', label: 'Home and hardware', osm: ['nwr["shop"~"^(doityourself|hardware|furniture|interior_decoration)$"]'] }
+  ] },
+  { key: 'coworking', label: 'Coworking', priority: 2, subs: [
+    { key: 'coworking', label: 'Coworking space', osm: ['nwr["amenity"="coworking_space"]', 'nwr["office"="coworking"]'] }
+  ] },
+  { key: 'hotels', label: 'Hotels', priority: 3, subs: [
+    { key: 'hotel', label: 'Hotel', osm: ['nwr["tourism"="hotel"]'] },
+    { key: 'upscale-hotel', label: '4- and 5-star hotel (OSM stars tag)', osm: ['nwr["tourism"="hotel"]["stars"~"^[45]"]'] }
   ] },
   { key: 'banks', label: 'Banks and ATMs', priority: 1, subs: [
     { key: 'bank', label: 'Bank branch', osm: ['nwr["amenity"="bank"]'] },
@@ -80,6 +118,6 @@ export const poiCategories: PoiCategory[] = [
 
 // Buckets shown on the site (minutes, road network).
 export const walkBuckets = [5, 10, 15] as const;
-export const driveBuckets = [5, 10, 20] as const;
+export const driveBuckets = [5, 10, 15, 20] as const;
 export const proximityAttribution = '© OpenStreetMap contributors (ODbL) · Miami-Dade County Open Data · routing by OSRM';
 export const schoolBoundaryUrl = 'https://www.dadeschools.net/';

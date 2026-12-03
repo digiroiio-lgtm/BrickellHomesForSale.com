@@ -1,6 +1,7 @@
 name: Proximity data refresh
 # Monthly: rebuild src/data/proximity.json from OpenStreetMap + Miami-Dade County Open Data,
 # with road-network travel times from self-hosted OSRM (no API keys), and open a PR for review.
+# Dispatched on any other branch, it commits the data straight back to that branch (for feature PRs).
 on:
   schedule:
     - cron: '17 9 2 * *'
@@ -14,9 +15,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
-      BBOX: '-80.45,25.55,-80.05,26.05'
+      BBOX: '-80.45,25.55,-80.05,26.12'  # north edge covers FLL airport
       OSM_EXTRACT: 'Geofabrik Florida extract'
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +56,18 @@ jobs:
           node scripts/build-proximity.cjs --osm osm/pois.geojson
           node scripts/check-proximity.cjs
           node scripts/content-revisions.cjs --snapshot --date=$(date -u +%F)
+      - name: Commit back to the dispatched branch
+        if: github.ref_name != 'main'
+        run: |
+          if git diff --quiet -- src/data/proximity.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/proximity.json src/lib/content-revisions.json
+          git commit -m "Proximity data refresh $(date -u +%F)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
       - name: Open a pull request
+        if: github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
