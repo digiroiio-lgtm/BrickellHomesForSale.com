@@ -20,6 +20,7 @@ for (const k of expected) {
     if (!Array.isArray(v.n) || v.n.length !== 7) problems.push(`${k}/${c}: bad counts`);
     // Counts in a larger window can never be smaller than in a smaller one.
     if (v.n && (v.n[0] > v.n[1] || v.n[1] > v.n[2] || v.n[3] > v.n[4] || v.n[4] > v.n[5] || v.n[5] > v.n[6])) problems.push(`${k}/${c}: counts not monotonic`);
+    for (const [sk, sv] of Object.entries(v.subs || {})) if (!Array.isArray(sv.n) || sv.n.length !== 7) problems.push(`${k}/${c}/${sk}: bad sub counts`);
     for (const n of v.nearest || []) if (!n.source || !n.id || !n.name) problems.push(`${k}/${c}: place without name, source or id`);
   }
 }

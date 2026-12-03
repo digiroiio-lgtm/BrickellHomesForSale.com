@@ -166,16 +166,25 @@ async function main() {
     const cats = {};
     for (const c of poiCategories) {
       const inCat = rows.filter(r => r.p.cat === c.key);
-      const subs = {};
-      for (const s of c.subs) { const n = countOf(inCat.filter(r => r.p.sub === s.key)); if (n.some(Boolean)) subs[s.key] = n; }
       // Rank by walking time when walkable (≤20 min), otherwise after all walkable places by driving time.
       const rank = r => r.walk != null && r.walk <= 20 ? r.walk : 20 + (r.drive ?? 999);
-      const nearest = inCat.filter(r => r.p.name && rank(r) <= 45)
-        .sort((x, y) => rank(x) - rank(y))
-        .filter((r, k, arr) => arr.findIndex(o => o.p.name === r.p.name) === k)
-        .slice(0, 3)
-        .map(r => ({ name: r.p.name, sub: r.p.sub, walkMin: r.walk == null || r.walk > 20 ? null : Math.max(1, round(r.walk)), driveMin: r.drive == null ? null : Math.max(1, round(r.drive)), source: r.p.source, id: r.p.id }));
-      cats[c.key] = { n: countOf(inCat), subs, nearest };
+      const place = r => ({ name: r.p.name, sub: r.p.sub, walkMin: r.walk == null || r.walk > 20 ? null : Math.max(1, round(r.walk)), driveMin: r.drive == null ? null : Math.max(1, round(r.drive)), source: r.p.source, id: r.p.id });
+      const named = list => list.filter(r => r.p.name && rank(r) <= 45).sort((x, y) => rank(x) - rank(y))
+        .filter((r, k, arr) => arr.findIndex(o => o.p.name === r.p.name) === k);
+      // Shortest routed time to any place (named or not), used for scoring.
+      const fastest = list => {
+        const w = list.map(r => r.walk).filter(v => v != null), d = list.map(r => r.drive).filter(v => v != null);
+        return [w.length ? Math.max(1, round(Math.min(...w))) : null, d.length ? Math.max(1, round(Math.min(...d))) : null];
+      };
+      const subs = {};
+      for (const s of c.subs) {
+        const inSub = inCat.filter(r => r.p.sub === s.key);
+        const n = countOf(inSub);
+        if (!n.some(Boolean)) continue;
+        const near = named(inSub)[0];
+        subs[s.key] = { n, m: fastest(inSub), ...(near ? { near: place(near) } : {}) };
+      }
+      cats[c.key] = { n: countOf(inCat), m: fastest(inCat), subs, nearest: named(inCat).slice(0, 3).map(place) };
     }
     const dw = await table(foot, 'foot', a, dest);
     const dd = await table(car, 'driving', a, dest);
