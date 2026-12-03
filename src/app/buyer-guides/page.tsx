@@ -11,10 +11,11 @@ const groups = [
   { heading:'Search websites and buyer questions', slugs:['where-to-find-brickell-condos'] },
   { heading:'Compare condos by budget', slugs:['brickell-condos-under-1m','brickell-condos-1m-2m'] },
   { heading:'Property types and objectives', slugs:['condos-for-sale','waterfront-condos','luxury-condos','penthouses','new-construction','branded-residences','high-rise-residences','resale-properties','pre-construction','primary-residence-brickell','second-home-brickell','investment-properties-brickell'] },
-  { heading:'Daily life and access', slugs:['living-in-brickell-without-a-car'] },
+  { heading:'Daily life and access', slugs:['living-in-brickell-without-a-car','where-to-live-if-you-work-in-brickell','schools-near-brickell','waterfront-living-in-miami','living-near-a-marina-in-miami'] },
+  { heading:'Budget and building checks', slugs:['what-can-you-buy-in-brickell-by-budget','condo-milestone-inspections-and-reserve-studies','warrantable-vs-non-warrantable-condos','miami-flood-zones-by-neighbourhood'] },
   { heading:'Brickell areas', slugs:['brickell-key','brickell-avenue','brickell-core','south-brickell','brickell-bay-drive','north-brickell-miami-river'] },
   { heading:'Ownership economics', slugs:['ownership-costs','hoa-fees','property-taxes','condo-insurance','brickell-condo-special-assessments','closing-costs','financing','brickell-condo-mortgage-requirements'] },
-  { heading:'Compare your options', slugs:['brickell-vs-downtown-miami','brickell-key-vs-brickell','new-construction-vs-resale','waterfront-vs-inland-brickell','condo-vs-branded-residence','cash-vs-financing-brickell-condo'] },
+  { heading:'Compare your options', slugs:['brickell-vs-downtown-miami','brickell-key-vs-brickell','new-construction-vs-resale','waterfront-vs-inland-brickell','brickell-vs-edgewater','condo-vs-branded-residence','cash-vs-financing-brickell-condo'] },
   { heading:'Plan the purchase', slugs:['buying-a-home-in-brickell','pre-construction-buying-process','foreign-buyers','brickell-condo-closing-process','brickell-condo-application-approval','brickell-condo-rental-restrictions','brickell-condo-pet-rules'] }
 ];
 const organized=new Set(groups.flatMap(g=>g.slugs));

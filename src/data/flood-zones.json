@@ -1,0 +1,297 @@
+{
+ "generated_at": "2026-12-03",
+ "method": "Point-in-polygon lookup of each public reference point against the county-published FEMA flood zone and hurricane evacuation zone layers.",
+ "sources": {
+  "flood": "Miami-Dade County Open Data: FEMA Flood Zone (https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/FEMAFloodZone_gdb/FeatureServer/0)",
+  "evac": "Miami-Dade County Open Data: Hurricane Evacuation Zone (https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/HurricaneEvacZone_gdb/FeatureServer/0)"
+ },
+ "points": {
+  "core-north": {
+   "area": "core",
+   "name": "Brickell City Centre",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "core-south": {
+   "area": "core",
+   "name": "Mary Brickell Village",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "bay-north": {
+   "area": "bay",
+   "name": "Brickell Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "bay-south": {
+   "area": "bay",
+   "name": "Brickell Avenue at SE 15th Road",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "south-north": {
+   "area": "south",
+   "name": "Simpson Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "south-mid": {
+   "area": "south",
+   "name": "Brickell Avenue at SE 25th Road",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "south-bay": {
+   "area": "south",
+   "name": "Alice C. Wainwright Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "river-east": {
+   "area": "river",
+   "name": "Brickell Avenue Bridge",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "river-west": {
+   "area": "river",
+   "name": "José Martí Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "west": {
+   "area": "west",
+   "name": "Southside Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "key": {
+   "area": "key",
+   "name": "Brickell Key",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "roads-north": {
+   "area": "roads",
+   "name": "SW 3rd Avenue at SW 15th Road",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "roads-south": {
+   "area": "roads",
+   "name": "Vizcaya Metrorail station",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "edgewater-south": {
+   "area": "edgewater",
+   "name": "Margaret Pace Park",
+   "floodZone": "VE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "edgewater-north": {
+   "area": "edgewater",
+   "name": "Biscayne Boulevard at NE 29th Street",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "C"
+  },
+  "wynwood-south": {
+   "area": "wynwood",
+   "name": "Wynwood Walls",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "null"
+  },
+  "wynwood-north": {
+   "area": "wynwood",
+   "name": "Roberto Clemente Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "null"
+  },
+  "midtown": {
+   "area": "midtown",
+   "name": "Midtown Miami",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "null"
+  },
+  "design-district": {
+   "area": "midtown",
+   "name": "Miami Design District (Palm Court)",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "null"
+  },
+  "ues-south": {
+   "area": "ues",
+   "name": "Morningside Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "C"
+  },
+  "ues-mid": {
+   "area": "ues",
+   "name": "Legion Park",
+   "floodZone": "X",
+   "subtype": "0.2 PCT ANNUAL CHANCE FLOOD HAZARD",
+   "evacZone": "C"
+  },
+  "ues-north": {
+   "area": "ues",
+   "name": "Biscayne Boulevard at NE 79th Street",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "downtown-bay": {
+   "area": "downtown",
+   "name": "Bayfront Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "downtown-centre": {
+   "area": "downtown",
+   "name": "Government Center station",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "downtown-north": {
+   "area": "downtown",
+   "name": "Maurice A. Ferré Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "grove-village": {
+   "area": "grove",
+   "name": "CocoWalk",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "grove-north": {
+   "area": "grove",
+   "name": "Coconut Grove Metrorail station",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "C"
+  },
+  "gables-downtown": {
+   "area": "gables",
+   "name": "Miracle Mile",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "E"
+  },
+  "gables-north": {
+   "area": "gables",
+   "name": "Venetian Pool",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "C"
+  },
+  "gables-merrick": {
+   "area": "gables",
+   "name": "Merrick Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "E"
+  },
+  "beach-south": {
+   "area": "beach",
+   "name": "South Pointe Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "A"
+  },
+  "beach-lincoln": {
+   "area": "beach",
+   "name": "Lincoln Road",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "beach-collins": {
+   "area": "beach",
+   "name": "Collins Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "beach-north": {
+   "area": "beach",
+   "name": "North Beach Oceanside Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "sunny-south": {
+   "area": "sunny",
+   "name": "Samson Oceanfront Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "sunny-mid": {
+   "area": "sunny",
+   "name": "Sunny Isles Beach Government Center",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "sunny-north": {
+   "area": "sunny",
+   "name": "Heritage Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "aventura-mall": {
+   "area": "aventura",
+   "name": "Aventura Mall",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "D"
+  },
+  "aventura-east": {
+   "area": "aventura",
+   "name": "Founders Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "D"
+  },
+  "aventura-north": {
+   "area": "aventura",
+   "name": "NE 213th Street (Don Soffer Aventura High School)",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "D"
+  },
+  "keyb": {
+   "area": "keyb",
+   "name": "Key Biscayne Village Green",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "A"
+  }
+ }
+}

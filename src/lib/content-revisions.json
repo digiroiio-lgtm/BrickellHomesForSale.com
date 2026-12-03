@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-03",
-    "hash": "15c60ff2025df1356c19ca1489a3a0727ce71bda0019649d43e24bce63ce75ae"
+    "hash": "f4daddbda1bc8841348f76da6bf0e67b46bbc923aed0f8ce321991533824de8f"
   },
   "/buildings/": {
     "date": "2026-12-03",
@@ -9,7 +9,7 @@
   },
   "/buyer-guides/": {
     "date": "2026-12-03",
-    "hash": "1da7be58aa6b856aa7e9d87f1b5e24ae06bac6926445d76d567d954980bae941"
+    "hash": "7b8a915d02bb1338d4460fde5b23c86fc932eb1405e126d1167793036f5e76d6"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -48,176 +48,212 @@
     "hash": "b9c508ad9010dd2115e63340070f826d7424dbed97238c9c11f6e2031ed0188b"
   },
   "/condos-for-sale/": {
-    "date": "2026-12-02",
-    "hash": "c7b8bb72d5e12dc5b147deb482a6c09f6fc2454082b3e83991724bc4e3af47f4"
+    "date": "2026-12-03",
+    "hash": "09e37f66e3a2d338c8ecde575994eeb017d24ef00238f5f9125344a0c8f9ea35"
   },
   "/brickell-condos-under-1m/": {
-    "date": "2026-12-02",
-    "hash": "27f605e94644c85a721f2d62fe5e4ba44e212d16c8155da2099d527f5dfe5e6f"
+    "date": "2026-12-03",
+    "hash": "9a324fbf6672f82be764a0ee571d491ff84f31bb34f840ab2a34c6171a3281c9"
   },
   "/brickell-condos-1m-2m/": {
-    "date": "2026-12-02",
-    "hash": "00ed157c8ee87ab1ad62bd0c1f2d21b51c3e8fc00e582f8923afaf1670640286"
+    "date": "2026-12-03",
+    "hash": "c6b51209737fea40bcec5eb8fed18092caf406193709d62b5c4996104b73ecb6"
   },
   "/luxury-condos/": {
-    "date": "2026-12-02",
-    "hash": "f7d2a17c7b560ef75f4302bb0e01e54a6c53b335e9487ea7938f7a848f6cdcd5"
+    "date": "2026-12-03",
+    "hash": "59883e694460a0056ce0331c0b5b5b37cf7d8a7556b72805d8a53e6e7aa554c4"
   },
   "/penthouses/": {
-    "date": "2026-12-02",
-    "hash": "d74244adfb8d816e961863f49e9b1018cc5dc42bf166e1770be04b45145797fe"
+    "date": "2026-12-03",
+    "hash": "3f19774a9d3b867624102c846e1bfaec0b1d9f89270dd0a30f92a629d6d3e46e"
   },
   "/waterfront-condos/": {
-    "date": "2026-12-02",
-    "hash": "308a1fb6a8cd8d253adc16287444a5d75e393f717b6d382f6b63931cebb019be"
+    "date": "2026-12-03",
+    "hash": "af74d235500c768fb4a5aefddda06830b2ee0fd50691f07e6612d48bd0479ba6"
   },
   "/new-construction/": {
-    "date": "2026-12-02",
-    "hash": "a6852c92dae7c9f2bfbf02dab641dd19ef44f0979cac457b5b0646f7bffa03c4"
+    "date": "2026-12-03",
+    "hash": "0c9664b61f6a1e0ffc43ba1e7297b9cb2c4a15df8fd14aea25a697e4e0e5a869"
   },
   "/brickell-key/": {
-    "date": "2026-12-02",
-    "hash": "93bae9129a11cb32d94400072d065f4a2eb7a10c690a305abb867b562814cae7"
+    "date": "2026-12-03",
+    "hash": "f6142d20cc19a92166748682918c70da9711c13a83fc28adae4e6c2ecbf7ec0d"
   },
   "/brickell-avenue/": {
-    "date": "2026-12-02",
-    "hash": "4cd52a4a08debffd1748d15529647720d3144da38925b961bb37cca40afc234b"
+    "date": "2026-12-03",
+    "hash": "d5b6d0b96eb12db9981a03d3ded8eaafbb8a492c19be4d7ff04d7ff35a5079de"
   },
   "/foreign-buyers/": {
-    "date": "2026-12-02",
-    "hash": "be55495010a800b5ce0631efa8ed2e7f3c1814cba9bd6d8795f2bd1b42aa041e"
+    "date": "2026-12-03",
+    "hash": "ad4fa4dff232c6ef7d0323cf8e5360df82cf52e804f1ce93ea8408dfc98b6f08"
   },
   "/hoa-fees/": {
-    "date": "2026-12-02",
-    "hash": "cb45603abbff76eb00689e4a805024b9830c9793bf70d6e78709be5638334cc1"
+    "date": "2026-12-03",
+    "hash": "552fcc3e4121a98198bf8542fda98b86e9e533f66538bc9dabd262d7e4c57a3c"
   },
   "/property-taxes/": {
-    "date": "2026-12-02",
-    "hash": "5864eaa80d4fd848907b57c6f535abd992e79d3e944925bdeac163e2945dbb79"
+    "date": "2026-12-03",
+    "hash": "e4156d2287a442b6d02d5594abd6913a1290f78a1c676fdb85b186ccc9dc02a8"
   },
   "/closing-costs/": {
-    "date": "2026-12-02",
-    "hash": "bf94fbc87bca8dec8f62505e7d123459695be0e4fbb6bce37a59f114ea0a614a"
+    "date": "2026-12-03",
+    "hash": "921ec923886185b3cfb0c1696591f9c73daa48b274304cd6d2ea889fe7f0d09f"
   },
   "/financing/": {
-    "date": "2026-12-02",
-    "hash": "679595c2a8ce59f84d4547e0106a7b52c81a14d5b32d181975ce92977ec5dd0e"
+    "date": "2026-12-03",
+    "hash": "8a51f4a2f6e35ff8e60e722500001587e8ce60174fe7a27d39d4b0d7271cbcd6"
   },
   "/brickell-vs-downtown-miami/": {
-    "date": "2026-12-02",
-    "hash": "1b5edeb1bb2fcbc7625a52f4702a53613a79182222c0e60ee3c6a2ce13271ba6"
+    "date": "2026-12-03",
+    "hash": "9c26a1f21c73df9b6b6d75af05efcbdbc9033bb26feb2b4a53b43fc1601db168"
   },
   "/brickell-key-vs-brickell/": {
-    "date": "2026-12-02",
-    "hash": "d01a15d8a2e00f052cc2ab00f672add81258d530b3fb14085bdd72fd1cdf39cf"
+    "date": "2026-12-03",
+    "hash": "8836e199a6a905d68694158a4a11c57300dbbc89794b1e9591581792ab1a592e"
   },
   "/condo-insurance/": {
-    "date": "2026-12-02",
-    "hash": "b0d6ae9cc1bcf493422e6ef7e12ef25a56b41aab23493d95a1e638332c0172e7"
+    "date": "2026-12-03",
+    "hash": "0d8d98dc4a4fea1cd052ec358e004f4c9cbc360fe6d4a9a67a7c169366a6ba17"
   },
   "/new-construction-vs-resale/": {
-    "date": "2026-12-02",
-    "hash": "cbc1c2e8e1d756477c6f7c1584937ef4aa592b30634b995ad3c1f991b9708fe2"
+    "date": "2026-12-03",
+    "hash": "a8973044dc2a8e0a8219534ab2751137076b6fe72f64eb6121e0b2a409a7808b"
   },
   "/brickell-condo-closing-process/": {
-    "date": "2026-12-02",
-    "hash": "1be01f3616ef861e2a2829969aa0727d2a76cf7827fafe27199d749160f94a11"
+    "date": "2026-12-03",
+    "hash": "98c17e76cd41451be44d96870ab5aa29d00968afb0c3edb3497510341d7ee803"
   },
   "/brickell-condo-special-assessments/": {
-    "date": "2026-12-02",
-    "hash": "b6e9b775c13af01a5f822df636891eb1247f5d62f86ba4cbc0bc3ff953e91907"
+    "date": "2026-12-03",
+    "hash": "9a7b7b49af1c9b2f0514b0e1b10957002140f797b43fabbc879daf4ef41ef467"
   },
   "/brickell-condo-rental-restrictions/": {
-    "date": "2026-12-02",
-    "hash": "d3165e5971ac18ec422857e00a453995924b6360632de438eac4c52b8bac4a31"
+    "date": "2026-12-03",
+    "hash": "56554f233a39bbae35dcf302b192f72d17c2d18eeae6f2ef92796137cec0221a"
   },
   "/brickell-condo-pet-rules/": {
-    "date": "2026-12-02",
-    "hash": "dea5e81a4860d98554c13dc768f4805109d1926182fca9db9a3a985b7151c165"
+    "date": "2026-12-03",
+    "hash": "03655b169d7bace2c0d758b1be67bb8736642051df3e15f32de63ceb5e1fa36f"
   },
   "/brickell-condo-application-approval/": {
-    "date": "2026-12-02",
-    "hash": "70bd0e515c842726031917523e924cb695b6f7dc94c013b4738a07c2bd6b57c3"
+    "date": "2026-12-03",
+    "hash": "c94ceb4a87394a13fddc4da701e7b0c2b3249644368a39546cf1b8a272f50450"
   },
   "/brickell-condo-mortgage-requirements/": {
-    "date": "2026-12-02",
-    "hash": "ef891c69f74ed2f96e36ad530c588ca4ff8a8f7731b7ad70f72bf3ce67855784"
+    "date": "2026-12-03",
+    "hash": "38bd57172130166a4599a05ba6a01353cfdd08b1fb52b47351502a28a2f5e07b"
   },
   "/cash-vs-financing-brickell-condo/": {
-    "date": "2026-12-02",
-    "hash": "17518424353d8a166ea73bc9261fa31ea2142c39e68936475ff71b1f41845672"
+    "date": "2026-12-03",
+    "hash": "1a9d93e79077663877340b3809ef888e2a028a641b96dc3b75d67b41a6240cd8"
   },
   "/branded-residences/": {
-    "date": "2026-12-02",
-    "hash": "c7d8437477d9eb85cbc0e6f89499f524e2f66a8adf8c5f7e1b057a833c01d87e"
+    "date": "2026-12-03",
+    "hash": "eaf713468a6085edd8a28d547b80c59b3fe3ec6bb296763e180eb4419f8bcdac"
   },
   "/high-rise-residences/": {
-    "date": "2026-12-02",
-    "hash": "5050025368ea99fe2124d644fed2754e3e11488f0330aad8c62bd71631dba436"
+    "date": "2026-12-03",
+    "hash": "94b48492a464997092e3804f03cebfd417f83cdb1bf29f925987c7209aa1fb29"
   },
   "/resale-properties/": {
-    "date": "2026-12-02",
-    "hash": "db109d2011e61de15cb337588b277cbace97e63eed228333b2f50ed0f22aadbf"
+    "date": "2026-12-03",
+    "hash": "b5ab206ad5ea55692c4850fa90bd18865965c6a278a891d41506505ea0055872"
   },
   "/pre-construction/": {
-    "date": "2026-12-02",
-    "hash": "32a9805f435ae3f5e41d795cbdbcf4cf8d10e6f539b653f7295b56316a70302d"
+    "date": "2026-12-03",
+    "hash": "941e3004a4da5b26837b7e43c11b3918af2d5a0f25c4345ddd944ab7758e99a7"
   },
   "/primary-residence-brickell/": {
-    "date": "2026-12-02",
-    "hash": "89b957166268af37bfb7e6a64a93e4e9e3748a409a6749bcb4ef63774694f0a8"
+    "date": "2026-12-03",
+    "hash": "eb1b7ab937e229de18fa7b7d8e2446186379bc869c59bfdd7d5c65d2198470a6"
   },
   "/second-home-brickell/": {
-    "date": "2026-12-02",
-    "hash": "050b159301c48da5ada0fdf75189c61057d258389a2887e12c778f01e350980e"
+    "date": "2026-12-03",
+    "hash": "beeda89f8bd9301cb71c90260a47695308f24633e7c94d3dcb16564205897088"
   },
   "/investment-properties-brickell/": {
-    "date": "2026-12-02",
-    "hash": "93e25f4b34647464e572bd1949365bf62befb7f53dc12139bffb7dd6d60f1121"
+    "date": "2026-12-03",
+    "hash": "cc0114809d1e55e73868155c37e41b614b1438c048e81eb6be3cc026a381f1c9"
   },
   "/brickell-core/": {
-    "date": "2026-12-02",
-    "hash": "b96e2cb2ce2fc0f1a015ef751554e1bbb9028ef449581d6516f6a6c3aa593307"
+    "date": "2026-12-03",
+    "hash": "a2a87a232a6c26a55ef38161956c1f05a420041be5bc16cdd2e42f4e3e449627"
   },
   "/south-brickell/": {
-    "date": "2026-12-02",
-    "hash": "503bc69e9386a627da4f59fe4b28480ce7568231e144b5ee8ec73ac470656332"
+    "date": "2026-12-03",
+    "hash": "88a1d7706d92ba5ea6485fd0faf1cb7a414c746da1d6d8bcff8836e434325f80"
   },
   "/brickell-bay-drive/": {
-    "date": "2026-12-02",
-    "hash": "79fa47126f217fe5a26fd11a3f63db95dbc3850b3f43165e46b5fe92b32b8ef3"
+    "date": "2026-12-03",
+    "hash": "2ded2c6c6807bfea7aee3331e09e457dd19a2518653ee40427ed79f9ad2b0fcb"
   },
   "/north-brickell-miami-river/": {
-    "date": "2026-12-02",
-    "hash": "758d85563cd61972d5eeb4b2b2edfd22ddd8cc90f77d99378476c7ec0a7a2c8a"
+    "date": "2026-12-03",
+    "hash": "1c19f0eaedf17fc806d0af67be3e8303ad2ed97daed10143eadfea3562a2a983"
   },
   "/waterfront-vs-inland-brickell/": {
-    "date": "2026-12-02",
-    "hash": "5f81c844e2fc6c8a2c54e9b44a27f7434d7974da215f0240663755b02a36a304"
+    "date": "2026-12-03",
+    "hash": "e8b7f948e44de2d82ba12d37eb356af5a335699aa394e3d10452ca739178c1b0"
   },
   "/condo-vs-branded-residence/": {
-    "date": "2026-12-02",
-    "hash": "9369f88079a554e3add9579e33ae62c6f315f42e7efdd59eeee76ebec8726861"
+    "date": "2026-12-03",
+    "hash": "393a05e4b08ad1e90889fb1d6270b450a10c2de08d8fb04dc705e187cefd82c0"
   },
   "/buying-a-home-in-brickell/": {
-    "date": "2026-12-02",
-    "hash": "e9b746709e2d2047694cd1df654002d1856fd6f747a071698185619536260d0c"
+    "date": "2026-12-03",
+    "hash": "a6cd4da08080987963eddfe15f9d914e469ca3763e38df59afed6c3f5a76426c"
   },
   "/pre-construction-buying-process/": {
-    "date": "2026-12-02",
-    "hash": "b94a024cbbdc3740907d6c0feb7e2c4f9a5d60126cefb570528bd2f61c784995"
+    "date": "2026-12-03",
+    "hash": "9e43ce88790a2c5d566f9b01196d45e27ad3c5d0a7c378c8b5d8a9e2ccf16a98"
   },
   "/ownership-costs/": {
-    "date": "2026-12-02",
-    "hash": "52503ff34e6370aaa36e1979069cd162079a2f5bbe59961d4dbb6449e975fc0a"
+    "date": "2026-12-03",
+    "hash": "6dfb803979a196c5e9b28228be118fbcd6e8707351c1b963c96ccb55a5efd3c1"
   },
   "/where-to-find-brickell-condos/": {
-    "date": "2026-12-02",
-    "hash": "1fd3ed93d956d6ff989f6952155e1a068400b171a5110b36c777e5929b427676"
+    "date": "2026-12-03",
+    "hash": "2808e0a9d29c382f8eddc3e0bc3ef7cf3be44993a32120c2830c6d06fed30542"
   },
   "/living-in-brickell-without-a-car/": {
     "date": "2026-12-03",
-    "hash": "2caac9a41787e59ea8c687a9e95bf1f2bdeb2de0920763ed2863bd3c912714a0"
+    "hash": "e13cd3c2303c1b1f6ae897937a95565764dd9cddc9faa23ec02956fd76f26760"
+  },
+  "/where-to-live-if-you-work-in-brickell/": {
+    "date": "2026-12-03",
+    "hash": "f0b3734ab7ec6fd9e4a828d5e1c19a57becacb867d04833ce8db72ed41e192be"
+  },
+  "/what-can-you-buy-in-brickell-by-budget/": {
+    "date": "2026-12-03",
+    "hash": "b943da0e0845bef245b5ae24a24eb5050d5a203e2e54723f359172a118da2077"
+  },
+  "/brickell-vs-edgewater/": {
+    "date": "2026-12-03",
+    "hash": "986b0f39fefd22b7644255c5f1c01ecb00b8f20a43c961102bee62c68f95a53b"
+  },
+  "/waterfront-living-in-miami/": {
+    "date": "2026-12-03",
+    "hash": "ad79cc38782ab954e26469cf188246a11ec8d4310e51270ac734c0af47ee7b8c"
+  },
+  "/schools-near-brickell/": {
+    "date": "2026-12-03",
+    "hash": "20af698acb2470e2a56232bec43572bbed8f9f4583a75ed6db9b4338858d6875"
+  },
+  "/condo-milestone-inspections-and-reserve-studies/": {
+    "date": "2026-12-03",
+    "hash": "b456401186de517b49b16188dd8b84922fbcc2d87c84b0908a2bd68dd69306a5"
+  },
+  "/warrantable-vs-non-warrantable-condos/": {
+    "date": "2026-12-03",
+    "hash": "0b849f1fa8d1b987b58701e376bbe6b6f18b19f95382f281ac7064fe4a94e9cf"
+  },
+  "/miami-flood-zones-by-neighbourhood/": {
+    "date": "2026-12-03",
+    "hash": "9fcddd8513e7b3991c8a91bf026bee73e566357e0c9a2287ba3b2033466b941b"
+  },
+  "/living-near-a-marina-in-miami/": {
+    "date": "2026-12-03",
+    "hash": "2e8c1051586368b637132516f63a26a2b018bbee2783ee0fe345b6bbdd617a9a"
   },
   "/homes/": {
     "date": "2026-12-03",

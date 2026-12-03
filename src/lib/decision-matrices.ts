@@ -1,5 +1,6 @@
 // Original editorial prompts. Columns describe evidence to request, never inventory or quoted fees.
 import { carFreeMatrix } from './research/car-free-guide';
+import { dataGuides } from './research/data-guides';
 export const matrices: Record<string,{heading:string; intro:string; rows:[string,string,string][]}> = {
   'living-in-brickell-without-a-car': carFreeMatrix,
   'condos-for-sale': { heading:'Build a shortlist in three passes',intro:'A broad search becomes actionable only when each candidate passes the same tests.',rows:[['Place','Route from the actual entrance to your weekly destinations','Avoid paying for an area you will rarely use'],['Unit','Floor plan, orientation, parking and natural light at a viewing','A building profile cannot describe every line'],['Association','Budget, reserve study, assessments and rules','Ownership costs and permitted use differ by building']] },
@@ -18,3 +19,4 @@ export const matrices: Record<string,{heading:string; intro:string; rows:[string
   'financing': { heading:'Two approvals to think about',intro:'The borrower and the condo project can be evaluated separately.',rows:[['Borrower','Lender preapproval and proof of funds','Defines a practical search ceiling'],['Project','Lender condo questionnaire and insurance/financial review','A building may not fit a chosen loan program'],['Payment','Rate scenario plus taxes, HOA and insurance','The true monthly cost determines comfort']] },
   'brickell-vs-downtown-miami': { heading:'Use one scorecard for both areas',intro:'Compare equal housing types and visit at the same times.',rows:[['Daily trip','Door-to-door travel at your usual hour','Map distance misses actual delays'],['Environment','Street visit morning, evening and weekend','Area labels hide block-level noise and activity'],['Ownership','Actual unit and association documents','Neighborhood averages do not buy or maintain your unit']] }
 };
+for (const d of dataGuides()) matrices[d.guide.slug] = d.matrix;

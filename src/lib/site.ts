@@ -14,5 +14,11 @@ export const buyerSources = {
   fannie: { label: 'Fannie Mae condominium project standards', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-01/general-information-project-standards' },
   dda: { label: 'Miami Downtown Development Authority, district maps', url: 'https://www.miamidda.com/Business-Development/Data-Research/Maps' },
   osm: { label: 'OpenStreetMap contributors (ODbL), places and walking network', url: 'https://www.openstreetmap.org/copyright' },
-  county: { label: 'Miami-Dade County Open Data: Metrorail and Metromover stations', url: 'https://gis-mdc.opendata.arcgis.com/' }
+  county: { label: 'Miami-Dade County Open Data: Metrorail and Metromover stations', url: 'https://gis-mdc.opendata.arcgis.com/' },
+  countyFlood: { label: 'Miami-Dade County Open Data: FEMA flood zones and hurricane evacuation zones', url: 'https://gis-mdc.opendata.arcgis.com/' },
+  mdcps: { label: 'Miami-Dade County Public Schools', url: 'https://www.dadeschools.net/' },
+  dbprInspections: { label: 'Florida DBPR Division of Condominiums: milestone inspections and SIRS', url: 'https://condos.myfloridalicense.com/inspections/' },
+  fl553: { label: 'Florida Statutes (2026) section 553.899, mandatory structural inspections', url: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
+  fl718: { label: 'Florida Statutes (2026) section 718.112, association bylaws and reserves', url: 'https://www.flsenate.gov/Laws/Statutes/2026/718.112' },
+  fannieIneligible: { label: 'Fannie Mae Selling Guide B4-2.1-03, ineligible projects', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects' }
 };
