@@ -11,6 +11,7 @@ const paths: Record<string, React.ReactNode> = {
   houseTree: <><path d="M2 12.5 8.5 7l6.5 5.5" /><path d="M4 11.5V20h9v-8.5" /><path d="M7.2 20v-3.5h2.6V20" /><circle cx="18.5" cy="10.5" r="3" /><path d="M18.5 13.5V20M16.5 20h4" /></>,
   crane: <><path d="M5.5 21V4h2v17M3 21h7" /><path d="M6.5 4H21L6.5 9" /><path d="M17.5 4v5" /><path d="M16 9h3v3h-3z" /></>,
   umbrella: <><path d="M3 12a9 9 0 0 1 18 0Z" /><path d="M12 12v6.5a2 2 0 0 1-4 0" /><path d="M12 3v.5" /></>,
+  pill: <><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)" /><path d="m9.9 8.9 4.2 6.2" /></>,
   leaf: <><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15" /><path d="M5 19c3-4 6-7 10-9" /></>,
   tree: <><path d="M12 21v-8" /><path d="m12 15-2.5-2.5M12 17l2.5-2.5" /><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.6-2.3 4-5.5 4s-5.5-1.4-5.5-4Z" /></>,
   palette: <><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.5-.7 1.5-1.4 0-1.1-1-1.4-1-2.4 0-.8.7-1.4 1.5-1.4h2.2a4.8 4.8 0 0 0 4.8-4.8c0-3.9-4-7-9-7Z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7.5" r="1" /><circle cx="14.5" cy="7.5" r="1" /></>,

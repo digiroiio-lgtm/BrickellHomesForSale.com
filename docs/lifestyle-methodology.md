@@ -86,6 +86,16 @@ The card states counts and walk times only: no health, product or "healthiest ar
 in Fitness; med-spas and IV clinics are not counted (rarely mapped). Supplement shops are unevenly mapped in OSM, so
 this score may understate access.
 
+### Wellness & Healthy Living group (area pages)
+
+Neighbourhood pages also show one card per kind of wellness place, scored the same way in a 15-min walk:
+Supplements & Vitamins, Organic & Healthy Grocery, Healthy Cafés & Juice Bars (juice bars + plant-based),
+Pilates & Yoga (Fitness studios), Recovery & Spa, Beauty & Self-care (beauty shops). A card is shown only when at least
+one such place is within a 15-min walk of a reference point. Boutique fitness and meal-prep stores are not separate
+cards: OpenStreetMap has no reliable tag for them. The homepage "Live well, live close" card and the
+`/homes/tags/healthy-living/` page list home profiles whose Healthy Living score is above 80; they appear only when
+three or more profiles qualify.
+
 ## Card text
 
 Every number on a card comes from the stored data. Where an area has several reference points, counts are shown as a

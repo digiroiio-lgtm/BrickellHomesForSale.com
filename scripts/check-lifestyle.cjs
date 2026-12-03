@@ -17,7 +17,7 @@ require.extensions['.ts'] = (module, filename) => {
   module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, resolveJsonModule: true } }).outputText, filename);
 };
 const score = require('../src/lib/lifestyle/score.ts');
-const { lifestyleCategories, featuredCards, categoryById } = require('../src/lib/lifestyle/categories.ts');
+const { lifestyleCategories, featuredCards, categoryById, wellnessCards } = require('../src/lib/lifestyle/categories.ts');
 const { lifestyleImages } = require('../src/lib/lifestyle/images.ts');
 const { lifestyleGraph } = require('../src/lib/lifestyle/schema.ts');
 
@@ -118,7 +118,7 @@ test('registry: 21 categories with the brief’s priorities, images and credits 
   assert.equal(new Set(lifestyleCategories.map(c => c.id)).size, 21);
   for (const c of lifestyleCategories) assert.equal(c.priority, brief[c.id], c.id);
   assert.equal(featuredCards.length, 8);
-  for (const key of [...lifestyleCategories.map(c => c.id), ...featuredCards.map(f => f.image)]) {
+  for (const key of [...lifestyleCategories.map(c => c.id), ...featuredCards.map(f => f.image), ...wellnessCards.map(c => c.id)]) {
     const img = lifestyleImages[key];
     assert.ok(img && img.alt && img.author && /^https:\/\/unsplash\.com\/photos\//.test(img.url), `credit for ${key}`);
     for (const f of ['480.avif', '480.webp', '720.avif', '720.webp']) {
@@ -134,6 +134,15 @@ test('healthy living: own category, icon and photo; makes no health claims', () 
   assert.ok(c && c.feeds.some(f => f.cat === 'wellness'));
   assert.match(fs.readFileSync(path.join(root, 'src/components/LineIcon.tsx'), 'utf8'), /\bleaf:/);
   assert.doesNotMatch(`${c.label} ${c.description} ${c.noun}`, /heal(s|ing)|boost|immun|cure|improv|healthiest|best/i);
+});
+
+test('wellness group: walk windows, no claims, hidden without walkable places', () => {
+  const { wellnessGroup } = require('../src/lib/lifestyle/data.ts');
+  for (const c of wellnessCards) {
+    assert.equal(c.window, 2, c.id);
+    assert.doesNotMatch(`${c.label} ${c.description}`, /heal(s|ing)|boost|immun|cure|improv|healthiest|best/i, c.id);
+  }
+  assert.equal(wellnessGroup([sparse]).length, 0, 'no wellness data, no cards');
 });
 
 test('structured data has no rating or review markup', () => {

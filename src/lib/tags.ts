@@ -5,12 +5,15 @@
 // with a "to be confirmed" badge. A tag page is published only when 3+ profiles carry the tag.
 import { marketExamples, type MarketExample } from './market-examples';
 import { isBrickellArea, priceRange } from './market-segments';
+import { healthyLivingScore } from './lifestyle/data';
 
 // Live figures for FAQ answers, so they stay true whenever profiles change.
 const pool = (test: (x: MarketExample) => boolean) => marketExamples.filter(test).sort((a, b) => a.priceMin - b.priceMin);
 const lowest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[0]) : 'n/a'; };
 const highest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[l.length - 1]) : 'n/a'; };
 const isHouseX = (x: MarketExample) => x.type === 'single-family';
+// Healthy living: the profile's measured Healthy Living access score (src/lib/lifestyle) is above 80.
+const isHealthyLiving = (x: MarketExample) => (healthyLivingScore(x.area, x.zone) ?? 0) > 80;
 
 export type Tag = {
   slug: string;
@@ -342,6 +345,19 @@ export const tags: Tag[] = [
       { id: 'faq-ocean-vs-near', question: 'Is oceanfront worth it over a few blocks from the beach?', answer: 'Oceanfront gives direct beach access and open views, but usually higher prices, insurance and maintenance. A building a few blocks back can cost much less for a short walk.' }
     ],
     test: x => x.water === 'ocean'
+  },
+  {
+    slug: 'healthy-living', need: 'I want healthy living close by', needOrder: 25, icon: 'leaf', group: 'Lifestyle', label: 'Healthy living',
+    title: 'Homes for Sale Near Healthy-Living Spots in Miami', h1: 'Homes for Sale Near Organic Markets, Juice Bars and Studios in Miami',
+    description: 'Typical home profiles in Miami areas with supplement stores, organic markets, juice bars, plant-based eateries and spas within a 15-minute walk.',
+    meaning: 'These profiles are measured from a public reference point where supplement and vitamin stores, organic markets, juice and smoothie bars, plant-based eateries and spas are within a 15-minute walk, scoring above 80 for Healthy Living access. The score counts places from OpenStreetMap; it says nothing about quality, prices or health benefits, and businesses open and close.',
+    verify: [{ text: 'Walk from the exact building to the places you would use every week.', href: '/methodology/' }, { text: 'Check opening hours and whether a favourite store is still open.' }, { text: 'Compare monthly ownership costs, not only the price.', href: '/ownership-costs/' }],
+    cta: 'Send me healthy-living options',
+    faqs: [
+      { id: 'faq-healthy-range', question: 'What do homes near healthy-living spots cost in these profiles?', answer: `These profiles range from ${lowest(isHealthyLiving)} to ${highest(isHealthyLiving)}.` },
+      { id: 'faq-healthy-measure', question: 'How is “healthy living close by” measured?', answer: 'We count supplement and vitamin stores, organic and health-food markets, juice and smoothie bars, plant-based eateries and spas within a 15-minute routed walk of a public reference point, using OpenStreetMap. It measures access to places, not their quality or any health benefit.' }
+    ],
+    test: isHealthyLiving
   }
 ];
 

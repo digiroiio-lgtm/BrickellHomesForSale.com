@@ -93,6 +93,31 @@ export const lifestyleCategories: LifestyleCategory[] = [
     feeds: [{ cat: 'hotels', subs: ['hotel'] }] }
 ];
 
+// Area-page "Wellness & Healthy Living" group: one card per kind of place, so a buyer sees which wellness
+// options are walkable. Same scoring as the categories above (walk windows only). `priority` is the product
+// priority from the wellness brief; never shown. A card is hidden unless at least one place is within a
+// 15-min walk of a reference point. No health or product claims.
+export const wellnessCards: LifestyleCategory[] = [
+  { id: 'supplements', label: 'Supplements & Vitamins', priority: 96, icon: 'pill', kind: 'density', window: 2, target: 4,
+    description: 'Vitamin, supplement and sports-nutrition stores.', noun: 'supplement and vitamin stores',
+    feeds: [{ cat: 'wellness', subs: ['supplements'] }] },
+  { id: 'organic-grocery', label: 'Organic & Healthy Grocery', priority: 95, icon: 'basket', kind: 'density', window: 2, target: 4,
+    description: 'Health-food stores and organic markets.', noun: 'organic and health-food markets',
+    feeds: [{ cat: 'wellness', subs: ['organic-market'] }] },
+  { id: 'healthy-cafes', label: 'Healthy Cafés & Juice Bars', priority: 93, icon: 'coffee', kind: 'density', window: 2, target: 8,
+    description: 'Juice, smoothie and açaí bars and plant-based eateries.', noun: 'juice bars and plant-based eateries',
+    feeds: [{ cat: 'wellness', subs: ['juice-bar', 'plant-based'] }] },
+  { id: 'pilates-yoga', label: 'Pilates & Yoga', priority: 92, icon: 'fitness', kind: 'density', window: 2, target: 6,
+    description: 'Pilates and yoga studios.', noun: 'Pilates and yoga studios',
+    feeds: [{ cat: 'fitness', subs: ['studio'] }] },
+  { id: 'recovery-spa', label: 'Recovery & Spa', priority: 88, icon: 'leaf', kind: 'density', window: 2, target: 8,
+    description: 'Spas, saunas and massage studios.', noun: 'spas, saunas and massage studios',
+    feeds: [{ cat: 'wellness', subs: ['spa-recovery'] }] },
+  { id: 'beauty', label: 'Beauty & Self-care', priority: 82, icon: 'bag', kind: 'density', window: 2, target: 15,
+    description: 'Beauty, skincare and fragrance shops.', noun: 'beauty and skincare shops',
+    feeds: [{ cat: 'retail', subs: ['beauty'] }] }
+];
+
 // Area-page featured cards: weighted means of category scores. The first part is the primary category;
 // if it has no score the card is hidden.
 export type FeaturedCard = { id: string; label: string; icon: string; image: string; description: string; parts: [string, number][] };

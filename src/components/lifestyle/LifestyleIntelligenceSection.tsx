@@ -8,6 +8,7 @@ import { lifestyleImages } from '@/lib/lifestyle/images';
 type Props = {
   id: string; eyebrow: string; title: string; subtitle: string; topLabel: string;
   cards: Card[]; more?: Card[]; moreLabel?: string;
+  group?: { title: string; subtitle: string; cards: Card[] };
   panelTitle: string; measuredFrom: string;
 };
 
@@ -16,7 +17,7 @@ type Props = {
 export function LifestyleIntelligenceSection(p: Props) {
   if (!p.cards.length) return null;
   const top = [...p.cards, ...(p.more ?? [])].sort((a, b) => b.score - a.score).slice(0, 4);
-  const shown = [...p.cards, ...(p.more ?? [])];
+  const shown = [...p.cards, ...(p.more ?? []), ...(p.group?.cards ?? [])];
   const credits = [...new Set(shown.map(c => c.image))].map(k => lifestyleImages[k]).filter(Boolean);
   return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
     <div className="ls-top">
@@ -34,6 +35,11 @@ export function LifestyleIntelligenceSection(p: Props) {
           <summary>{p.moreLabel} <span>({p.more.length})</span></summary>
           <div className="ls-grid">{p.more.map(c => <LifestyleCard key={c.id} c={c} />)}</div>
         </details>}
+        {p.group && p.group.cards.length > 0 && <div className="ls-group" aria-labelledby={`${p.id}-group`}>
+          <h3 id={`${p.id}-group`}>{p.group.title}</h3>
+          <p className="ls-sub">{p.group.subtitle}</p>
+          <div className="ls-grid">{p.group.cards.map(c => <LifestyleCard key={c.id} c={c} />)}</div>
+        </div>}
       </div>
       <aside className="ls-panel" aria-labelledby={`${p.id}-panel`}>
         <h3 id={`${p.id}-panel`}>{p.panelTitle}</h3>

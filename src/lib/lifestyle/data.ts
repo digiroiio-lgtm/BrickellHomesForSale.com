@@ -1,10 +1,10 @@
 // Reads the generated proximity data (src/data/proximity.json, built monthly by scripts/build-proximity.cjs)
 // and assembles the Lifestyle & Proximity cards for a neighbourhood or a home profile.
-import raw from '@/data/proximity.json';
+import raw from '../../data/proximity.json';
 import { areaZones, zoneByKey } from '../area-anchors';
 import type { AreaKey } from '../market-segments';
-import { featuredCards, lifestyleCategories } from './categories';
-import { categoryStats, classify, featuredScore, featuredStats, meanScore, showOnProfile, type CardStats, type Classification, type ZoneData } from './score';
+import { featuredCards, lifestyleCategories, wellnessCards, type LifestyleCategory } from './categories';
+import { categoryStats, classify, featuredScore, featuredStats, inputs, meanScore, showOnProfile, type CardStats, type Classification, type ZoneData } from './score';
 
 type ProximityFile = { generated_at: string | null; method: string; attribution: string; sources: Record<string, string>; zones: Record<string, ZoneData> };
 export const proximity = raw as unknown as ProximityFile;
@@ -22,15 +22,29 @@ export type Reach = { points: ReferencePoint[]; cards: Card[]; zoneLevel: boolea
 
 const zonesFor = (keys: string[]) => keys.map(k => proximity.zones?.[k]).filter((z): z is ZoneData => !!z);
 
-function categoryCards(zones: ZoneData[], ids?: string[]): Card[] {
-  return lifestyleCategories.filter(c => !ids || ids.includes(c.id)).flatMap(c => {
+function categoryCards(zones: ZoneData[], ids?: string[], list: LifestyleCategory[] = lifestyleCategories): Card[] {
+  return list.filter(c => !ids || ids.includes(c.id)).flatMap(c => {
     const score = meanScore(c, zones), stats = categoryStats(c, zones);
     return score == null || !stats ? [] : [{ id: c.id, label: c.label, icon: c.icon, image: c.id, description: c.description, score, classification: classify(score), stats, note: c.note, priority: c.priority }];
   });
 }
 
+// Wellness group: only kinds of place with at least one within a 15-min walk of a reference point.
+const walkable = (c: LifestyleCategory, zones: ZoneData[]) => zones.some(z => (inputs(c, z)?.counts[2] ?? 0) > 0);
+export const wellnessGroup = (zones: ZoneData[]): Card[] =>
+  categoryCards(zones, undefined, wellnessCards.filter(c => walkable(c, zones))).sort((a, b) => b.score - a.score || b.priority - a.priority);
+
+/** Healthy Living score for a home profile (its reference point, or its area's points), or null. */
+export function healthyLivingScore(area: AreaKey, zone?: string): number | null {
+  if (!proximity.generated_at) return null;
+  const z = zone ? zoneByKey(zone) : undefined;
+  const zones = zonesFor((z && z.area === area ? [z] : areaZones[area] ?? []).map(p => p.key));
+  const cat = lifestyleCategories.find(c => c.id === 'healthy-living');
+  return zones.length && cat ? meanScore(cat, zones) : null;
+}
+
 // Neighbourhood page: 8 featured composite cards + the other categories (for "More lifestyle factors").
-export function areaLifestyle(area: AreaKey): (Reach & { featured: Card[]; more: Card[] }) | null {
+export function areaLifestyle(area: AreaKey): (Reach & { featured: Card[]; more: Card[]; wellness: Card[] }) | null {
   if (!proximity.generated_at) return null;
   const pts = areaZones[area] ?? [];
   const zones = zonesFor(pts.map(p => p.key));
@@ -41,7 +55,8 @@ export function areaLifestyle(area: AreaKey): (Reach & { featured: Card[]; more:
   });
   const primaries = new Set(featuredCards.map(f => f.parts[0][0]));
   const more = categoryCards(zones).filter(c => !primaries.has(c.id)).sort((a, b) => b.priority - a.priority);
-  return { points: pts, cards: [...featured, ...more], featured, more, zoneLevel: false };
+  const wellness = wellnessGroup(zones);
+  return { points: pts, cards: [...featured, ...more, ...wellness], featured, more, wellness, zoneLevel: false };
 }
 
 // Profile page: every category scored from the profile's reference point (or all of its area's points
