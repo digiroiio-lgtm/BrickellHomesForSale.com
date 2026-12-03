@@ -9,7 +9,9 @@ import { areas, notice, priceRange } from '@/lib/market-segments';
 import { snapshotDate } from '@/lib/market-examples';
 import { budgetBand, profilePath, profileScore, profileTitle, snapshotLabel, railItem } from '@/lib/profiles';
 import { areaEditorial } from '@/lib/area-editorial';
-import { ProximitySection } from '@/components/ProximitySection';
+import { LifestyleIntelligenceSection } from '@/components/lifestyle/LifestyleIntelligenceSection';
+import { areaLifestyle } from '@/lib/lifestyle/data';
+import { lifestyleGraph } from '@/lib/lifestyle/schema';
 import { AreaBanner } from '@/components/AreaBanner';
 import { ProfileRail } from '@/components/ProfileRail';
 import { areaBanners } from '@/lib/area-banners';
@@ -60,8 +62,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   const bands = ([['under-1m', 'Under $1M'], ['1m-2m', '$1M to $2M'], ['2m-plus', 'Above $2M']] as const)
     .map(([k, label]) => { const list = s.list.filter(x => budgetBand(x) === k); return { k, label, list, best: [...list].sort((p, q) => profileScore(q).overall - profileScore(p).overall)[0] }; })
     .filter(b => b.list.length);
+  const life = areaLifestyle(a);
   return <>
     <StructuredData data={pageGraph({ path, name: areaH1(a), description: areaDescription(a), trail, faqs })} />
+    {life && <StructuredData data={lifestyleGraph(path, areaDisplay(a), life.points, life.cards)} />}
     {areaBanners[a] && <AreaBanner b={areaBanners[a]!} />}
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
@@ -101,7 +105,6 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         </tbody></table></div>
         {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
         <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗</b></Link>)}</div></>}
-        <ProximitySection area={a} />
         {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>
         <p>Source-linked notes and document questions for towers in this area. They are research notes, not listings.</p>
         <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗</b></Link>)}</div></>}
@@ -115,6 +118,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">Send me options ↗</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗</Link>)}</div></aside>
     </div>
+    {life && <LifestyleIntelligenceSection id="neighborhood-intelligence" eyebrow={`${info.name.toUpperCase()} / LIFESTYLE`} title="Neighborhood Intelligence"
+      subtitle={`Discover the places, energy, and everyday essentials that shape life in ${areaDisplay(a)}.`} topLabel="Top lifestyle factors"
+      cards={life.featured} more={life.more} moreLabel="More lifestyle factors" panelTitle={`Why ${areaDisplay(a)} stands out`}
+      measuredFrom={`Measured from ${life.points.length} public reference point${life.points.length > 1 ? 's' : ''} in ${areaDisplay(a)} (${life.points.map(p => p.name).join('; ')}); ranges cover all of them.`} />}
     <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
   </>;
 }

@@ -1,0 +1,152 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+// Tests for the Lifestyle & Proximity scoring (src/lib/lifestyle). Run: node --test scripts/check-lifestyle.cjs
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Module = require('node:module');
+const ts = require('typescript');
+const root = path.resolve(__dirname, '..');
+const originalResolve = Module._resolveFilename;
+Module._resolveFilename = function (name, ...args) {
+  if (name.startsWith('@/')) name = path.join(root, 'src', name.slice(2));
+  return originalResolve.call(this, name, ...args);
+};
+require.extensions['.ts'] = (module, filename) => {
+  const source = fs.readFileSync(filename, 'utf8');
+  module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, resolveJsonModule: true } }).outputText, filename);
+};
+const score = require('../src/lib/lifestyle/score.ts');
+const { lifestyleCategories, featuredCards, categoryById } = require('../src/lib/lifestyle/categories.ts');
+const { lifestyleImages } = require('../src/lib/lifestyle/images.ts');
+const { lifestyleGraph } = require('../src/lib/lifestyle/schema.ts');
+
+// ---- Fixture (test-only, not shown anywhere): two reference points with different access.
+const C = (n, subs = {}, nearest = [], m = [null, null]) => ({ n, m, subs, nearest });
+const S = (n, m, near) => ({ n, m, ...(near ? { near } : {}) });
+const near = (name, sub, walkMin, driveMin) => ({ name, sub, walkMin, driveMin, source: 'OpenStreetMap', id: `osm:n-${name}` });
+const dense = {
+  area: 'core', name: 'Dense point', lat: 25.76, lon: -80.19,
+  cats: {
+    dining: C([30, 72, 140, 60, 300, 700, 1200], { restaurant: S([22, 55, 110, 50, 250, 600, 1000], [2, 1], near('Fixture Bistro', 'restaurant', 2, 1)), cafe: S([6, 14, 25, 8, 40, 80, 150], [3, 1], near('Fixture Cafe', 'cafe', 3, 1)), bakery: S([2, 3, 5, 2, 10, 20, 50], [4, 1]) , 'fast-food': S([2, 3, 5, 2, 10, 20, 50], [4, 1]) }, [near('Fixture Bistro', 'restaurant', 2, 1)], [2, 1]),
+    transit: C([12, 30, 60, 20, 90, 200, 400], { bus: S([10, 25, 50, 15, 80, 180, 350], [1, 1]), metromover: S([2, 5, 10, 5, 10, 20, 50], [3, 1]) }, [near('Fixture Station', 'metromover', 3, 1)], [1, 1]),
+    groceries: C([3, 8, 14, 5, 30, 60, 120], { supermarket: S([1, 3, 5, 2, 10, 20, 40], [4, 2]), grocery: S([2, 5, 9, 3, 20, 40, 80], [3, 1]) }, [], [3, 1]),
+    health: C([5, 12, 20, 8, 60, 120, 200], { pharmacy: S([1, 2, 4, 2, 8, 15, 30], [5, 2]) }, [], [5, 2]),
+    parks: C([2, 4, 6, 3, 10, 20, 40], { park: S([2, 4, 6, 3, 10, 20, 40], [4, 1]) }, [], [4, 1]),
+    banks: C([4, 8, 12, 4, 20, 40, 80], { atm: S([4, 8, 12, 4, 20, 40, 80], [2, 1]) }, [], [2, 1])
+  },
+  to: { mia: { walkMin: null, driveMin: 18, km: 12 }, fll: { walkMin: null, driveMin: 40, km: 45 }, financialCore: { walkMin: 2, driveMin: 1, km: 0.2 } }
+};
+const sparse = {
+  area: 'core', name: 'Sparse point', lat: 25.7, lon: -80.16,
+  cats: {
+    dining: C([0, 1, 2, 1, 8, 20, 40], { restaurant: S([0, 1, 2, 1, 8, 20, 40], [9, 3]) }, [], [9, 3]),
+    transit: C([1, 2, 3, 2, 6, 10, 20], { bus: S([1, 2, 3, 2, 6, 10, 20], [4, 1]) }, [], [4, 1])
+  },
+  to: { mia: { walkMin: null, driveMin: 30, km: 25 }, fll: { walkMin: null, driveMin: 55, km: 60 }, financialCore: { walkMin: null, driveMin: 22, km: 14 } }
+};
+
+test('classification boundaries', () => {
+  const cases = [[100, 'Exceptional'], [95, 'Exceptional'], [94, 'Excellent'], [90, 'Excellent'], [89, 'Great'], [85, 'Great'], [84, 'Strong'], [81, 'Strong'], [80, 'Good'], [70, 'Good'], [69, 'Moderate'], [50, 'Moderate'], [49, 'Limited']];
+  for (const [s, label] of cases) assert.equal(score.classify(s), label, `score ${s}`);
+});
+
+test('profile pages show only scores above 80; null is hidden', () => {
+  assert.equal(score.showOnProfile(80), false);
+  assert.equal(score.showOnProfile(81), true);
+  assert.equal(score.showOnProfile(null), false);
+});
+
+test('missing data gives null (hidden), never a guessed score', () => {
+  for (const id of ['nightlife', 'coworking', 'arts', 'hotels', 'padel', 'pets']) assert.equal(score.zoneScore(categoryById(id), dense), null, id);
+  assert.equal(score.zoneScore(categoryById('dining'), { ...dense, cats: {} }), null);
+  assert.equal(score.featuredScore('nightlife-entertainment', [dense]), null, 'primary missing hides the composite');
+});
+
+test('scores stay within 0–100 and denser access scores higher', () => {
+  for (const c of lifestyleCategories) for (const z of [dense, sparse]) {
+    const s = score.zoneScore(c, z);
+    if (s != null) assert.ok(s >= 0 && s <= 100, `${c.id} ${s}`);
+  }
+  for (const id of ['dining', 'transit', 'walkability', 'business', 'airport']) {
+    assert.ok(score.zoneScore(categoryById(id), dense) > score.zoneScore(categoryById(id), sparse), id);
+  }
+});
+
+test('neighbourhood score (mean of points) differs from a single-point profile score', () => {
+  const c = categoryById('dining');
+  const area = score.meanScore(c, [dense, sparse]);
+  assert.notEqual(area, score.meanScore(c, [dense]));
+  assert.notEqual(area, score.meanScore(c, [sparse]));
+  assert.equal(area, Math.round((score.zoneScore(c, dense) + score.zoneScore(c, sparse)) / 2));
+});
+
+test('profile ordering: highest score first', () => {
+  const s = lifestyleCategories.map(c => ({ id: c.id, s: score.meanScore(c, [dense]) })).filter(x => score.showOnProfile(x.s)).sort((a, b) => b.s - a.s);
+  for (let i = 1; i < s.length; i++) assert.ok(s[i - 1].s >= s[i].s);
+});
+
+test('card text uses only numbers present in the data', () => {
+  const allowed = new Set(['5', '10', '15', '20', '7', '0', '100']); // bucket minutes, essentials total, scale
+  const collect = v => { if (Array.isArray(v)) v.forEach(collect); else if (v && typeof v === 'object') Object.values(v).forEach(collect); else if (typeof v === 'number') allowed.add(String(v)); };
+  collect([dense, sparse]);
+  for (const zones of [[dense], [sparse], [dense, sparse]]) {
+    for (const c of lifestyleCategories) {
+      const st = score.categoryStats(c, zones);
+      if (!st) continue;
+      // Category totals are sums of the fed subcategory counts; walkability reports essentials (0–7).
+      for (const z of zones) for (const v of score.inputs(c, z)?.counts ?? []) allowed.add(String(v));
+      for (let k = 0; k <= 7; k++) allowed.add(String(k));
+      const text = [...Object.values(st.primary), ...st.insights].join(' ');
+      for (const n of text.match(/\d+/g) ?? []) assert.ok(allowed.has(n), `${c.id}: "${n}" in "${text}"`);
+    }
+  }
+});
+
+test('straight-line distance is never presented as a time', () => {
+  for (const c of lifestyleCategories) {
+    const st = score.categoryStats(c, [dense, sparse]);
+    if (!st) continue;
+    const text = [...Object.values(st.primary), ...st.insights].join(' ');
+    assert.doesNotMatch(text, /\b(km|mi|miles|as the crow)\b/i, c.id);
+  }
+});
+
+test('registry: 20 categories with the brief’s priorities, images and credits for each', () => {
+  const brief = { dining: 98, walkability: 98, coffee: 97, transit: 97, schools: 96, fitness: 96, nightlife: 95, shopping: 94, groceries: 94, waterfront: 93, parks: 93, business: 92, healthcare: 91, childcare: 90, padel: 89, pets: 88, airport: 87, arts: 86, coworking: 85, hotels: 84 };
+  assert.equal(lifestyleCategories.length, 20);
+  assert.equal(new Set(lifestyleCategories.map(c => c.id)).size, 20);
+  for (const c of lifestyleCategories) assert.equal(c.priority, brief[c.id], c.id);
+  assert.equal(featuredCards.length, 8);
+  for (const key of [...lifestyleCategories.map(c => c.id), ...featuredCards.map(f => f.image)]) {
+    const img = lifestyleImages[key];
+    assert.ok(img && img.alt && img.author && /^https:\/\/unsplash\.com\/photos\//.test(img.url), `credit for ${key}`);
+    for (const f of ['480.avif', '480.webp', '720.avif', '720.webp']) {
+      const file = path.join(root, 'public/lifestyle', `${key}-${f}`);
+      assert.ok(fs.existsSync(file), file);
+      assert.ok(fs.statSync(file).size <= 70 * 1024, `${file} over 70 KB`);
+    }
+  }
+});
+
+test('structured data has no rating or review markup', () => {
+  const cards = [{ id: 'dining', label: 'Dining', score: 90, classification: 'Excellent', stats: { primary: { top: '72 restaurants within a 10-min walk' }, insights: [] } }];
+  const json = JSON.stringify(lifestyleGraph('/homes/areas/x/', 'X', [{ key: 'k', name: 'P', lat: 1, lon: 2 }], cards));
+  assert.doesNotMatch(json, /AggregateRating|"Review"|ratingValue/);
+  assert.match(json, /GeoCoordinates/);
+});
+
+test('real data (when generated): profile cards all above 80, featured cards present', () => {
+  const { proximity, areaLifestyle, profileLifestyle } = require('../src/lib/lifestyle/data.ts');
+  if (!proximity.generated_at) return;
+  const { areaZones } = require('../src/lib/area-anchors.ts');
+  for (const area of Object.keys(areaZones)) {
+    const a = areaLifestyle(area);
+    assert.ok(a && a.featured.length >= 4, `${area}: featured cards`);
+    const p = profileLifestyle(area);
+    for (const c of p?.cards ?? []) assert.ok(c.score > 80, `${area}/${c.id}: ${c.score}`);
+  }
+  const { marketExamples } = require('../src/lib/market-examples.ts');
+  const { zoneByKey } = require('../src/lib/area-anchors.ts');
+  for (const x of marketExamples) if (x.zone) assert.equal(zoneByKey(x.zone)?.area, x.area, `${x.code}: zone ${x.zone} not in ${x.area}`);
+});

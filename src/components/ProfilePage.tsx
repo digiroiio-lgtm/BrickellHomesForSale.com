@@ -5,7 +5,8 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
 import { ProfileRail } from '@/components/ProfileRail';
-import { ProximitySummary } from '@/components/ProximitySection';
+import { LifestyleIntelligenceSection } from '@/components/lifestyle/LifestyleIntelligenceSection';
+import { profileLifestyle } from '@/lib/lifestyle/data';
 import { TagChip } from '@/components/TagChip';
 import { profilesForTag, tagPath, tagsFor } from '@/lib/tags';
 import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
@@ -53,6 +54,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     ['Area', area], ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label],
     ['Interior size', sqftRange(x)], ['Price band', priceRange(x)], ['Best suited to', x.bestFor.map(p => purposes[p]).join(', ')], ['Market snapshot', snapshotLabel]
   ];
+  const life = profileLifestyle(x.area, x.zone);
   return <>
     <StructuredData data={pageGraph({ path, name: profileH1(x), description: profileDescription(x), trail, kind: 'article', faqs })} />
     <div className="wrap page-header">
@@ -81,7 +83,6 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <h2>Who a {priceRange(x)} {where} {noun} fits</h2>
         <p>Best suited to {x.bestFor.map(p => purposes[p].toLowerCase()).join(', ')}. {isBrickellArea(x.area) ? <>At {priceRange(x)}, it sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>At {priceRange(x)}, compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
         <p className="pf-purpose">{x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label} ↗</Link></span>)}</p>
-        <ProximitySummary area={x.area} />
         {tags.length > 0 && <><div className="article-mark">04 — NEEDS IT MEETS</div>
         <h2>Needs this {where} {noun} meets</h2>
         <ul className="pf-needs">{tags.map(t => <li key={t.slug}><Link href={tagPath(t)}><b>{t.label}</b></Link><span>“{t.need}” · {profilesForTag(t).length} profiles</span></li>)}</ul></>}
@@ -111,6 +112,12 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) ? <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link> : areaInfo[x.area].nearby && isAreaPublished(areaInfo[x.area].nearby!) && <Link href={areaPath(areaInfo[x.area].nearby!)}>Nearby: {areaInfo[areaInfo[x.area].nearby!].name} ↗</Link>}<Link href={`/homes/?min=${x.priceMin}&max=${x.priceMax}#matches`}>All profiles at {priceRange(x)} ↗</Link><Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
     </div>
+    {life && life.cards.length > 0 && <LifestyleIntelligenceSection id="lifestyle-proximity" eyebrow={`${x.code} / LIFESTYLE & PROXIMITY`} title="Lifestyle & Proximity"
+      subtitle="Discover the lifestyle advantages within reach of this home." topLabel="Best Match"
+      cards={life.cards.slice(0, 8)} more={life.cards.slice(8)} moreLabel="Explore all lifestyle advantages" panelTitle="Why this home stands out"
+      measuredFrom={life.zoneLevel
+        ? `Measured from a public reference point in ${areaDisplay(x.area)} (${life.points[0].name}), not the exact address. Only factors scoring above 80 are shown.`
+        : `Measured from the ${areaDisplay(x.area)} public reference points (${life.points.map(p => p.name).join('; ')}), not the exact address; ranges cover all of them. Only factors scoring above 80 are shown.`} />}
     <section className="wrap section pf-related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>
       <h2 id="related-heading" className="lm-h">Similar profiles in {where} and at this budget</h2>

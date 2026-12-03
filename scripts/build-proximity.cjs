@@ -27,7 +27,6 @@ const { areaZones, destinations } = require('../src/lib/area-anchors.ts');
 
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 const UA = 'BrickellHomesForSale-proximity-build/1.0 (+https://brickellhomesforsale.com)';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- Selector parsing: 'nwr["k"="v"]["k2"~"re"]["k3"!="v"]' -> {types, conds}
 function parseSelector(sel) {
