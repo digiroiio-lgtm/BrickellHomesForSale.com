@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from '@/components/SmartLink';
@@ -12,7 +13,7 @@ const money = (n: string) => { const v = Number(n); return v >= 1_000_000 ? `$${
 // Legacy budget segments used by guide pages map onto a starting range.
 const legacyRange:Record<string,[string,string]> = {'under-1m':['any','1000000'],'1m-2m':['1000000','2000000'],'2m-plus':['2000000','any']};
 
-type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:string; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[]; profileBand?:[number,number] };
+type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:ReactNode; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[]; profileBand?:[number,number] };
 const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
 
 export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[],profileBand}:Props) {

@@ -16,6 +16,11 @@ const trail = [{ name: 'Home', path: '/' }, { name: 'Value Intelligence', path }
 
 export const metadata: Metadata = metadataFor(path, title, description);
 
+const star = (x: number, y: number, r: number) => `M${x} ${y - r}C${x + r * .18} ${y - r * .18} ${x + r * .18} ${y - r * .18} ${x + r} ${y}C${x + r * .18} ${y + r * .18} ${x + r * .18} ${y + r * .18} ${x} ${y + r}C${x - r * .18} ${y + r * .18} ${x - r * .18} ${y + r * .18} ${x - r} ${y}C${x - r * .18} ${y - r * .18} ${x - r * .18} ${y - r * .18} ${x} ${y - r}Z`;
+const earlyHeading = <><span className="vi-grad-text">Get early access to Value Intelligence</span><svg className="vi-stars" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="vi-star-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7b2ff7" /><stop offset=".5" stopColor="#c13fd8" /><stop offset="1" stopColor="#16c6c9" /></linearGradient></defs>
+  <path className="ic-star s1" d={star(14, 9, 7)} /><path className="ic-star s2" d={star(5, 16, 3.2)} /><path className="ic-star s3" d={star(20, 19, 1.8)} /></svg></>;
+
 const features = [
   { title: 'Compare value', text: 'See how prices compare.' },
   { title: 'Explore your budget', text: 'Discover what you can buy.' },
@@ -77,6 +82,6 @@ export default function ValueIntelligencePage() {
       </section>
     </div>
     <div className="wrap disclosure">{site.disclosure}</div>
-    <InquiryForm intent="value-intelligence" heading="Get early access to Value Intelligence" description="Tell us your budget and the areas you are comparing. We will let you know when Value Intelligence launches and can share matching options now." submitLabel="Notify me when it launches" />
+    <InquiryForm intent="value-intelligence" heading={earlyHeading} description="Tell us your budget and the areas you are comparing. We will let you know when Value Intelligence launches and can share matching options now." submitLabel="Notify me when it launches" />
   </>;
 }
