@@ -319,3 +319,8 @@
 }
 @media(max-width:359px){.ls-profile .ls-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+/* Rendering work: below-the-fold blocks are laid out only when they come near the screen (still in the HTML,
+   searchable and reachable by anchors). `auto` remembers each block's real height after its first render. Not used on
+   blocks above a section-nav target (similar profiles, profile FAQ): a placeholder height there would make the nav
+   land in the wrong place. */
+.ls-themes,.search-faq:not(.pf-faq),.inquiry,.footer{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
