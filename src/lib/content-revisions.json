@@ -9,7 +9,7 @@
   },
   "/buyer-guides/": {
     "date": "2026-12-04",
-    "hash": "e9db9f7996a031b21e60c65f050207829604f4d80c3f60be828e92ed940a9683"
+    "hash": "98ca628867148d8331c3d0faf715c4317447fe118cca88f7deacd17b74564220"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -1898,6 +1898,30 @@
   "/homes/tags/brickell-3-bedroom-condos/": {
     "date": "2026-12-04",
     "hash": "31040d0236b909ebccb6fe5fd2ff49147b5a968862b695aab4872b08dc79cfa5"
+  },
+  "/origin-hub/": {
+    "date": "2026-12-04",
+    "hash": "febb1b80c81ae7956bd429b261b0fe61fd19e99ae1198c8f7780e2fe8e2e11fe"
+  },
+  "/origin-hub/new-york/": {
+    "date": "2026-12-04",
+    "hash": "bfc909e449c9106ca3b8384b8364434d06569a2e8ae9a990cca5253b631f01cd"
+  },
+  "/origin-hub/canada/": {
+    "date": "2026-12-04",
+    "hash": "3c7e6b2d5aff1adcab4a42421fcad4cac13d34bec2af70320ed15f252622f641"
+  },
+  "/origin-hub/colombia/": {
+    "date": "2026-12-04",
+    "hash": "78ffe8125f7df3c8bbf92f81b813eef4030b30043b63a627aee901041069a94a"
+  },
+  "/origin-hub/chicago/": {
+    "date": "2026-12-04",
+    "hash": "9d6e678253de6f8d2cda3a930aed00c29b2acf0e2d50983ffa3c2b9e9b6be945"
+  },
+  "/origin-hub/turkiye/": {
+    "date": "2026-12-04",
+    "hash": "d38ca8ba7bb628eb0867bf04e9c6da02eaff07c1eb7774a96feb8b37ec8e0eac"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-03",

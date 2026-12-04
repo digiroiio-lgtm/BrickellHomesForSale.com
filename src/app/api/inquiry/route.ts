@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { deliver, guard } from '@/lib/inquiry-guard';
+import { origins, originCountry } from '@/lib/origins';
 import { buyerIntentId, payments, readiness, timelines } from '@/lib/readiness';
 
 export const runtime = 'nodejs';
@@ -15,7 +16,7 @@ const schema = z.object({
   segment_code: z.string().regex(/^((BHK-[A-Z]{2,5}-(ST|\d{1,2}B)\d{1,2}-(LOW|MID|HIGH|GRD)-\d{3,5})|(BHM-\d{2,3}))?$/).max(40).default(''),
   beds: choice(['studio','1','2','3','4-plus','flexible']),
   property_type: choice(['condo','luxury residence','waterfront residence','penthouse','new construction','branded residence','resale','studio','townhouse','single-family home','flexible']),
-  buyer_objective: choice(['primary-residence','second-home','investment','undecided']),
+  buyer_objective: choice(['primary-residence','second-home','investment','relocation','lifestyle','undecided']),
   preferred_area_building: z.string().trim().max(160).default(''),
   timeline: z.enum(timelines),
   payment: z.enum(payments),
@@ -23,6 +24,12 @@ const schema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(7).max(40).regex(/^[+()\d\s.\-]+$/),
   country: z.enum(['US', 'Outside the US', '']).default(''), // optional radio: empty when not chosen
+  // Origin Hub attribution: where the buyer is buying from (page or ?origin= link), and first/last touch.
+  origin: z.string().max(40).refine(v => v === '' || origins.includes(v)).default(''),
+  origin_country: z.string().max(60).refine(v => v === '' || Object.values(originCountry).includes(v)).default(''),
+  origin_page: z.string().regex(/^(\/[a-z0-9\-/]*)?$/).max(200).default(''),
+  first_touch: z.string().regex(/^[^<>]*$/).max(400).default(''),
+  last_touch: z.string().regex(/^[^<>]*$/).max(400).default(''),
   message: z.string().trim().max(1000).default(''),
   consent: z.literal('yes'),
   website: z.string().max(100).default(''),
