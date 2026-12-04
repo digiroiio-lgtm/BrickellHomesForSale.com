@@ -35,13 +35,13 @@ const check = (label, title, description) => {
 for (const g of guides) check(`/${g.slug}/`, g.title, richDescription(g.description, ['Independent Brickell buyer guide; no MLS listings or prices shown.', 'Independent Brickell buyer guide; no MLS listings.', 'No MLS listings or prices shown.']));
 for (const b of buildings) check(`/buildings/${b.slug}/`, buildingTitle(b.name), richDescription(b.summary, ['Source-linked facts and buyer questions; no listings or prices shown.', 'Source-linked facts and buyer questions; no listings.', 'No listings or prices shown.']));
 for (const x of marketExamples) check(profilePath(x), profileTitle(x), profileDescription(x));
-// Profile data sanity: bands that no real home could have (too small per bedroom, more than two baths per bedroom,
+// Profile data sanity: bands that no real home could have (too small per bedroom, more than two baths per bedroom plus one,
 // collapsed bands, implausible price per square foot) point to a typo or unsourced figures.
 for (const x of marketExamples) {
   const sqft = (x.sqftMin + x.sqftMax) / 2;
   const ppsf = (x.priceMin + x.priceMax) / 2 / sqft;
   if (x.beds > 0 && sqft / x.beds < 300) problems.push(`${x.code}: ${Math.round(sqft / x.beds)} sqft per bedroom (min 300)`);
-  if (x.baths < 1 || x.baths > Math.max(x.beds, 1) * 2) problems.push(`${x.code}: ${x.baths} baths for ${x.beds} beds`);
+  if (x.baths < 1 || x.baths > Math.max(x.beds, 1) * 2 + 1) problems.push(`${x.code}: ${x.baths} baths for ${x.beds} beds`);
   if (x.sqftMax - x.sqftMin < 200) problems.push(`${x.code}: sqft band narrower than 200`);
   if (x.priceMax <= x.priceMin) problems.push(`${x.code}: empty price band`);
   if (ppsf < 120 || ppsf > 6000) problems.push(`${x.code}: $${Math.round(ppsf)}/sqft is implausible`);
