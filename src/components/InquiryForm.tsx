@@ -15,6 +15,35 @@ const legacyRange:Record<string,[string,string]> = {'under-1m':['any','1000000']
 
 type Props = { intent:string; budget?:string; propertyType?:string; building?:string; heading?:ReactNode; description?:string; beds?:string; objective?:string; timeline?:string; message?:string; submitLabel?:string; budgetMin?:string; budgetMax?:string; floor?:string; segmentCode?:string; matchTags?:string[]; profileBand?:[number,number] };
 const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'] as const;
+const stages:[string,string][] = [['just-exploring','Just exploring'],['actively-searching','Actively searching'],['shortlisting','Shortlisting properties'],['ready-to-view','Ready to view'],['ready-to-offer','Ready to make an offer']];
+const financingSteps:[string,string][] = [['pre-approved','Mortgage pre-approved'],['pre-qualified','Pre-qualified'],['speaking-with-lenders','Speaking with lenders'],['not-started','Not started yet']];
+
+// Optional second step on the thank-you screen. It enriches the same request (same reference), never a new lead.
+function Refine({id,timeline,payment,intent}:{id:string;timeline:string;payment:string;intent:string}) {
+  const [state,setState] = useState<'open'|'sending'|'done'|'error'>('open');
+  const [stage,setStage] = useState('');
+  const [financing,setFinancing] = useState('');
+  const mortgage = payment==='mortgage';
+  if (state==='done') return <p className="refine-done">Thanks — your advisor has the full picture.</p>;
+  async function send() {
+    setState('sending');
+    const body:Record<string,string> = {id,buying_stage:stage,financing:mortgage?financing:'',timeline,payment};
+    for (const k of Object.keys(body)) if (!body[k]) delete body[k];
+    const res = await fetch('/api/inquiry/qualify/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>null);
+    if (res?.ok) { event('qualify_submit',{intent,stage:stage||'none',financing:financing||'none'}); setState('done'); } else setState('error');
+  }
+  const group = (legend:string,name:string,options:[string,string][],value:string,set:(v:string)=>void) => <fieldset className="refine-group"><legend>{legend}</legend><div className="refine-chips">{options.map(([v,l])=><label key={v}><input type="radio" name={name} value={v} checked={value===v} onChange={()=>set(v)} /><span>{l}</span></label>)}</div></fieldset>;
+  return <div className="refine">
+    <p className="refine-intro">Two optional questions help us refine your matches.</p>
+    {group('Where are you in your buying journey?','buying_stage',stages,stage,setStage)}
+    {mortgage && group('Where are you in the financing process?','financing',financingSteps,financing,setFinancing)}
+    <div className="refine-actions">
+      <button type="button" className="button" disabled={state==='sending' || (!stage && !financing)} onClick={send}>{state==='sending'?'Sending…':'Refine my matches'}</button>
+      <button type="button" className="refine-skip" onClick={()=>{event('qualify_skip',{intent});setState('done');}}>Skip for now</button>
+    </div>
+    {state==='error' && <p className="form-status" role="alert">We could not save that. You can skip — your request is already received.</p>}
+  </div>;
+}
 
 export function InquiryForm({intent,budget='',propertyType='',building='',heading,description,beds='',objective='',timeline='',message:defaultMessage='',submitLabel,budgetMin,budgetMax,floor='',segmentCode='',matchTags=[],profileBand}:Props) {
   // The buyer's own search (URL needs and budget) wins over a profile's defaults.
@@ -23,6 +52,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
   const [message,setMessage] = useState('');
+  const [lead,setLead] = useState<{id:string;timeline:string;payment:string}|null>(null);
   const [started,setStarted] = useState(false);
   const startedAt = useRef(Date.now());
   const successRef = useRef<HTMLDivElement>(null);
@@ -65,6 +95,8 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
     data.budget_segment = `${data.budget_min}-${data.budget_max}`;
     const res = await fetch('/api/inquiry/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>null);
     if (res?.ok) {
+      const body = await res.json().catch(()=>({})) as {id?:string};
+      if (body.id) setLead({id:body.id,timeline:String(data.timeline??''),payment:String(data.payment??'')});
       event('form_submit',{intent,landing_page:window.location.pathname});
       event('request_matched_options',{intent,landing_page:window.location.pathname});
       setStatus('success');
@@ -80,6 +112,8 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <span className="form-success-icon" aria-hidden="true">✓</span>
       <h3>Request received</h3>
       <p>Thank you. Your details have been sent successfully. We’ll be in touch about your Brickell home request.</p>
+      {lead && <p className="form-ref">Your reference: <b>{lead.id}</b></p>}
+      {lead && <Refine id={lead.id} timeline={lead.timeline} payment={lead.payment} intent={intent} />}
     </div> : <form key={prefill.fromSearch ? 'search' : 'default'} onSubmit={submit} onFocus={()=>{if(!started){setStarted(true);event('form_start',{intent,landing_page:window.location.pathname});}}} className="form-grid">
       <input type="hidden" name="lead_source" value="brickellhomesforsale.com" />
       <input type="hidden" name="landing_page" value="/" />
