@@ -18,14 +18,14 @@ import { CAR_FREE_PATH, RESEARCH_PATH, carFreeAreas, carFreeMeta, weights } from
 
 const groups: { heading: string; slugs: string[] }[] = [
   { heading: 'Property types', slugs: ['condos-for-sale', 'luxury-condos', 'waterfront-condos', 'penthouses', 'new-construction', 'branded-residences', 'high-rise-residences', 'resale-properties', 'pre-construction'] },
-  { heading: 'Daily life and access', slugs: ['living-in-brickell-without-a-car', 'where-to-live-if-you-work-in-brickell', 'schools-near-brickell', 'waterfront-living-in-miami', 'living-near-a-marina-in-miami'] },
-  { heading: 'Budget and building checks', slugs: ['what-can-you-buy-in-brickell-by-budget', 'condo-milestone-inspections-and-reserve-studies', 'warrantable-vs-non-warrantable-condos', 'miami-flood-zones-by-neighbourhood', 'brickell-vs-edgewater'] },
+  { heading: 'Daily life and access', slugs: ['living-in-brickell-without-a-car', 'where-to-live-if-you-work-in-brickell', 'schools-near-brickell', 'waterfront-living-in-miami', 'living-near-a-marina-in-miami', 'where-to-live-in-miami-by-lifestyle', 'miami-neighbourhoods-for-parks-and-fitness', 'miami-neighbourhoods-for-arts-and-culture', 'living-near-miami-international-airport'] },
+  { heading: 'Budget and building checks', slugs: ['what-can-you-buy-in-brickell-by-budget', 'condo-milestone-inspections-and-reserve-studies', 'warrantable-vs-non-warrantable-condos', 'miami-flood-zones-by-neighbourhood', 'brickell-vs-edgewater', 'most-affordable-neighbourhoods-near-brickell', 'buying-a-house-near-brickell'] },
   { heading: 'Brickell areas', slugs: ['brickell-key', 'brickell-avenue', 'brickell-core', 'south-brickell', 'brickell-bay-drive', 'north-brickell-miami-river'] },
   { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m'] },
   { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
-  { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules'] },
+  { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules', 'buying-a-miami-condo-remotely'] },
   { heading: 'Buyer types', slugs: ['foreign-buyers', 'primary-residence-brickell', 'second-home-brickell', 'investment-properties-brickell'] },
-  { heading: 'Comparisons', slugs: ['brickell-vs-downtown-miami', 'brickell-key-vs-brickell', 'new-construction-vs-resale', 'waterfront-vs-inland-brickell', 'condo-vs-branded-residence'] }
+  { heading: 'Comparisons', slugs: ['brickell-vs-downtown-miami', 'brickell-key-vs-brickell', 'new-construction-vs-resale', 'waterfront-vs-inland-brickell', 'condo-vs-branded-residence', 'brickell-vs-miami-beach', 'coral-gables-vs-coconut-grove'] }
 ];
 
 const url = (path: string) => `${site.origin}${path}`;

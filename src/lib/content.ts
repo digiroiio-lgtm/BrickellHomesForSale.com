@@ -13,7 +13,7 @@ export type Guide = {
   lead: string;
   checks: string[];
   decision: string;
-  sourceKeys?: ('condo' | 'tax' | 'law' | 'flood' | 'cfpb' | 'fannie' | 'dda' | 'osm' | 'county' | 'countyFlood' | 'mdcps' | 'dbprInspections' | 'fl553' | 'fl718' | 'fannieIneligible')[];
+  sourceKeys?: ('condo' | 'tax' | 'law' | 'flood' | 'cfpb' | 'fannie' | 'dda' | 'osm' | 'county' | 'countyFlood' | 'mdcps' | 'dbprInspections' | 'fl553' | 'fl718' | 'fannieIneligible' | 'fl117' | 'fl709' | 'ic3')[];
 };
 
 // Editorial criteria, not search results or representations of current inventory.
