@@ -64,7 +64,7 @@ export function NeedMatcher() {
     <div aria-live="polite">
       {started ? <>
         <ol className="nm-results">{top.map(m => <li key={m.x.code}>
-          <Link href={`${profilePath(m.x)}${query}`} className="nm-result">
+          <Link href={`${profilePath(m.x)}${query}`} className={`nm-result${m.score >= 90 ? ' nm-hi' : ''}`}>
             <span className="nm-score" style={{ '--s': m.score } as React.CSSProperties} aria-label={`Your match ${m.score} percent`}><b>{m.score}%</b><small>match</small></span>
             <span className="nm-body"><strong>{m.x.headline}</strong><span>{priceRange(m.x)} · {layout(m.x)}</span><em>{m.reasons.join(' · ')}</em></span>
           </Link>
