@@ -22,7 +22,7 @@ const { fullTitle } = require('../src/lib/seo.tsx');
 
 const problems = [];
 const bad = msg => problems.push(msg);
-const DATE = /^\d{4}-\d\d(-\d\d)?$/;
+const DATE = /^\d{4}(-\d\d(-\d\d)?)?$/;
 const KINDS = ['transaction', 'survey', 'search-interest', 'site-traffic', 'migration'];
 
 // Markets
@@ -46,7 +46,7 @@ for (const s of sources) {
   if (s.id !== crypto.createHash('sha256').update(s.url).digest('hex').slice(0, 12)) bad(`source ${s.url}: id must be sha256(url)[0:12]`);
   if (urls.has(s.url)) bad(`source ${s.url}: duplicate`); urls.add(s.url);
   if (!/^https:\/\//.test(s.url)) bad(`source ${s.id}: url must be https`);
-  if (!DATE.test(s.publishedOn) || !DATE.test(s.researchedOn)) bad(`source ${s.id}: dates must be YYYY-MM(-DD)`);
+  if (!DATE.test(s.publishedOn) || !DATE.test(s.researchedOn)) bad(`source ${s.id}: dates must be YYYY, YYYY-MM or YYYY-MM-DD`);
   if (!KINDS.includes(s.kind)) bad(`source ${s.id}: unknown kind ${s.kind}`);
   if (s.quote.split(/\s+/).length > 30) bad(`source ${s.id}: quote over 30 words (summarise, do not copy)`);
 }
@@ -55,7 +55,7 @@ for (const g of signals) {
   const src = sources.find(s => s.id === g.sourceId);
   if (!src) bad(`signal ${g.market}/${g.metric}: unknown source ${g.sourceId}`);
   else if (src.kind !== g.kind) bad(`signal ${g.market}/${g.metric}: kind ${g.kind} differs from its source (${src.kind})`);
-  if (g.market !== 'miami' && !keys.has(g.market)) bad(`signal ${g.market}: unknown market`);
+  if (!['miami'].includes(g.market) && !keys.has(g.market)) bad(`signal ${g.market}: unknown market`);
   if (typeof g.value !== 'number' || !g.label || !g.period || !DATE.test(g.recordedOn)) bad(`signal ${g.market}/${g.metric}: incomplete`);
 }
 
@@ -72,7 +72,7 @@ const meta = (label, title, description) => {
   if (description.length < 70 || description.length > 160) bad(`${label}: description ${description.length} chars (70–160)`);
   for (const v of [t, description]) { if (seen.has(v)) bad(`${label}: duplicate of ${seen.get(v)}`); seen.set(v, label); }
 };
-meta(ORIGIN_HUB_PATH, 'The Origin Hub: Where Miami Home Buyers Come From', 'Where Miami home buyers come from, from sourced market data: New York, Canada and other origin markets, with buyer guides for each one.');
+meta(ORIGIN_HUB_PATH, 'The Origin Hub: Where Miami Home Buyers Come From', 'Where Miami home buyers come from, from sourced market data: New York, Canada, Colombia and other origin markets, with a buyer guide for each.');
 for (const [k, d] of Object.entries(pages)) {
   const label = marketPath(k);
   meta(label, d.guide.title, d.guide.description);

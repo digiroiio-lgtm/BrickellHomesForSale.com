@@ -6,35 +6,40 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { OriginMap } from '@/components/OriginMap';
 import { OriginCta } from '@/components/OriginBits';
 import { site } from '@/lib/site';
-import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, signals, sourceById, type OriginMarket } from '@/lib/origin/data';
+import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, signals, sourceById, type OriginMarket } from '@/lib/origin/data';
 import { originPages } from '@/lib/origin/pages';
 import { articlePath, publishedArticles } from '@/lib/origin/articles';
 
 const path = ORIGIN_HUB_PATH;
 const title = 'The Origin Hub: Where Miami Home Buyers Come From';
-const description = 'Where Miami home buyers come from, from sourced market data: New York, Canada and other origin markets, with buyer guides for each one.';
+const description = 'Where Miami home buyers come from, from sourced market data: New York, Canada, Colombia and other origin markets, with a buyer guide for each.';
 const trail = [{ name: 'Home', path: '/' }, { name: 'Origin Hub', path }];
 export const metadata: Metadata = metadataFor(path, title, description);
 
+const ORDER = ['survey', 'transaction', 'migration', 'search-interest', 'site-traffic'];
 const sig = (key: string, metric: string) => signals.find(s => s.market === key && s.metric === metric);
 function MarketCard({ m }: { m: OriginMarket }) {
   const own = marketSignals(m.key), score = opportunityScore(m.key, researchAsOf());
   const body = <>
     <span className="eyebrow">TIER {m.tier} · {m.kind === 'country' ? 'COUNTRY' : m.kind === 'state' ? 'STATE' : 'METRO'}{m.countryCode !== 'US' && m.kind !== 'country' ? ` · ${m.country.toUpperCase()}` : ''}</span>
     <b>{m.name}{m.status === 'published' ? ' ↗' : ''}</b>
-    {own.length ? own.map(s => <span key={s.metric}><strong>{fmtSignal(s)}</strong> · {s.label} ({s.period}, {sourceById(s.sourceId)?.publisher})</span>) : <span>No published figure confirmed yet.</span>}
+    {own.length ? [...own].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).slice(0, 3).map(s => <span key={s.metric}><strong>{fmtSignal(s)}</strong> · {s.label} ({s.period}, {sourceById(s.sourceId)?.publisher})</span>) : <span>No published figure confirmed yet.</span>}
+    {own.length > 3 && <span className="micro">+{own.length - 3} more figures{m.status === 'published' ? ' on the guide' : ''}</span>}
     <span className="micro">{score.score == null ? 'Opportunity score: not enough sources yet' : `Opportunity score ${score.score}/100 (${score.confidence} confidence)`} · {m.status === 'published' ? 'Buyer guide published' : 'Being researched'}</span>
   </>;
   return m.status === 'published' ? <Link className="origin-card pub" href={marketPath(m)}>{body}</Link> : <div className="origin-card">{body}</div>;
 }
 
 export default function OriginHub() {
-  const ny = sig('new-york', 'share-of-out-of-state-buyers'), ca = sig('canada', 'share-of-international-buyers'), mia = sig('miami', 'share-of-international-views');
+  const ny = sig('new-york', 'share-of-out-of-state-buyers'), ca = sig('canada', 'share-of-international-buyers'), mia = sig('miami', 'share-of-international-views'), co = sig('colombia', 'share-of-foreign-buyers-miami-dade');
   const pages = originPages(), guides = publishedMarkets().filter(m => pages[m.key]);
-  const priority = markets.filter(m => m.tier <= 2 && !m.parent), emerging = markets.filter(m => m.tier === 3 && !m.parent);
+  const byEvidence = (a: OriginMarket, b: OriginMarket) => a.tier - b.tier || Number(b.status === 'published') - Number(a.status === 'published') || marketSignals(b.key).length - marketSignals(a.key).length || a.name.localeCompare(b.name);
+  const listed = markets.filter(m => !samePointAsParent(m)).sort(byEvidence);
+  const priority = listed.filter(m => m.tier <= 2), emerging = listed.filter(m => m.tier === 3);
   const research = latestSources(6), articles = publishedArticles().slice(0, 6);
   const faqs = [
     ...(ny ? [{ id: 'faq-1', question: 'Where do Miami’s out-of-state buyers come from?', answer: `MIAMI REALTORS reports New York as the top source state of South Florida’s out-of-state buyers, at ${fmtSignal(ny)} of them in ${ny.period}.` }] : []),
+    ...(co ? [{ id: 'faq-5', question: 'Which country buys the most in Miami-Dade?', answer: `Colombia. MIAMI REALTORS reports Colombia as the top country among Miami-Dade’s foreign buyers, at ${fmtSignal(co)} in ${co.period}.` }] : []),
     ...(ca ? [{ id: 'faq-2', question: 'Where do Florida’s international buyers come from?', answer: `Florida Realtors reports Canada as the largest source country of Florida’s international buyers, at ${fmtSignal(ca)} of international purchases (${ca.period}).` }] : []),
     { id: 'faq-3', question: 'Does search interest mean people are buying?', answer: `No. Online searches and listing views show interest, not purchases. ${mia ? `Miami drew ${fmtSignal(mia)} of US international online home-shopping views in ${mia.period}, but` : 'Search data and'} purchase shares come from different surveys and are never mixed here.` },
     { id: 'faq-4', question: 'Can I buy in Miami without travelling?', answer: 'Yes. Viewing, inspection, association approval and closing can be done remotely, using remote online notarization or a power of attorney.' }
@@ -45,13 +50,13 @@ export default function OriginHub() {
       <Breadcrumb trail={trail} />
       <span className="eyebrow">THE ORIGIN HUB / BUYER ORIGIN INTELLIGENCE</span>
       <h1>Where Miami home buyers come from</h1>
-      <p className="page-deck">Miami draws a large share of its buyers from elsewhere.{ny ? ` New York is the top source state of South Florida’s out-of-state buyers (${fmtSignal(ny)}, ${ny.period}).` : ''}{ca ? ` Canada is the top source country of Florida’s international buyers (${fmtSignal(ca)}).` : ''} This hub tracks the published evidence market by market and turns it into practical guides for buying from where you live now.</p>
+      <p className="page-deck">Miami draws a large share of its buyers from elsewhere.{ny ? ` New York is the top source state of South Florida’s out-of-state buyers (${fmtSignal(ny)}, ${ny.period}).` : ''}{ca ? ` Canada is the top source country of Florida’s international buyers (${fmtSignal(ca)}).` : ''}{co ? ` In Miami-Dade itself, Colombia leads foreign buyers (${fmtSignal(co)}, ${co.period}).` : ''} This hub tracks the published evidence market by market and turns it into practical guides for buying from where you live now.</p>
       <ReviewedBy path={path} />
       <Link className="button" href="#inquiry">Find my match <span aria-hidden="true">↗</span></Link>
     </div>
     <section className="wrap section" aria-labelledby="map-heading">
       <h2 id="map-heading">The origin map</h2>
-      <p className="index-intro">{markets.filter(m => !m.parent).length} markets on the research list. The list is a starting point for research, not a ranking: a market moves up only when published data supports it.</p>
+      <p className="index-intro">{markets.length} markets on the research list, {markets.filter(m => m.discovered).length} of them added by the research itself. The list is a starting point for research, not a ranking: a market moves up only when published data supports it.</p>
       <OriginMap />
     </section>
     {guides.length > 0 && <section className="wrap section" aria-labelledby="guides-heading">
@@ -60,7 +65,7 @@ export default function OriginHub() {
     </section>}
     <section className="wrap section" aria-labelledby="priority-heading">
       <h2 id="priority-heading">Priority origin markets</h2>
-      <p className="index-intro">Tier 1 and 2 markets. Figures appear only when a primary source confirms them; each card names its source and period.</p>
+      <p className="index-intro">Tier 1 and 2 markets. Figures appear only when the source page itself confirms them; each card names its source and period. Rankings and search interest describe attention, not purchases.</p>
       <div className="origin-cards">{priority.map(m => <MarketCard key={m.key} m={m} />)}</div>
     </section>
     <section className="wrap section" aria-labelledby="emerging-heading">

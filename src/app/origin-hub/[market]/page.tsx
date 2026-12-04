@@ -24,7 +24,7 @@ export default async function OriginMarketPage({ params }: { params: Promise<{ m
   const { m, d } = x, g = d.guide, path = marketPath(m);
   const trail = [{ name: 'Home', path: '/' }, { name: 'Origin Hub', path: ORIGIN_HUB_PATH }, { name: m.name, path }];
   const faqs = d.faqs.map((f, i) => ({ id: `faq-${i + 1}`, ...f }));
-  const sig = marketSignals(m.key), score = opportunityScore(m.key, researchAsOf());
+  const sig = [...marketSignals(m.key), ...(m.parent ? marketSignals(m.parent) : [])], score = opportunityScore(m.key, researchAsOf());
   const topic = g.title.split(':')[0];
   return <>
     <StructuredData data={pageGraph({ path, name: g.title, description: g.description, trail, kind: 'article', sourceKeys: g.sourceKeys, faqs })} />

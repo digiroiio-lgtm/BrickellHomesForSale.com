@@ -1901,23 +1901,27 @@
   },
   "/origin-hub/": {
     "date": "2026-12-04",
-    "hash": "8910a5d11c83351dd6e7dc290593279ced55ce46121ad889da9535948aea25f3"
+    "hash": "febb1b80c81ae7956bd429b261b0fe61fd19e99ae1198c8f7780e2fe8e2e11fe"
   },
   "/origin-hub/new-york/": {
     "date": "2026-12-04",
-    "hash": "14fcd3f36b2e4468f7fe9ace1a85cb159a164da360a3780d149ba117bbf75272"
+    "hash": "bfc909e449c9106ca3b8384b8364434d06569a2e8ae9a990cca5253b631f01cd"
   },
   "/origin-hub/canada/": {
     "date": "2026-12-04",
-    "hash": "8ab4578d5aad6da848212b8c433b81505529251d7807c2b19d84e789960b4657"
+    "hash": "3c7e6b2d5aff1adcab4a42421fcad4cac13d34bec2af70320ed15f252622f641"
+  },
+  "/origin-hub/colombia/": {
+    "date": "2026-12-04",
+    "hash": "78ffe8125f7df3c8bbf92f81b813eef4030b30043b63a627aee901041069a94a"
   },
   "/origin-hub/chicago/": {
     "date": "2026-12-04",
-    "hash": "973d0aade93c0c4d6204707fb9307ff5d4a629893f881f28bfae6e4e94e352ac"
+    "hash": "9d6e678253de6f8d2cda3a930aed00c29b2acf0e2d50983ffa3c2b9e9b6be945"
   },
   "/origin-hub/turkiye/": {
     "date": "2026-12-04",
-    "hash": "add014af8c84cf91c0fc2a2f9e2a3d6f3d73d84b968ac715995db339551e7456"
+    "hash": "d38ca8ba7bb628eb0867bf04e9c6da02eaff07c1eb7774a96feb8b37ec8e0eac"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-03",

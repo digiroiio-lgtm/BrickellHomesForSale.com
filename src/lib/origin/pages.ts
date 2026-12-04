@@ -19,7 +19,8 @@ function miamiAt(beds: 1 | 2) {
   const mids = xs.map(x => (x.sqftMin + x.sqftMax) / 2);
   return { n: xs.length, areas: new Set(xs.map(x => x.area)).size, brickell: xs.filter(x => isBrickellArea(x.area)).length, p25: xs.length ? q(mids, 0.25) : 0, med: xs.length ? q(mids, 0.5) : 0, p75: xs.length ? q(mids, 0.75) : 0 };
 }
-const band = `${usdShort(LO)}–${usdShort(HI)}`;
+const money = (n: number) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : usdShort(n);
+const band = `${money(LO)}–${money(HI)}`;
 const miamiRows = () => ([1, 2] as const).map(b => ({ b, m: miamiAt(b) })).filter(x => x.m.n)
   .map(({ b, m }) => [`Miami (${m.areas} areas, ${m.brickell} in Brickell)`, `${b}-bed`, `${m.n} typical profiles`, `${fmt(m.p25)}–${fmt(m.p75)} sq ft`, `${fmt(m.med)} sq ft`]);
 const compareRows = (key: 'manhattan' | 'chicago') => {
@@ -70,7 +71,7 @@ const newYork = (): DataGuide => make({
   description: 'What changes when a New Yorker buys in Miami: how far the same budget goes, New York and Florida residency, homestead and condo approvals.',
   lead: 'Tell us where in New York you live now and whether Miami will be a full move or a second home.',
   checks: ['Decide early whether Miami will be your permanent home or a second home: taxes and homestead depend on it.', 'Compare monthly costs, not only price: association fees, insurance and property tax differ from a New York co-op or condo.', 'Ask each building about its approval process and rental rules before you make an offer.'],
-  decision: `New York has been the top source state of South Florida’s out-of-state buyers for six years running, at 24% of out-of-state buyers in 2025 (MIAMI REALTORS). ${compareSentence('manhattan', 'Manhattan')} Florida does not levy a state personal income tax, but whether you stop owing New York tax depends on New York’s own residency rules.`.replace(/\s+/g, ' ').trim(),
+  decision: `New York has been the top source state of South Florida’s out-of-state buyers for six years running, at 24% of out-of-state buyers in 2025 (MIAMI REALTORS); Manhattan was also the largest out-of-state source of tax returns moving to Miami-Dade in 2022–2023 (IRS data). ${compareSentence('manhattan', 'Manhattan')} Florida does not levy a state personal income tax, but whether you stop owing New York tax depends on New York’s own residency rules.`.replace(/\s+/g, ' ').trim(),
   sourceKeys: ['miamiIntl', 'nyResidency', 'flConstitution', 'fl196', 'tax', 'ic3'],
   findings: sameBudgetFindings('manhattan', 'Manhattan'),
   detail: {
@@ -102,7 +103,7 @@ const chicago = (): DataGuide => make({
   description: 'For Chicago buyers moving to or wintering in Miami: how far the same budget goes, flood and insurance checks, building inspections, homestead and residency.',
   lead: 'Tell us whether you are moving full time or wintering in Miami, and your budget.',
   checks: ['Check the flood zone and the building’s insurance before comparing prices: both differ from Chicago.', 'Ask for the building’s milestone inspection and reserve study, which Florida requires for older condos.', 'Decide whether Miami will be your permanent home: homestead and taxes depend on it.'],
-  decision: `${compareSentence('chicago', 'downtown Chicago') || miamiSentence()} The bigger differences are flood risk, insurance and Florida’s condo inspection and reserve rules, which a Chicago buyer may not have met before. Florida does not levy a state personal income tax, but leaving Illinois for tax purposes follows Illinois’ own rules.`.replace(/\s+/g, ' ').trim(),
+  decision: `Illinois accounted for 4% of South Florida’s out-of-state buyers in 2025 (MIAMI REALTORS). ${compareSentence('chicago', 'downtown Chicago') || miamiSentence()} The bigger differences are flood risk, insurance and Florida’s condo inspection and reserve rules, which a Chicago buyer may not have met before. Florida does not levy a state personal income tax, but leaving Illinois for tax purposes follows Illinois’ own rules.`.replace(/\s+/g, ' ').trim(),
   sourceKeys: ['flood', 'fl553', 'fl718', 'flConstitution', 'fl196', 'tax'],
   findings: sameBudgetFindings('chicago', 'downtown Chicago'),
   detail: {
@@ -134,7 +135,7 @@ const canada = (): DataGuide => make({
   description: 'For Canadian buyers: how US day-count rules and Form 8840 work, FIRPTA when you sell, ITINs, paying in US dollars, and what a Miami budget reaches.',
   lead: 'Tell us how many months a year you plan to spend in Miami and your budget in US dollars.',
   checks: ['Count your US days: long winters can make you a US tax resident unless you file Form 8840.', 'Set your budget in US dollars, including fees, insurance and property tax, which are all paid in US dollars.', 'Plan for FIRPTA withholding when you sell, and whether you will need an ITIN.'],
-  decision: 'Canada is the largest source country of Florida’s international buyers, at 24% of international purchases between August 2025 and July 2026 (Florida Realtors). For a Canadian who winters in Miami, the key US rules are the substantial presence test, with the Form 8840 closer connection exception, and FIRPTA withholding when the home is sold.',
+  decision: 'Canada is the largest source country of Florida’s international buyers, at 24% of international purchases between August 2025 and July 2026 (Florida Realtors), but only 3% of Miami-Dade’s foreign buyers in 2025 (MIAMI REALTORS): most Canadians buy elsewhere in Florida. For a Canadian who winters in Miami, the key US rules are the substantial presence test, with the Form 8840 closer connection exception, and FIRPTA withholding when the home is sold.',
   sourceKeys: ['flIntl', 'irsPresence', 'firpta', 'itin', 'fl196', 'ic3'],
   findings: miamiFindings(),
   detail: {
@@ -142,6 +143,7 @@ const canada = (): DataGuide => make({
     intro: 'Canadians are the largest group of international buyers in Florida, many of them spending the winter. Buying is open to non-US residents; the rules that need planning are about time in the US, tax filings and selling later.',
     sections: [
       { heading: 'Days in the US and Form 8840', text: `The IRS treats you as a US resident for tax under the substantial presence test if you are in the US at least 31 days this year and 183 days over three years, counting all days this year, one third of last year’s and one sixth of the year before. If you meet the test but keep a closer connection to Canada, you can claim the closer connection exception on Form 8840. ${TAX_NOTE}`, checks: ['Track your US days each year.', 'Ask a cross-border tax adviser whether you should file Form 8840.', 'Check how long you can stay under your entry status.'] },
+      { heading: 'Miami or elsewhere in Florida?', text: 'Canadian buyers concentrate outside Miami: Canada leads Florida’s international purchases but accounts for 3% of Miami-Dade’s foreign buyers and 2% of foreign buyers of Miami-area new construction (MIAMI REALTORS). Choosing Miami means a city market with high-rise condos, transit and year-round activity rather than a resort town, and association rules that matter more if the home sits empty for months.', checks: ['Compare Miami with the Florida areas you already know on monthly cost, not price alone.', 'Ask each building about minimum rental terms and rules for absent owners.', 'Check what the association fee covers while you are away.'] },
       { heading: 'Paying in US dollars', text: `Prices, association fees, insurance and property tax are all in US dollars. ${miamiSentence()} Set the budget in US dollars with room for exchange-rate moves before closing.`, checks: ['Fix the budget in US dollars.', 'Plan how and when you convert currency.', 'Add closing costs and the first year of fees.'] },
       itinSection,
       firptaSection,
@@ -167,7 +169,7 @@ const turkiye = (): DataGuide => make({
   description: 'For buyers living in Türkiye: the steps of a Miami purchase from abroad, from a US-dollar budget and remote closing to ITINs, FIRPTA and safe wires.',
   lead: 'Tell us your budget in US dollars and whether the home is for your own use or for renting.',
   checks: ['Set the budget in US dollars, including association fees, insurance and property tax.', 'Plan a remote closing early: notary, power of attorney and wire transfers.', 'Ask a US tax adviser about FIRPTA and an ITIN before buying, and a Türkiye-qualified adviser about rules at home.'],
-  decision: 'Buyers living outside the US can buy in Miami and close without travelling, using remote online notarization or a power of attorney. The US rules to plan for are an ITIN if you will rent the home or file a US return, and FIRPTA withholding when you sell. Rules in Türkiye on moving money and declaring assets abroad are outside this guide.',
+  decision: 'Buyers from Türkiye made up 4% of foreign buyers of Miami-area new construction in the 22 months to November 2025 (MIAMI REALTORS). Buyers living outside the US can buy in Miami and close without travelling, using remote online notarization or a power of attorney. The US rules to plan for are an ITIN if you will rent the home or file a US return, and FIRPTA withholding when you sell. Rules in Türkiye on moving money and declaring assets abroad are outside this guide.',
   sourceKeys: ['fl117', 'fl709', 'itin', 'firpta', 'ic3', 'cfpb'],
   findings: miamiFindings(),
   detail: {
@@ -176,13 +178,14 @@ const turkiye = (): DataGuide => make({
     sections: [
       { heading: 'Budget in US dollars', text: `Prices, association fees, insurance and property tax are all in US dollars. ${miamiSentence()} Keep a margin for exchange-rate moves and transfer costs before closing.`, checks: ['Fix the budget in US dollars.', 'Add closing costs and the first year of fees.', 'Ask your bank about transfer limits and timing.'] },
       { heading: 'Closing without travelling', text: 'Florida allows remote online notarization by registered Florida online notaries (Florida Statutes chapter 117). A power of attorney is the alternative; under chapter 709 it must be signed before two witnesses and a notary. Lenders and title companies set their own rules, so confirm early.', checks: ['Ask the title company how they handle remote closings.', 'If you use a power of attorney, get its wording approved first.', 'Plan signings around the time difference.'] },
+      { heading: 'New construction: deposits and timing', text: 'Buyers from Türkiye appear most clearly in Miami’s new-construction data. Pre-construction purchases usually take staged deposits years before completion, under a contract and offering documents set by the developer. Read the deposit schedule, how deposits are held, and what happens if the project is delayed or changed, with a Florida attorney.', checks: ['Read the deposit schedule and how deposits are held.', 'Check the completion date and the developer’s rights to change the plans.', 'Compare with a completed resale home you can inspect now.'] },
       { heading: 'Financing as a non-US resident', text: 'Some US lenders offer loans to buyers living abroad, usually with a larger down payment and more documents than for US residents. Many buyers from abroad pay cash. Ask lenders early what they need.', checks: ['Ask lenders about down payment and documents.', 'Check whether the building is eligible for the loan.', 'Compare with a cash purchase.'] },
       itinSection,
       firptaSection,
       wireSection
     ],
     brief: 'Tell us your US-dollar budget and how you will use the home; we match Miami profiles and plan a remote purchase.',
-    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Financing', href: '/financing/' }, { label: 'Investment properties', href: '/investment-properties-brickell/' }]
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Financing', href: '/financing/' }, { label: 'Pre-construction buying process', href: '/pre-construction-buying-process/' }, { label: 'Investment properties', href: '/investment-properties-brickell/' }]
   },
   faqs: [
     { question: 'Can someone living in Türkiye buy property in Miami?', answer: 'Yes. People living outside the US can buy property in Florida, and the purchase can be closed remotely with remote online notarization or a power of attorney.' },
@@ -193,7 +196,42 @@ const turkiye = (): DataGuide => make({
   matrix: { heading: 'From Türkiye: what to plan', intro: 'Plan these before you make an offer.', rows: [['Budget', 'All costs in US dollars', 'Exchange rates move before closing'], ['Closing', 'Online notary or approved POA', 'Lets you close without travelling'], ['Tax numbers', 'ITIN for US filings', 'Needed to rent out or sell'], ['Wires', 'Phone-verified instructions', 'Stops the most common fraud']] }
 });
 
+// ---------------------------------------------------------------------------------------------
+// Colombia
+// ---------------------------------------------------------------------------------------------
+const colombia = (): DataGuide => make({
+  origin: 'colombia', title: 'Buying property in Miami from Colombia', eyebrow: 'Buying from Colombia',
+  description: 'For buyers living in Colombia: what the data says about demand from Colombia, new-construction deposits, US-dollar budgets, remote closing, ITIN and FIRPTA.',
+  lead: 'Tell us your budget in US dollars, whether you want a finished home or new construction, and how you will use it.',
+  checks: ['Decide between a finished home and new construction: deposits, timing and risks differ.', 'Set the budget in US dollars, including association fees, insurance and property tax.', 'Ask a US tax adviser about an ITIN and FIRPTA before buying, and a Colombia-qualified adviser about rules at home.'],
+  decision: 'Colombia is the largest source of foreign buyers in Miami: 18% of Miami-Dade’s foreign buyers and 15% of South Florida’s in 2025, and 23% of foreign buyers of Miami-area new construction in the 22 months to November 2025 (MIAMI REALTORS). Buyers living in Colombia can buy and close remotely; the US rules to plan for are an ITIN and FIRPTA withholding when they sell.',
+  sourceKeys: ['fl117', 'fl709', 'law', 'itin', 'firpta', 'ic3'],
+  findings: miamiFindings(),
+  detail: {
+    headline: 'Miami’s largest foreign buyer market, and what that means for you',
+    intro: 'Colombia leads Miami’s foreign buyers, and its buyers are especially active in new construction. That makes the choice between a finished home and a pre-construction contract the first decision, before the building or the view.',
+    sections: [
+      { heading: 'What the data shows', text: 'MIAMI REALTORS reports Colombia as the top country among Miami-Dade’s foreign buyers in 2025, at 18%, and as the largest group of foreign buyers of new construction in the Miami area, at 23%. Florida-wide, Colombia was 6% of international purchases (Florida Realtors, August 2025 to July 2026). Interest is high too: Colombia led international searches on MiamiRealtors.com in June 2025 with 13.3%, and Bogotá was the top international city searching. Searches show interest, not purchases.', checks: ['Treat market share as context, not as a reason to buy a specific home.', 'Compare finished homes and new construction at your budget.', 'Ask how long homes like yours have taken to sell or rent.'] },
+      { heading: 'New construction: deposits and timing', text: 'Pre-construction purchases usually take staged deposits years before completion, under a contract and offering documents set by the developer; Florida law sets disclosure rules for condominium sales (Florida Statutes section 718.503). Read the deposit schedule, how deposits are held, and what happens if the project is delayed or changed, with a Florida attorney.', checks: ['Read the deposit schedule and how deposits are held.', 'Check the completion date and the developer’s rights to change the plans.', 'Compare with a completed resale home you can inspect now.'] },
+      { heading: 'Budget in US dollars', text: `Prices, association fees, insurance and property tax are all in US dollars. ${miamiSentence()} Keep a margin for exchange-rate moves and transfer costs, especially across staged deposits.`, checks: ['Fix the budget in US dollars.', 'Plan currency conversion for each deposit date.', 'Add closing costs and the first year of fees.'] },
+      { heading: 'Closing without travelling', text: 'Florida allows remote online notarization by registered Florida online notaries (Florida Statutes chapter 117). A power of attorney is the alternative; under chapter 709 it must be signed before two witnesses and a notary. Confirm early that your lender and title company accept the method.', checks: ['Ask the title company how they handle remote closings.', 'If you use a power of attorney, get its wording approved first.', 'Plan signings with the title company in advance.'] },
+      itinSection,
+      firptaSection,
+      wireSection
+    ],
+    brief: 'Tell us your US-dollar budget and whether you prefer a finished home or new construction; we match Miami profiles and plan a remote purchase.',
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Pre-construction buying process', href: '/pre-construction-buying-process/' }, { label: 'New construction vs resale', href: '/new-construction-vs-resale/' }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }]
+  },
+  faqs: [
+    { question: 'Do many Colombians buy property in Miami?', answer: 'Yes. MIAMI REALTORS reports Colombia as the top country among Miami-Dade’s foreign buyers in 2025, at 18%, and 23% of foreign buyers of Miami-area new construction in the 22 months to November 2025.' },
+    { question: 'Can I buy in Miami from Colombia without travelling?', answer: 'Yes. Florida allows remote online notarization, and a power of attorney is an alternative. Confirm early that your lender and title company accept the method you choose.' },
+    { question: 'Is new construction a good choice from abroad?', answer: 'It can suit buyers who can wait and pay staged deposits, but the deposit terms, completion date and the developer’s right to change plans need review by a Florida attorney. A finished resale home can be inspected and closed now.' },
+    { question: 'What US taxes apply when I sell?', answer: 'Under FIRPTA the buyer generally withholds 15% of the price for the IRS when a foreign person sells, and the seller files a US return to settle the actual tax. Ask a US tax adviser.' }
+  ],
+  matrix: { heading: 'From Colombia: what to plan', intro: 'Plan these before you sign.', rows: [['Home type', 'Finished home or new construction', 'Decides deposits, timing and risk'], ['Budget', 'All costs in US dollars', 'Exchange rates move across deposits'], ['Closing', 'Online notary or approved POA', 'Lets you close without travelling'], ['Selling', 'FIRPTA withholding', 'Affects the cash a sale releases']] }
+});
+
 /** Legal and tax figures quoted on the pages, each tied to its primary source (checked by scripts/check-origin.cjs). */
 export const legalFacts: { text: string; sourceKey: string }[] = [{ text: '15%', sourceKey: 'firpta' }];
 /** Published market pages by market key; a market without one stays "researching" on the hub. */
-export const originPages = (): Record<string, DataGuide> => Object.fromEntries([newYork(), chicago(), canada(), turkiye()].map(d => [d.guide.origin as string, d]));
+export const originPages = (): Record<string, DataGuide> => Object.fromEntries([newYork(), chicago(), canada(), colombia(), turkiye()].map(d => [d.guide.origin as string, d]));
