@@ -9,9 +9,10 @@ import { areaPath, isAreaPublished } from '@/lib/areas';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, RESEARCH_PATH, brickellSummary, carFreeAreas, carFreeMeta, dailyNeeds, describeBand, mins, missingNeeds, weights } from '@/lib/research/car-free';
 
 const path = CAR_FREE_PATH;
-const title = 'Miami Car-Free Living Index: 18 Areas Ranked';
+const areaCount = carFreeAreas().length;
+const title = `Miami Car-Free Living Index: ${areaCount} Areas Ranked`;
 const h1 = 'Miami Car-Free Living Index: Which Areas Work Without a Car';
-const description = 'Original research: 18 Miami areas ranked by routed walk times to rail stations and six daily needs, from public reference points. Method and sources included.';
+const description = `Original research: ${areaCount} Miami-area neighbourhoods ranked by routed walk times to rail and six daily needs. Method and sources included.`;
 const trail = [{ name: 'Home', path: '/' }, { name: 'Research', path: RESEARCH_PATH }, { name: 'Car-Free Living Index', path }];
 
 export const metadata: Metadata = metadataFor(path, title, description, { article: true });

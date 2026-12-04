@@ -38,7 +38,14 @@ const areaBench: Record<AreaKey, { zip: string; jurisdiction: string }> = {
   ues: { zip: '33138', jurisdiction: 'City of Miami' }, grove: { zip: '33133', jurisdiction: 'City of Miami' },
   gables: { zip: '33134', jurisdiction: 'City of Coral Gables' }, beach: { zip: '33139', jurisdiction: 'City of Miami Beach' },
   sunny: { zip: '33160', jurisdiction: 'City of Sunny Isles Beach' }, aventura: { zip: '33180', jurisdiction: 'City of Aventura' },
-  keyb: { zip: '33149', jurisdiction: 'Village of Key Biscayne' }
+  keyb: { zip: '33149', jurisdiction: 'Village of Key Biscayne' },
+  sobe: { zip: '33139', jurisdiction: 'City of Miami Beach' }, venetian: { zip: '33139', jurisdiction: 'City of Miami Beach' },
+  fisher: { zip: '33109', jurisdiction: 'Unincorporated Miami-Dade' }, surfside: { zip: '33154', jurisdiction: 'Town of Surfside' },
+  balharbour: { zip: '33154', jurisdiction: 'Bal Harbour Village' }, nmb: { zip: '33162', jurisdiction: 'City of North Miami Beach' },
+  shores: { zip: '33138', jurisdiction: 'Village of Miami Shores' }, doral: { zip: '33178', jurisdiction: 'City of Doral' },
+  lakes: { zip: '33014', jurisdiction: 'Town of Miami Lakes' },
+  // Broward County: outside the Miami-Dade HUD area and millage table, so no benchmark is shown.
+  hallandale: { zip: '33009', jurisdiction: 'City of Hallandale Beach' }, hollywood: { zip: '33019', jurisdiction: 'City of Hollywood' }
 };
 
 export type RentBench = { zip: string; bedsUsed: number; rent: number; yieldRange: [number, number]; jurisdiction: string; mills: [number, number]; taxRange: [number, number] };

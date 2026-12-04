@@ -1,9 +1,10 @@
 {
- "generated_at": "2026-12-03",
+ "generated_at": "2026-12-04",
  "method": "Point-in-polygon lookup of each public reference point against the county-published FEMA flood zone and hurricane evacuation zone layers.",
  "sources": {
   "flood": "Miami-Dade County Open Data: FEMA Flood Zone (https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/FEMAFloodZone_gdb/FeatureServer/0)",
-  "evac": "Miami-Dade County Open Data: Hurricane Evacuation Zone (https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/HurricaneEvacZone_gdb/FeatureServer/0)"
+  "evac": "Miami-Dade County Open Data: Hurricane Evacuation Zone (https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/HurricaneEvacZone_gdb/FeatureServer/0)",
+  "nfhl": "FEMA National Flood Hazard Layer (for points outside Miami-Dade) (https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28)"
  },
  "points": {
   "core-north": {
@@ -116,28 +117,28 @@
    "name": "Wynwood Walls",
    "floodZone": "X",
    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
-   "evacZone": "null"
+   "evacZone": null
   },
   "wynwood-north": {
    "area": "wynwood",
    "name": "Roberto Clemente Park",
    "floodZone": "X",
    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
-   "evacZone": "null"
+   "evacZone": null
   },
   "midtown": {
    "area": "midtown",
    "name": "Midtown Miami",
    "floodZone": "X",
    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
-   "evacZone": "null"
+   "evacZone": null
   },
   "design-district": {
    "area": "midtown",
    "name": "Miami Design District (Palm Court)",
    "floodZone": "X",
    "subtype": "AREA OF MINIMAL FLOOD HAZARD",
-   "evacZone": "null"
+   "evacZone": null
   },
   "ues-south": {
    "area": "ues",
@@ -292,6 +293,132 @@
    "floodZone": "AE",
    "subtype": null,
    "evacZone": "A"
+  },
+  "sobe-lummus": {
+   "area": "sobe",
+   "name": "Lummus Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "sobe-flamingo": {
+   "area": "sobe",
+   "name": "Flamingo Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "venetian": {
+   "area": "venetian",
+   "name": "Di Lido Island",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "fisher": {
+   "area": "fisher",
+   "name": "Fisher Island",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "A"
+  },
+  "surfside": {
+   "area": "surfside",
+   "name": "Surfside Community Center",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "B"
+  },
+  "balharbour": {
+   "area": "balharbour",
+   "name": "Bal Harbour Village Hall",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "B"
+  },
+  "nmb-victory": {
+   "area": "nmb",
+   "name": "Victory Park",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "C"
+  },
+  "nmb-library": {
+   "area": "nmb",
+   "name": "North Miami Beach Public Library",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": "E"
+  },
+  "shores": {
+   "area": "shores",
+   "name": "Miami Shores Village Hall",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "D"
+  },
+  "doral-centre": {
+   "area": "doral",
+   "name": "Doral City Hall",
+   "floodZone": "X",
+   "subtype": "AREA OF MINIMAL FLOOD HAZARD",
+   "evacZone": "E"
+  },
+  "doral-south": {
+   "area": "doral",
+   "name": "Doral Central Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": null
+  },
+  "doral-north": {
+   "area": "doral",
+   "name": "Doral Glades Park",
+   "floodZone": "AH",
+   "subtype": null,
+   "evacZone": null
+  },
+  "lakes-main": {
+   "area": "lakes",
+   "name": "Main Street, Miami Lakes",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": null
+  },
+  "lakes-west": {
+   "area": "lakes",
+   "name": "Royal Oaks Park",
+   "floodZone": "AE",
+   "subtype": null,
+   "evacZone": null
+  },
+  "hallandale-bluesten": {
+   "area": "hallandale",
+   "name": "Peter Bluesten Park",
+   "floodZone": "AE",
+   "subtype": "COASTAL FLOODPLAIN",
+   "evacZone": null
+  },
+  "hallandale-east": {
+   "area": "hallandale",
+   "name": "Golden Isles Park",
+   "floodZone": "AE",
+   "subtype": "COASTAL FLOODPLAIN",
+   "evacZone": null
+  },
+  "hollywood-johnson": {
+   "area": "hollywood",
+   "name": "Hollywood Beach at Johnson Street",
+   "floodZone": "AE",
+   "subtype": "COASTAL FLOODPLAIN",
+   "evacZone": null
+  },
+  "hollywood-north": {
+   "area": "hollywood",
+   "name": "Hollywood North Beach Park",
+   "floodZone": "VE",
+   "subtype": "COASTAL FLOODPLAIN",
+   "evacZone": null
   }
  }
 }
