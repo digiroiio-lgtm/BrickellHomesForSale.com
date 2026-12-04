@@ -16,6 +16,7 @@ const groups = [
   { heading:'Brickell areas', slugs:['brickell-key','brickell-avenue','brickell-core','south-brickell','brickell-bay-drive','north-brickell-miami-river'] },
   { heading:'Ownership economics', slugs:['ownership-costs','hoa-fees','property-taxes','condo-insurance','brickell-condo-special-assessments','closing-costs','financing','brickell-condo-mortgage-requirements'] },
   { heading:'Compare your options', slugs:['brickell-vs-downtown-miami','brickell-key-vs-brickell','new-construction-vs-resale','waterfront-vs-inland-brickell','brickell-vs-edgewater','condo-vs-branded-residence','cash-vs-financing-brickell-condo','brickell-vs-miami-beach','coral-gables-vs-coconut-grove'] },
+  { heading:'Buying from elsewhere', slugs:['buying-in-miami-from-out-of-state-and-abroad','buying-a-home-in-miami-from-new-york','moving-from-chicago-to-miami','buying-property-in-miami-from-canada','buying-property-in-miami-from-turkiye'] },
   { heading:'Plan the purchase', slugs:['buying-a-home-in-brickell','pre-construction-buying-process','foreign-buyers','brickell-condo-closing-process','brickell-condo-application-approval','brickell-condo-rental-restrictions','brickell-condo-pet-rules','buying-a-miami-condo-remotely'] }
 ];
 const organized=new Set(groups.flatMap(g=>g.slugs));

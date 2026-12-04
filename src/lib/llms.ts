@@ -1,3 +1,4 @@
+import { dataGuideBySlug } from './research/data-guides';
 import { searchGuide, searchFaqs } from './search-guide';
 import { guides, guideBySlug } from './content';
 import { buildings } from './buildings';
@@ -24,6 +25,7 @@ const groups: { heading: string; slugs: string[] }[] = [
   { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m'] },
   { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
   { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules', 'buying-a-miami-condo-remotely'] },
+  { heading: 'Buying from elsewhere', slugs: ['buying-in-miami-from-out-of-state-and-abroad', 'buying-a-home-in-miami-from-new-york', 'moving-from-chicago-to-miami', 'buying-property-in-miami-from-canada', 'buying-property-in-miami-from-turkiye'] },
   { heading: 'Buyer types', slugs: ['foreign-buyers', 'primary-residence-brickell', 'second-home-brickell', 'investment-properties-brickell'] },
   { heading: 'Comparisons', slugs: ['brickell-vs-downtown-miami', 'brickell-key-vs-brickell', 'new-construction-vs-resale', 'waterfront-vs-inland-brickell', 'condo-vs-branded-residence', 'brickell-vs-miami-beach', 'coral-gables-vs-coconut-grove'] }
 ];
@@ -90,7 +92,8 @@ export function llmsFullTxt(): string {
     for (const slug of group.slugs) {
       const g = guideBySlug[slug];
       if (!g) continue;
-      const detail = propertyTypeContent[slug] ?? buyerGuideContent[slug] ?? residentialDetail[slug] ?? additionalDetails[slug];
+      const dg = dataGuideBySlug(slug);
+      const detail = propertyTypeContent[slug] ?? buyerGuideContent[slug] ?? residentialDetail[slug] ?? additionalDetails[slug] ?? dg?.detail;
       const matrix = matrices[slug];
       out.push(`## ${g.title}`, '', `URL: ${url(`/${slug}/`)}`, `Last reviewed: ${revisionDate(`/${slug}/`) ?? latestRevision()}`, '', g.description, '');
       out.push(detail ? `### ${detail.headline}` : `### Where to start: ${g.title.split(':')[0]}`, '', detail ? detail.intro : g.lead, '');
@@ -100,6 +103,8 @@ export function llmsFullTxt(): string {
         out.push(`### ${matrix.heading}`, '', matrix.intro, '', '| Compare | Ask for | Why it matters |', '| --- | --- | --- |', ...matrix.rows.map(r => `| ${r.map(cell => cell.replace(/\|/g, '/')).join(' | ')} |`), '');
       }
       if (slug === searchGuide.slug) for (const faq of searchFaqs) out.push(`### ${faq.question}`, '', faq.answer, '', ...faq.links.map(link => `- [${link.label}](${link.href.startsWith('/') ? url(link.href) : link.href})`), '');
+      if (dg?.findings) out.push(`### ${dg.findings.heading}`, '', dg.findings.intro, '', `| ${dg.findings.columns.join(' | ')} |`, `| ${dg.findings.columns.map(() => '---').join(' | ')} |`, ...dg.findings.rows.map(r => `| ${r.map(c => c.replace(/\|/g, '/')).join(' | ')} |`), '', dg.findings.caption, '');
+      for (const f of dg?.faqs ?? []) out.push(`### ${f.question}`, '', f.answer, '');
       out.push('### Before you decide', '', g.decision, '');
       if (detail?.brief) out.push(detail.brief, '');
       if (g.sourceKeys?.length) out.push('Primary sources:', ...g.sourceKeys.map(k => `- [${buyerSources[k].label}](${buyerSources[k].url})`), '');

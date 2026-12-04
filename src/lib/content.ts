@@ -13,8 +13,12 @@ export type Guide = {
   lead: string;
   checks: string[];
   decision: string;
-  sourceKeys?: ('condo' | 'tax' | 'law' | 'flood' | 'cfpb' | 'fannie' | 'dda' | 'osm' | 'county' | 'countyFlood' | 'mdcps' | 'dbprInspections' | 'fl553' | 'fl718' | 'fannieIneligible' | 'fl117' | 'fl709' | 'ic3')[];
+  sourceKeys?: ('condo' | 'tax' | 'law' | 'flood' | 'cfpb' | 'fannie' | 'dda' | 'osm' | 'county' | 'countyFlood' | 'mdcps' | 'dbprInspections' | 'fl553' | 'fl718' | 'fannieIneligible' | 'fl117' | 'fl709' | 'ic3' | 'miamiIntl' | 'flIntl' | 'flIntlViews' | 'flConstitution' | 'fl196' | 'nyResidency' | 'firpta' | 'itin' | 'irsPresence')[];
+  /** Where the buyer is buying from; passed to the inquiry form and the CRM. */
+  origin?: Origin;
 };
+export { origins, type Origin } from './origins';
+import type { Origin } from './origins';
 
 // Editorial criteria, not search results or representations of current inventory.
 const existingGuides: Guide[] = [

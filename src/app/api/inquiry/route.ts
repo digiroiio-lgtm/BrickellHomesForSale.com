@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { deliver, guard } from '@/lib/inquiry-guard';
+import { origins } from '@/lib/origins';
 import { buyerIntentId, payments, readiness, timelines } from '@/lib/readiness';
 
 export const runtime = 'nodejs';
@@ -23,6 +24,7 @@ const schema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(7).max(40).regex(/^[+()\d\s.\-]+$/),
   country: z.enum(['US', 'Outside the US', '']).default(''), // optional radio: empty when not chosen
+  origin: z.enum([...origins, '']).default(''), // where the buyer is buying from: page or ?origin= link
   message: z.string().trim().max(1000).default(''),
   consent: z.literal('yes'),
   website: z.string().max(100).default(''),

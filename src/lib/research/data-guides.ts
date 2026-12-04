@@ -12,6 +12,7 @@ import {
 import { marketExamples } from '../market-examples';
 import { areaLifestyle } from '../lifestyle/data';
 import { lifestyleThemes } from '../lifestyle/themes';
+import { originGuides } from './origin-guides';
 
 type Section = { heading: string; text: string; checks: string[] };
 export type Detail = { headline: string; intro: string; sections: Section[]; brief: string; related: { label: string; href: string }[] };
@@ -827,5 +828,5 @@ const remoteGuide = (): DataGuide => ({
 
 let cache: DataGuide[] | null = null;
 export const dataGuides = (): DataGuide[] => cache ??= [commuteGuide(), budgetGuide(), compareGuide(), waterGuide(), schoolGuide(), milestoneGuide(), warrantableGuide(), floodGuide(), marinaGuide(),
-  lifestyleGuide(), parksFitnessGuide(), artsGuide(), affordableGuide(), houseGuide(), airportGuide(), brickellBeachGuide(), gablesGroveGuide(), remoteGuide()];
+  lifestyleGuide(), parksFitnessGuide(), artsGuide(), affordableGuide(), houseGuide(), airportGuide(), brickellBeachGuide(), gablesGroveGuide(), remoteGuide(), ...originGuides()];
 export const dataGuideBySlug = (slug: string) => dataGuides().find(d => d.guide.slug === slug);
