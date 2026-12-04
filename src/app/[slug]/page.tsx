@@ -16,6 +16,9 @@ import { guideTrail } from '@/lib/guide-trail';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';
 import { ProfileLinks } from '@/components/ProfileLinks';
 import { guideFaqs } from '@/lib/guide-faqs';
+import { marketExamples } from '@/lib/market-examples';
+import { isBrickellArea } from '@/lib/market-segments';
+import { usdShort } from '@/lib/research/area-access';
 import { carFreeDetail, carFreeFaqs } from '@/lib/research/car-free-guide';
 import { CAR_FREE_GUIDE } from '@/lib/research/car-free';
 import { CarFreeFindings } from '@/components/CarFreeFindings';
@@ -24,7 +27,11 @@ import { GuideFindings } from '@/components/GuideFindings';
 
 export function generateStaticParams(){return guides.map(g=>({slug:g.slug}));}
 export const dynamicParams=false;
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const g=guideBySlug[slug];return g?metadataFor(`/${slug}/`,g.title,richDescription(g.description,['Independent Brickell buyer guide; no MLS listings or prices shown.','Independent Brickell buyer guide; no MLS listings.','No MLS listings or prices shown.']),{article:true,image:`/${slug}/opengraph-image/`}):{};}
+// Search-result title and description for hub pages that already rank: written for the query, computed from the profile data.
+const serpCopy:Record<string,()=>{title:string;description:string}>={
+  'condos-for-sale':()=>{const lo=Math.min(...marketExamples.filter(x=>isBrickellArea(x.area)&&(x.type==='condo'||x.type==='studio')).map(x=>x.priceMin));return {title:'Brickell Condos for Sale: Typical Prices by Area & Budget',description:`Typical Brickell condo price bands from ${usdShort(lo)}, by neighbourhood and bedrooms, plus HOA fees, taxes and the building checks to run before you buy.`};}
+};
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const g=guideBySlug[slug];const sc=serpCopy[slug]?.();if(g&&sc)return metadataFor(`/${slug}/`,sc.title,sc.description,{article:true,image:`/${slug}/opengraph-image/`});return g?metadataFor(`/${slug}/`,g.title,richDescription(g.description,['Independent Brickell buyer guide; no MLS listings or prices shown.','Independent Brickell buyer guide; no MLS listings.','No MLS listings or prices shown.']),{article:true,image:`/${slug}/opengraph-image/`}):{};}
 
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;const g=guideBySlug[slug];if(!g)notFound();
