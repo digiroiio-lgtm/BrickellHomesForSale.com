@@ -27,15 +27,22 @@ const areaGuides: Partial<Record<AreaKey, string[]>> = {
   river: ['brickell-vs-downtown-miami', 'new-construction-vs-resale'],
   key: ['brickell-key-vs-brickell', 'waterfront-vs-inland-brickell', 'second-home-brickell'],
   roads: ['buying-a-home-in-brickell', 'primary-residence-brickell'],
-  grove: ['buying-a-home-in-brickell', 'primary-residence-brickell'],
-  gables: ['buying-a-home-in-brickell', 'property-taxes'],
-  beach: ['second-home-brickell', 'investment-properties-brickell', 'brickell-condo-rental-restrictions'],
+  grove: ['coral-gables-vs-coconut-grove', 'buying-a-house-near-brickell', 'primary-residence-brickell'],
+  gables: ['coral-gables-vs-coconut-grove', 'buying-a-house-near-brickell', 'property-taxes'],
+  beach: ['brickell-vs-miami-beach', 'second-home-brickell', 'investment-properties-brickell', 'brickell-condo-rental-restrictions'],
   sunny: ['second-home-brickell', 'condo-insurance'],
   aventura: ['second-home-brickell', 'brickell-condo-special-assessments'],
   keyb: ['second-home-brickell', 'condo-insurance'],
   edgewater: ['new-construction-vs-resale', 'investment-properties-brickell'],
-  wynwood: ['buying-a-home-in-brickell', 'investment-properties-brickell'],
-  midtown: ['new-construction-vs-resale', 'investment-properties-brickell']
+  wynwood: ['miami-neighbourhoods-for-arts-and-culture', 'buying-a-house-near-brickell', 'investment-properties-brickell'],
+  midtown: ['miami-neighbourhoods-for-arts-and-culture', 'new-construction-vs-resale', 'investment-properties-brickell'],
+  sobe: ['brickell-vs-miami-beach', 'miami-neighbourhoods-for-arts-and-culture', 'brickell-condo-rental-restrictions'],
+  doral: ['living-near-miami-international-airport', 'buying-a-house-near-brickell'],
+  shores: ['buying-a-house-near-brickell', 'miami-flood-zones-by-neighbourhood'],
+  lakes: ['buying-a-house-near-brickell', 'living-near-miami-international-airport'],
+  hallandale: ['living-near-miami-international-airport', 'second-home-brickell'],
+  hollywood: ['living-near-miami-international-airport', 'second-home-brickell'],
+  downtown: ['brickell-vs-downtown-miami', 'living-near-miami-international-airport']
 };
 import { publishedTags, tagPath } from '@/lib/tags';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea, carFreeAreas, describeBand } from '@/lib/research/car-free';

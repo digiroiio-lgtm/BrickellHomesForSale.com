@@ -20,5 +20,8 @@ export const buyerSources = {
   dbprInspections: { label: 'Florida DBPR Division of Condominiums: milestone inspections and SIRS', url: 'https://condos.myfloridalicense.com/inspections/' },
   fl553: { label: 'Florida Statutes (2026) section 553.899, mandatory structural inspections', url: 'https://www.flsenate.gov/Laws/Statutes/2026/553.899' },
   fl718: { label: 'Florida Statutes (2026) section 718.112, association bylaws and reserves', url: 'https://www.flsenate.gov/Laws/Statutes/2026/718.112' },
-  fannieIneligible: { label: 'Fannie Mae Selling Guide B4-2.1-03, ineligible projects', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects' }
+  fannieIneligible: { label: 'Fannie Mae Selling Guide B4-2.1-03, ineligible projects', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects' },
+  fl117: { label: 'Florida Statutes (2026) chapter 117, notaries and remote online notarization', url: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter117/All' },
+  fl709: { label: 'Florida Statutes (2026) section 709.2105, power of attorney execution', url: 'https://www.flsenate.gov/Laws/Statutes/2026/709.2105' },
+  ic3: { label: 'FBI Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/' }
 };

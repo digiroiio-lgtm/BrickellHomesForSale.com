@@ -10,6 +10,8 @@ import {
   mins, nearest, pointsOf, profileAsOf, profilesIn, proximityAsOf, toDest, usdShort, zoneLabel
 } from './area-access';
 import { marketExamples } from '../market-examples';
+import { areaLifestyle } from '../lifestyle/data';
+import { lifestyleThemes } from '../lifestyle/themes';
 
 type Section = { heading: string; text: string; checks: string[] };
 export type Detail = { headline: string; intro: string; sections: Section[]; brief: string; related: { label: string; href: string }[] };
@@ -424,6 +426,406 @@ function marinaGuide(): DataGuide {
   };
 }
 
+// =============================================================================================
+// Third batch (December 2026). Same rules: every number computed from the site's datasets.
+// Fisher Island's walking routes cross on the ferry, so it is left out of walk-count tables.
+// =============================================================================================
+const walkKeys = () => areaKeys.filter(a => a !== 'fisher');
+const top = <T,>(xs: T[], n: number) => xs.slice(0, n);
+const walkCaption = () => `Counts are places from OpenStreetMap within a routed 10-minute walk of the best-placed public reference point in each area; times are routed on the street network (OSRM). Fisher Island is left out because its walking routes depend on the ferry. Data: ${pAsOf()}.`;
+
+// ---------------------------------------------------------------------------------------------
+// 10. Where to live in Miami by lifestyle
+// ---------------------------------------------------------------------------------------------
+function lifestyleGuide(): DataGuide {
+  const scores = areaKeys.map(a => ({ a, themes: areaLifestyle(a)?.themes ?? [] }));
+  const byTheme = lifestyleThemes.map(t => {
+    const ranked = scores.flatMap(s => { const g = s.themes.find(x => x.theme.id === t.id); return g ? [{ a: s.a, score: g.score, out: g.standsOut }] : []; })
+      .sort((x, y) => y.score - x.score);
+    return { t, ranked, out: ranked.filter(r => r.out).length };
+  }).filter(x => x.ranked.length);
+  const best = (id: string) => byTheme.find(x => x.t.id === id)?.ranked ?? [];
+  const names = (id: string, n = 3) => list(top(best(id), n).map(r => short(r.a)));
+  const slug = 'where-to-live-in-miami-by-lifestyle';
+  return {
+    guide: {
+      slug, title: 'Where to live in Miami by lifestyle: 12 themes compared', eyebrow: 'Lifestyle research',
+      description: `Miami neighbourhoods ranked on ${byTheme.length} lifestyle themes, from dining and nightlife to parks and family life, using routed access to everyday places.`,
+      intent: 'lifestyle', budget: 'any', type: 'condo', lead: 'Tell us the two or three things you do most days.',
+      checks: ['Pick the two or three themes you use every week; ignore the rest.', 'Check the walk from the building you shortlist, not just the area score.', 'Visit at the time of day you would use the area most.'],
+      decision: `Scores measure how many everyday places of each kind are within a short routed walk or drive. On that measure ${names('dining-coffee')} lead for dining and coffee, ${names('parks-outdoors')} for parks and outdoors, and ${names('waterfront')} for waterfront life.`,
+      sourceKeys: ['osm']
+    },
+    findings: {
+      heading: 'Highest-scoring areas by lifestyle theme', intro: 'Lifestyle access scores (0–100) from the same method on every area page. An area “stands out” when it scores above the median for that theme across all areas.',
+      columns: ['Theme', 'Highest scores', 'Areas that stand out'],
+      rows: byTheme.map(x => [x.t.label, top(x.ranked, 3).map(r => `${short(r.a)} (${r.score})`).join(', '), String(x.out)]),
+      caption: `Scores count places from OpenStreetMap reachable by routed walk or drive from public reference points in each area (OSRM). They measure access, not quality. Data: ${pAsOf()}.`
+    },
+    detail: {
+      headline: 'Choose the area around how you spend your week',
+      intro: 'Two buyers with the same budget can want very different neighbourhoods: one wants to walk to dinner, another wants a park and a quiet street. This guide ranks every area we cover on twelve lifestyle themes, each built from routed access to the places that theme depends on.',
+      sections: [
+        { heading: 'Walkable city life', text: `For dining, coffee and errands on foot, ${names('dining-coffee')} score highest on dining and coffee, and ${names('everyday')} on everyday essentials such as groceries, pharmacies and banks.`, checks: ['Walk the route from the building to the nearest grocery store.', 'Check opening hours of the places you would use daily.', 'Listen for street noise at night.'] },
+        { heading: 'Outdoors and active life', text: `${names('parks-outdoors')} score highest on parks and outdoors; ${names('sports-active')} on sports and active life (gyms, studios, pools and courts).`, checks: ['Check the park is open to the public, not a private club.', 'Check shade and lighting on the walking route.', 'Ask about the building’s own gym and pool.'] },
+        { heading: 'Culture, nightlife and work', text: `${names('arts-culture')} score highest on arts and culture; ${names('work-business')} on work and business (coworking, banks and hotels for visitors). Nightlife scores only where enough bars and venues are within reach.`, checks: ['Visit on a weekend evening and a weekday morning.', 'Check the walk to your office or coworking space.', 'Ask whether the building has short-term rental restrictions if quiet matters to you.'] }
+      ],
+      brief: 'Tell us the themes that matter to you; we match profiles in the areas that score highest on them.',
+      related: [{ label: 'Living in Brickell without a car', href: `/${CAR_FREE_GUIDE}/` }, { label: 'Miami neighbourhoods for parks and fitness', href: '/miami-neighbourhoods-for-parks-and-fitness/' }, { label: 'Miami neighbourhoods for arts and culture', href: '/miami-neighbourhoods-for-arts-and-culture/' }, { label: 'Where to live if you work in Brickell', href: '/where-to-live-if-you-work-in-brickell/' }]
+    },
+    faqs: [
+      { question: 'What is the best Miami neighbourhood for dining and coffee?', answer: `On routed access to restaurants, cafés and bakeries, ${list(top(best('dining-coffee'), 3).map(r => `${short(r.a)} (${r.score})`))} score highest.` },
+      { question: 'What do the lifestyle scores measure?', answer: 'How many places of each kind are within a short routed walk or drive of public reference points in an area, scaled from 0 to 100. They measure access, not quality, and do not rate any business.' },
+      { question: 'Which Miami areas are best for parks and outdoor life?', answer: `${list(top(best('parks-outdoors'), 3).map(r => `${short(r.a)} (${r.score})`))} score highest for parks and outdoors.` }
+    ],
+    matrix: { heading: 'Lifestyle: what to compare', intro: 'Compare areas on the themes you actually use.', rows: [['Daily errands', 'Grocery and pharmacy within a short walk', 'Saves the most time each week'], ['Exercise', 'Park, gym or pool near home', 'Easier to keep a routine'], ['Evenings', 'Dining and culture nearby', 'Decides how often you go out'], ['Quiet', 'Street noise and nightlife', 'Lively areas are louder at night']] }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 11. Parks and fitness / 12. Arts and culture (walk-count tables)
+// ---------------------------------------------------------------------------------------------
+function parksFitnessGuide(): DataGuide {
+  const rows = walkKeys().map(a => ({ a, parks: countWithin(a, 'walk10', 'parks'), park: nearest(a, 'parks', 'park').walk, fit: countWithin(a, 'walk10', 'fitness'), gym: nearest(a, 'fitness', 'gym').walk, well: countWithin(a, 'walk10', 'wellness') }))
+    .sort((x, y) => (y.parks + y.fit) - (x.parks + x.fit) || (x.park ?? 999) - (y.park ?? 999));
+  const mostParks = [...rows].sort((x, y) => y.parks - x.parks), mostFit = [...rows].sort((x, y) => y.fit - x.fit);
+  const gym5 = rows.filter(r => r.gym != null && r.gym <= 5);
+  const slug = 'miami-neighbourhoods-for-parks-and-fitness';
+  return {
+    guide: {
+      slug, title: 'Miami neighbourhoods for parks and fitness, by walk time', eyebrow: 'Lifestyle research',
+      description: 'How many parks, gyms, studios and healthy-living places are within a 10-minute walk in each Miami area, from routed walking data.',
+      intent: 'lifestyle', budget: 'any', type: 'condo', lead: 'Tell us how you like to exercise.',
+      checks: ['Walk from the building to the park or gym you would use most.', 'Check whether the gym is a public membership gym or a private club.', 'Ask what fitness facilities the building itself has.'],
+      decision: `${list(top(mostParks, 3).map(r => `${short(r.a)} (${r.parks})`))} have the most parks within a 10-minute walk, and ${list(top(mostFit, 3).map(r => `${short(r.a)} (${r.fit})`))} the most gyms, studios and pools.`,
+      sourceKeys: ['osm']
+    },
+    findings: {
+      heading: 'Parks and fitness within a 10-minute walk', intro: 'Most places within a routed 10-minute walk of any one of the area’s reference points, and the fastest walk to the nearest park and gym.',
+      columns: ['Area', 'Parks (10-min walk)', 'Nearest park', 'Gyms, studios, pools', 'Nearest gym', 'Healthy-living places'],
+      rows: rows.map(r => [areaLabel(r.a), String(r.parks), mins(r.park), String(r.fit), mins(r.gym), String(r.well)]),
+      caption: walkCaption()
+    },
+    detail: {
+      headline: 'Exercise is easier when it starts at the door',
+      intro: 'A park or gym within a few minutes’ walk makes a routine easier to keep. This guide counts parks, gyms, studios, pools and healthy-living places (organic markets, juice bars, plant-based cafés and recovery spas) within a routed 10-minute walk in each area.',
+      sections: [
+        { heading: 'Parks and green space', text: `${list(top(mostParks, 3).map(r => short(r.a)))} have the most parks within a 10-minute walk. Counts include small plazas and playgrounds as well as larger parks.`, checks: ['Check the size and shade of the nearest park.', 'Check dog rules if you have a pet.', 'Check lighting for early-morning or evening use.'] },
+        { heading: 'Gyms, studios and pools', text: `${gym5.length ? `${list(gym5.map(r => short(r.a)))} have a gym within a 5-minute walk of a reference point.` : 'Few areas have a gym within a 5-minute walk.'} Many towers also have their own gym and pool, which this data does not count.`, checks: ['Ask what the building gym includes and its hours.', 'Compare membership costs with the building’s own facilities.', 'Check classes or courts you would use weekly.'] },
+        { heading: 'Healthy-living places', text: `Organic markets, juice bars, plant-based cafés and recovery spas cluster in a few areas; ${list(top([...rows].sort((x, y) => y.well - x.well), 3).map(r => short(r.a)))} have the most within a 10-minute walk.`, checks: ['Check what is open early and late.', 'Walk the route at the time you would go.', 'Compare with what is a short drive away.'] }
+      ],
+      brief: 'Tell us how you exercise; we match profiles near the parks and gyms you would use.',
+      related: [{ label: 'Where to live in Miami by lifestyle', href: '/where-to-live-in-miami-by-lifestyle/' }, { label: 'Living in Brickell without a car', href: `/${CAR_FREE_GUIDE}/` }, { label: 'Waterfront living in Miami', href: '/waterfront-living-in-miami/' }]
+    },
+    faqs: [
+      { question: 'Which Miami neighbourhood has the most parks within walking distance?', answer: `${list(top(mostParks, 3).map(r => `${short(r.a)} (${r.parks})`))} have the most parks within a routed 10-minute walk of a public reference point.` },
+      { question: 'Does this include building gyms?', answer: 'No. It counts public places mapped in OpenStreetMap. Many condo towers have their own gym and pool; ask each building what it offers.' },
+      { question: 'Why is Fisher Island not in the table?', answer: 'Walking routes from Fisher Island to the mainland depend on the ferry, so a walking count would not be comparable with other areas.' }
+    ],
+    matrix: { heading: 'Parks and fitness: what to compare', intro: 'Compare homes on the exercise you will actually do.', rows: [['Park', 'Walk to the nearest park', 'Daily walks and outdoor exercise'], ['Gym', 'Building gym versus a nearby gym', 'Affects monthly costs'], ['Pool', 'Building pool and its rules', 'Rules vary between buildings'], ['Route', 'Shade, lighting and crossings', 'Decides whether you will walk']] }
+  };
+}
+
+function artsGuide(): DataGuide {
+  const rows = walkKeys().map(a => ({ a, arts: countWithin(a, 'walk10', 'arts'), gal: countWithin(a, 'walk10', 'arts', 'gallery'), thr: nearest(a, 'arts', 'theatre').walk, cin: nearest(a, 'arts', 'cinema').walk, din: countWithin(a, 'walk10', 'dining') }))
+    .sort((x, y) => y.arts - x.arts || y.din - x.din);
+  const galleries = rows.filter(r => r.gal > 0).sort((x, y) => y.gal - x.gal);
+  const theatre10 = rows.filter(r => r.thr != null && r.thr <= 10);
+  const slug = 'miami-neighbourhoods-for-arts-and-culture';
+  return {
+    guide: {
+      slug, title: 'Miami neighbourhoods for arts and culture, by walk time', eyebrow: 'Lifestyle research',
+      description: 'Museums, galleries, theatres, cinemas and restaurants within a 10-minute walk in each Miami area, from routed walking data, not opinion.',
+      intent: 'lifestyle', budget: 'any', type: 'condo', lead: 'Tell us how you spend your evenings and weekends.',
+      checks: ['Walk from the building to the venues you would use most.', 'Visit on a weekend evening to judge crowds and noise.', 'Check parking or rideshare pick-up if you will not walk.'],
+      decision: `${list(top(rows, 3).map(r => `${short(r.a)} (${r.arts})`))} have the most museums, galleries, theatres and cinemas within a 10-minute walk.${galleries.length ? ` Galleries cluster in ${list(top(galleries, 3).map(r => short(r.a)))}.` : ''}`,
+      sourceKeys: ['osm']
+    },
+    findings: {
+      heading: 'Arts and culture within a 10-minute walk', intro: 'Most places within a routed 10-minute walk of any one of the area’s reference points, and the fastest walk to the nearest theatre and cinema.',
+      columns: ['Area', 'Museums, galleries, theatres, cinemas', 'Galleries', 'Nearest theatre', 'Nearest cinema', 'Restaurants and cafés'],
+      rows: rows.map(r => [areaLabel(r.a), String(r.arts), String(r.gal), mins(r.thr), mins(r.cin), String(r.din)]),
+      caption: walkCaption()
+    },
+    detail: {
+      headline: 'Live close to what you go out for',
+      intro: 'If you go to galleries, shows and dinners often, a short walk home matters. This guide counts museums, galleries, theatres, cinemas and restaurants within a routed 10-minute walk in each area.',
+      sections: [
+        { heading: 'Museums and galleries', text: `${list(top(rows, 3).map(r => short(r.a)))} have the most arts venues within a 10-minute walk.${galleries.length ? ` ${list(top(galleries, 3).map(r => `${short(r.a)} (${r.gal})`))} have the most galleries.` : ''}`, checks: ['Check opening days; many galleries close early in the week.', 'Check event nights that bring crowds.', 'Walk the route after dark.'] },
+        { heading: 'Theatres and cinemas', text: theatre10.length ? `${list(theatre10.map(r => `${short(r.a)} (${mins(r.thr)})`))} have a theatre within a 10-minute walk.` : 'Few areas have a theatre within a 10-minute walk.', checks: ['Check the walk or rideshare time to the venues you use.', 'Check parking near the venue if you will drive.', 'Check late-night routes home.'] },
+        { heading: 'Dining around culture', text: 'Areas with many venues usually have many restaurants too, which also means more evening activity and noise. Choose a unit away from the busiest street if you want a quiet home near the action.', checks: ['Ask which side of the building is quieter.', 'Check window glazing in older towers.', 'Visit on a Friday or Saturday night.'] }
+      ],
+      brief: 'Tell us the venues you go to; we match profiles within a short walk.',
+      related: [{ label: 'Where to live in Miami by lifestyle', href: '/where-to-live-in-miami-by-lifestyle/' }, { label: 'Brickell vs Miami Beach', href: '/brickell-vs-miami-beach/' }, { label: 'Living in Brickell without a car', href: `/${CAR_FREE_GUIDE}/` }]
+    },
+    faqs: [
+      { question: 'Which Miami neighbourhood is best for arts and culture?', answer: `On routed walking access, ${list(top(rows, 3).map(r => `${short(r.a)} (${r.arts} venues)`))} have the most museums, galleries, theatres and cinemas within a 10-minute walk.` },
+      { question: 'Does this rate museums or galleries?', answer: 'No. It counts places mapped in OpenStreetMap within a routed walk. It does not judge quality.' },
+      { question: 'Are lively areas noisy?', answer: 'Often, especially on weekend nights. Check the side of the building, the floor and the glazing, and visit at night before you buy.' }
+    ],
+    matrix: { heading: 'Arts and culture: what to compare', intro: 'Compare homes on the evenings you will actually have.', rows: [['Venues', 'Walk to the places you visit', 'Decides how often you go'], ['Noise', 'Street side and floor', 'Lively areas are louder'], ['Late routes', 'Lighting and rideshare pick-up', 'Getting home safely'], ['Parking', 'Guest parking at the building', 'Matters when you host']] }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 13. Most affordable near Brickell / 14. Buying a house near Brickell (profiles + drive)
+// ---------------------------------------------------------------------------------------------
+const NEAR_DRIVE = 15;
+function affordableGuide(): DataGuide {
+  const rows = areaKeys.map(a => { const xs = profilesIn(a), d = toDest(a, 'financialCore').drive; const lo = [...xs].sort((x, y) => x.priceMin - y.priceMin)[0]; return { a, xs, d, lo, under: xs.filter(x => x.priceMin < 500_000).length }; })
+    .filter(r => r.lo && r.d != null && r.d <= NEAR_DRIVE).sort((x, y) => x.lo.priceMin - y.lo.priceMin || (x.d ?? 99) - (y.d ?? 99));
+  const lead = top(rows, 4);
+  const slug = 'most-affordable-neighbourhoods-near-brickell';
+  return {
+    guide: {
+      slug, title: 'Most affordable neighbourhoods near Brickell', eyebrow: 'Budget research',
+      description: `Areas within a ${NEAR_DRIVE}-minute drive of Brickell ranked by their lowest typical price band, with the layout at that price and the drive time.`,
+      intent: 'budget', budget: 'any', type: 'condo', lead: 'Tell us your budget and how you will get to work.',
+      checks: ['Compare the all-in monthly cost, not just the price: fees, taxes and insurance differ by building.', 'Check the drive at rush hour, not only the no-traffic time.', 'Ask for current availability; typical bands are not homes on offer today.'],
+      decision: `Within a ${NEAR_DRIVE}-minute drive of Brickell City Centre, the lowest typical bands start in ${list(lead.map(r => `${short(r.a)} (from ${usdShort(r.lo.priceMin)})`))}. Entry bands are usually studios and one-bedroom condos.`,
+      sourceKeys: ['osm']
+    },
+    findings: {
+      heading: `Lowest typical price band within ${NEAR_DRIVE} minutes of Brickell`, intro: 'The lowest-priced typical profile in each area, with its layout, the number of profiles starting under $500K, and the drive to Brickell City Centre without traffic.',
+      columns: ['Area', 'Lowest band', 'Layout', 'Profiles from under $500K', 'Drive to Brickell City Centre'],
+      rows: rows.map(r => [areaLabel(r.a), `${usdShort(r.lo.priceMin)}–${usdShort(r.lo.priceMax)}`, `${r.lo.beds === 0 ? 'Studio' : `${r.lo.beds}-bed`} ${r.lo.type.replace('-', ' ')}`, `${r.under} of ${r.xs.length}`, mins(r.d)]),
+      caption: `${profileCaption()} ${travelCaption()}`
+    },
+    detail: {
+      headline: 'Lower entry prices, a short drive from Brickell',
+      intro: 'If Brickell itself is above budget, nearby areas can offer a lower entry price with a short commute. This guide lists every area within a short drive of Brickell City Centre by its lowest typical price band.',
+      sections: [
+        { heading: 'Where entry prices start lowest', text: `${list(lead.map(r => `${short(r.a)} (${usdShort(r.lo.priceMin)}–${usdShort(r.lo.priceMax)})`))} have the lowest typical bands within ${NEAR_DRIVE} minutes.`, checks: ['Check the building’s age and recent assessments.', 'Check financing: some lower-priced buildings are non-warrantable.', 'Compare association fees per square foot.'] },
+        { heading: 'What the lower price buys', text: 'Entry bands are usually studios or one-bedroom condos, often in older buildings. Older towers can mean higher fees, milestone repairs or special assessments that offset a lower price.', checks: ['Ask for the milestone inspection and reserve study.', 'Ask about approved or proposed assessments.', 'Check the insurance cost for the unit.'] },
+        { heading: 'The commute trade-off', text: 'Drive times here assume no traffic. Bridges and the Brickell grid slow down at rush hour; areas on Metrorail or the Metromover can be quicker at peak times without a car.', checks: ['Drive the route at rush hour.', 'Check parking cost at your office.', 'Check the walk to the nearest rail station.'] }
+      ],
+      brief: 'Tell us your budget and commute; we match the lowest-cost profiles that still fit your day.',
+      related: [{ label: 'What can you buy in Brickell by budget', href: '/what-can-you-buy-in-brickell-by-budget/' }, { label: 'Where to live if you work in Brickell', href: '/where-to-live-if-you-work-in-brickell/' }, { label: 'Warrantable vs non-warrantable condos', href: '/warrantable-vs-non-warrantable-condos/' }, { label: 'Condo milestone inspections and reserve studies', href: '/condo-milestone-inspections-and-reserve-studies/' }]
+    },
+    faqs: [
+      { question: 'What is the cheapest area near Brickell?', answer: `By lowest typical price band within a ${NEAR_DRIVE}-minute drive of Brickell City Centre: ${list(lead.map(r => `${short(r.a)} (from ${usdShort(r.lo.priceMin)})`))}.` },
+      { question: 'Are these homes for sale now?', answer: 'No. They are typical profiles banded from the public market at the snapshot date, not listings. Ask us for current availability.' },
+      { question: 'Is a cheaper building always cheaper to own?', answer: 'No. Older buildings can carry higher association fees, insurance and special assessments. Compare the all-in monthly cost.' }
+    ],
+    matrix: { heading: 'Affordable areas: what to compare', intro: 'Compare all-in costs and the commute, not just the price.', rows: [['Price', 'Entry band and layout', 'Sets the down payment'], ['Fees', 'Association fee per square foot', 'Often higher in older towers'], ['Building', 'Inspections, reserves, assessments', 'Hidden future costs'], ['Commute', 'Rush-hour drive or rail', 'Time cost every day']] }
+  };
+}
+
+function houseGuide(): DataGuide {
+  const rows = areaKeys.map(a => ({ a, xs: profilesIn(a).filter(x => x.type === 'single-family'), d: toDest(a, 'financialCore').drive }))
+    .filter(r => r.xs.length).sort((x, y) => (x.d ?? 99) - (y.d ?? 99));
+  const near = rows.filter(r => r.d != null && r.d <= NEAR_DRIVE);
+  const all = rows.flatMap(r => r.xs);
+  const slug = 'buying-a-house-near-brickell';
+  return {
+    guide: {
+      slug, title: 'Buying a house near Brickell: areas, prices and drive', eyebrow: 'Single-family homes',
+      description: 'Where to find single-family houses near Brickell: typical price bands, bedrooms and interior sizes by area, with the drive to Brickell City Centre.',
+      intent: 'house', budget: 'any', type: 'single-family home', lead: 'Tell us the size of house and the commute you want.',
+      checks: ['Get a wind-mitigation and four-point inspection; they drive insurance cost.', 'Check the flood zone and elevation certificate for the lot.', 'Check the roof age and permits with the building department.'],
+      decision: `Brickell is mostly condominium towers; typical house profiles within a ${NEAR_DRIVE}-minute drive of Brickell City Centre are in ${list(near.map(r => `${short(r.a)} (${mins(r.d)} drive)`))}. Across ${rows.length} areas, typical house bands span ${bandText(all)}.`,
+      sourceKeys: ['osm', 'countyFlood']
+    },
+    findings: {
+      heading: 'Typical single-family profiles by area', intro: 'Single-family profiles in each area, their price span, layouts and interior sizes, sorted by the drive to Brickell City Centre without traffic.',
+      columns: ['Area', 'Drive to Brickell City Centre', 'Profiles', 'Price span', 'Bedrooms', 'Interior'],
+      rows: rows.map(r => [areaLabel(r.a), mins(r.d), String(r.xs.length), bandText(r.xs), beds(r.xs), sqft(r.xs)]),
+      caption: `${profileCaption()} ${travelCaption()}`
+    },
+    detail: {
+      headline: 'A house and a yard, close to the towers',
+      intro: 'Brickell is almost entirely condominiums. Buyers who want a house, a yard and no association building usually look at the neighbourhoods around it. This guide shows where typical house profiles sit and how far each area is by car.',
+      sections: [
+        { heading: 'Closest to Brickell', text: `${list(near.map(r => `${short(r.a)} (${bandText(r.xs)})`))} are within a ${NEAR_DRIVE}-minute drive of Brickell City Centre without traffic.`, checks: ['Drive the route at rush hour.', 'Check street parking and guest parking rules.', 'Check the homeowners’ association, if any, and its rules.'] },
+        { heading: 'Costs that differ from a condo', text: 'A house has no condo association fee, but the owner pays the roof, the exterior, the yard, the pool and the full insurance policy, including windstorm cover. Flood insurance is often required by lenders in high-risk zones.', checks: ['Get insurance quotes before you make an offer.', 'Budget for roof and exterior upkeep.', 'Check whether the house has impact windows and shutters.'] },
+        { heading: 'Lot and flood checks', text: 'Elevation and drainage vary from street to street. Ask for the elevation certificate and check the FEMA flood zone for the exact lot; see the flood zone guide for each area’s reference points.', checks: ['Request the elevation certificate.', 'Ask the seller about past flooding and claims.', 'Check permits for additions and pools.'] }
+      ],
+      brief: 'Tell us the size of house and commute you want; we match house profiles that fit.',
+      related: [{ label: 'Miami flood zones by neighbourhood', href: '/miami-flood-zones-by-neighbourhood/' }, { label: 'Coral Gables vs Coconut Grove', href: '/coral-gables-vs-coconut-grove/' }, { label: 'Most affordable neighbourhoods near Brickell', href: '/most-affordable-neighbourhoods-near-brickell/' }, { label: 'Where to live if you work in Brickell', href: '/where-to-live-if-you-work-in-brickell/' }]
+    },
+    faqs: [
+      { question: 'Are there houses in Brickell?', answer: `A few, mainly in ${list(near.filter(r => isBrickellArea(r.a)).map(r => short(r.a)))}; most of Brickell is condominium towers. Other nearby house profiles are in ${list(near.filter(r => !isBrickellArea(r.a)).map(r => short(r.a)))}.` },
+      { question: 'How much does a house near Brickell cost?', answer: `Typical single-family bands within a ${NEAR_DRIVE}-minute drive span ${bandText(near.flatMap(r => r.xs))}. These are typical profiles, not listings.` },
+      { question: 'What inspections should I get for a Miami house?', answer: 'A general inspection, a four-point inspection and a wind-mitigation inspection, plus a roof inspection and a check of permits. Insurers often ask for the four-point and wind-mitigation reports.' }
+    ],
+    matrix: { heading: 'Houses: what to compare', intro: 'Compare houses on the costs a condo association would otherwise carry.', rows: [['Insurance', 'Windstorm and flood quotes', 'Often the largest running cost'], ['Roof', 'Age and permits', 'Affects insurance and repairs'], ['Lot', 'Elevation and drainage', 'Flood risk varies by street'], ['Commute', 'Rush-hour drive to work', 'Time cost every day']] }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 15. Living near Miami International Airport
+// ---------------------------------------------------------------------------------------------
+function airportGuide(): DataGuide {
+  const rows = areaKeys.map(a => ({ a, mia: toDest(a, 'mia').drive, fll: toDest(a, 'fll').drive, core: toDest(a, 'financialCore').drive }))
+    .sort((x, y) => (x.mia ?? 999) - (y.mia ?? 999));
+  const q = top(rows, 5), fllFirst = rows.filter(r => r.fll != null && r.mia != null && r.fll < r.mia).sort((x, y) => (x.fll ?? 99) - (y.fll ?? 99));
+  const both = rows.filter(r => r.mia != null && r.mia <= 15 && r.core != null && r.core <= 15);
+  const slug = 'living-near-miami-international-airport';
+  return {
+    guide: {
+      slug, title: 'Living near Miami International Airport: drive times', eyebrow: 'Access research',
+      description: 'Drive times from every Miami area to Miami International (MIA) and Fort Lauderdale (FLL) airports and to Brickell, routed on the street network.',
+      intent: 'travel', budget: 'any', type: 'condo', lead: 'Tell us how often you fly and from which airport.',
+      checks: ['Drive the route at the times you usually fly.', 'Check flight paths and aircraft noise over the building.', 'Compare rideshare and parking costs at each airport.'],
+      decision: `${list(q.map(r => `${short(r.a)} (${mins(r.mia)})`))} are the shortest drives to MIA without traffic. ${fllFirst.length ? `From ${list(fllFirst.map(r => short(r.a)))}, Fort Lauderdale’s airport is the closer one.` : ''}`.trim(),
+      sourceKeys: ['osm']
+    },
+    findings: {
+      heading: 'Drive times to the airports and Brickell', intro: 'Fastest routed drive from any of the area’s reference points, without traffic, sorted by the drive to MIA.',
+      columns: ['Area', 'Drive to MIA', 'Drive to FLL', 'Drive to Brickell City Centre'],
+      rows: rows.map(r => [areaLabel(r.a), mins(r.mia), mins(r.fll), mins(r.core)]),
+      caption: travelCaption()
+    },
+    detail: {
+      headline: 'For frequent flyers, the airport run is part of the commute',
+      intro: 'If you fly every week, the drive to the airport matters as much as the drive to the office. This guide routes every area we cover to Miami International (MIA) and Fort Lauderdale-Hollywood International (FLL).',
+      sections: [
+        { heading: 'Closest to MIA', text: `${list(q.map(r => `${short(r.a)} (${mins(r.mia)})`))} have the shortest no-traffic drives to MIA.${both.length ? ` ${list(both.map(r => short(r.a)))} are within 15 minutes of both MIA and Brickell City Centre.` : ''}`, checks: ['Drive to the terminal at your usual flight times.', 'Check the route’s highway access and tolls.', 'Compare rideshare costs.'] },
+        { heading: 'When Fort Lauderdale is closer', text: fllFirst.length ? `From ${list(fllFirst.map(r => `${short(r.a)} (${mins(r.fll)} to FLL)`))}, FLL is a shorter drive than MIA. Compare the airlines and routes you fly from each.` : 'From every area we cover, MIA is closer than FLL.', checks: ['Check which airport serves your usual routes.', 'Compare parking and rideshare costs.', 'Check I-95 traffic at your travel times.'] },
+        { heading: 'Aircraft noise', text: 'Being close to an airport can also mean being under a flight path. Noise depends on runway use and wind, not only distance. This guide does not measure noise.', checks: ['Visit the home at different times of day.', 'Ask the airport about flight paths over the address.', 'Check window glazing and insulation.'] }
+      ],
+      brief: 'Tell us how often you fly; we match profiles with a short airport run.',
+      related: [{ label: 'Where to live if you work in Brickell', href: '/where-to-live-if-you-work-in-brickell/' }, { label: 'Second homes in Brickell', href: '/second-home-brickell/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }]
+    },
+    faqs: [
+      { question: 'Which Miami neighbourhood is closest to the airport?', answer: `${list(q.slice(0, 3).map(r => `${short(r.a)} (${mins(r.mia)})`))} have the shortest routed drives to Miami International without traffic.` },
+      { question: 'How long is the drive from Brickell to MIA?', answer: `About ${mins(Math.min(...brickellKeys.map(a => toDest(a, 'mia').drive ?? 999)))} without traffic from the closest Brickell reference point. Allow much longer at rush hour.` },
+      { question: 'Does this guide measure aircraft noise?', answer: 'No. Check flight paths with the airport and visit the home at different times of day.' }
+    ],
+    matrix: { heading: 'Airport access: what to compare', intro: 'Compare homes on the trips you make most.', rows: [['Airport', 'MIA or FLL for your routes', 'Decides which drive matters'], ['Drive', 'Peak-time drive to the terminal', 'No-traffic times are a floor'], ['Noise', 'Flight paths over the building', 'Varies with runway and wind'], ['Parking', 'Airport parking or rideshare cost', 'Adds up for frequent flyers']] }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 16. Brickell vs Miami Beach / 17. Coral Gables vs Coconut Grove (shared comparison)
+// ---------------------------------------------------------------------------------------------
+function compareAreas(A: AreaKey[], B: AreaKey[]) {
+  const best = (f: (a: AreaKey) => number | null, keys: AreaKey[]) => { const v = keys.map(f).filter((x): x is number => x != null); return v.length ? Math.min(...v) : null; };
+  const most = (f: (a: AreaKey) => number, keys: AreaKey[]) => Math.max(...keys.map(f));
+  const zones = (keys: AreaKey[]) => { const f = keys.flatMap(floodPoints); return { sfha: f.filter(p => isSfha(p.floodZone)).length, n: f.length, evac: [...new Set(f.map(p => p.evacZone).filter(Boolean))].sort().join(', ') || 'none' }; };
+  const two = (xs: MarketExample[]) => { const t = xs.filter(x => x.beds === 2); return t.length ? `${bandText(t)} (${t.length})` : 'none'; };
+  const sf = (xs: MarketExample[]) => { const t = xs.filter(x => x.type === 'single-family'); return t.length ? `${bandText(t)} (${t.length})` : 'none'; };
+  const pA = A.flatMap(profilesIn), pB = B.flatMap(profilesIn), zA = zones(A), zB = zones(B);
+  const cnt = (cat: string) => [String(most(a => countWithin(a, 'walk10', cat), A)), String(most(a => countWithin(a, 'walk10', cat), B))];
+  const drv = (dest: string) => [mins(best(a => toDest(a, dest).drive, A)), mins(best(a => toDest(a, dest).drive, B))];
+  const rows: string[][] = [
+    ['Public reference points', String(A.reduce((n, a) => n + pointsOf(a).length, 0)), String(B.reduce((n, a) => n + pointsOf(a).length, 0))],
+    ['Drive to Brickell City Centre (no traffic)', ...drv('financialCore')],
+    ['Drive to Miami International (no traffic)', ...drv('mia')],
+    ['Grocery stores within a 10-minute walk', ...cnt('groceries')],
+    ['Restaurants and cafés within a 10-minute walk', ...cnt('dining')],
+    ['Parks within a 10-minute walk', ...cnt('parks')],
+    ['Gyms, studios and pools within a 10-minute walk', ...cnt('fitness')],
+    ['Museums, galleries, theatres within a 10-minute walk', ...cnt('arts')],
+    ['Walk to nearest marina', mins(best(a => nearest(a, 'waterfront', 'marina').walk, A)), mins(best(a => nearest(a, 'waterfront', 'marina').walk, B))],
+    ['Reference points in a FEMA high-risk flood zone', `${zA.sfha} of ${zA.n}`, `${zB.sfha} of ${zB.n}`],
+    ['Hurricane evacuation zones at those points', zA.evac, zB.evac],
+    ['Typical profiles and price span', `${pA.length}, ${bandText(pA)}`, `${pB.length}, ${bandText(pB)}`],
+    ['2-bedroom profiles', two(pA), two(pB)],
+    ['Single-family profiles', sf(pA), sf(pB)]
+  ];
+  return { rows, pA, pB, zA, zB, core: drv('financialCore'), din: cnt('dining'), parks: cnt('parks') };
+}
+
+function brickellBeachGuide(): DataGuide {
+  const MB: AreaKey[] = ['beach', 'sobe'];
+  const c = compareAreas(brickellKeys, MB);
+  const slug = 'brickell-vs-miami-beach';
+  return {
+    guide: {
+      slug, title: 'Brickell vs Miami Beach: access, flood and price', eyebrow: 'Neighbourhood comparison',
+      description: 'Brickell and Miami Beach compared on drive times, walkable dining and parks, flood zones and typical prices, from the same public data for both.',
+      intent: 'compare-areas', budget: 'any', type: 'condo', lead: 'Tell us whether work or the beach matters more day to day.',
+      checks: ['Drive the causeway at rush hour if you will commute to Brickell.', 'Check the FEMA flood zone and elevation certificate for each building.', 'Check short-term rental rules; Miami Beach restricts them in many zones.'],
+      decision: `Miami Beach (including South Beach) is ${c.core[1]} by car from Brickell City Centre without traffic. Up to ${c.din[0]} restaurants and cafés are within a 10-minute walk in Brickell and ${c.din[1]} in Miami Beach. Typical prices span ${bandText(c.pA)} in Brickell and ${bandText(c.pB)} in Miami Beach.`,
+      sourceKeys: ['osm', 'countyFlood']
+    },
+    findings: { heading: 'Brickell and Miami Beach side by side', intro: 'Best value across each side’s public reference points: the most places within a 10-minute walk and the fastest routed times. Miami Beach includes South Beach.', columns: ['Measure', 'Brickell', 'Miami Beach'], rows: c.rows, caption: `${travelCaption()} Flood and evacuation zones: Miami-Dade County layers (${dataDate(floodAsOf())}). ${profileCaption()}` },
+    detail: {
+      headline: 'Work on the mainland or live by the ocean',
+      intro: 'Brickell is the financial district on the mainland; Miami Beach is a barrier island across Biscayne Bay. Both are walkable and dense. The trade-off is usually the commute and the setting.',
+      sections: [
+        { heading: 'Commute and access', text: `From Miami Beach, Brickell City Centre is ${c.core[1]} by car without traffic over the causeways, which slow down at peak times. Brickell has Metrorail and Metromover; Miami Beach relies on buses, trolleys and cars.`, checks: ['Drive the causeway at your commute time.', 'Check parking at your office.', 'Check bus or trolley routes near the building.'] },
+        { heading: 'Daily life', text: `Both sides are dense: up to ${c.din[0]} restaurants and cafés within a 10-minute walk in Brickell and ${c.din[1]} in Miami Beach, and up to ${c.parks[0]} versus ${c.parks[1]} parks.`, checks: ['Walk from the building to groceries.', 'Visit on a weekend night for noise.', 'Check event and tourist seasons.'] },
+        { heading: 'Flood and buildings', text: `${c.zA.sfha} of ${c.zA.n} Brickell reference points and ${c.zB.sfha} of ${c.zB.n} Miami Beach points are in a FEMA high-risk flood zone. Elevation, garage flood barriers and the building’s storm plan matter on both sides.`, checks: ['Request the elevation certificate.', 'Ask about flood barriers and garage flooding.', 'Read the milestone inspection and reserve study.'] }
+      ],
+      brief: 'Tell us how you split your week between work and the beach; we match profiles on the side that fits.',
+      related: [{ label: 'Brickell vs Edgewater', href: '/brickell-vs-edgewater/' }, { label: 'Miami flood zones by neighbourhood', href: '/miami-flood-zones-by-neighbourhood/' }, { label: 'Brickell condo rental restrictions', href: '/brickell-condo-rental-restrictions/' }, { label: 'Waterfront living in Miami', href: '/waterfront-living-in-miami/' }]
+    },
+    faqs: [
+      { question: 'How far is Miami Beach from Brickell?', answer: `About ${c.core[1]} by car from Brickell City Centre without traffic, from the closest Miami Beach reference point. Causeway traffic can add a lot at peak times.` },
+      { question: 'Is Brickell or Miami Beach more expensive?', answer: `Typical profiles span ${bandText(c.pA)} in Brickell and ${bandText(c.pB)} in Miami Beach. Compare the same layout and the all-in monthly cost.` },
+      { question: 'Which has more flood risk?', answer: `${c.zA.sfha} of ${c.zA.n} Brickell reference points and ${c.zB.sfha} of ${c.zB.n} Miami Beach points are in a FEMA high-risk zone. Check the exact building’s zone and elevation certificate.` }
+    ],
+    matrix: { heading: 'Brickell vs Miami Beach: what to compare', intro: 'Compare the same layout on both sides.', rows: [['Commute', 'Causeway drive versus rail', 'Peak traffic changes the picture'], ['Rentals', 'Short-term rental rules', 'Miami Beach restricts many zones'], ['Flood', 'Zone, elevation, garage barriers', 'Affects insurance and access'], ['Setting', 'Bay and city versus ocean', 'Decides daily life']] }
+  };
+}
+
+function gablesGroveGuide(): DataGuide {
+  const c = compareAreas(['gables'], ['grove']);
+  const slug = 'coral-gables-vs-coconut-grove';
+  return {
+    guide: {
+      slug, title: 'Coral Gables vs Coconut Grove: access, flood and price', eyebrow: 'Neighbourhood comparison',
+      description: 'Coral Gables and Coconut Grove compared on drive times, walkable places, flood zones and typical condo and house prices, from the same public data.',
+      intent: 'compare-areas', budget: 'any', type: 'single-family home', lead: 'Tell us whether you want a house or a condo, and where you work.',
+      checks: ['Compare the commute to Brickell at rush hour from each.', 'Check the FEMA flood zone and elevation for the exact lot.', 'Check city rules: Coral Gables has strict design and renovation reviews.'],
+      decision: `Coral Gables is ${c.core[0]} and Coconut Grove ${c.core[1]} by car from Brickell City Centre without traffic. Typical prices span ${bandText(c.pA)} in Coral Gables and ${bandText(c.pB)} in Coconut Grove.`,
+      sourceKeys: ['osm', 'countyFlood']
+    },
+    findings: { heading: 'Coral Gables and Coconut Grove side by side', intro: 'Best value across each area’s public reference points: the most places within a 10-minute walk and the fastest routed times.', columns: ['Measure', 'Coral Gables', 'Coconut Grove'], rows: c.rows, caption: `${travelCaption()} Flood and evacuation zones: Miami-Dade County layers (${dataDate(floodAsOf())}). ${profileCaption()}` },
+    detail: {
+      headline: 'Two leafy neighbourhoods, two different feels',
+      intro: 'Coral Gables is a planned city with its own government and design rules. Coconut Grove is a bayfront neighbourhood of the City of Miami. Both offer houses and condos a short drive from Brickell.',
+      sections: [
+        { heading: 'Commute and access', text: `Coral Gables is ${c.core[0]} and Coconut Grove ${c.core[1]} from Brickell City Centre by car without traffic. Both have Metrorail stations along US-1.`, checks: ['Drive to work at rush hour.', 'Check the walk to the nearest Metrorail station.', 'Check parking at your office.'] },
+        { heading: 'Daily life', text: `Up to ${c.din[0]} restaurants and cafés are within a 10-minute walk in Coral Gables and ${c.din[1]} in Coconut Grove; up to ${c.parks[0]} versus ${c.parks[1]} parks.`, checks: ['Walk from the home to groceries.', 'Check school options you are considering.', 'Visit on weekends and weekday evenings.'] },
+        { heading: 'Houses, rules and flood', text: `${c.zA.sfha} of ${c.zA.n} Coral Gables reference points and ${c.zB.sfha} of ${c.zB.n} Coconut Grove points are in a FEMA high-risk flood zone. Coral Gables reviews exterior changes, colours and renovations; check the rules before you plan work.`, checks: ['Check renovation permits and design review rules.', 'Request the elevation certificate.', 'Check tree and landscape rules for the lot.'] }
+      ],
+      brief: 'Tell us whether you want a house or a condo; we match profiles in the area that fits.',
+      related: [{ label: 'Buying a house near Brickell', href: '/buying-a-house-near-brickell/' }, { label: 'Schools near Brickell', href: '/schools-near-brickell/' }, { label: 'Miami flood zones by neighbourhood', href: '/miami-flood-zones-by-neighbourhood/' }, { label: 'Property taxes', href: '/property-taxes/' }]
+    },
+    faqs: [
+      { question: 'Is Coral Gables or Coconut Grove closer to Brickell?', answer: `By car without traffic, Coral Gables is ${c.core[0]} and Coconut Grove ${c.core[1]} from Brickell City Centre, measured from the closest reference point in each.` },
+      { question: 'Which is more expensive?', answer: `Typical profiles span ${bandText(c.pA)} in Coral Gables and ${bandText(c.pB)} in Coconut Grove. Compare the same home type and size.` },
+      { question: 'Which has more flood risk?', answer: `${c.zA.sfha} of ${c.zA.n} Coral Gables reference points and ${c.zB.sfha} of ${c.zB.n} Coconut Grove points are in a FEMA high-risk zone. Check the exact lot’s zone and elevation.` }
+    ],
+    matrix: { heading: 'Coral Gables vs Coconut Grove: what to compare', intro: 'Compare the same home type in both.', rows: [['Rules', 'City design and renovation reviews', 'Affects what you can change'], ['Flood', 'Lot elevation and zone', 'Bayfront streets sit lower'], ['Commute', 'US-1 and Metrorail', 'Peak traffic on US-1'], ['Home type', 'House versus condo supply', 'Shapes the shortlist']] }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 18. Buying a Miami condo remotely (process, sourced)
+// ---------------------------------------------------------------------------------------------
+const remoteGuide = (): DataGuide => ({
+  guide: {
+    slug: 'buying-a-miami-condo-remotely', title: 'Buying a Miami condo remotely: notary, POA and wires', eyebrow: 'Transaction guide',
+    description: 'How out-of-town buyers buy a Miami condo without flying in: video tours, inspections, remote online notarization, power of attorney and wire-fraud checks.',
+    intent: 'remote', budget: 'any', type: 'condo', lead: 'Tell us where you live and how you plan to close.',
+    checks: ['Confirm early that your lender and title company accept remote online notarization.', 'If you use a power of attorney, have the title company approve its wording before you sign.', 'Confirm wiring instructions by phone, using a number you verified yourself, before sending money.'],
+    decision: 'Florida law allows remote online notarization by registered online notaries, so many buyers close without travelling. Where a power of attorney is used instead, Florida requires it to be signed before two witnesses and a notary. The largest avoidable risk is wire fraud: never act on emailed wiring instructions alone.',
+    sourceKeys: ['fl117', 'fl709', 'ic3', 'cfpb']
+  },
+  detail: {
+    headline: 'You can buy without flying in, if every step is checked',
+    intro: 'Many Miami condos are bought by people living elsewhere. Every step can be done remotely: viewing, inspection, association approval, financing and closing. Each one needs a check that a buyer on site would make in person.',
+    sections: [
+      { heading: 'Viewing and inspection', text: 'Ask for a live video tour, not a recorded one, so you can direct the camera: views, noise, corridors, the garage and the amenities. Hire your own licensed inspector and ask for photos and a video walk-through of the report.', checks: ['Ask to see the view and listen at the window during the tour.', 'Hire your own inspector, not one chosen by the seller.', 'Ask the inspector to check windows, the AC and signs of water.'] },
+      { heading: 'Signing remotely', text: 'Florida Statutes chapter 117 allows remote online notarization by registered Florida online notaries over audio-video, and documents notarized this way can be recorded. Lenders and title companies set their own rules, so confirm early. A power of attorney is the alternative: under chapter 709 it must be signed by the buyer, two witnesses and a notary, and title companies often want to approve its wording.', checks: ['Ask the title company how they handle remote closings.', 'Check your lender allows remote signing for your loan.', 'If you use a power of attorney, get its wording approved first.'] },
+      { heading: 'Moving money safely', text: 'Criminals send fake emails that look like they come from the title company or agent, with new wiring instructions. The FBI’s Internet Crime Complaint Center (IC3) collects reports of this fraud. Call the title company on a number you found yourself before every wire, and confirm receipt the same day.', checks: ['Verify wiring instructions by phone before sending.', 'Treat any change of instructions as suspicious.', 'If money is misdirected, call your bank at once and report to IC3.'] }
+    ],
+    brief: 'Tell us where you live and your timeline; we plan a remote purchase with checks at each step.',
+    related: [{ label: 'Brickell condo closing process', href: '/brickell-condo-closing-process/' }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Brickell condo application approval', href: '/brickell-condo-application-approval/' }, { label: 'Closing costs', href: '/closing-costs/' }]
+  },
+  faqs: [
+    { question: 'Can I buy a Miami condo without being there?', answer: 'Yes. Viewing, inspection, association approval, financing and closing can all be done remotely, using remote online notarization or a power of attorney for the signing.' },
+    { question: 'Does Florida allow remote online notarization?', answer: 'Yes. Florida Statutes chapter 117 allows registered Florida online notaries to notarize documents over audio-video communication. Your lender and title company must also accept it.' },
+    { question: 'How do I avoid wire fraud when closing?', answer: 'Confirm wiring instructions by phone with the title company, using a number you verified yourself, before every transfer. Never act on emailed changes. Report fraud to your bank and to the FBI’s IC3.' }
+  ],
+  matrix: { heading: 'Remote purchase: what to check', intro: 'Each step needs a check you would otherwise make in person.', rows: [['Tour', 'Live video, not recorded', 'You choose what to see'], ['Inspection', 'Your own licensed inspector', 'Independent of the seller'], ['Signing', 'Online notary or approved POA', 'Lender and title must accept it'], ['Wires', 'Phone-verified instructions', 'Stops the most common fraud']] }
+});
+
 let cache: DataGuide[] | null = null;
-export const dataGuides = (): DataGuide[] => cache ??= [commuteGuide(), budgetGuide(), compareGuide(), waterGuide(), schoolGuide(), milestoneGuide(), warrantableGuide(), floodGuide(), marinaGuide()];
+export const dataGuides = (): DataGuide[] => cache ??= [commuteGuide(), budgetGuide(), compareGuide(), waterGuide(), schoolGuide(), milestoneGuide(), warrantableGuide(), floodGuide(), marinaGuide(),
+  lifestyleGuide(), parksFitnessGuide(), artsGuide(), affordableGuide(), houseGuide(), airportGuide(), brickellBeachGuide(), gablesGroveGuide(), remoteGuide()];
 export const dataGuideBySlug = (slug: string) => dataGuides().find(d => d.guide.slug === slug);
