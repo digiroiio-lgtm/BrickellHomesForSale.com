@@ -168,8 +168,16 @@ const describe = (x: MarketExample, withScore: boolean) => {
   return [look(true) + body(checks), look(true) + body(shortChecks), look(false) + body(checks), look(false) + body(shortChecks), body(checks)]
     .find(t => t.length <= 160) ?? fit(look(false) + body(shortChecks), 160);
 };
-const descClash = new Set(marketExamples.filter(x => marketExamples.some(y => y.code !== x.code && describe(y, false) === describe(x, false))).map(x => x.code));
-export const profileDescription = (x: MarketExample) => describe(x, descClash.has(x.code));
+// Built lazily and in one pass: this module also ships to the browser, and an all-pairs check here
+// once blocked the home page's main thread for ~10 s on phones.
+let descClash: Set<string> | null = null;
+const clashes = () => {
+  if (descClash) return descClash;
+  const byText = new Map<string, string[]>();
+  for (const x of marketExamples) { const t = describe(x, false); byText.set(t, [...(byText.get(t) ?? []), x.code]); }
+  return descClash = new Set([...byText.values()].filter(c => c.length > 1).flat());
+};
+export const profileDescription = (x: MarketExample) => describe(x, clashes().has(x.code));
 
 export function profileFaqs(x: MarketExample) {
   const area = areas[x.area].label;

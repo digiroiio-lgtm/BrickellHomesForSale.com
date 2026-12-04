@@ -90,7 +90,9 @@ const usd = (n: number) => n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(2).repla
 export const priceRange = (s: Pick<Segment, 'priceMin' | 'priceMax'>) => `${usd(s.priceMin)}–${usd(s.priceMax)}`;
 export const layout = (s: Pick<Segment, 'beds' | 'baths'>) => s.beds === 0 ? `Studio · ${s.baths} bath` : `${s.beds}+${s.baths}`;
 export const layoutWords = (s: Pick<Segment, 'beds' | 'baths'>) => s.beds === 0 ? 'studio' : `${s.beds}-bedroom, ${s.baths}-bath`;
-export const sqftRange = (s: Pick<Segment, 'sqftMin' | 'sqftMax'>) => `${s.sqftMin.toLocaleString('en-US')}–${s.sqftMax.toLocaleString('en-US')} sqft`;
+// Thousands separator without Intl: toLocaleString is slow in browsers and this runs on many cards.
+const comma = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+export const sqftRange = (s: Pick<Segment, 'sqftMin' | 'sqftMax'>) => `${comma(s.sqftMin)}–${comma(s.sqftMax)} sqft`;
 export const segmentTitle = (s: Segment) => `${areas[s.area].label} · ${layout(s)} · ${floorBands[s.floorBand].label.split(' (')[0]} · ${priceRange(s)}`;
 
 // Buyer budget steps used by the inquiry form and the matcher (USD).
