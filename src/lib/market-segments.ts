@@ -27,7 +27,18 @@ export const areas = {
   sunny: { label: 'Sunny Isles Beach', short: 'SIB' },
   downtown: { label: 'Downtown Miami', short: 'DTN' },
   aventura: { label: 'Aventura', short: 'AVE' },
-  keyb: { label: 'Key Biscayne', short: 'KB' }
+  keyb: { label: 'Key Biscayne', short: 'KB' },
+  sobe: { label: 'South Beach', short: 'SOBE' },
+  venetian: { label: 'Venetian Islands', short: 'VEN' },
+  fisher: { label: 'Fisher Island', short: 'FI' },
+  surfside: { label: 'Surfside', short: 'SUR' },
+  balharbour: { label: 'Bal Harbour', short: 'BAL' },
+  nmb: { label: 'North Miami Beach', short: 'NMB' },
+  shores: { label: 'Miami Shores', short: 'MSH' },
+  doral: { label: 'Doral', short: 'DOR' },
+  lakes: { label: 'Miami Lakes', short: 'MLK' },
+  hallandale: { label: 'Hallandale Beach', short: 'HAL' },
+  hollywood: { label: 'Hollywood Beach', short: 'HWB' }
 } as const;
 export type AreaKey = keyof typeof areas;
 export const brickellAreas: AreaKey[] = ['bay', 'core', 'river', 'west', 'south', 'key', 'roads'];

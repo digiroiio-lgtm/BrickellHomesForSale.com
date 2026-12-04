@@ -28,6 +28,17 @@ export const areaInfo: Record<AreaKey, AreaInfo> = {
   wynwood: { slug: 'wynwood-buena-vista', name: 'Wynwood and Buena Vista', popularity: 51, intro: 'Art, dining and design districts with character houses and newer low-rise homes, north of Downtown.' },
   midtown: { slug: 'midtown-design-district', name: 'Midtown & Design District', popularity: 54, intro: 'Mid-rise towers, shopping and the Design District’s galleries and boutiques, between Edgewater and Wynwood.' },
   ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.', nearby: 'wynwood' },
+  fisher: { slug: 'fisher-island', name: 'Fisher Island', popularity: 77.9, intro: 'A private island off South Beach reached by ferry or private boat, with low-rise villas, mid-rise residences and a few estate homes.', nearby: 'sobe' },
+  hallandale: { slug: 'hallandale-beach', name: 'Hallandale Beach', popularity: 75.9, intro: 'A small Broward County city just north of Aventura, with older and newer condos near the ocean and single-family streets inland.' },
+  lakes: { slug: 'miami-lakes', name: 'Miami Lakes', popularity: 75.4, intro: 'A planned suburban town in north-west Miami-Dade built around lakes, with mostly family houses and townhouses and a walkable Main Street.' },
+  sobe: { slug: 'south-beach', name: 'South Beach', popularity: 75, intro: 'The southern end of Miami Beach, from Art Deco walk-ups to oceanfront towers, with the beach, Lincoln Road and Flamingo Park within walking distance.' },
+  shores: { slug: 'miami-shores', name: 'Miami Shores', popularity: 74.6, intro: 'A leafy village of single-family homes on wide, tree-lined streets north of the Upper East Side, a short drive from the Design District.' },
+  surfside: { slug: 'surfside', name: 'Surfside', popularity: 70.6, intro: 'A small oceanfront town between Miami Beach and Bal Harbour, with a short main street, beachfront condos and low-rise residential blocks.' },
+  doral: { slug: 'doral', name: 'Doral', popularity: 69.9, intro: 'A city west of Miami International Airport with newer townhouse and house communities, mid-rise condos and large business parks.' },
+  hollywood: { slug: 'hollywood-beach', name: 'Hollywood Beach', popularity: 67.9, intro: 'The oceanfront strip of Hollywood in Broward County, known for its Broadwalk, with condos by the sand and houses on the Intracoastal side.' },
+  nmb: { slug: 'north-miami-beach', name: 'North Miami Beach', popularity: 57, intro: 'A mainland city in north-east Miami-Dade, west of Sunny Isles, with modest single-family homes and older condos at some of the area’s lower prices.' },
+  balharbour: { slug: 'bal-harbour', name: 'Bal Harbour', popularity: 56.1, intro: 'A small village at the north end of Miami Beach’s barrier island, with oceanfront towers, a gated residential section and a luxury shopping centre.' },
+  venetian: { slug: 'venetian-islands', name: 'Venetian Islands', popularity: 36, intro: 'A chain of small residential islands along the Venetian Causeway between Downtown Miami and South Beach, with waterfront houses and a few mid-rise condos.', nearby: 'sobe' },
   roads: { slug: 'the-roads', name: 'The Roads', popularity: 31, intro: 'A leafy, low-rise neighbourhood of houses and small buildings right next to Brickell.', guide: { href: '/buying-a-home-in-brickell/', label: 'Buying a home in Brickell' } }
 };
 

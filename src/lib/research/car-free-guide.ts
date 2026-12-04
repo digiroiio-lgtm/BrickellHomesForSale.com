@@ -39,7 +39,7 @@ export const carFreeDetail = {
   ],
   brief: 'Share the trips you make each week and your budget; we match profiles in the areas where those trips are a short walk.',
   related: [
-    { label: 'Miami Car-Free Living Index: all 18 areas', href: CAR_FREE_PATH },
+    { label: 'Miami Car-Free Living Index: all areas', href: CAR_FREE_PATH },
     { label: 'Living in Brickell’s Financial Core', href: '/brickell-core/' },
     { label: 'Brickell vs Downtown Miami', href: '/brickell-vs-downtown-miami/' },
     { label: 'Walkable Brickell condos by budget', href: '/homes/tags/walkable-financial-core/' }

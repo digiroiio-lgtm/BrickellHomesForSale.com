@@ -40,7 +40,7 @@ const today = [
   { href: '/homes/#neighbourhoods', title: 'Neighbourhood price pages', text: 'Price bands and profiles for each Miami area.' },
   { href: '/ownership-costs/', title: 'Ownership costs guide', text: 'Everything to budget for beyond the price.' },
   { href: '/property-taxes/', title: 'Property taxes after purchase', text: 'How taxes reset when you buy.' },
-  { href: CAR_FREE_PATH, title: 'Car-Free Living Index', text: '18 areas ranked by walk access to rail and daily needs.' }
+  { href: CAR_FREE_PATH, title: 'Car-Free Living Index', text: 'Neighbourhoods ranked by walk access to rail and daily needs.' }
 ];
 
 export default function ValueIntelligencePage() {
