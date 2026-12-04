@@ -34,7 +34,7 @@ export const areaIdentity: Record<AreaKey, AreaIdentity> = {
   downtown: { identity: 'The Metropolitan', value: 'Opportunity' },
   edgewater: { identity: 'The Modern Visionary', value: 'Modernity' },
   midtown: { identity: 'The Tastemaker', value: 'Aesthetics' },
-  wynwood: { identity: 'The Independent Creator', value: 'Individuality' },
+  wynwood: headlineIdentities.wynwood,
   ues: { identity: 'The Authentic Individual', value: 'Authenticity' },
   roads: { identity: 'The Rooted Urbanite', value: 'Belonging' },
   // Expansion areas
