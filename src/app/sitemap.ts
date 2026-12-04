@@ -8,6 +8,9 @@ import { marketExamples } from '@/lib/market-examples';
 import { profilePath } from '@/lib/profiles';
 import { publishedTags, tagPath } from '@/lib/tags';
 import { areaPath, publishedAreas } from '@/lib/areas';
+import { ORIGIN_HUB_PATH, marketPath, publishedMarkets } from '@/lib/origin/data';
+import { originPages } from '@/lib/origin/pages';
+import { articlePath, publishedArticles } from '@/lib/origin/articles';
 
 // Guide and building dates are validated against their editorial content fingerprints.
 import revisions from '@/lib/content-revisions.json';
@@ -28,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/research/'),
     entry('/value-intelligence/'),
     entry('/research/miami-car-free-living-index/'),
+    entry(ORIGIN_HUB_PATH),
+    ...publishedMarkets().filter(m => originPages()[m.key]).map(m => entry(marketPath(m))),
+    ...publishedArticles().map(a => entry(articlePath(a))),
     ...buildings.map(b => entry(`/buildings/${b.slug}/`)),
     // /homes/ joins the sitemap while it has segments or budget profiles; segment pages only while published (3+ current options each).
     ...(homesLive() ? [entry('/homes/')] : []),

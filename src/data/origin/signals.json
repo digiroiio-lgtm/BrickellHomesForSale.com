@@ -1,0 +1,35 @@
+[
+ {
+  "market": "new-york",
+  "metric": "share-of-out-of-state-buyers",
+  "label": "Share of South Florida’s out-of-state buyers",
+  "value": 24,
+  "unit": "%",
+  "period": "2025",
+  "sourceId": "8265cbe0bc79",
+  "kind": "survey",
+  "recordedOn": "2026-12-04"
+ },
+ {
+  "market": "canada",
+  "metric": "share-of-international-buyers",
+  "label": "Share of Florida’s international buyers",
+  "value": 24,
+  "unit": "%",
+  "period": "Aug 2025–Jul 2026",
+  "sourceId": "5a8c49ddc143",
+  "kind": "survey",
+  "recordedOn": "2026-12-04"
+ },
+ {
+  "market": "miami",
+  "metric": "share-of-international-views",
+  "label": "Miami’s share of US international online home-shopping views",
+  "value": 10.3,
+  "unit": "%",
+  "period": "Q1 2026",
+  "sourceId": "f5e85aaf1032",
+  "kind": "search-interest",
+  "recordedOn": "2026-12-04"
+ }
+]

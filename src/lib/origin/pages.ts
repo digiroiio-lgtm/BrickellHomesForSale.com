@@ -1,12 +1,12 @@
-// Origin guides: buying in Miami from New York, Chicago, Canada or Türkiye, plus a hub.
+// Origin Hub market pages: buying in Miami from New York, Chicago, Canada or Türkiye.
 // Framed by where the buyer lives, never by nationality or any other personal characteristic.
 // Market statistics appear only where a published source states them (New York, Canada, Miami overall);
 // tax and legal points cite the statute or agency and stop short of advice.
-import type { DataGuide } from './data-guides';
-import type { Origin } from '../content';
+import type { DataGuide } from '../research/data-guides';
 import { marketExamples } from '../market-examples';
-import { isBrickellArea, dataDate, profileAsOf, usdShort } from './area-access';
-import { originCompare, originCompareAsOf, originComparePrice } from './origin-compare';
+import { isBrickellArea, dataDate, profileAsOf, usdShort } from '../research/area-access';
+import { originCompare, originCompareAsOf, originComparePrice } from './compare';
+import { ORIGIN_HUB_PATH } from './data';
 
 const [LO, HI] = originComparePrice;
 const r10 = (n: number) => Math.round(n / 10) * 10;
@@ -26,7 +26,8 @@ const compareRows = (key: 'manhattan' | 'chicago') => {
   const a = originCompare.find(x => x.key === key);
   return a ? a.rows.map(r => [a.label, `${r.beds}-bed`, `${r.n} active listings`, `${fmt(r.sqftP25)}–${fmt(r.sqftP75)} sq ft`, `${fmt(r.sqftMedian)} sq ft`]) : [];
 };
-const compareCaption = (city: string) => `${city}: active for-sale condo and co-op listings on Zillow, ${band}, counted inside a fixed area on ${dataDate(originCompareAsOf)}; only counts and interior-size quartiles are kept. Miami: the site’s typical banded profiles whose price band overlaps ${band}, interior taken as the middle of each 200 sq ft band; snapshot ${dataDate(profileAsOf())}. Neither side is a list of homes for sale.`;
+const coverage = (key: 'manhattan' | 'chicago') => (originCompare.find(x => x.key === key)?.rows ?? []).filter(r => r.sized / r.n < 0.6).map(r => ` Interior size is recorded on ${r.sized} of ${r.n} ${r.beds}-bed listings, so that range is less certain.`).join('');
+const compareCaption = (city: string, key: 'manhattan' | 'chicago') => `${city}: active for-sale condo and co-op listings on Zillow, ${band}, counted inside a fixed area on ${dataDate(originCompareAsOf)}; only counts and interior-size quartiles are kept.${coverage(key)} Miami: the site’s typical banded profiles whose price band overlaps ${band}, interior taken as the middle of each 200 sq ft band; snapshot ${dataDate(profileAsOf())}. Neither side is a list of homes for sale.`;
 /** One sentence comparing median interiors, or nothing when a side is missing. */
 function compareSentence(key: 'manhattan' | 'chicago', place: string) {
   const a = originCompare.find(x => x.key === key);
@@ -47,14 +48,14 @@ const wireSection = { heading: 'Moving money safely', text: 'Criminals send fake
 const firptaSection = { heading: 'When you sell: FIRPTA withholding', text: 'If you are a foreign person for US tax purposes when you sell, the buyer generally must withhold 15% of the sale price under FIRPTA and pay it to the IRS; you then file a US return to settle the actual tax. Exceptions exist, for example when the buyer will live in the home and the price is $300,000 or less. Plan for this at purchase, because it affects how much cash a sale releases.', checks: ['Ask a US tax adviser how FIRPTA applies to your sale.', 'Keep purchase and improvement records for your US return.', 'Check whether you need an ITIN before you file.'] };
 const itinSection = { heading: 'A US tax number: the ITIN', text: 'The IRS issues an Individual Taxpayer Identification Number (ITIN) to people who need a US taxpayer number for federal tax purposes but cannot get a Social Security number, for example to report rental income or a sale. An ITIN is for tax only: it does not authorise work or change immigration status.', checks: ['Ask whether you will need an ITIN to rent out or later sell the home.', 'Apply early: it is needed before your first US return.', 'Keep it separate from any visa planning.'] };
 
-type Spec = { origin: Origin; slug: string; title: string; eyebrow: string; description: string; lead: string; checks: string[]; decision: string; sourceKeys: NonNullable<DataGuide['guide']['sourceKeys']>; findings?: DataGuide['findings']; detail: DataGuide['detail']; faqs: DataGuide['faqs']; matrix: DataGuide['matrix'] };
+type Spec = { origin: string; title: string; eyebrow: string; description: string; lead: string; checks: string[]; decision: string; sourceKeys: NonNullable<DataGuide['guide']['sourceKeys']>; findings?: DataGuide['findings']; detail: DataGuide['detail']; faqs: DataGuide['faqs']; matrix: DataGuide['matrix'] };
 const make = (s: Spec): DataGuide => ({
-  guide: { slug: s.slug, title: s.title, eyebrow: s.eyebrow, description: s.description, intent: `origin-${s.origin}`, budget: 'any', type: 'condo', lead: s.lead, checks: s.checks, decision: s.decision, sourceKeys: s.sourceKeys, origin: s.origin },
+  guide: { slug: s.origin, title: s.title, eyebrow: s.eyebrow, description: s.description, intent: `origin-${s.origin}`, budget: 'any', type: 'condo', lead: s.lead, checks: s.checks, decision: s.decision, sourceKeys: s.sourceKeys, origin: s.origin },
   detail: s.detail, faqs: s.faqs, matrix: s.matrix, findings: s.findings
 });
 const sameBudgetFindings = (key: 'manhattan' | 'chicago', city: string): DataGuide['findings'] => {
   const rows = [...compareRows(key), ...miamiRows()];
-  return rows.length ? { heading: `Same budget: ${city} and Miami`, intro: `Interior size around ${band}, by bedrooms. The middle half of homes falls in the range shown.`, columns: ['Where', 'Layout', 'Counted', 'Middle half', 'Median'], rows, caption: compareCaption(city) } : undefined;
+  return rows.length ? { heading: `Same budget: ${city} and Miami`, intro: `Interior size around ${band}, by bedrooms. The middle half of homes falls in the range shown.`, columns: ['Where', 'Layout', 'Counted', 'Middle half', 'Median'], rows, caption: compareCaption(city, key) } : undefined;
 };
 const miamiFindings = (): DataGuide['findings'] => {
   const rows = miamiRows();
@@ -65,7 +66,7 @@ const miamiFindings = (): DataGuide['findings'] => {
 // New York
 // ---------------------------------------------------------------------------------------------
 const newYork = (): DataGuide => make({
-  origin: 'new-york', slug: 'buying-a-home-in-miami-from-new-york', title: 'Buying a home in Miami from New York', eyebrow: 'Buying from New York',
+  origin: 'new-york', title: 'Buying a home in Miami from New York', eyebrow: 'Buying from New York',
   description: 'What changes when a New Yorker buys in Miami: how far the same budget goes, New York and Florida residency, homestead and condo approvals.',
   lead: 'Tell us where in New York you live now and whether Miami will be a full move or a second home.',
   checks: ['Decide early whether Miami will be your permanent home or a second home: taxes and homestead depend on it.', 'Compare monthly costs, not only price: association fees, insurance and property tax differ from a New York co-op or condo.', 'Ask each building about its approval process and rental rules before you make an offer.'],
@@ -82,7 +83,7 @@ const newYork = (): DataGuide => make({
       { heading: 'Condo approvals instead of co-op boards', text: 'Most Miami apartments are condominiums: you own the unit, and the association can still require an application, a background check and approval before closing, and set rental and pet rules. The process is usually lighter than a New York co-op board, but each building sets its own rules.', checks: ['Ask for the application, fees and timeline early.', 'Read the rental and pet rules before you offer.', 'Ask for the budget, reserves and any special assessments.'] }
     ],
     brief: 'Tell us your New York budget and whether this is a full move or a second home; we match the Miami profiles where it goes furthest.',
-    related: [{ label: 'Buying from out of state or abroad', href: '/buying-in-miami-from-out-of-state-and-abroad/' }, { label: 'What $500K, $1M or $2M buys', href: '/what-can-you-buy-in-brickell-by-budget/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Property taxes', href: '/property-taxes/' }, { label: 'Condo application approval', href: '/brickell-condo-application-approval/' }]
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'What $500K, $1M or $2M buys', href: '/what-can-you-buy-in-brickell-by-budget/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Property taxes', href: '/property-taxes/' }, { label: 'Condo application approval', href: '/brickell-condo-application-approval/' }]
   },
   faqs: [
     { question: 'Do many New Yorkers buy in Miami?', answer: 'Yes. MIAMI REALTORS reports New York as the top source state of South Florida’s out-of-state buyers for six years running, at 24% of out-of-state buyers in 2025.' },
@@ -97,7 +98,7 @@ const newYork = (): DataGuide => make({
 // Chicago
 // ---------------------------------------------------------------------------------------------
 const chicago = (): DataGuide => make({
-  origin: 'chicago', slug: 'moving-from-chicago-to-miami', title: 'Moving from Chicago to Miami: a buyer’s guide', eyebrow: 'Buying from Chicago',
+  origin: 'chicago', title: 'Moving from Chicago to Miami: a buyer’s guide', eyebrow: 'Buying from Chicago',
   description: 'For Chicago buyers moving to or wintering in Miami: how far the same budget goes, flood and insurance checks, building inspections, homestead and residency.',
   lead: 'Tell us whether you are moving full time or wintering in Miami, and your budget.',
   checks: ['Check the flood zone and the building’s insurance before comparing prices: both differ from Chicago.', 'Ask for the building’s milestone inspection and reserve study, which Florida requires for older condos.', 'Decide whether Miami will be your permanent home: homestead and taxes depend on it.'],
@@ -115,7 +116,7 @@ const chicago = (): DataGuide => make({
       { heading: 'Residency: Florida and Illinois', text: `Florida does not levy a state personal income tax; Article VII, Section 5 of its constitution limits such a tax on residents. Illinois decides separately when you stop being its resident, so keeping a Chicago home, or spending much of the year there, can matter. ${TAX_NOTE}`, checks: ['Ask a tax adviser how Illinois will view your move.', 'Keep records of where you spend your days.', 'Decide what happens to your Chicago home.'] }
     ],
     brief: 'Tell us whether you are moving or wintering, and your budget; we match Miami profiles and flag the building checks.',
-    related: [{ label: 'Buying from out of state or abroad', href: '/buying-in-miami-from-out-of-state-and-abroad/' }, { label: 'Miami flood zones by neighbourhood', href: '/miami-flood-zones-by-neighbourhood/' }, { label: 'Milestone inspections and reserve studies', href: '/condo-milestone-inspections-and-reserve-studies/' }, { label: 'Condo insurance', href: '/condo-insurance/' }, { label: 'Second homes in Brickell', href: '/second-home-brickell/' }]
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Miami flood zones by neighbourhood', href: '/miami-flood-zones-by-neighbourhood/' }, { label: 'Milestone inspections and reserve studies', href: '/condo-milestone-inspections-and-reserve-studies/' }, { label: 'Condo insurance', href: '/condo-insurance/' }, { label: 'Second homes in Brickell', href: '/second-home-brickell/' }]
   },
   faqs: [
     { question: 'Is a Miami condo bigger than a Chicago condo at the same price?', answer: compareSentence('chicago', 'downtown Chicago') || 'It depends on the area. The table on this page compares interior sizes at the same budget.' },
@@ -129,7 +130,7 @@ const chicago = (): DataGuide => make({
 // Canada
 // ---------------------------------------------------------------------------------------------
 const canada = (): DataGuide => make({
-  origin: 'canada', slug: 'buying-property-in-miami-from-canada', title: 'Buying property in Miami from Canada', eyebrow: 'Buying from Canada',
+  origin: 'canada', title: 'Buying property in Miami from Canada', eyebrow: 'Buying from Canada',
   description: 'For Canadian buyers: how US day-count rules and Form 8840 work, FIRPTA when you sell, ITINs, paying in US dollars, and what a Miami budget reaches.',
   lead: 'Tell us how many months a year you plan to spend in Miami and your budget in US dollars.',
   checks: ['Count your US days: long winters can make you a US tax resident unless you file Form 8840.', 'Set your budget in US dollars, including fees, insurance and property tax, which are all paid in US dollars.', 'Plan for FIRPTA withholding when you sell, and whether you will need an ITIN.'],
@@ -147,7 +148,7 @@ const canada = (): DataGuide => make({
       wireSection
     ],
     brief: 'Tell us how many months you plan to spend in Miami and your US-dollar budget; we match lock-and-leave profiles that fit.',
-    related: [{ label: 'Buying from out of state or abroad', href: '/buying-in-miami-from-out-of-state-and-abroad/' }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Second homes in Brickell', href: '/second-home-brickell/' }, { label: 'Lock-and-leave homes', href: '/homes/tags/second-home-lock-and-leave/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }]
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Second homes in Brickell', href: '/second-home-brickell/' }, { label: 'Lock-and-leave homes', href: '/homes/tags/second-home-lock-and-leave/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }]
   },
   faqs: [
     { question: 'Can Canadians buy property in Miami?', answer: 'Yes. Non-US residents can buy property in Florida. Florida Realtors reports Canada as the largest source country of international buyers in Florida, at 24% of international purchases between August 2025 and July 2026.' },
@@ -162,7 +163,7 @@ const canada = (): DataGuide => make({
 // Türkiye
 // ---------------------------------------------------------------------------------------------
 const turkiye = (): DataGuide => make({
-  origin: 'turkiye', slug: 'buying-property-in-miami-from-turkiye', title: 'Buying property in Miami from Türkiye', eyebrow: 'Buying from Türkiye',
+  origin: 'turkiye', title: 'Buying property in Miami from Türkiye', eyebrow: 'Buying from Türkiye',
   description: 'For buyers living in Türkiye: the steps of a Miami purchase from abroad, from a US-dollar budget and remote closing to ITINs, FIRPTA and safe wires.',
   lead: 'Tell us your budget in US dollars and whether the home is for your own use or for renting.',
   checks: ['Set the budget in US dollars, including association fees, insurance and property tax.', 'Plan a remote closing early: notary, power of attorney and wire transfers.', 'Ask a US tax adviser about FIRPTA and an ITIN before buying, and a Türkiye-qualified adviser about rules at home.'],
@@ -181,7 +182,7 @@ const turkiye = (): DataGuide => make({
       wireSection
     ],
     brief: 'Tell us your US-dollar budget and how you will use the home; we match Miami profiles and plan a remote purchase.',
-    related: [{ label: 'Buying from out of state or abroad', href: '/buying-in-miami-from-out-of-state-and-abroad/' }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Financing', href: '/financing/' }, { label: 'Investment properties', href: '/investment-properties-brickell/' }]
+    related: [{ label: 'The Origin Hub: where Miami buyers come from', href: ORIGIN_HUB_PATH }, { label: 'Foreign buyers', href: '/foreign-buyers/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Financing', href: '/financing/' }, { label: 'Investment properties', href: '/investment-properties-brickell/' }]
   },
   faqs: [
     { question: 'Can someone living in Türkiye buy property in Miami?', answer: 'Yes. People living outside the US can buy property in Florida, and the purchase can be closed remotely with remote online notarization or a power of attorney.' },
@@ -192,49 +193,7 @@ const turkiye = (): DataGuide => make({
   matrix: { heading: 'From Türkiye: what to plan', intro: 'Plan these before you make an offer.', rows: [['Budget', 'All costs in US dollars', 'Exchange rates move before closing'], ['Closing', 'Online notary or approved POA', 'Lets you close without travelling'], ['Tax numbers', 'ITIN for US filings', 'Needed to rent out or sell'], ['Wires', 'Phone-verified instructions', 'Stops the most common fraud']] }
 });
 
-// ---------------------------------------------------------------------------------------------
-// Hub
-// ---------------------------------------------------------------------------------------------
-export const ORIGIN_HUB = 'buying-in-miami-from-out-of-state-and-abroad';
-const hub = (): DataGuide => ({
-  guide: {
-    slug: ORIGIN_HUB, title: 'Buying in Miami from out of state or abroad', eyebrow: 'Buying from elsewhere',
-    description: 'Guides for buyers moving to Miami or buying a second home from New York, Chicago, Canada, Türkiye or elsewhere: budgets, taxes, closing remotely.',
-    intent: 'origin', budget: 'any', type: 'condo', lead: 'Tell us where you are buying from and your budget.',
-    checks: ['Decide whether Miami will be your permanent home or a second home: homestead and taxes depend on it.', 'Set the budget as a monthly cost in US dollars, including fees, insurance and property tax.', 'Plan how you will view, sign and send money from where you live.'],
-    decision: 'Miami draws many of its buyers from elsewhere: New York is the top source state of South Florida’s out-of-state buyers, at 24% of them in 2025 (MIAMI REALTORS); Canada is the top source country of Florida’s international buyers, at 24% of purchases between August 2025 and July 2026 (Florida Realtors); and Miami drew 10.3% of international online home-shopping views in the US in the first quarter of 2026, the most of any market (Realtor.com data reported by Florida Realtors). Choose the guide for where you live now.',
-    sourceKeys: ['miamiIntl', 'flIntl', 'flIntlViews']
-  },
-  findings: {
-    heading: 'Pick the guide for where you live now', intro: 'Each guide covers the differences that matter most for buyers from that place.',
-    columns: ['Buying from', 'What changes most', 'Guide'],
-    rows: [
-      ['New York', 'Space at the same budget; New York and Florida residency', 'Buying a home in Miami from New York'],
-      ['Chicago', 'Flood and insurance; condo inspections and reserves', 'Moving from Chicago to Miami'],
-      ['Canada', 'US day counts and Form 8840; FIRPTA when selling', 'Buying property in Miami from Canada'],
-      ['Türkiye', 'Closing remotely; ITIN, FIRPTA and wires', 'Buying property in Miami from Türkiye'],
-      ['Elsewhere in the US', 'Viewing, inspection and signing remotely', 'Buying a Miami condo remotely'],
-      ['Elsewhere abroad', 'Financing, taxes and closing from abroad', 'Foreign buyers']
-    ],
-    caption: 'Statistics are from MIAMI REALTORS (2025 International Report), Florida Realtors (2026 Profile of International Residential Transactions) and Realtor.com data reported by Florida Realtors; see the sources below.'
-  },
-  detail: {
-    headline: 'Where you buy from changes the checklist',
-    intro: 'A buyer moving from New York, wintering from Canada or buying from Türkiye faces the same Miami market but different questions: how far the budget goes, which country or state taxes them, and how to sign and pay from far away.',
-    sections: [
-      { heading: 'From another US state', text: 'Buyers from New York, Chicago and elsewhere in the US mostly ask how far their budget goes, whether the move changes their state tax position, and whether they qualify for Florida’s homestead exemption, which needs a permanent residence on January 1.', checks: ['Compare space and monthly cost at your budget.', 'Ask a tax adviser about your current state’s residency rules.', 'Decide between a full move and a second home.'] },
-      { heading: 'From abroad', text: 'Buyers from Canada, Türkiye and other countries can buy and close remotely. They plan for US tax rules that apply to non-residents: the substantial presence test for long stays, an ITIN for US filings, and FIRPTA withholding when they sell.', checks: ['Budget in US dollars.', 'Plan a remote closing early.', 'Ask a US tax adviser about ITIN and FIRPTA.'] },
-      wireSection
-    ],
-    brief: 'Tell us where you are buying from and your budget; we match Miami profiles and flag the checks for your situation.',
-    related: [{ label: 'Buying a home in Miami from New York', href: '/buying-a-home-in-miami-from-new-york/' }, { label: 'Moving from Chicago to Miami', href: '/moving-from-chicago-to-miami/' }, { label: 'Buying property in Miami from Canada', href: '/buying-property-in-miami-from-canada/' }, { label: 'Buying property in Miami from Türkiye', href: '/buying-property-in-miami-from-turkiye/' }, { label: 'Buying a Miami condo remotely', href: '/buying-a-miami-condo-remotely/' }, { label: 'Foreign buyers', href: '/foreign-buyers/' }]
-  },
-  faqs: [
-    { question: 'Where do Miami’s out-of-state buyers come from?', answer: 'MIAMI REALTORS reports New York as the top source state of South Florida’s out-of-state buyers for six years running, at 24% of them in 2025.' },
-    { question: 'Where do Florida’s international buyers come from?', answer: 'Florida Realtors reports Canada as the largest source country, at 24% of international purchases between August 2025 and July 2026.' },
-    { question: 'Can I buy in Miami without travelling?', answer: 'Yes. Viewing, inspection, approval and closing can be done remotely, using remote online notarization or a power of attorney.' }
-  ],
-  matrix: { heading: 'Buying from elsewhere: what to compare', intro: 'The same checks apply wherever you buy from; the answers differ.', rows: [['Use', 'Permanent home or second home', 'Decides homestead and taxes'], ['Budget', 'Monthly cost in US dollars', 'Fees, insurance and tax add up'], ['Signing', 'Online notary or approved POA', 'Lets you close remotely'], ['Wires', 'Phone-verified instructions', 'Stops the most common fraud']] }
-});
-
-export const originGuides = (): DataGuide[] => [hub(), newYork(), chicago(), canada(), turkiye()];
+/** Legal and tax figures quoted on the pages, each tied to its primary source (checked by scripts/check-origin.cjs). */
+export const legalFacts: { text: string; sourceKey: string }[] = [{ text: '15%', sourceKey: 'firpta' }];
+/** Published market pages by market key; a market without one stays "researching" on the hub. */
+export const originPages = (): Record<string, DataGuide> => Object.fromEntries([newYork(), chicago(), canada(), turkiye()].map(d => [d.guide.origin as string, d]));

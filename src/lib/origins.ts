@@ -1,3 +1,6 @@
-// Where a buyer is buying from. Kept tiny: the inquiry form (client) and the API import it.
-export const origins = ['new-york', 'chicago', 'canada', 'turkiye', 'other-us', 'other-abroad'] as const;
-export type Origin = (typeof origins)[number];
+// Where a buyer is buying from: market keys from the Origin Hub registry. Kept small, because the
+// inquiry form (client) imports it.
+import markets from '@/data/origin/markets.json';
+export const origins = markets.map(m => m.key);
+/** Country of each market, so the form can record origin_country without asking. */
+export const originCountry: Record<string, string> = Object.fromEntries(markets.map(m => [m.key, m.country]));

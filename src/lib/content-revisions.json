@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-04",
-    "hash": "3caeff1f45199a789c7e0a3fbcda0615c666ec987d5bf5f85b2d536069c1a3a2"
+    "hash": "1d8ff44b951065ffd4363735eac260be21fe083571f5c92bbc6623d4080dcb75"
   },
   "/buildings/": {
     "date": "2026-12-03",
@@ -9,7 +9,7 @@
   },
   "/buyer-guides/": {
     "date": "2026-12-04",
-    "hash": "13d91910868bf4d1cb27504794089cf826218708b7b771d7a1aa0b69bcb00dba"
+    "hash": "98ca628867148d8331c3d0faf715c4317447fe118cca88f7deacd17b74564220"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -290,26 +290,6 @@
   "/buying-a-miami-condo-remotely/": {
     "date": "2026-12-04",
     "hash": "543e535774d7c26c71cb223e8dc46c61315cb4acfb65ea77d1765b148a0a2f45"
-  },
-  "/buying-in-miami-from-out-of-state-and-abroad/": {
-    "date": "2026-12-04",
-    "hash": "9ce7a281a6b040a13e62bb752d751daeba86541906f2f19312574b4f6d74c9c8"
-  },
-  "/buying-a-home-in-miami-from-new-york/": {
-    "date": "2026-12-04",
-    "hash": "4684e0d14c3a6a6f00efd335c2dbbc313d63b15c2f6dbd9c568b1f0524bc0791"
-  },
-  "/moving-from-chicago-to-miami/": {
-    "date": "2026-12-04",
-    "hash": "ed88579564db730936f6d4a4b969c5f7c823eaf64918bfa0f68e0b9a3c16c6fd"
-  },
-  "/buying-property-in-miami-from-canada/": {
-    "date": "2026-12-04",
-    "hash": "d75a2ecb9b65fc3aaaf16c534672393077ff3845667d3dda3df57b5c2a1f430c"
-  },
-  "/buying-property-in-miami-from-turkiye/": {
-    "date": "2026-12-04",
-    "hash": "497601d0e575ac7e19b7c5e36e19e9106cb61b560fb26787222cef0edc9186ad"
   },
   "/homes/": {
     "date": "2026-12-04",
@@ -1918,6 +1898,26 @@
   "/homes/tags/brickell-3-bedroom-condos/": {
     "date": "2026-12-04",
     "hash": "31040d0236b909ebccb6fe5fd2ff49147b5a968862b695aab4872b08dc79cfa5"
+  },
+  "/origin-hub/": {
+    "date": "2026-12-04",
+    "hash": "8910a5d11c83351dd6e7dc290593279ced55ce46121ad889da9535948aea25f3"
+  },
+  "/origin-hub/new-york/": {
+    "date": "2026-12-04",
+    "hash": "14fcd3f36b2e4468f7fe9ace1a85cb159a164da360a3780d149ba117bbf75272"
+  },
+  "/origin-hub/canada/": {
+    "date": "2026-12-04",
+    "hash": "8ab4578d5aad6da848212b8c433b81505529251d7807c2b19d84e789960b4657"
+  },
+  "/origin-hub/chicago/": {
+    "date": "2026-12-04",
+    "hash": "973d0aade93c0c4d6204707fb9307ff5d4a629893f881f28bfae6e4e94e352ac"
+  },
+  "/origin-hub/turkiye/": {
+    "date": "2026-12-04",
+    "hash": "add014af8c84cf91c0fc2a2f9e2a3d6f3d73d84b968ac715995db339551e7456"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-03",

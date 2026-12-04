@@ -35,6 +35,9 @@ const { publishedAreas, areaPath, areaInfo, profilesInArea } = require('../src/l
 const { areaEditorial } = require('../src/lib/area-editorial.ts');
 const { areaBanners } = require('../src/lib/area-banners.ts');
 const { publishedTags, tagPath, profilesForTag } = require('../src/lib/tags.ts');
+const origin = require('../src/lib/origin/data.ts');
+const { originPages } = require('../src/lib/origin/pages.ts');
+const { publishedArticles, articlePath } = require('../src/lib/origin/articles.ts');
 const file = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const proximityData = JSON.parse(file('src/data/proximity.json'));
 const { areaZones } = require('../src/lib/area-anchors.ts');
@@ -60,6 +63,9 @@ const pages = Object.fromEntries([
   ...marketExamples.map(x => [profilePath(x), sha([x, file('src/components/ProfilePage.tsx'), file('src/lib/profiles.ts'), file('src/lib/rent-benchmarks.ts'), reach(x.area), x.zone ?? null])]),
   ...publishedAreas().map(a => [areaPath(a), sha([profilesInArea(a), areaInfo[a], areaEditorial[a], areaBanners[a] ?? null, reach(a), file('src/app/homes/areas/[area]/page.tsx')])]),
   ...publishedTags().map(t => [tagPath(t), sha([t, profilesForTag(t).map(x => x.code), file('src/app/homes/tags/[tag]/page.tsx')])]),
+  [origin.ORIGIN_HUB_PATH, sha([file('src/app/origin-hub/page.tsx'), file('src/components/OriginMap.tsx'), file('src/components/OriginBits.tsx'), origin.markets, origin.sources, origin.signals, publishedArticles().map(a => [a.slug, a.title, a.description])])],
+  ...origin.publishedMarkets().filter(m => originPages()[m.key]).map(m => [origin.marketPath(m), sha([originPages()[m.key], origin.marketSignals(m.key), m, file('src/app/origin-hub/[market]/page.tsx'), file('src/components/OriginBits.tsx')])]),
+  ...publishedArticles().map(a => [articlePath(a), sha([a, file('src/app/origin-hub/insights/[slug]/page.tsx')])]),
   ...buildings.map(b => [`/buildings/${b.slug}/`, sha([b, fs.readFileSync(path.join(root, 'src/app/buildings/[slug]/page.tsx'), 'utf8')])])
 ]);
 let invalid = false;

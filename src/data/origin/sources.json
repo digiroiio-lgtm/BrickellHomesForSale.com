@@ -1,0 +1,41 @@
+[
+ {
+  "id": "8265cbe0bc79",
+  "url": "https://www.miamirealtors.com/2026/01/27/miami-is-1-u-s-market-for-foreign-home-buyers-new-miami-realtors-international-report-released-today/",
+  "publisher": "MIAMI REALTORS",
+  "title": "Miami is #1 U.S. Market for Foreign Home Buyers; New MIAMI REALTORS International Report Released Today",
+  "publishedOn": "2026-01-27",
+  "researchedOn": "2026-12-04",
+  "coverage": "South Florida (Miami-Dade, Broward, Palm Beach)",
+  "dataPeriod": "2025 (member survey, August–October 2025)",
+  "kind": "survey",
+  "quote": "New York accounted for 24% of out-of-state buyers in 2025.",
+  "verifiedBy": "web-fetch"
+ },
+ {
+  "id": "5a8c49ddc143",
+  "url": "https://floridarealtors.org/tools-research/reports/international-home-buyers-sellers-profile-florida",
+  "publisher": "Florida Realtors",
+  "title": "2026 Profile of International Residential Transactions in Florida",
+  "publishedOn": "2026-10-29",
+  "researchedOn": "2026-12-04",
+  "coverage": "Florida",
+  "dataPeriod": "August 2025 – July 2026",
+  "kind": "survey",
+  "quote": "Canada remained the largest individual source country, accounting for 24% of international purchases",
+  "verifiedBy": "web-fetch"
+ },
+ {
+  "id": "f5e85aaf1032",
+  "url": "https://www.floridarealtors.org/news-media/news-articles/2026/06/florida-metros-rank-among-top-us-markets-international-buyers",
+  "publisher": "Florida Realtors (Realtor.com data)",
+  "title": "Florida metros rank among top U.S. markets for international buyers",
+  "publishedOn": "2026-06-01",
+  "researchedOn": "2026-12-04",
+  "coverage": "United States metros",
+  "dataPeriod": "Q1 2026",
+  "kind": "search-interest",
+  "quote": "Miami remained the No. 1 U.S. market for international online home-shopping activity, capturing 10.3% of all",
+  "verifiedBy": "web-fetch"
+ }
+]

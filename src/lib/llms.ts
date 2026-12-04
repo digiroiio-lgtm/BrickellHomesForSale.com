@@ -1,4 +1,7 @@
 import { dataGuideBySlug } from './research/data-guides';
+import { ORIGIN_HUB_PATH, marketPath, publishedMarkets, marketSignals, sourceById, fmtSignal } from './origin/data';
+import { originPages } from './origin/pages';
+import { articlePath, publishedArticles } from './origin/articles';
 import { searchGuide, searchFaqs } from './search-guide';
 import { guides, guideBySlug } from './content';
 import { buildings } from './buildings';
@@ -25,7 +28,6 @@ const groups: { heading: string; slugs: string[] }[] = [
   { heading: 'Budget bands (editorial frameworks, no prices or listings)', slugs: ['brickell-condos-under-1m', 'brickell-condos-1m-2m'] },
   { heading: 'Ownership costs and financing', slugs: ['ownership-costs', 'hoa-fees', 'property-taxes', 'condo-insurance', 'brickell-condo-special-assessments', 'closing-costs', 'financing', 'brickell-condo-mortgage-requirements', 'cash-vs-financing-brickell-condo'] },
   { heading: 'Buying process and due diligence', slugs: ['buying-a-home-in-brickell', 'pre-construction-buying-process', 'brickell-condo-closing-process', 'brickell-condo-application-approval', 'brickell-condo-rental-restrictions', 'brickell-condo-pet-rules', 'buying-a-miami-condo-remotely'] },
-  { heading: 'Buying from elsewhere', slugs: ['buying-in-miami-from-out-of-state-and-abroad', 'buying-a-home-in-miami-from-new-york', 'moving-from-chicago-to-miami', 'buying-property-in-miami-from-canada', 'buying-property-in-miami-from-turkiye'] },
   { heading: 'Buyer types', slugs: ['foreign-buyers', 'primary-residence-brickell', 'second-home-brickell', 'investment-properties-brickell'] },
   { heading: 'Comparisons', slugs: ['brickell-vs-downtown-miami', 'brickell-key-vs-brickell', 'new-construction-vs-resale', 'waterfront-vs-inland-brickell', 'condo-vs-branded-residence', 'brickell-vs-miami-beach', 'coral-gables-vs-coconut-grove'] }
 ];
@@ -66,6 +68,12 @@ export function llmsTxt(): string {
     const cf = carFreeAreas(), meta = carFreeMeta();
     lines.push('## Original research', `- [Research index](${url(RESEARCH_PATH)}): reports computed from open data, with method, sources and data date.`,
       `- [Miami Car-Free Living Index](${url(CAR_FREE_PATH)}): ${meta.areaCount} areas ranked (data ${meta.date}) by routed walk times from ${meta.pointCount} public reference points; ${weights.needs.share}% six daily needs within a 10-minute walk, ${weights.rail.share}% walk to rail. Top: ${cf.slice(0, 3).map(r => `${r.label} ${r.index}/100`).join(', ')}.`, '');
+  }
+  {
+    const pages = originPages();
+    lines.push('## The Origin Hub: where Miami buyers come from', `- [The Origin Hub](${url(ORIGIN_HUB_PATH)}): sourced data on where Miami and Florida home buyers come from, an origin map and guides by origin market. Purchases, surveys, migration and search interest are reported separately.`,
+      ...publishedMarkets().filter(m => pages[m.key]).map(m => `- [${pages[m.key].guide.title}](${url(marketPath(m))}): ${pages[m.key].guide.description}`),
+      ...publishedArticles().map(a => `- [${a.title}](${url(articlePath(a))}): ${a.description}`), '');
   }
   lines.push(`Profile pages (${marketExamples.length}) are listed with full text in ${url('/llms-full.txt')}.`, '');
   for (const group of orderedGroups()) {
@@ -126,6 +134,21 @@ export function llmsFullTxt(): string {
         out.push(`### ${profileH1(x)}`, '', `URL: ${url(profilePath(x))}`, '', `${x.headline}. ${x.fitsWho}`, '', `Profile Score: ${sc.overall}/100 (${sc.label}). ` + sc.parts.map(p => `${p.name} ${p.value}/100`).join(', ') + '.', '', ...profileFaqs(x).flatMap(f => [`#### ${f.question}`, '', f.answer, '']));
       }
     }
+  }
+  {
+    const pages = originPages();
+    out.push('# The Origin Hub: buying in Miami from elsewhere', '', `URL: ${url(ORIGIN_HUB_PATH)}`, '');
+    for (const m of publishedMarkets().filter(x => pages[x.key])) {
+      const d = pages[m.key], f = d.findings;
+      out.push(`## ${d.guide.title}`, '', `URL: ${url(marketPath(m))}`, `Last reviewed: ${revisionDate(marketPath(m)) ?? latestRevision()}`, '', d.guide.description, '', d.guide.decision, '');
+      const sig = marketSignals(m.key);
+      if (sig.length) out.push('### Market signals', '', ...sig.map(x => { const src = sourceById(x.sourceId); return `- ${fmtSignal(x)}: ${x.label}, ${x.period}${src ? ` ([${src.publisher}](${src.url}), published ${src.publishedOn})` : ''}`; }), '');
+      if (f) out.push(`### ${f.heading}`, '', f.intro, '', `| ${f.columns.join(' | ')} |`, `| ${f.columns.map(() => '---').join(' | ')} |`, ...f.rows.map(r => `| ${r.join(' | ')} |`), '', f.caption, '');
+      for (const s of d.detail.sections) out.push(`### ${s.heading}`, '', s.text, '', ...s.checks.map(c => `- ${c}`), '');
+      for (const q of d.faqs) out.push(`### ${q.question}`, '', q.answer, '');
+      if (d.guide.sourceKeys?.length) out.push('Primary sources:', ...d.guide.sourceKeys.map(k => `- [${buyerSources[k].label}](${buyerSources[k].url})`), '');
+    }
+    for (const a of publishedArticles()) out.push(`## ${a.title}`, '', `URL: ${url(articlePath(a))}`, '', a.intro, '', ...a.sections.flatMap(s => [`### ${s.heading}`, '', s.text, '']), ...a.faqs.flatMap(q => [`### ${q.question}`, '', q.answer, '']));
   }
   out.push('# Brickell building profiles', '');
   for (const b of buildings) {
