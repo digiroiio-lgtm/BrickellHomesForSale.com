@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { areaIdentity } from '@/lib/area-identity';
 import Link from '@/components/SmartLink';
 import { notFound } from 'next/navigation';
 import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
@@ -80,6 +81,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       <Breadcrumb trail={trail} />
       <span className="eyebrow">MIAMI NEIGHBOURHOODS / {info.name.toUpperCase()}</span>
       <h1>{areaH1(a)}</h1>
+      <p className="area-identity"><span>Lifestyle identity</span> <span className="ai-pair"><b>{areaIdentity[a].identity}</b> · {areaIdentity[a].value}</span></p>
       <p className="page-deck">{s.list.length} typical profiles from {s.range}, each with a Profile Score.</p>
       <p className="reviewed">Profiles banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not specific homes.</p>
     </div>
