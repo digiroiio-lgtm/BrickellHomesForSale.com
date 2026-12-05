@@ -16,6 +16,7 @@ import { NearMissList } from './NearMissList';
 import { nearMisses } from '@/lib/near-miss';
 import { areas, isBrickellArea, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
+import { CTA } from '@/lib/cta';
 
 type Filters = { min: string; max: string; beds: string; purpose: string; area: string };
 const empty: Filters = { min: 'any', max: 'any', beds: 'any', purpose: 'any', area: 'any' };
@@ -114,9 +115,9 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
           {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           {(() => { const ts = tagsFor(x); const lead = [...ts.filter(t => needs.includes(t.slug)), ...ts.filter(t => !needs.includes(t.slug))].slice(0, 3); return <span className="tag-row">{lead.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}{ts.length > 3 && <span className="tag-more">+{ts.length - 3} more</span>}</span>; })()}
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗︎</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button><SaveButton code={x.code} from="homes" /></span>
+          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗︎</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : CTA.similar}</button><SaveButton code={x.code} from="homes" /></span>
         </div>
-      </li>; })}</ul>{results.length > shown && <p className="hm-more"><button type="button" className="button" onClick={() => { setShown(shown + PAGE); event('market_example_more', { shown: String(shown + PAGE) }); }}>Show {Math.min(PAGE, results.length - shown)} more of {results.length - shown} ↓</button></p>}</> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗︎</a></div>}
+      </li>; })}</ul>{results.length > shown && <p className="hm-more"><button type="button" className="button" onClick={() => { setShown(shown + PAGE); event('market_example_more', { shown: String(shown + PAGE) }); }}>Show {Math.min(PAGE, results.length - shown)} more of {results.length - shown} ↓</button></p>}</> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">{CTA.agent}</a></div>}
       <p className="micro">Typical profiles banded from the public Miami market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>
     </section>
     <InquiryForm
@@ -134,7 +135,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       message={picked ? `I want options like profile ${picked.code} (${priceRange(picked)}, ${layout(picked)}, ${floorBands[picked.floorBand].label}).` : needs.length ? `My needs: ${needs.map(n => tagBySlug(n)?.need).filter(Boolean).join('; ')}.` : ''}
       heading={picked ? `Options like ${picked.code}: confirm your needs.` : needs.length ? 'Send me these matches.' : 'Tell us what you need.'}
       description={picked ? 'We prefilled your needs from the profile you picked. Adjust anything, add timing and payment, and we send you the options that match.' : 'Home type, floor, area, purpose and budget range. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional.'}
-      submitLabel="Send me matching options"
+      submitLabel={CTA.agent}
     />
   </>;
 }

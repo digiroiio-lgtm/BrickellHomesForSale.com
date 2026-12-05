@@ -8,6 +8,7 @@ import type { Criteria } from '@/lib/match';
 import { InquiryForm } from './InquiryForm';
 import { InquiryReveal } from './InquiryReveal';
 import { event } from './Analytics';
+import { CTA, AGENT_NOTE } from '@/lib/cta';
 
 type Mod = typeof import('@/lib/compare-data');
 type Col = { code: string; title: string; href: string; headline: string; area: string };
@@ -71,9 +72,9 @@ export function CompareView() {
       </table></div>
       <p className="micro">Profiles are banded from the public Miami market; location facts are measured at public reference points in each area (OpenStreetMap, OSRM, Miami-Dade and Broward County layers), not at a home. Not an appraisal or an offer.</p>
     </section>}
-    {xs.length > 0 && <InquiryReveal code={xs.map(x => x.code).join(',')} page="compare" title="Looking for homes like these?" text="A licensed local real estate agent helps you find real homes like these profiles that match your lifestyle, preferences and budget." label="Connect with a local agent" note="Illustrative home profiles, not individual property listings. Actual availability is subject to confirmation.">
+    {xs.length > 0 && <InquiryReveal code={xs.map(x => x.code).join(',')} page="compare" title="Looking for homes like these?" text="A licensed local real estate agent helps you find real homes like these profiles that match your lifestyle, preferences and budget." label={CTA.similar} note={AGENT_NOTE}>
       <InquiryForm key={xs.map(x => x.code).join(',')} intent="compare" segmentCode={xs[0].code} matchTags={criteria.needs} message={message}
-        heading="See real homes like these." description="Tell us which of these profiles is closest and what would make it perfect. A licensed Florida real estate professional shows you matching homes, with their exact location, one-to-one." submitLabel="Show me real homes like these" />
+        heading="See real homes like these." description="Tell us which of these profiles is closest and what would make it perfect. A licensed Florida real estate professional shows you matching homes, with their exact location, one-to-one." submitLabel={CTA.agent} />
     </InquiryReveal>}
   </>;
 }

@@ -22,6 +22,7 @@ import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqf
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea } from '@/lib/research/car-free';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileSearch, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem } from '@/lib/profiles';
+import { CTA, AGENT_NOTE } from '@/lib/cta';
 
 const costLinks = (x: MarketExample) => isHouse(x)
   ? [{ href: '/property-taxes/', label: 'Property taxes' }, { href: '/closing-costs/', label: 'Closing costs' }, { href: '/financing/', label: 'Financing' }]
@@ -84,7 +85,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
       <p className="page-deck"><strong>{x.headline}.</strong> A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row pf-tags">{tags.slice(0, 4).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}{tags.length > 4 && <Link className="tag-chip tag-chip-more" href="#details">+{tags.length - 4} more</Link>}</p>}
-      <p className="pf-header-actions"><Link className="button" href="#inquiry">Send me options like this</Link><SaveButton code={x.code} from="profile" /></p>
+      <p className="pf-header-actions"><Link className="button" href="#inquiry">{CTA.similar}</Link><SaveButton code={x.code} from="profile" /></p>
       <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
     <ProfileSectionNav code={x.code} area={x.area} items={[['quick-answer', 'Overview'], ...(life && life.cards.length > 0 ? [['lifestyle-proximity', 'Lifestyle'] as [string, string]] : []), ['better', 'Better'], ['details', 'Details'], ['related', 'Similar'], ['faq', 'FAQ']]} />
@@ -157,8 +158,8 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       {faqs.map(f => <details key={f.id} id={f.id} className="pf-faq-item"><summary><h3>{f.question}</h3></summary><p>{f.answer}</p></details>)}
       <p className="micro">Typical profiles are banded (area, floor band, 200–500 sqft bands, price bands of at least $100K) and are refreshed periodically.</p>
     </section>
-    <InquiryReveal code={x.code} title="Looking for a home like this?" text={`A licensed local real estate agent helps you find real homes like ${x.code} that match your lifestyle, preferences and budget.`} label="Connect with a local agent" note="Illustrative home profile, not an individual property listing. Actual availability is subject to confirmation.">
-      <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} profileBand={[x.priceMin, x.priceMax]} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description={`Prefilled: ${priceRange(x)}, ${profileTypes[x.type].label.toLowerCase()}, ${floorBands[x.floorBand].label.toLowerCase()}. Add timing and funding.`} submitLabel="Send me matching options" />
+    <InquiryReveal code={x.code} title="Looking for a home like this?" text={`A licensed local real estate agent helps you find real homes like ${x.code} that match your lifestyle, preferences and budget.`} label={CTA.agent} note={AGENT_NOTE}>
+      <InquiryForm intent={`profile-${x.code.toLowerCase()}`} segmentCode={x.code} profileBand={[x.priceMin, x.priceMax]} matchTags={tags.map(t => t.slug)} budgetMin={min} budgetMax={max} propertyType={profileTypes[x.type].form} beds={x.beds === 0 ? 'studio' : x.beds >= 4 ? '4-plus' : String(x.beds)} floor={x.floorBand === 'various' ? 'any' : x.floorBand} objective={x.bestFor[0]} building={area} message={`I want options like profile ${x.code} (${priceRange(x)}, ${layout(x)}, ${floorBands[x.floorBand].label}).`} heading={`Options like ${x.code}: tell us your needs.`} description={`Prefilled: ${priceRange(x)}, ${profileTypes[x.type].label.toLowerCase()}, ${floorBands[x.floorBand].label.toLowerCase()}. Add timing and funding.`} submitLabel={CTA.agent} />
     </InquiryReveal>
     <StickyCta code={x.code} />
   </>;

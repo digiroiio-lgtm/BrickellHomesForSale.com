@@ -48,6 +48,7 @@ const areaGuides: Partial<Record<AreaKey, string[]>> = {
 import { publishedTags, tagPath } from '@/lib/tags';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea, carFreeAreas, describeBand } from '@/lib/research/car-free';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
+import { CTA } from '@/lib/cta';
 
 export function generateStaticParams() { return publishedAreas().map(a => ({ area: areaInfo[a].slug })); }
 export const dynamicParams = false;
@@ -128,13 +129,13 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Neighbourhood labels are broad areas, not legal boundaries.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">Send me options ↗︎</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗︎</Link>}<Link href="/homes/">All profiles and matches ↗︎</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗︎</Link>)}</div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗︎</Link>}<Link href="/homes/">All profiles and matches ↗︎</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗︎</Link>)}</div></aside>
     </div>
     {life && <LifestyleIntelligenceSection id="neighborhood-intelligence" eyebrow={`${info.name.toUpperCase()} / LIFESTYLE`} title="Neighborhood Intelligence"
       subtitle={`Discover the places, energy, and everyday essentials that shape life in ${areaDisplay(a)}.`} topLabel="Top lifestyle factors"
       cards={life.featured} more={life.more} moreLabel="More lifestyle factors"
       themes={life.themes} themesIntro={`Twelve ways to live in ${areaDisplay(a)}, each scored from the places within reach. “Stands out” means above the median of all neighbourhoods on this site.`} panelTitle={`Why ${areaDisplay(a)} stands out`}
       measuredFrom={`Measured from ${life.points.length} public reference point${life.points.length > 1 ? 's' : ''} in ${areaDisplay(a)} (${life.points.map(p => p.name).join('; ')}); ranges cover all of them.`} />}
-    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
+    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel={CTA.agent} />
   </>;
 }

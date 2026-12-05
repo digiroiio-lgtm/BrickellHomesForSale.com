@@ -1,4 +1,5 @@
 import Link from '@/components/SmartLink';
+import { CTA as SITE_CTA } from '@/lib/cta';
 import { publishedMarkets, type OpportunityScore } from '@/lib/origin/data';
 import { buyingPowerCompare, buyingPowerTable, toolBeds, toolBudgets } from '@/lib/origin/buying-power';
 import { OriginBuyingPower } from './OriginBuyingPower';
@@ -21,7 +22,7 @@ export const originCopy: Record<string, { heading: string; text: string; label: 
   colombia: { heading: 'Make Miami your next move', text: 'See the homes your budget typically reaches in Miami, for a move, a second home or an investment.', label: 'Find my Miami match' },
   turkiye: { heading: 'Explore owning a home in Miami', text: 'See what your budget reaches in Miami before you plan a remote purchase and its ownership costs.', label: 'Discover my options' }
 };
-export const defaultCopy = { heading: 'How far does your budget go in Miami?', text: 'Pick where you are buying from, a budget and bedrooms to see the sizes and areas it typically reaches.', label: 'Send me matching options' };
+export const defaultCopy = { heading: 'How far does your budget go in Miami?', text: 'Pick where you are buying from, a budget and bedrooms to see the sizes and areas it typically reaches.', label: SITE_CTA.match };
 
 /** Buying Power tool with its build-time table; only a small aggregate table reaches the browser. */
 export function OriginBuyingPowerBlock({ origin = '' }: { origin?: string }) {

@@ -5,6 +5,7 @@ import Link from '@/components/SmartLink';
 import { event } from './Analytics';
 import { LineIcon } from './LineIcon';
 import { areas, budgetLabel, budgetSteps, floorBands, layout, priceRange, segmentPath, segmentSignals, signalDefs, sqftRange, type Segment, type SignalSlug } from '@/lib/market-segments';
+import { CTA } from '@/lib/cta';
 
 type Filters = { min: string; max: string; area: string; beds: string; floor: string; signal: string };
 const empty: Filters = { min: 'any', max: 'any', area: 'any', beds: 'any', floor: 'any', signal: 'any' };
@@ -51,8 +52,8 @@ export function HomeMatcher({ segments }: { segments: Segment[] }) {
         <b className="hm-price">{priceRange(s)}</b>
         <span className="hm-count-badge">{s.count} options in this segment</span>
         {segmentSignals(s).length > 0 && <span className="badge-row">{segmentSignals(s).map(k => <span key={k} className="signal-badge" title={signalDefs[k].explain}><LineIcon name={signalDefs[k].icon} size={16} />{signalDefs[k].label}</span>)}</span>}
-        <span className="hm-cta">Send me matching options ↗︎</span>
+        <span className="hm-cta">{CTA.agent}</span>
       </Link>
-    </li>)}</ul> : <div className="hm-empty"><strong>No market segment fits this exact brief yet.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗︎</a></div>}
+    </li>)}</ul> : <div className="hm-empty"><strong>No market segment fits this exact brief yet.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">{CTA.agent}</a></div>}
   </div>;
 }

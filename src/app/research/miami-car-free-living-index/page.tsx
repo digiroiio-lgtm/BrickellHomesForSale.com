@@ -7,6 +7,7 @@ import { CarFreeBars } from '@/components/CarFreeFindings';
 import { site } from '@/lib/site';
 import { areaPath, isAreaPublished } from '@/lib/areas';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, RESEARCH_PATH, brickellSummary, carFreeAreas, carFreeMeta, dailyNeeds, describeBand, mins, missingNeeds, weights } from '@/lib/research/car-free';
+import { CTA } from '@/lib/cta';
 
 const path = CAR_FREE_PATH;
 const areaCount = carFreeAreas().length;
@@ -101,7 +102,7 @@ export default function CarFreeIndexPage() {
         <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM routing ↗︎</a>
       </div>
     </article>
-    <aside><div className="aside-card"><span className="eyebrow">YOUR SHORTLIST</span><h3>Want to live without a car?</h3><p>Tell us the trips you make each week; we match typical profiles in the areas where they are a short walk.</p><Link className="button" href="#inquiry">Start your inquiry ↗︎</Link></div>
+    <aside><div className="aside-card"><span className="eyebrow">YOUR SHORTLIST</span><h3>Want to live without a car?</h3><p>Tell us the trips you make each week; we match typical profiles in the areas where they are a short walk.</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div>
       <div className="aside-link"><strong>RELATED</strong><Link href={`/${CAR_FREE_GUIDE}/`}>Living in Brickell without a car ↗︎</Link><Link href="/homes/tags/walkable-financial-core/">Walkable Brickell condos ↗︎</Link><Link href="/homes/tags/close-to-work/">Condos close to work ↗︎</Link><Link href={RESEARCH_PATH}>All research ↗︎</Link></div></aside>
     </div>
     <div className="wrap disclosure">{site.disclosure}</div>

@@ -9,6 +9,7 @@ import { site } from '@/lib/site';
 import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, sourceById, type OriginMarket } from '@/lib/origin/data';
 import { originPages } from '@/lib/origin/pages';
 import { articlePath, publishedArticles } from '@/lib/origin/articles';
+import { CTA } from '@/lib/cta';
 
 const path = ORIGIN_HUB_PATH;
 const title = 'The Origin Hub: Where Miami Home Buyers Come From';
@@ -52,7 +53,7 @@ export default function OriginHub() {
       <h1>Where Miami home buyers come from</h1>
       <p className="page-deck">Miami draws a large share of its buyers from elsewhere.{ny ? ` New York is the top source state of South Florida’s out-of-state buyers (${fmtSignal(ny)}, ${ny.period}).` : ''}{ca ? ` Canada is the top source country of Florida’s international buyers (${fmtSignal(ca)}).` : ''}{co ? ` In Miami-Dade itself, Colombia leads foreign buyers (${fmtSignal(co)}, ${co.period}).` : ''} This hub tracks the published evidence market by market and turns it into practical guides for buying from where you live now.</p>
       <ReviewedBy path={path} />
-      <Link className="button" href="#inquiry">Find my match <span aria-hidden="true">↗︎</span></Link>
+      <Link className="button" href="#inquiry">{CTA.agent}</Link>
     </div>
     <section className="wrap section" aria-labelledby="map-heading">
       <h2 id="map-heading">The origin map</h2>

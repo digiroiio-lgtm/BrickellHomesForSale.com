@@ -33,6 +33,7 @@ import { snapshotDate } from '@/lib/market-examples';
 import { snapshotLabel, railItem } from '@/lib/profiles';
 import { profilesForTag, publishedTags, tagBySlug, tagPath } from '@/lib/tags';
 import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
+import { CTA } from '@/lib/cta';
 
 export function generateStaticParams() { return publishedTags().map(t => ({ tag: t.slug })); }
 export const dynamicParams = false;
@@ -84,8 +85,8 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Tags are derived from each profile’s area, type, floor band, size, bedrooms, price band and typical use; they are not building rules or guarantees.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{t.label.toUpperCase()}</span><h3>{t.cta}.</h3><p>Tell us your budget range and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{t.cta} ↗︎</Link></div><div className="aside-link"><strong>OTHER NEEDS</strong>{others.map(o => <Link key={o.slug} href={tagPath(o)}>{o.label} ↗︎</Link>)}</div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{t.label.toUpperCase()}</span><h3>{t.cta}.</h3><p>Tell us your budget range and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div><div className="aside-link"><strong>OTHER NEEDS</strong>{others.map(o => <Link key={o.slug} href={tagPath(o)}>{o.label} ↗︎</Link>)}</div></aside>
     </div>
-    <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={t.cta} />
+    <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={CTA.agent} />
   </>;
 }
