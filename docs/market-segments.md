@@ -42,3 +42,14 @@ Words to avoid in matching copy: "for sale", "listing". Use "match", "market seg
    Areas: `bay`, `core`, `river`, `west`, `south`, `key`, `roads` (The Roads), `edgewater`, `wynwood`, `ues`, `grove`, `gables`, `beach`, `sunny`. Signal fields (`priceReduced`, `daysOnMarket`, `listedOn`, `moveInReady`, `parking`, `petsAllowed`, `minLeaseMonths`) are optional; the site only shows that *at least one option* in a 3+ segment has the signal. The script rejects identifying fields such as `address`, `building`, `unit`, `mls`, `photos`, `agent`, `url`.
 2. Run `node scripts/build-segments.cjs`. It writes only the aggregates to `src/lib/segments.json` and reports how many options were held back in segments with fewer than three.
 3. Commit `src/lib/segments.json` and deploy. Re-run at least every 45 days; older segments are hidden automatically at build time.
+
+## Typical profiles (`src/lib/market-examples.ts`): source and checks
+
+Every profile band comes from **active Zillow for-sale listings** (pending, under contract and contingent excluded), reduced in memory to area-level bands. Raw rows stay outside the repository.
+
+- A band needs **3+ active listings** of the same area, home kind and bedroom count inside its price band. Its sqft band is the 25th–75th percentile of those listings rounded to 200; baths is their median.
+- Neighbourhood names are not reliable Zillow regions (some return the whole city, Edgewater returned none), so listings are filtered by distance to the area's reference points (`src/lib/area-anchors.ts`): 1.0 km for Brickell sub-areas, 1.6 km elsewhere. City areas (Coral Gables, Miami Beach, Sunny Isles, Aventura, Key Biscayne) use the city region.
+- Two profiles may not share area, type, beds, price band and sqft band; floor band alone is not verifiable, so it does not make a profile distinct.
+- `npm run check:seo` rejects bands no home could have (under 300 sqft per bedroom, more than two baths per bedroom plus one, sqft bands under 200 wide, under $120 or over $6,000 per sqft).
+
+**4 December 2026 audit.** BHM-01–179 predate the Zillow workflow and had no recorded source. All 177 were re-checked against live listings: 67 matched, 49 had their sqft and/or baths corrected, 46 were re-banded to the nearest price range with 3+ listings, and 15 were retired with a permanent redirect (5 with no matching listings, 10 exact duplicates once corrected). Headlines that described size or price the data no longer supports ("large", "spacious", "house-sized", "guest bath", "under $X") were reworded.

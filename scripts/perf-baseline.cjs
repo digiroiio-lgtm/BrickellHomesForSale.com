@@ -14,7 +14,7 @@ const pages = {
   home: '/',
   homes: '/homes/',
   area: '/homes/areas/miami-beach/',
-  profile: '/homes/bhm-174-1-bed-condo-brickell-river-side/',
+  profile: '/homes/bhm-12-1-bed-condo-brickell-river-side/',
   tag: '/homes/tags/first-time-buyer/'
 };
 const bin = process.env.LIGHTHOUSE_BIN;
