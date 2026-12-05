@@ -1,5 +1,5 @@
 // Buyer-facing headings for the need chips, so a long list reads as a few short ones.
-// Any published matcher need not listed here falls into "Life nearby".
+// Any other published tag falls into "The home & building" (home-type tags) or "Life nearby".
 import type { Tag } from './tags';
 
 export const needGroups = [
@@ -16,6 +16,8 @@ export function groupNeeds(tags: Tag[]): { key: NeedGroupKey; label: string; tag
   const placed = new Set<string>(needGroups.flatMap(g => [...g.slugs]));
   return needGroups.map(g => ({
     key: g.key, label: g.label,
-    tags: [...(g.slugs as readonly string[]).map(s => tags.find(t => t.slug === s)).filter((t): t is Tag => !!t), ...(g.key === 'nearby' ? tags.filter(t => !placed.has(t.slug)) : [])]
+    // Unlisted tags: home-type tags (e.g. "2-bedroom Brickell condos") go under the home, the rest under life nearby.
+    tags: [...(g.slugs as readonly string[]).map(s => tags.find(t => t.slug === s)).filter((t): t is Tag => !!t),
+      ...tags.filter(t => !placed.has(t.slug) && (g.key === 'home' ? t.group === 'Product' : g.key === 'nearby' && t.group !== 'Product'))]
   })).filter(g => g.tags.length);
 }
