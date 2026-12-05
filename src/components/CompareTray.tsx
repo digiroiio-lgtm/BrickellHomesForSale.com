@@ -13,7 +13,7 @@ export function CompareTray() {
   const go = () => {
     const keep = new URLSearchParams(window.location.search);
     const q = new URLSearchParams();
-    for (const k of ['needs', 'min', 'max', 'where', 'monthly']) { const v = keep.get(k); if (v) q.set(k, v); }
+    for (const k of ['needs', 'min', 'max', 'where', 'monthly', 'work']) { const v = keep.get(k); if (v) q.set(k, v); }
     event('compare_open', { count: list.length });
     router.push(comparePath(list, q.toString()));
   };
