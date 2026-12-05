@@ -4,9 +4,10 @@ import { marketExamples, type MarketExample } from './market-examples';
 import { profileScore } from './profiles';
 import { tagBySlug } from './tags';
 import { isBrickellArea } from './market-segments';
+import { isWorkZip, milesLabel, milesToWork, WORK_MET, workCredit } from './work-distance';
 
 export type Where = 'any' | 'brickell';
-export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where; monthly?: string };
+export type Criteria = { needs: string[]; min?: number; max?: number; where?: Where; monthly?: string; work?: string };
 export const whereOptions: { key: Where; label: string }[] = [{ key: 'brickell', label: 'Brickell only' }, { key: 'any', label: 'Brickell + Greater Miami' }];
 export const inWhere = (x: MarketExample, where: Where = 'any') => where === 'any' || isBrickellArea(x.area);
 
@@ -44,19 +45,30 @@ function budgetFit(x: MarketExample, c: Criteria): BudgetFit {
   return { fit: Math.max(0, 0.6 - (lo - x.priceMax) / Math.max(lo, 1)), label: 'Below your budget range' };
 }
 
+const workMiles = (x: MarketExample, c: Criteria) => isWorkZip(c.work) && c.needs.includes('close-to-work') ? milesToWork(x, c.work) : null;
+// 1 = need met, 0 = not met; with a work ZIP, close to work scores between them by distance (met at 0.75+, within 4 miles).
+export function needCredit(t: { slug: string; test: (x: MarketExample) => boolean }, x: MarketExample, c: Criteria): number {
+  const mi = t.slug === 'close-to-work' ? workMiles(x, c) : null;
+  return mi !== null ? workCredit(mi) : t.test(x) ? 1 : 0;
+}
+
 export type Match = { x: MarketExample; score: number; needHits: number; inBudget: boolean; reasons: string[] };
 
 export function matchProfile(x: MarketExample, c: Criteria): Match {
   const wanted = c.needs.map(tagBySlug).filter(t => t !== undefined);
-  const hits = wanted.filter(t => t.test(x));
-  const needFit = wanted.length ? hits.length / wanted.length : 1;
+  // With a work ZIP, "close to work" is scored by straight-line distance from the profile's reference point.
+  const mi = workMiles(x, c);
+  const credits = wanted.map(t => needCredit(t, x, c));
+  const hits = credits.filter(v => v >= WORK_MET).length;
+  const needFit = wanted.length ? credits.reduce((a, b) => a + b, 0) / wanted.length : 1;
   const bf = budgetFit(x, c);
   const score = Math.round(100 * (0.5 * needFit + 0.3 * bf.fit + 0.2 * profileScore(x).overall / 100));
   const reasons = [
-    ...(wanted.length ? [`Matches ${hits.length} of ${wanted.length} need${wanted.length > 1 ? 's' : ''}`] : []),
+    ...(wanted.length ? [`Matches ${hits} of ${wanted.length} need${wanted.length > 1 ? 's' : ''}`] : []),
+    ...(mi !== null ? [`${milesLabel(mi)} to work ZIP ${c.work}`] : []),
     bf.label
   ];
-  return { x, score, needHits: hits.length, inBudget: bf.fit === 1, reasons };
+  return { x, score, needHits: hits, inBudget: bf.fit === 1, reasons };
 }
 
 export const rankProfiles = (c: Criteria): Match[] =>
@@ -72,14 +84,27 @@ export function criteriaToQuery(c: Criteria) {
   if (c.max) q.set('max', String(c.max));
   if (c.where === 'brickell') q.set('where', 'brickell');
   if (c.monthly && monthlyLabel(c.monthly)) q.set('monthly', c.monthly);
+  if (isWorkZip(c.work) && c.needs.includes('close-to-work')) q.set('work', c.work);
   const s = q.toString();
   return s ? `?${s}` : '';
 }
 
+// Budget is set with the price slider only; these needs stay as tag pages but are not offered in the matcher.
+export const budgetNeeds: Record<string, { min?: number; max?: number }> = {
+  'entry-under-500k': { max: 500_000 }, 'under-1m': { max: 1_000_000 }, 'luxury-1m-plus': { min: 1_000_000 }, 'ultra-prime-5m-plus': { min: 5_000_000 }
+};
+export const matcherNeeds = <T extends { slug: string }>(tags: T[]) => tags.filter(t => !budgetNeeds[t.slug]);
+
 export function queryToCriteria(search: string): Criteria {
   const q = new URLSearchParams(search);
   const num = (k: string) => { const n = Number(q.get(k)); return Number.isFinite(n) && n > 0 ? n : undefined; };
-  return { needs: (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s)), min: num('min'), max: num('max'), where: q.get('where') === 'brickell' ? 'brickell' : 'any', monthly: monthlyLabel(q.get('monthly') ?? '') ? q.get('monthly')! : undefined };
+  const raw = (q.get('needs') ?? '').split(',').filter(s => tagBySlug(s));
+  // Budget needs were retired from the matcher: an old link's budget need becomes the price range instead.
+  const legacy = raw.map(s => budgetNeeds[s]).filter(Boolean);
+  const min = num('min') ?? (legacy.length ? Math.max(...legacy.map(b => b.min ?? 0)) || undefined : undefined);
+  const max = num('max') ?? (legacy.some(b => b.max) ? Math.min(...legacy.filter(b => b.max).map(b => b.max!)) : undefined);
+  const work = q.get('work') ?? undefined;
+  return { needs: raw.filter(s => !budgetNeeds[s]), min, max, where: q.get('where') === 'brickell' ? 'brickell' : 'any', monthly: monthlyLabel(q.get('monthly') ?? '') ? q.get('monthly')! : undefined, work: isWorkZip(work) ? work : undefined };
 }
 
 // Form budget fields use fixed steps; map a buyer range onto the nearest steps.

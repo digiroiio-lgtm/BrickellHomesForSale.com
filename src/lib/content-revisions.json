@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-04",
-    "hash": "1d8ff44b951065ffd4363735eac260be21fe083571f5c92bbc6623d4080dcb75"
+    "date": "2026-12-05",
+    "hash": "4f9322ff8450d4d1ee75c830452a44d58ebd641cb10dc28dba7b2716e1b2c7fb"
   },
   "/buildings/": {
     "date": "2026-12-03",
@@ -293,7 +293,7 @@
   },
   "/homes/": {
     "date": "2026-12-05",
-    "hash": "75dec1fb2667b2f432f2fe98982a6c49a60387c4fa5f34ba293f493960e298d3"
+    "hash": "ead5cdda3294d4609b65f7f1a2ef11cf66ec20e6600069827a65391770d501ef"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-05",
@@ -1897,151 +1897,151 @@
   },
   "/homes/tags/walkable-financial-core/": {
     "date": "2026-12-05",
-    "hash": "3cd58276dc2346acb70a86622dc5715e0d2b6b2ad6e14b4d16965d937506042d"
+    "hash": "4b221e2c2a0d83c31f9146d8c5732600b61ac83c92a1e3ca4e791f791d51aba7"
   },
   "/homes/tags/waterfront-bay-views/": {
-    "date": "2026-12-04",
-    "hash": "0cc945de4b17c62bc6405a469501b0cd9ce57e1a40d283f5e05bd6d86c3f8554"
+    "date": "2026-12-05",
+    "hash": "b7cc1e6dab0746102594b0a24c3fcd4715e7b16135404c16996befee1a25f654"
   },
   "/homes/tags/high-floor-views/": {
-    "date": "2026-12-04",
-    "hash": "b2058f025d756a9fe2353f99293d665f6dbdb7726a81893eb54e4cfd635ccf99"
+    "date": "2026-12-05",
+    "hash": "a3aca0f05078fd88c302d898a12301932ceb661f8a97ac2259e7ababc6fd9a70"
   },
   "/homes/tags/family-friendly/": {
-    "date": "2026-12-04",
-    "hash": "b0638d0382449d065672ef7f543ff497b0b34547d7e8732d0e82a0c0a7145308"
+    "date": "2026-12-05",
+    "hash": "273e15e3bd2c6161e453bde4d9d97f1c6f338c6161c6da48ca790ae0c7b0055d"
   },
   "/homes/tags/first-time-buyer/": {
     "date": "2026-12-05",
-    "hash": "59a089142210e1d0d9d29bef886e710241f1af8017d5a6fe223349a5dc1e6824"
+    "hash": "b6d21cf30008f60fa80f444ac1c9ed65d1b76090291e70494a344ca48b21b4b4"
   },
   "/homes/tags/investor-interest/": {
     "date": "2026-12-05",
-    "hash": "ecd32d6a0f8c3d2543cb814078ee34fccc59f63111ea004f87d04075b0ddebae"
+    "hash": "f3d901a4c87b1eaf9a02bfacd621c90ad4e5b7622ef5bbb9972684b49eff1fa0"
   },
   "/homes/tags/second-home-lock-and-leave/": {
     "date": "2026-12-05",
-    "hash": "d40ea725f4a6177761f53068f0a8d7a7e551d3af3b9b13cbdc0ce160dc376389"
+    "hash": "d08bb2f55ca9c446f45b3463ca85c820f739e8b4eee32bf712b709d006faeaf0"
   },
   "/homes/tags/house-with-yard/": {
-    "date": "2026-12-04",
-    "hash": "d8b259e5f2ab2b624613169ee1fea35423d21066ff3f6b84016ecbcbfbb23248"
+    "date": "2026-12-05",
+    "hash": "06088687978c8caad95426767138c8a8a2c6f4dff63339bf8175d2ab4422c1ef"
   },
   "/homes/tags/pre-construction/": {
-    "date": "2026-12-04",
-    "hash": "d62213b0f4221cf2c6fdbcad17e583641ef3394d4f3072b37184a81eb7fa1d3e"
+    "date": "2026-12-05",
+    "hash": "1983db969145d8f612ed011b4c137c6538b80aa88e5c4b8bfa0f7aa4b26f2f1f"
   },
   "/homes/tags/beach-life/": {
     "date": "2026-12-05",
-    "hash": "2b5af18da74a53601963bc127d12d4f499095d57c0890863f740f5a33627dcd5"
+    "hash": "bd24bd1fd486323b44697258b2e9b1267a685f3ae9b953fad289096be9dce108"
   },
   "/homes/tags/leafy-low-rise/": {
     "date": "2026-12-05",
-    "hash": "f2fa0ac287c699e9bf29cf6d186d8f567428d7e83c64a024130f41b32f127112"
+    "hash": "fc2ee10db18fae931cba2045fe6e032212ea692ba534ad0b4817e44a310deb43"
   },
   "/homes/tags/arts-design-districts/": {
     "date": "2026-12-05",
-    "hash": "4b3f59783ceec7077184f7cdc90d8fafc5fdc1efec424c5c550729fc06120a00"
+    "hash": "aaa1338f43d17a656e2ab4d70fe6a7007116441e6a9396c8a33066d5b9ed74f5"
   },
   "/homes/tags/entry-under-500k/": {
     "date": "2026-12-05",
-    "hash": "f39b495e23d18c8322a17020d2d5e13cdf232e30355553482bd72ce9fec17f1e"
+    "hash": "a49f3f2352c5d579fb48018a15a0223f81d945f7386376499b68d869e8d834b8"
   },
   "/homes/tags/luxury-1m-plus/": {
-    "date": "2026-12-04",
-    "hash": "8f2323df4880ef438a069e572aed47ad8820fd764e15e7619d6befcb8e52e9ba"
+    "date": "2026-12-05",
+    "hash": "6833d621c5337896f8c5a5426264e6c469d51249160550261c16bafb7e1514d5"
   },
   "/homes/tags/ultra-prime-5m-plus/": {
-    "date": "2026-12-04",
-    "hash": "1bf7420c1d13b02a24a7db955c176d4a258d691b7ba58f3b13f7b73591cc5060"
+    "date": "2026-12-05",
+    "hash": "32ba7aa9870a2e7c1c8a94507b8c060c3d17d23e28b9ca1bf004fd7493ce415b"
   },
   "/homes/tags/penthouse-level/": {
-    "date": "2026-12-04",
-    "hash": "79cf88c092f961767220fccceac62a8d3b07c89879b7da833fb490c6babbeba1"
+    "date": "2026-12-05",
+    "hash": "e54b04394e517e3dd996c589570ee7ef118d033f8ec92a41d44cce230c094a47"
   },
   "/homes/tags/branded-residences/": {
-    "date": "2026-12-04",
-    "hash": "72d541d4adfb2a6859fd39669ccef26a6ed12b6386519322b3eb09417bff69b4"
+    "date": "2026-12-05",
+    "hash": "3474788aea7585d2c07169431dd4d33d4b0968fc460ceb6ebbc72a58ce1cfff3"
   },
   "/homes/tags/close-to-work/": {
     "date": "2026-12-05",
-    "hash": "a3ec1df99a5b6b86d83efcc0ee2ab15b1af53037a415a374b6f03a15446e5a2b"
+    "hash": "864331a2d3a45f1dc26d27c48ba4f75f609ee0e36daa5344291c9610230c3691"
   },
   "/homes/tags/full-service-amenities/": {
-    "date": "2026-12-04",
-    "hash": "e2928ef0b43083f7ea3f7d0508410afeca5874d8ae8826cc8f3eaaffcdfec5b3"
+    "date": "2026-12-05",
+    "hash": "fd8a2d390706c81c69758e4c03fe02b6b00ef8b0c25a5332a5d601ce32bdcb40"
   },
   "/homes/tags/newly-built/": {
-    "date": "2026-12-04",
-    "hash": "d19c96c79a89eb1fecdc87d86bce64eab47f2d8b16b3f80035260eb53faf976f"
+    "date": "2026-12-05",
+    "hash": "6ea5ef1acab137ffaba725b8b42cb53f97164dbf41a4bc506bcd383f4b736f14"
   },
   "/homes/tags/studio/": {
     "date": "2026-12-05",
-    "hash": "4f0b556bec4ef5f2dcc69a0dce0ad31499fe77ae89e138c8d6170da04071dbcb"
+    "hash": "24bf35f0769afd960a16e38feca0ec0c721bc36f306f9e5e6251e0528cc22075"
   },
   "/homes/tags/under-1m/": {
     "date": "2026-12-05",
-    "hash": "e6e15ef0ed03dd81ebab2afddb698d950507cd2d10aa2b3daaba7dd04c3250d0"
+    "hash": "5de14bf929b8d50e74e0414b71141ad41152afa8a39de40dd76d5b98a3af22b4"
   },
   "/homes/tags/bath-per-bedroom/": {
-    "date": "2026-12-04",
-    "hash": "28c6b676a28908c0d02cbb981d6493f2ff0e40cd2e827ad92cf3abaf691ae1b2"
+    "date": "2026-12-05",
+    "hash": "fba929aa4bfaed201e26db35121182dd4b2b19508a2a15ac541f8fef1ad7d731"
   },
   "/homes/tags/oceanfront/": {
-    "date": "2026-12-04",
-    "hash": "bda9e8ce58fd8fbdaeeb0aa4d676ae09e8da79405487401e87dfc0eae9c05b34"
+    "date": "2026-12-05",
+    "hash": "7a27ed53dab90854a9c3dac9e49be17445c753c27a15b19a2699a6834c8a9c84"
   },
   "/homes/tags/healthy-living/": {
-    "date": "2026-12-03",
-    "hash": "affe563a24733b25ecbd5776083cc34414aa22002f0c32e78e381a8ab8c55bea"
+    "date": "2026-12-05",
+    "hash": "341c918f11af3a8503a3f0af68c4ad3e57efefd8e9d0f7da3dbfe2d0e1b15f27"
   },
   "/homes/tags/dining-and-coffee/": {
     "date": "2026-12-05",
-    "hash": "f40fa913dad71dca483b448f595b090ec4062fc997f5c194147e5a129cec45aa"
+    "hash": "b5dbf22a6dede081497dc52b78f786cad5e273d748f4f6a6a6d5d76ebf0f1793"
   },
   "/homes/tags/work-and-coworking/": {
     "date": "2026-12-05",
-    "hash": "0e473a9ed16590695e90c1957489df0158856eb3192c70795237cc3256d90d86"
+    "hash": "190225476fbc117e1e5dbb81957a6dd24de5637d8b65a7162f5072d9c5a95395"
   },
   "/homes/tags/yachting-and-waterfront/": {
     "date": "2026-12-05",
-    "hash": "e1b024a81f120cec0cb465cea73c3debbba45d312093272798e3a3ecc94e9e3c"
+    "hash": "542ea21bbdc9046dd2db01854f7d3630d67e42d9a57b2126fb085a0cc5441ace"
   },
   "/homes/tags/shopping-and-style/": {
     "date": "2026-12-05",
-    "hash": "691025a59cbac5f222c4f4aa3d9447b716ddcfc03c829dde90cf221d37639227"
+    "hash": "339b747f9a619402fa65caa6328517fb76a5fe4ff02e48c96b0d3281a1d61c7b"
   },
   "/homes/tags/arts-and-culture/": {
     "date": "2026-12-05",
-    "hash": "fdff41139729ac4d7905a0bcaae9604e16aa948bcc38011c259b825afb87008f"
+    "hash": "4d6701e2e1085236478f8a50b0dc1c85db760362bd83dac3adc05a7927e60b2d"
   },
   "/homes/tags/family-life/": {
     "date": "2026-12-05",
-    "hash": "344419bc30c4d04827e58e7a626e90735f50c68e8209a2907d8900a16515285f"
+    "hash": "b4b1638d8368ab65c26cb8036fd2ce67780aede5d61ea31b5a7b751f3bff19c1"
   },
   "/homes/tags/pet-friendly-living/": {
-    "date": "2026-12-03",
-    "hash": "917c521620b461173111c0029585e381f3aaa24eec2b348d089a82e6467e20a4"
+    "date": "2026-12-05",
+    "hash": "6462f2ceacf5450134908ab333f70bdf23a2a95aea9fa675123bdfac5144e6c9"
   },
   "/homes/tags/parks-and-outdoors/": {
     "date": "2026-12-05",
-    "hash": "cf6215eb15ae22fd3a026aa3d2af2822679cb2eebb5c6c4477b33b9b32914346"
+    "hash": "d92668739334e16b1dbe3edb658725d2fbf17e5c2fe0261af9a4546174791b92"
   },
   "/homes/tags/everyday-essentials/": {
     "date": "2026-12-05",
-    "hash": "0c986e63034cf3074054accaad2cb1c0c9e6e07731422f276292946c903d28a0"
+    "hash": "6fc89812d1cce3c773a1908575baf376b5281cab74f665e6268c78c59dfee26b"
   },
   "/homes/tags/brickell-1-bedroom-condos/": {
     "date": "2026-12-05",
-    "hash": "b89090f8e98733b553c2a96620e7460f850b0c1cb25be90b561bb8c4f7cff048"
+    "hash": "ac6d61be9de0e09cfd9884dc16ec580409fb12a86b5ce0614798c024d5baa5f4"
   },
   "/homes/tags/brickell-2-bedroom-condos/": {
-    "date": "2026-12-04",
-    "hash": "cda33af0410fdc54459bfe5f2e03f83d83fd9cb484755d9c153e9c1f8978b140"
+    "date": "2026-12-05",
+    "hash": "0bb02cd3753ff25bc9eb2cb634e6e585ab9466c9262d2700bef8412d80643fa9"
   },
   "/homes/tags/brickell-3-bedroom-condos/": {
-    "date": "2026-12-04",
-    "hash": "31040d0236b909ebccb6fe5fd2ff49147b5a968862b695aab4872b08dc79cfa5"
+    "date": "2026-12-05",
+    "hash": "ae69220791a6be0951e11a1b47453e380bc9ffba73e2196bee2a69dc393e2c55"
   },
   "/origin-hub/": {
     "date": "2026-12-05",

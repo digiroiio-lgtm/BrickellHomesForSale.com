@@ -38,17 +38,17 @@ const themeTag = (t: ThemeTagInput): Tag => {
   };
 };
 const themeTags: Tag[] = [
-  themeTag({ theme: 'sports-active', slug: 'sports-active-life', label: 'Sports & active life', need: 'I want gyms and courts nearby', needOrder: 26, icon: 'fitness', title: 'Homes for Sale Near Gyms, Courts and Pools in Miami', h1: 'Homes for Sale Near Gyms, Padel Courts and Pools in Miami', description: 'Typical Miami home profiles in areas with gyms, padel, pickleball and tennis courts, public pools and bike share within easy reach.', places: 'gyms, padel, pickleball and tennis courts, public pools, sports centres and bike-share stations' }),
-  themeTag({ theme: 'dining-coffee', slug: 'dining-and-coffee', label: 'Dining & coffee', need: 'I want restaurants and cafés on foot', needOrder: 27, icon: 'dining', title: 'Homes for Sale Near Restaurants and Cafés in Miami', h1: 'Homes for Sale Within Walking Distance of Restaurants and Cafés', description: 'Typical Miami home profiles in areas with restaurants, cafés, bakeries and quick bites within a short walk, by budget.', places: 'restaurants, cafés, bakeries and quick-bite places' }),
-  themeTag({ theme: 'nightlife', slug: 'nightlife-nearby', label: 'Nightlife', need: 'I want nightlife close by', needOrder: 28, icon: 'glass', title: 'Homes for Sale Near Bars and Nightlife in Miami', h1: 'Homes for Sale Near Bars, Clubs and Live Music in Miami', description: 'Typical Miami home profiles in areas with bars, nightclubs and live-music venues within walking distance, with noise checks to make.', places: 'bars, pubs, nightclubs and live-music venues' }),
-  themeTag({ theme: 'work-business', slug: 'work-and-coworking', label: 'Work & coworking', need: 'I want coworking and the office nearby', needOrder: 29, icon: 'briefcase', title: 'Homes for Sale Near Coworking and Offices in Miami', h1: 'Homes for Sale Near Coworking Spaces and the Financial Core', description: 'Typical Miami home profiles with coworking spaces, the Brickell financial core, banks and visitor hotels within reach, by budget.', places: 'coworking spaces, the Brickell financial core, bank branches and hotels' }),
-  themeTag({ theme: 'waterfront', slug: 'yachting-and-waterfront', label: 'Yachting & waterfront', need: 'I want marinas and beaches nearby', needOrder: 30, icon: 'waves', title: 'Homes for Sale Near Marinas and Beaches in Miami', h1: 'Homes for Sale Near Marinas, Beaches and Piers in Miami', description: 'Typical Miami home profiles in areas with marinas, beach access, piers and boat ramps within a short drive or walk, by budget.', places: 'marinas, beach access points, piers, boardwalks and boat ramps' }),
-  themeTag({ theme: 'shopping', slug: 'shopping-and-style', label: 'Shopping & style', need: 'I want boutiques and shopping nearby', needOrder: 31, icon: 'bag', title: 'Homes for Sale Near Boutiques and Shopping in Miami', h1: 'Homes for Sale Near Boutiques, Jewellers and Shopping Centres', description: 'Typical Miami home profiles in areas with shopping centres, fashion boutiques, jewellers and home stores within reach, by budget.', places: 'shopping centres, fashion boutiques, jewellers and home and design stores' }),
-  themeTag({ theme: 'arts-culture', slug: 'arts-and-culture', label: 'Arts & culture', need: 'I want museums and galleries nearby', needOrder: 32, icon: 'palette', title: 'Homes for Sale Near Museums and Galleries in Miami', h1: 'Homes for Sale Near Museums, Galleries and Theatres in Miami', description: 'Typical Miami home profiles in areas with museums, art galleries, theatres and cinemas within a short walk or drive, by budget.', places: 'museums, art galleries, theatres, concert halls and cinemas' }),
-  themeTag({ theme: 'family', slug: 'family-life', label: 'Family life', need: 'I want schools and playgrounds nearby', needOrder: 33, icon: 'family', title: 'Homes for Sale Near Schools and Playgrounds in Miami', h1: 'Homes for Sale Near Schools, Childcare and Playgrounds in Miami', description: 'Typical Miami home profiles in areas with schools, childcare and playgrounds within reach. Nearby schools are not attendance boundaries.', places: 'schools, childcare and preschools, and playgrounds' }),
-  themeTag({ theme: 'pets', slug: 'pet-friendly-living', label: 'Pet-friendly living', need: 'I want dog parks and vets nearby', needOrder: 34, icon: 'paw', title: 'Homes for Sale Near Dog Parks and Vets in Miami', h1: 'Homes for Sale Near Dog Parks, Vets and Pet Shops in Miami', description: 'Typical Miami home profiles in areas with dog parks, veterinarians and pet shops within reach. Building pet rules must be checked separately.', places: 'dog parks, veterinarians, pet shops and groomers' }),
-  themeTag({ theme: 'parks-outdoors', slug: 'parks-and-outdoors', label: 'Parks & outdoors', need: 'I want parks and green space nearby', needOrder: 35, icon: 'tree', title: 'Homes for Sale Near Parks and Green Space in Miami', h1: 'Homes for Sale Near Parks, Gardens and Nature Areas in Miami', description: 'Typical Miami home profiles in areas with city and county parks, gardens and nature areas within a short walk or drive, by budget.', places: 'city and county parks, gardens and nature areas' }),
-  themeTag({ theme: 'everyday', slug: 'everyday-essentials', label: 'Everyday essentials', need: 'I want groceries and transit on foot', needOrder: 36, icon: 'basket', title: 'Homes for Sale Near Groceries and Transit in Miami', h1: 'Homes for Sale Near Groceries, Pharmacies and Transit in Miami', description: 'Typical Miami home profiles in areas with groceries, pharmacies, transit and banking within a short walk, by budget.', places: 'grocery stores, pharmacies, transit stops, banks and ATMs' })
+  themeTag({ theme: 'sports-active', slug: 'sports-active-life', label: 'Sports & active life', need: 'Gyms & courts', needOrder: 26, icon: 'fitness', title: 'Homes for Sale Near Gyms, Courts and Pools in Miami', h1: 'Homes for Sale Near Gyms, Padel Courts and Pools in Miami', description: 'Typical Miami home profiles in areas with gyms, padel, pickleball and tennis courts, public pools and bike share within easy reach.', places: 'gyms, padel, pickleball and tennis courts, public pools, sports centres and bike-share stations' }),
+  themeTag({ theme: 'dining-coffee', slug: 'dining-and-coffee', label: 'Dining & coffee', need: 'Restaurants & cafés', needOrder: 27, icon: 'dining', title: 'Homes for Sale Near Restaurants and Cafés in Miami', h1: 'Homes for Sale Within Walking Distance of Restaurants and Cafés', description: 'Typical Miami home profiles in areas with restaurants, cafés, bakeries and quick bites within a short walk, by budget.', places: 'restaurants, cafés, bakeries and quick-bite places' }),
+  themeTag({ theme: 'nightlife', slug: 'nightlife-nearby', label: 'Nightlife', need: 'Nightlife', needOrder: 28, icon: 'glass', title: 'Homes for Sale Near Bars and Nightlife in Miami', h1: 'Homes for Sale Near Bars, Clubs and Live Music in Miami', description: 'Typical Miami home profiles in areas with bars, nightclubs and live-music venues within walking distance, with noise checks to make.', places: 'bars, pubs, nightclubs and live-music venues' }),
+  themeTag({ theme: 'work-business', slug: 'work-and-coworking', label: 'Work & coworking', need: 'Coworking & offices', needOrder: 29, icon: 'briefcase', title: 'Homes for Sale Near Coworking and Offices in Miami', h1: 'Homes for Sale Near Coworking Spaces and the Financial Core', description: 'Typical Miami home profiles with coworking spaces, the Brickell financial core, banks and visitor hotels within reach, by budget.', places: 'coworking spaces, the Brickell financial core, bank branches and hotels' }),
+  themeTag({ theme: 'waterfront', slug: 'yachting-and-waterfront', label: 'Yachting & waterfront', need: 'Marinas & beaches', needOrder: 30, icon: 'waves', title: 'Homes for Sale Near Marinas and Beaches in Miami', h1: 'Homes for Sale Near Marinas, Beaches and Piers in Miami', description: 'Typical Miami home profiles in areas with marinas, beach access, piers and boat ramps within a short drive or walk, by budget.', places: 'marinas, beach access points, piers, boardwalks and boat ramps' }),
+  themeTag({ theme: 'shopping', slug: 'shopping-and-style', label: 'Shopping & style', need: 'Boutiques & shopping', needOrder: 31, icon: 'bag', title: 'Homes for Sale Near Boutiques and Shopping in Miami', h1: 'Homes for Sale Near Boutiques, Jewellers and Shopping Centres', description: 'Typical Miami home profiles in areas with shopping centres, fashion boutiques, jewellers and home stores within reach, by budget.', places: 'shopping centres, fashion boutiques, jewellers and home and design stores' }),
+  themeTag({ theme: 'arts-culture', slug: 'arts-and-culture', label: 'Arts & culture', need: 'Museums & galleries', needOrder: 32, icon: 'palette', title: 'Homes for Sale Near Museums and Galleries in Miami', h1: 'Homes for Sale Near Museums, Galleries and Theatres in Miami', description: 'Typical Miami home profiles in areas with museums, art galleries, theatres and cinemas within a short walk or drive, by budget.', places: 'museums, art galleries, theatres, concert halls and cinemas' }),
+  themeTag({ theme: 'family', slug: 'family-life', label: 'Family life', need: 'Schools & playgrounds', needOrder: 33, icon: 'family', title: 'Homes for Sale Near Schools and Playgrounds in Miami', h1: 'Homes for Sale Near Schools, Childcare and Playgrounds in Miami', description: 'Typical Miami home profiles in areas with schools, childcare and playgrounds within reach. Nearby schools are not attendance boundaries.', places: 'schools, childcare and preschools, and playgrounds' }),
+  themeTag({ theme: 'pets', slug: 'pet-friendly-living', label: 'Pet-friendly living', need: 'Dog parks & vets', needOrder: 34, icon: 'paw', title: 'Homes for Sale Near Dog Parks and Vets in Miami', h1: 'Homes for Sale Near Dog Parks, Vets and Pet Shops in Miami', description: 'Typical Miami home profiles in areas with dog parks, veterinarians and pet shops within reach. Building pet rules must be checked separately.', places: 'dog parks, veterinarians, pet shops and groomers' }),
+  themeTag({ theme: 'parks-outdoors', slug: 'parks-and-outdoors', label: 'Parks & outdoors', need: 'Parks & green space', needOrder: 35, icon: 'tree', title: 'Homes for Sale Near Parks and Green Space in Miami', h1: 'Homes for Sale Near Parks, Gardens and Nature Areas in Miami', description: 'Typical Miami home profiles in areas with city and county parks, gardens and nature areas within a short walk or drive, by budget.', places: 'city and county parks, gardens and nature areas' }),
+  themeTag({ theme: 'everyday', slug: 'everyday-essentials', label: 'Everyday essentials', need: 'Groceries & transit on foot', needOrder: 36, icon: 'basket', title: 'Homes for Sale Near Groceries and Transit in Miami', h1: 'Homes for Sale Near Groceries, Pharmacies and Transit in Miami', description: 'Typical Miami home profiles in areas with groceries, pharmacies, transit and banking within a short walk, by budget.', places: 'grocery stores, pharmacies, transit stops, banks and ATMs' })
 ];
 
 // Brickell condos by bedroom count: category pages for "N-bedroom condos for sale in Brickell".
@@ -67,7 +67,7 @@ const bedroomTag = (beds: 1 | 2 | 3, icon: string, needOrder: number, meaning: s
   for (const x of list) groups.set(areas[x.area].label, [...(groups.get(areas[x.area].label) ?? []), x]);
   const byArea = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([name, l]) => `${name} (${l.length}, from ${money(l[0].priceMin)})`).join(', ');
   return {
-    slug: `brickell-${beds}-bedroom-condos`, need: `I want a ${word} condo in Brickell`, needOrder, icon, group: 'Product', label: `${word} Brickell condos`, matcher: false,
+    slug: `brickell-${beds}-bedroom-condos`, need: `${word[0].toUpperCase()}${word.slice(1)} condo in Brickell`, needOrder, icon, group: 'Product', label: `${word} Brickell condos`, matcher: false,
     title: `${beds}-Bedroom Condos for Sale in Brickell by Budget`, h1: `${beds}-Bedroom Condos for Sale in Brickell: Typical Prices by Budget`,
     description: `${beds}-bedroom condos for sale in Brickell by budget: ${list.length} typical profiles from ${span}, by sub-area, size and floor, with the costs to check.`,
     meaning,
@@ -90,7 +90,7 @@ const bedroomTags: Tag[] = [
 
 export type Tag = {
   slug: string;
-  need: string; // first-person need shown on the homepage matcher
+  need: string; // short need label shown on the matcher chips
   needOrder: number; // need-strength order on the homepage
   icon: string; // LineIcon name (thin-line icon set)
   group: 'Lifestyle' | 'Product' | 'Buyer profile';
@@ -108,7 +108,7 @@ export type Tag = {
 
 export const tags: Tag[] = [
   {
-    slug: 'walkable-financial-core', need: 'I want to walk everywhere', needOrder: 9, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
+    slug: 'walkable-financial-core', need: 'Walk everywhere', needOrder: 9, icon: 'steps', group: 'Lifestyle', label: 'Walkable core',
     title: 'Walkable Brickell Condos for Sale in the Core', h1: 'Walkable Brickell Condos for Sale in the Financial Core',
     description: 'Typical Brickell financial-core profiles by budget for buyers who want offices, dining, shops and Metromover within walking distance.',
     meaning: 'These profiles sit in the financial core, where offices, restaurants, shopping and Metromover stations are usually a short walk away. Walkability depends on the exact block and route, not on the area label alone.',
@@ -121,7 +121,7 @@ export const tags: Tag[] = [
     test: x => x.area === 'core'
   },
   {
-    slug: 'waterfront-bay-views', need: 'I want to live near the water', needOrder: 7, icon: 'waves', group: 'Lifestyle', label: 'Near the water',
+    slug: 'waterfront-bay-views', need: 'Near the water', needOrder: 7, icon: 'waves', group: 'Lifestyle', label: 'Near the water',
     title: 'Waterfront Condos & Homes for Sale Near Brickell', h1: 'Condos and Homes for Sale Near the Water in Brickell and Miami',
     description: 'Typical Brickell profiles on the bay side, Brickell Key and the water’s edge, by budget, with the insurance and view checks to make before buying.',
     meaning: 'These profiles are on the bay side, on Brickell Key or otherwise close to the water. A view depends on the exact unit, floor and future construction, so it must be confirmed for the specific home.',
@@ -134,7 +134,7 @@ export const tags: Tag[] = [
     test: x => !!x.water
   },
   {
-    slug: 'high-floor-views', need: 'I want high-floor views', needOrder: 11, icon: 'towers', group: 'Product', label: 'High floor',
+    slug: 'high-floor-views', need: 'High-floor views', needOrder: 11, icon: 'towers', group: 'Product', label: 'High floor',
     title: 'High-Floor Condos for Sale in Brickell and Miami', h1: 'High-Floor Condos for Sale in Brickell and Nearby Miami',
     description: 'Typical high-floor Brickell profiles by budget, from city-view 1-bedrooms to penthouse-level residences, with the checks that matter up high.',
     meaning: 'These profiles are on floor 26 or higher, including penthouse-level residences. Higher floors usually offer more light, outlook and privacy, but elevator capacity and wind exposure matter more.',
@@ -147,7 +147,7 @@ export const tags: Tag[] = [
     test: x => x.floorBand === 'high'
   },
   {
-    slug: 'family-friendly', need: 'I need room for my family', needOrder: 2, icon: 'family', group: 'Buyer profile', label: 'Family size',
+    slug: 'family-friendly', need: 'Room for a family', needOrder: 2, icon: 'family', group: 'Buyer profile', label: 'Family size',
     title: '3+ Bedroom Family Homes for Sale Near Brickell', h1: 'Family Homes for Sale Near Brickell: 3+ Bedrooms by Budget',
     description: 'Typical 3+ bedroom condos and houses in Brickell, South Brickell and The Roads by budget, with the school, space and cost checks families make.',
     meaning: 'These profiles have three or more bedrooms or are single-family houses. They suit families who need space; schools, play areas and building rules still need to be checked for the specific home.',
@@ -160,7 +160,7 @@ export const tags: Tag[] = [
     test: x => x.beds >= 3
   },
   {
-    slug: 'first-time-buyer', need: 'I want my first home', needOrder: 1, icon: 'key', group: 'Buyer profile', label: 'First purchase',
+    slug: 'first-time-buyer', need: 'My first home', needOrder: 1, icon: 'key', group: 'Buyer profile', label: 'First purchase',
     title: 'First-Time Buyer Condos for Sale Under $600K', h1: 'First-Time Buyer Condos for Sale Under $600K in Brickell and Miami',
     description: 'Typical Brickell studio, 1-bedroom and 2-bedroom profiles up to $600K for first-time buyers, with the financing and cost checks to make first.',
     meaning: 'These profiles top out at $600K: studios, 1-bedrooms and entry-price 2-bedrooms. Lower prices often come with older buildings, so reserves, assessments and financing rules matter even more.',
@@ -173,7 +173,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 600_000 && x.type !== 'single-family'
   },
   {
-    slug: 'investor-interest', need: 'I want a home I can rent out', needOrder: 4, icon: 'chart', group: 'Buyer profile', label: 'Investor interest',
+    slug: 'investor-interest', need: 'A home to rent out', needOrder: 4, icon: 'chart', group: 'Buyer profile', label: 'Investor interest',
     title: 'Investment Condos for Sale in Brickell and Miami', h1: 'Investment Condos for Sale in Brickell and Nearby Miami',
     description: 'Typical Brickell profiles that investors often consider, by budget, with the rental-rule, cost and vacancy checks to make before buying.',
     meaning: 'Investors often consider these profiles. This is not a statement that renting is allowed: minimum lease terms, rental frequency and approval rules differ by building and must be confirmed in the association documents.',
@@ -186,7 +186,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('investment')
   },
   {
-    slug: 'second-home-lock-and-leave', need: 'I want a low-maintenance second home', needOrder: 6, icon: 'sunHome', group: 'Buyer profile', label: 'Second home',
+    slug: 'second-home-lock-and-leave', need: 'Low-maintenance second home', needOrder: 6, icon: 'sunHome', group: 'Buyer profile', label: 'Second home',
     title: 'Second-Home Condos for Sale in Brickell and Miami', h1: 'Lock-and-Leave Second-Home Condos for Sale in Brickell and Miami',
     description: 'Typical Brickell profiles that suit second-home and lock-and-leave buyers, by budget, with the service, security and remote-ownership checks.',
     meaning: 'These profiles suit owners who spend part of the year in Miami. Lock-and-leave depends on building services, security and how the home is cared for while you are away.',
@@ -199,7 +199,7 @@ export const tags: Tag[] = [
     test: x => x.bestFor.includes('second-home')
   },
   {
-    slug: 'house-with-yard', need: 'I want a house with a yard', needOrder: 8, icon: 'houseTree', group: 'Product', label: 'House with yard',
+    slug: 'house-with-yard', need: 'House with a yard', needOrder: 8, icon: 'houseTree', group: 'Product', label: 'House with yard',
     title: 'Houses for Sale Near Brickell by Budget', h1: 'Single-Family Houses for Sale in and Near Brickell',
     description: 'Typical single-family house profiles in South Brickell, The Roads, Coconut Grove, Coral Gables and nearby Miami, with flood, insurance and upkeep checks.',
     meaning: 'These profiles are single-family houses with their own entry and outdoor space, in South Brickell, The Roads and nearby Miami neighbourhoods. Houses carry different costs from condos: insurance, upkeep and flood exposure are the owner’s responsibility.',
@@ -212,7 +212,7 @@ export const tags: Tag[] = [
     test: x => x.type === 'single-family'
   },
   {
-    slug: 'pre-construction', need: 'I want to buy pre-construction', needOrder: 10, icon: 'crane', group: 'Product', label: 'Pre-construction',
+    slug: 'pre-construction', need: 'Pre-construction', needOrder: 10, icon: 'crane', group: 'Product', label: 'Pre-construction',
     title: 'Pre-Construction Condos for Sale in Brickell & Miami', h1: 'Pre-Construction Condos for Sale in Brickell and Miami',
     description: 'Typical pre-construction condo profiles in Brickell and Miami by budget, with the deposit schedule, delivery and contract checks to make first.',
     meaning: 'These profiles are bought from plans, before the tower is finished. Pre-construction usually means a staged deposit schedule and delivery years later; the contract, deposit protection and delivery risk matter more than the view.',
@@ -225,7 +225,7 @@ export const tags: Tag[] = [
     test: x => !!x.preConstruction
   },
   {
-    slug: 'beach-life', need: 'I want beach life', needOrder: 12, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
+    slug: 'beach-life', need: 'Beach life', needOrder: 12, icon: 'umbrella', group: 'Lifestyle', label: 'Beach life',
     title: 'Beach Condos for Sale Near Miami by Budget', h1: 'Beach Condos and Homes for Sale in Miami Beach, Sunny Isles and Key Biscayne',
     description: 'Miami Beach, Sunny Isles Beach and Key Biscayne profiles by budget, from starter studios to beachfront homes, with rental, insurance and building checks.',
     meaning: 'These profiles are in beach communities on the barrier islands. Building age, salt exposure, insurance and rental rules vary widely, so the building matters as much as the beach.',
@@ -238,7 +238,7 @@ export const tags: Tag[] = [
     test: x => ['beach', 'sunny', 'keyb'].includes(x.area)
   },
   {
-    slug: 'leafy-low-rise', need: 'I want a quiet, leafy street', needOrder: 13, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',
+    slug: 'leafy-low-rise', need: 'Quiet, leafy street', needOrder: 13, icon: 'tree', group: 'Lifestyle', label: 'Leafy, low-rise',
     title: 'Coconut Grove, Gables & Roads Homes for Sale', h1: 'Leafy, Low-Rise Homes for Sale in Coconut Grove, Coral Gables and The Roads',
     description: 'Typical profiles in Coconut Grove, Coral Gables and The Roads by budget, for buyers who want tree-lined streets and a quieter pace near Brickell.',
     meaning: 'These profiles are in tree-lined, lower-rise neighbourhoods close to Brickell: Coconut Grove, Coral Gables and The Roads. Expect houses and smaller buildings rather than towers.',
@@ -252,7 +252,7 @@ export const tags: Tag[] = [
     test: x => ['grove', 'gables', 'roads'].includes(x.area) && x.floorBand !== 'high' && !['luxury-condo', 'penthouse', 'branded-residence', 'new-construction'].includes(x.type)
   },
   {
-    slug: 'arts-design-districts', need: 'I want to live near the arts districts', needOrder: 15, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
+    slug: 'arts-design-districts', need: 'Arts & design districts', needOrder: 15, icon: 'palette', group: 'Lifestyle', label: 'Arts & design',
     title: 'Wynwood & Design District Homes for Sale', h1: 'Homes for Sale Near Wynwood, Edgewater and the Design District',
     description: 'Typical Edgewater, Wynwood, Buena Vista and Upper East Side profiles by budget, for buyers who want galleries, dining and design on their doorstep.',
     meaning: 'These profiles are in Edgewater, Midtown, Wynwood, Buena Vista and the Upper East Side, close to Miami’s arts, dining and design districts. Character varies block by block, from new bay-side towers to older houses.',
@@ -265,7 +265,7 @@ export const tags: Tag[] = [
     test: x => ['edgewater', 'wynwood', 'midtown', 'ues'].includes(x.area)
   },
   {
-    slug: 'entry-under-500k', need: 'I have under $500K', needOrder: 16, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
+    slug: 'entry-under-500k', need: 'Under $500K', needOrder: 16, icon: 'coin', group: 'Buyer profile', label: 'Under $500K',
     title: 'Miami Condos for Sale Under $500K Near Brickell', h1: 'Condos for Sale Under $500K in Brickell and Nearby Miami',
     description: 'Typical studios, 1-bedrooms and 2-bedrooms under $500K in Brickell and nearby Miami, with the building-condition and financing checks that matter most.',
     meaning: 'These profiles top out at $500K. Entry prices usually mean older buildings or smaller units, so reserves, assessments, insurance and lender rules decide whether a deal is good.',
@@ -278,7 +278,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 500_000
   },
   {
-    slug: 'luxury-1m-plus', need: 'I want luxury ($1M+)', needOrder: 17, icon: 'sparkle', group: 'Buyer profile', label: '$1M+ luxury',
+    slug: 'luxury-1m-plus', need: 'Luxury ($1M+)', needOrder: 17, icon: 'sparkle', group: 'Buyer profile', label: '$1M+ luxury',
     title: 'Luxury Condos & Homes for Sale $1M+ Near Brickell', h1: 'Luxury Condos and Homes for Sale from $1M in Brickell and Miami',
     description: 'Typical $1M+ condos, penthouses and houses in Brickell and nearby Miami by budget, with the service, cost and document checks luxury buyers make.',
     meaning: 'These profiles start at $1 million: larger condos, high floors, penthouses and houses. At this level, service, privacy, building finances and insurance shape the true cost.',
@@ -291,7 +291,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 1_000_000
   },
   {
-    slug: 'ultra-prime-5m-plus', need: 'I want ultra-prime ($5M+)', needOrder: 18, icon: 'diamond', group: 'Buyer profile', label: '$5M+ ultra-prime',
+    slug: 'ultra-prime-5m-plus', need: 'Ultra-prime ($5M+)', needOrder: 18, icon: 'diamond', group: 'Buyer profile', label: '$5M+ ultra-prime',
     title: 'Ultra-Luxury Homes for Sale $5M+ Near Brickell', h1: 'Ultra-Luxury Homes for Sale from $5M in Brickell and Miami',
     description: 'Typical $5M+ penthouses, new-construction residences and bay-side houses in Brickell and nearby Miami, with the privacy and due-diligence checks.',
     meaning: 'These profiles start at $5 million: penthouses, new-construction residences and large houses. At this level, privacy, discretion and professional due diligence matter most.',
@@ -304,7 +304,7 @@ export const tags: Tag[] = [
     test: x => x.priceMin >= 5_000_000
   },
   {
-    slug: 'penthouse-level', need: 'I want a penthouse', needOrder: 19, icon: 'penthouse', group: 'Product', label: 'Penthouse',
+    slug: 'penthouse-level', need: 'Penthouse', needOrder: 19, icon: 'penthouse', group: 'Product', label: 'Penthouse',
     title: 'Penthouses for Sale in Brickell and Miami', h1: 'Penthouses for Sale in Brickell and Nearby Miami by Budget',
     description: 'Typical penthouse-level profiles in Brickell and nearby Miami by budget, with the terrace, roof-rights and building checks penthouse buyers make.',
     meaning: 'These profiles are penthouse or top-level residences. Penthouse value depends on terraces, ceiling height, private access and rights written into the documents.',
@@ -317,7 +317,7 @@ export const tags: Tag[] = [
     test: x => x.type === 'penthouse'
   },
   {
-    slug: 'branded-residences', need: 'I want hotel-style service', needOrder: 20, icon: 'bell', group: 'Product', label: 'Branded',
+    slug: 'branded-residences', need: 'Hotel-style service', needOrder: 20, icon: 'bell', group: 'Product', label: 'Branded',
     title: 'Branded Residences for Sale in Brickell & Miami', h1: 'Branded Residences for Sale in Brickell and Miami: Hotel-Style Service by Budget',
     description: 'Typical hotel- and lifestyle-branded profiles in Brickell and Miami by budget, with the service-fee, rental-program and brand-agreement checks to make.',
     meaning: 'These profiles are in towers with a hotel or lifestyle brand, usually with hotel-style services and amenities. Brand names are not shown. Service levels, fees and rental programs depend on the building’s agreements.',
@@ -330,7 +330,7 @@ export const tags: Tag[] = [
     test: x => x.type === 'branded-residence'
   },
   {
-    slug: 'close-to-work', need: 'I want to live close to work', needOrder: 3, icon: 'briefcase', group: 'Lifestyle', label: 'Close to work',
+    slug: 'close-to-work', need: 'Close to work', needOrder: 3, icon: 'briefcase', group: 'Lifestyle', label: 'Close to work',
     title: 'Condos for Sale Near Offices in Brickell & Downtown', h1: 'Condos for Sale Close to Work in Brickell and Downtown Miami',
     description: 'Typical condo profiles in the Brickell financial core, river side, bay side and Downtown Miami, close to offices, Metrorail and Metromover, by budget.',
     meaning: 'These profiles are condos in the financial core, the river and bay sides of Brickell, West Brickell and Downtown Miami, where offices and Metrorail or Metromover stations are usually close. Commute time depends on your exact office and route.',
@@ -343,7 +343,7 @@ export const tags: Tag[] = [
     test: x => ['core', 'river', 'bay', 'west', 'downtown', 'key'].includes(x.area) && !isHouseX(x)
   },
   {
-    slug: 'full-service-amenities', need: 'I want a building with great amenities', needOrder: 5, icon: 'pool', group: 'Product', label: 'Full-service building',
+    slug: 'full-service-amenities', need: 'Great building amenities', needOrder: 5, icon: 'pool', group: 'Product', label: 'Full-service building',
     title: 'Full-Service Amenity Condos for Sale Near Brickell', h1: 'Full-Service Condos with Amenities for Sale in Brickell and Miami',
     description: 'Luxury, branded, new-construction and penthouse profiles in Brickell and nearby Miami, where pools, gyms and concierge are common; confirm each building.',
     meaning: 'These profiles are luxury, branded, new-construction or penthouse residences, building types where pools, fitness centres, concierge and shared lounges are common. Amenities and their monthly cost differ by building, so confirm the list for the specific home.',
@@ -356,7 +356,7 @@ export const tags: Tag[] = [
     test: x => ['luxury-condo', 'branded-residence', 'new-construction', 'penthouse'].includes(x.type)
   },
   {
-    slug: 'newly-built', need: 'I want a newly built home', needOrder: 14, icon: 'newHome', group: 'Product', label: 'Newly built',
+    slug: 'newly-built', need: 'Newly built', needOrder: 14, icon: 'newHome', group: 'Product', label: 'Newly built',
     title: 'Newly Built Homes for Sale in and Near Brickell', h1: 'Newly Built Condos and Homes for Sale in Brickell and Miami',
     description: 'Typical newly completed houses and new-tower condos in Brickell and nearby Miami by budget, with the warranty, permit and inspection checks to make.',
     meaning: 'These profiles are newly completed houses or units in new towers, as opposed to pre-construction. Whether a specific home is available to move in now must be confirmed one-to-one.',
@@ -369,7 +369,7 @@ export const tags: Tag[] = [
     test: x => !!x.newBuild || (x.type === 'new-construction' && !x.preConstruction)
   },
   {
-    slug: 'studio', need: 'I want a studio', needOrder: 21, icon: 'box', group: 'Product', label: 'Studio',
+    slug: 'studio', need: 'Studio', needOrder: 21, icon: 'box', group: 'Product', label: 'Studio',
     title: 'Studio Condos for Sale in Brickell and Miami', h1: 'Studio Condos for Sale in Brickell and Miami by Budget',
     description: 'Typical studio condo profiles in Brickell and Miami by budget, with the lease-rule, building-age and resale checks that matter for the smallest units.',
     meaning: 'These profiles are studios: one open room with a kitchen and bath, usually the lowest entry price in a tower. They suit a first purchase, a pied-à-terre or a rental, but some buildings restrict short leases.',
@@ -382,7 +382,7 @@ export const tags: Tag[] = [
     test: x => x.beds === 0
   },
   {
-    slug: 'under-1m', need: 'I have under $1M', needOrder: 22, icon: 'coin', group: 'Buyer profile', label: 'Under $1M',
+    slug: 'under-1m', need: 'Under $1M', needOrder: 22, icon: 'coin', group: 'Buyer profile', label: 'Under $1M',
     title: 'Condos & Homes for Sale Under $1M Near Brickell', h1: 'Condos and Homes for Sale Under $1M in Brickell and Greater Miami',
     description: 'Typical condos and homes under $1M in Brickell and Greater Miami by budget, scored, with the building, insurance and closing-cost checks to make.',
     meaning: 'These profiles top out at $1M, the busiest part of the Miami market. The range runs from studios to 3-bedroom family condos, so area, building age and monthly costs decide value more than the price alone.',
@@ -395,7 +395,7 @@ export const tags: Tag[] = [
     test: x => x.priceMax <= 1_000_000
   },
   {
-    slug: 'bath-per-bedroom', need: 'I want a bath for every bedroom', needOrder: 23, icon: 'family', group: 'Product', label: 'Bath per bedroom',
+    slug: 'bath-per-bedroom', need: 'A bath per bedroom', needOrder: 23, icon: 'family', group: 'Product', label: 'Bath per bedroom',
     title: '3+ Bedroom Condos with a Bath per Bedroom in Miami', h1: '3+ Bedroom Homes with a Bath for Every Bedroom in Brickell and Miami',
     description: 'Typical 3+ bedroom profiles in Brickell and Miami where every bedroom has its own bathroom, by budget, with the layout and floor-plan checks to make.',
     meaning: 'These profiles have at least three bedrooms and at least as many bathrooms, so each bedroom can have its own bath. It suits families with older children, guests or relatives living together.',
@@ -408,7 +408,7 @@ export const tags: Tag[] = [
     test: x => x.beds >= 3 && x.baths >= x.beds
   },
   {
-    slug: 'oceanfront', need: 'I want to live right on the ocean', needOrder: 24, icon: 'umbrella', group: 'Lifestyle', label: 'Oceanfront',
+    slug: 'oceanfront', need: 'Right on the ocean', needOrder: 24, icon: 'umbrella', group: 'Lifestyle', label: 'Oceanfront',
     title: 'Oceanfront Condos for Sale in Greater Miami by Budget', h1: 'Oceanfront Condos for Sale in Miami Beach, Sunny Isles and Key Biscayne',
     description: 'Typical oceanfront condo profiles in Miami Beach, Sunny Isles and Key Biscayne by budget, with the beach-access, insurance and salt-air checks to make.',
     meaning: 'These profiles are in buildings directly on the ocean, with the beach at the door. Oceanfront towers face more salt and storm exposure, so insurance, recent repairs and reserves matter as much as the view.',
@@ -421,7 +421,7 @@ export const tags: Tag[] = [
     test: x => x.water === 'ocean'
   },
   {
-    slug: 'healthy-living', need: 'I want healthy living close by', needOrder: 25, icon: 'leaf', group: 'Lifestyle', label: 'Healthy living',
+    slug: 'healthy-living', need: 'Healthy living', needOrder: 25, icon: 'leaf', group: 'Lifestyle', label: 'Healthy living',
     title: 'Homes for Sale Near Healthy-Living Spots in Miami', h1: 'Homes for Sale Near Organic Markets, Juice Bars and Studios in Miami',
     description: 'Typical home profiles in Miami areas with supplement stores, organic markets, juice bars, plant-based eateries and spas within a 15-minute walk.',
     meaning: 'These profiles are measured from a public reference point where supplement and vitamin stores, organic markets, juice and smoothie bars, plant-based eateries and spas are within a 15-minute walk, scoring above 80 for Healthy Living access. The score counts places from OpenStreetMap; it says nothing about quality, prices or health benefits, and businesses open and close.',

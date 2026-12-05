@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from '@/components/SmartLink';
 import { event } from './Analytics';
-import { criteriaToQuery, inWhere, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
+import { criteriaToQuery, inWhere, matcherNeeds, matchNote, rankProfiles, scoreLegend, whereOptions, type Criteria, type Where } from '@/lib/match';
 import { marketExamples } from '@/lib/market-examples';
 import { PriceRange, type PriceRangeValue } from './PriceRange';
 import { layout, priceRange } from '@/lib/market-segments';
@@ -18,23 +18,24 @@ import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
 export function NeedMatcher() {
-  const needs = useMemo(() => needTags(), []);
+  const needs = useMemo(() => matcherNeeds(needTags()), []);
   const [selected, setSelected] = useState<string[]>([]);
   const [range, setRange] = useState<PriceRangeValue>({});
   const [where, setWhere] = useState<Where>('any');
+  const [work, setWork] = useState<string | undefined>();
   const [more, setMore] = useState(false);
   const viewed = useRef(false);
   const b = range;
   const budget = `${b.min ?? 'any'}-${b.max ?? 'any'}`;
-  const criteria: Criteria = { needs: selected, min: b.min, max: b.max, where };
+  const criteria: Criteria = { needs: selected, min: b.min, max: b.max, where, work };
   const started = selected.length > 0 || b.min !== undefined || b.max !== undefined || where !== 'any';
   const pool = useMemo(() => marketExamples.filter(x => inWhere(x, where)), [where]);
-  const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where }), [selected, b.min, b.max, where]);
+  const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where, work }), [selected, b.min, b.max, where, work]);
   // Buying-signal needs appear only when a published segment carries the signal.
   const signals = useMemo(() => liveSignals(), []);
   const strong = ranked.filter(m => m.score >= 70);
   const top = ranked.slice(0, 3);
-  const misses = useMemo(() => nearMisses({ needs: selected, min: b.min, max: b.max, where }).filter(m => !top.some(t => t.x.code === m.x.code)), [selected, b.min, b.max, where, top]);
+  const misses = useMemo(() => nearMisses({ needs: selected, min: b.min, max: b.max, where, work }).filter(m => !top.some(t => t.x.code === m.x.code)), [selected, b.min, b.max, where, work, top]);
   const query = criteriaToQuery(criteria);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function NeedMatcher() {
       <span className="nm-num">1</span>
       <h2 id="nm-title">What do you need?</h2>
     </div>
-    <NeedPicker needs={needs} selected={selected} onToggle={toggle} onClear={() => setSelected([])} from="home" />
+    <NeedPicker needs={needs} selected={selected} onToggle={toggle} onClear={() => setSelected([])} work={work} onWork={setWork} from="home" />
     {signals.length > 0 && <div className="nm-needs np-signals">
       {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><LineIcon name={signalDefs[k].icon} />{signalDefs[k].need}</Link>)}
       <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Hide market signals' : `Market signals (${signals.length})`}</button>

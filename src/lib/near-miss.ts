@@ -2,13 +2,15 @@
 // (or exist when no full match does). The trade-off is stated from profile data only, never guessed.
 import { marketExamples, type MarketExample } from './market-examples';
 import { tagBySlug } from './tags';
-import { inWhere, type Criteria } from './match';
+import { inWhere, needCredit, type Criteria } from './match';
 import { profileScore } from './profiles';
+import { isWorkZip, milesLabel, milesToWork, WORK_MET } from './work-distance';
 
 export type NearMiss = { x: MarketExample; missing: string; missingNeed: string; tradeoff: string | null; saving: number | null };
 
 // What the profile offers instead of the missing need, when the data says so.
-function tradeoffFor(slug: string, x: MarketExample): string | null {
+function tradeoffFor(slug: string, x: MarketExample, c: Criteria): string | null {
+  if (slug === 'close-to-work' && isWorkZip(c.work)) { const mi = milesToWork(x, c.work); if (mi !== null) return `${milesLabel(mi)} from your work ZIP (straight line)`; }
   if ((slug === 'oceanfront' || slug === 'beach-life') && x.water === 'near-ocean') return 'a few blocks from the ocean instead of on it';
   if (slug === 'oceanfront' && x.water === 'bay') return 'on the bay instead of the ocean';
   if (slug === 'walkable-financial-core' && tagBySlug('close-to-work')?.test(x)) return 'close to work, outside the walkable core';
@@ -23,7 +25,8 @@ export function nearMisses(c: Criteria, limit = 2): NearMiss[] {
   if (wanted.length < 2) return [];
   const lo = c.min ?? 0, hi = c.max ?? Infinity;
   const pool = marketExamples.filter(x => inWhere(x, c.where) && x.priceMax > lo && x.priceMin < hi);
-  const full = pool.filter(x => wanted.every(t => t.test(x)));
+  const met = (t: (typeof wanted)[number], x: MarketExample) => needCredit(t, x, c) >= WORK_MET;
+  const full = pool.filter(x => wanted.every(t => met(t, x)));
   const cheapestFull = full.length ? Math.min(...full.map(x => x.priceMin)) : null;
   const out: NearMiss[] = [];
   for (const t of wanted) {
@@ -31,10 +34,10 @@ export function nearMisses(c: Criteria, limit = 2): NearMiss[] {
     if (structural.has(t.slug)) continue;
     const others = wanted.filter(o => o !== t);
     // Stay close to the home they want: a cheaper option, but not a different class of home (at least half the price).
-    const cands = pool.filter(x => !t.test(x) && others.every(o => o.test(x)) && (cheapestFull === null || (x.priceMin <= cheapestFull - Math.max(50_000, cheapestFull * 0.1) && x.priceMin >= cheapestFull / 2)));
+    const cands = pool.filter(x => !met(t, x) && others.every(o => met(o, x)) && (cheapestFull === null || (x.priceMin <= cheapestFull - Math.max(50_000, cheapestFull * 0.1) && x.priceMin >= cheapestFull / 2)));
     if (!cands.length) continue;
     // Prefer a stated trade-off, then the Profile Score, then the bigger saving.
-    const best = cands.map(x => ({ x, tr: tradeoffFor(t.slug, x) }))
+    const best = cands.map(x => ({ x, tr: tradeoffFor(t.slug, x, c) }))
       .sort((a, b) => Number(!!b.tr) - Number(!!a.tr) || profileScore(b.x).overall - profileScore(a.x).overall || a.x.priceMin - b.x.priceMin)[0];
     out.push({ x: best.x, missing: t.label, missingNeed: t.need, tradeoff: best.tr, saving: cheapestFull === null ? null : cheapestFull - best.x.priceMin });
   }
