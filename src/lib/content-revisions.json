@@ -1901,11 +1901,11 @@
   },
   "/origin-hub/": {
     "date": "2026-12-05",
-    "hash": "83e29d4e6de182a5705261c950de34ce7ebba689ba4bff158d8a08f6c555a266"
+    "hash": "007205acde310bd6edf828cff000902d04c7773911f50332ccb3ef716626d8c0"
   },
   "/origin-hub/new-york/": {
     "date": "2026-12-05",
-    "hash": "078f094d893e8a36dc1e22bc9e9850052af24d3cbe7c4d0e99c08930523531e9"
+    "hash": "a1dd7a3b62e60953b476c774d2a5f0ca1cc864915133031e85e6483497987a38"
   },
   "/origin-hub/canada/": {
     "date": "2026-12-05",
@@ -1922,6 +1922,10 @@
   "/origin-hub/turkiye/": {
     "date": "2026-12-05",
     "hash": "80b051de894fed34fdc383b0bed036e63b6162d8d5029cc1b768c7b549c90837"
+  },
+  "/origin-hub/insights/what-1m-buys-new-york-vs-miami/": {
+    "date": "2026-12-05",
+    "hash": "d15d79dcd7cacf5bece6fd795ff9df887d591566734dc52820dbfa2b0d13631b"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-03",
