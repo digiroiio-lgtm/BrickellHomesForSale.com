@@ -812,5 +812,49 @@
   "sourceId": "a2dc8de390ff",
   "kind": "survey",
   "recordedOn": "2026-12-04"
+ },
+ {
+  "market": "miami",
+  "metric": "share-of-international-views",
+  "label": "Miami’s share of US international online home-shopping views",
+  "value": 8.3,
+  "unit": "%",
+  "period": "Q3 2026",
+  "sourceId": "2e6ddea9a602",
+  "kind": "search-interest",
+  "recordedOn": "2026-12-05"
+ },
+ {
+  "market": "miami",
+  "metric": "florida-share-of-international-views",
+  "label": "Florida’s share of US international online home-shopping views",
+  "value": 21.9,
+  "unit": "%",
+  "period": "Q3 2026",
+  "sourceId": "2e6ddea9a602",
+  "kind": "search-interest",
+  "recordedOn": "2026-12-05"
+ },
+ {
+  "market": "canada",
+  "metric": "share-of-us-international-home-shopping-traffic",
+  "label": "Share of international home-shopping traffic to US listings (Realtor.com)",
+  "value": 35.9,
+  "unit": "%",
+  "period": "Q3 2026",
+  "sourceId": "2e6ddea9a602",
+  "kind": "search-interest",
+  "recordedOn": "2026-12-05"
+ },
+ {
+  "market": "united-kingdom",
+  "metric": "share-of-us-international-home-shopping-traffic",
+  "label": "Share of international home-shopping traffic to US listings (Realtor.com)",
+  "value": 6.2,
+  "unit": "%",
+  "period": "Q3 2026",
+  "sourceId": "2e6ddea9a602",
+  "kind": "search-interest",
+  "recordedOn": "2026-12-05"
  }
 ]

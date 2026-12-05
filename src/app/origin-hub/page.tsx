@@ -6,7 +6,7 @@ import { InquiryForm } from '@/components/InquiryForm';
 import { OriginMap } from '@/components/OriginMap';
 import { OriginCta } from '@/components/OriginBits';
 import { site } from '@/lib/site';
-import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, signals, sourceById, type OriginMarket } from '@/lib/origin/data';
+import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, sourceById, type OriginMarket } from '@/lib/origin/data';
 import { originPages } from '@/lib/origin/pages';
 import { articlePath, publishedArticles } from '@/lib/origin/articles';
 
@@ -17,7 +17,7 @@ const trail = [{ name: 'Home', path: '/' }, { name: 'Origin Hub', path }];
 export const metadata: Metadata = metadataFor(path, title, description);
 
 const ORDER = ['survey', 'transaction', 'migration', 'search-interest', 'site-traffic'];
-const sig = (key: string, metric: string) => signals.find(s => s.market === key && s.metric === metric);
+const sig = (key: string, metric: string) => marketSignals(key).find(s => s.metric === metric);
 function MarketCard({ m }: { m: OriginMarket }) {
   const own = marketSignals(m.key), score = opportunityScore(m.key, researchAsOf());
   const body = <>
