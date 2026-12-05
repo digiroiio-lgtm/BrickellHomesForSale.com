@@ -7,7 +7,7 @@ export type RailItem = { href: string; code: string; meta: string; headline: str
 export const TOP_SCORE = 80;
 
 // Horizontal, score-sorted profile cards. All cards and links render in the HTML; the arrows only scroll.
-export function ProfileRail({ items, ariaLabel }: { items: RailItem[]; ariaLabel: string }) {
+export function ProfileRail({ items, ariaLabel, showSort = true }: { items: RailItem[]; ariaLabel: string; showSort?: boolean }) {
   const sorted = [...items].sort((a, b) => b.score - a.score || a.priceMin - b.priceMin);
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false, fits: false });
@@ -30,7 +30,7 @@ export function ProfileRail({ items, ariaLabel }: { items: RailItem[]; ariaLabel
     el.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
   };
   return <div className="pr-rail" role="region" aria-label={ariaLabel}>
-    <p className="pr-sort"><span>Sorted by: Profile Score ↓</span></p>
+    {showSort && <p className="pr-sort"><span>Sorted by: Profile Score ↓</span></p>}
     <div className="pr-frame">
       {!edge.fits && <button type="button" className="pr-arrow pr-prev" onClick={() => go(-1)} disabled={edge.start} aria-label="Previous profiles">‹</button>}
       <ul className="pr-track" ref={track} onScroll={update}>

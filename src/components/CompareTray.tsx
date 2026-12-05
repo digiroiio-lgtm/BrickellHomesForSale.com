@@ -21,7 +21,7 @@ export function CompareTray() {
     <div className="cmp-tray-in">
       <span className="cmp-tray-label">Compare <b>{list.length}/{SHORTLIST_MAX}</b></span>
       <ul>{list.map(c => <li key={c}><span>{c}</span><button type="button" aria-label={`Remove ${c}`} onClick={() => { removeCode(c); event('shortlist_remove', { code: c, from: 'tray' }); }}>×</button></li>)}</ul>
-      <button type="button" className="button cmp-go" onClick={go} disabled={list.length < 2}>{list.length < 2 ? 'Save one more to compare' : `Compare ${list.length} ↗`}</button>
+      <button type="button" className="button cmp-go" onClick={go} disabled={list.length < 2}>{list.length < 2 ? 'Save one more to compare' : `Compare ${list.length}`}</button>
     </div>
   </aside>;
 }

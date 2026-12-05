@@ -119,3 +119,18 @@ function whyText(angle: Better['angle'], x: MarketExample, y: MarketExample, c: 
   if (angle === 'other-area') return hasCriteria(c) ? `${areas[y.area].label} · your match ${matchProfile(y, c).score}%` : `${areas[y.area].label} · ${priceRange(y)}`;
   return `${profileScore(y).overall}/100 vs ${profileScore(x).overall}/100 · ${priceRange(y)}`;
 }
+
+// Gains (up) and drawbacks (down) of an alternative against this profile, from banded fields only:
+// where the price band starts, the size band midpoint, the Profile Score, and the area (neutral).
+export type Delta = { dir: 'up' | 'down' | 'info'; text: string };
+export function deltas(x: MarketExample, y: MarketExample): Delta[] {
+  const out: Delta[] = [];
+  const dp = y.priceMin - x.priceMin;
+  if (dp) out.push({ dir: dp < 0 ? 'up' : 'down', text: `Starts ${usd(Math.abs(dp))} ${dp < 0 ? 'lower' : 'higher'}` });
+  const ds = Math.round((mid(y.sqftMin, y.sqftMax) - mid(x.sqftMin, x.sqftMax)) / 10) * 10;
+  if (Math.abs(ds) >= 50) out.push({ dir: ds > 0 ? 'up' : 'down', text: `${ds > 0 ? '+' : '−'}${Math.abs(ds).toLocaleString('en-US')} sq ft` });
+  const dsc = profileScore(y).overall - profileScore(x).overall;
+  if (dsc) out.push({ dir: dsc > 0 ? 'up' : 'down', text: `Profile Score ${profileScore(y).overall} vs ${profileScore(x).overall}` });
+  if (y.area !== x.area) out.push({ dir: 'info', text: areas[y.area].label });
+  return out;
+}
