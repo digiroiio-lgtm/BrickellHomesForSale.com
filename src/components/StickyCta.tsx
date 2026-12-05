@@ -8,7 +8,7 @@ export function StickyCta({ code }: { code: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
-    const cta = document.querySelector('.pf-header > .button');
+    const cta = document.querySelector('.pf-header .pf-header-actions > .button');
     const form = document.getElementById('inquiry');
     let ctaVisible = true, formVisible = false;
     const io = new IntersectionObserver(entries => {
