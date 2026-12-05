@@ -39,9 +39,9 @@ export default function Buildings() {
       return <section key={a} className="wrap bx-area" aria-labelledby={`bx-${a}`}>
         <div className="bx-head">
           <h2 id={`bx-${a}`}>{areaDisplay(a)}</h2>
-          {s && s.list.length > 0 && <p>{s.list.length} typical profiles from {s.range}. <Link className="text-link" href={areaPath(a)}>See {areaDisplay(a)} profiles <span>↗</span></Link></p>}
+          {s && s.list.length > 0 && <p>{s.list.length} typical profiles from {s.range}. <Link className="text-link" href={areaPath(a)}>See {areaDisplay(a)} profiles <span>↗︎</span></Link></p>}
         </div>
-        <div className="index-grid bx-grid">{list.map(b => <Link href={buildingPath(b)} key={b.slug}><span>{b.profile} · {b.area}</span><h3>{b.name}</h3><p>{b.summary}</p><b>Read the notebook ↗</b></Link>)}</div>
+        <div className="index-grid bx-grid">{list.map(b => <Link href={buildingPath(b)} key={b.slug}><span>{b.profile} · {b.area}</span><h3>{b.name}</h3><p>{b.summary}</p><b>Read the notebook ↗︎</b></Link>)}</div>
       </section>;
     })}
     <InquiryForm intent="building-index" />

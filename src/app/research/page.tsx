@@ -26,7 +26,7 @@ export default function ResearchPage() {
     </div>
     <section className="wrap section" aria-labelledby="reports-heading">
       <h2 id="reports-heading">Reports</h2>
-      <div className="index-links">{reports.map(r => <Link key={r.path} href={r.path}><b>{r.name} ↗</b><span>{r.summary} Data: {r.date}.</span></Link>)}</div>
+      <div className="index-links">{reports.map(r => <Link key={r.path} href={r.path}><b>{r.name} ↗︎</b><span>{r.summary} Data: {r.date}.</span></Link>)}</div>
       <p>Each report publishes its weights, sources and limits, and is recomputed when the underlying open data is refreshed. See the <Link href="/methodology/">methodology</Link> and <Link href="/editorial-standards/">editorial standards</Link>.</p>
     </section>
     <div className="wrap disclosure">{site.disclosure}</div>

@@ -76,7 +76,7 @@ export function NeedMatcher() {
         <NearMissList items={misses} query={query} from="home" />
         {where === 'brickell' && selected.length > 0 && top[0] && top[0].needHits < selected.length && <p className="nm-hint">Not every need fits inside Brickell. <button type="button" className="nm-link" onClick={() => { setWhere('any'); event('where_select', { where: 'any', from: 'hint' }); }}>Try Brickell + nearby Miami</button></p>}
         <div className="nm-ctas">
-          <Link className="button" href={`/homes/${query}#inquiry`} onClick={() => event('match_cta', { action: 'send', needs: selected.join(','), budget })}>Send me these matches <span aria-hidden="true">↗</span></Link>
+          <Link className="button" href={`/homes/${query}#inquiry`} onClick={() => event('match_cta', { action: 'send', needs: selected.join(','), budget })}>Send me these matches <span aria-hidden="true">↗︎</span></Link>
           <Link className="text-link" href={`/homes/${query}#matches`} onClick={() => event('match_cta', { action: 'see_all', needs: selected.join(','), budget })}>See all {ranked.length} ranked <span>→</span></Link>
         </div>
         <p className="nm-note">{matchNote}</p>

@@ -62,7 +62,7 @@ export default function ValueIntelligencePage() {
           <ul className="vi-features">{features.map(f => <li key={f.title}><b>{f.title}</b><span>{f.text}</span></li>)}</ul>
           <div className="vi-cta">
             <p>Find the best value for your budget.</p>
-            <a className="button" href="#inquiry">Explore Value Intelligence <span aria-hidden="true">↗</span></a>
+            <a className="button" href="#inquiry">Explore Value Intelligence <span aria-hidden="true">↗︎</span></a>
             <small>Launching very soon. Leave your details for early access.</small>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function ValueIntelligencePage() {
       <section className="vi-section" aria-labelledby="vi-today">
         <span className="eyebrow">Available today</span>
         <h2 id="vi-today">Start comparing value now</h2>
-        <div className="index-links">{today.map(t => <Link key={t.href} href={t.href}><b>{t.title} ↗</b><span>{t.text}</span></Link>)}</div>
+        <div className="index-links">{today.map(t => <Link key={t.href} href={t.href}><b>{t.title} ↗︎</b><span>{t.text}</span></Link>)}</div>
       </section>
     </div>
     <div className="wrap disclosure">{site.disclosure}</div>

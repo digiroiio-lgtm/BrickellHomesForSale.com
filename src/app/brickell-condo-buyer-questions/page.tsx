@@ -22,7 +22,7 @@ export default function BuyerQuestionsPage() {
       <h1>{h1}</h1>
       <p className="page-deck">Use the same checks for every finalist and write down what still needs confirmation. When you know what you need, the matcher shows typical profiles and prices that fit.</p>
       <ReviewedBy path={path} />
-      <Link className="button" href="/#need-matcher">Find my match <span aria-hidden="true">↗</span></Link>
+      <Link className="button" href="/#need-matcher">Find my match <span aria-hidden="true">↗︎</span></Link>
     </div>
     <BuyerQuestions />
     <div className="wrap disclosure">{site.disclosure}</div>

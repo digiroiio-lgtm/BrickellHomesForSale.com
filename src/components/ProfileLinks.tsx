@@ -76,7 +76,7 @@ function Rail({ heading, deck, list, links, limit = MAX }: { heading: string; de
     <h2 id="profiles-heading" className="lm-h">{heading}</h2>
     <p className="pf-deck">{deck} Typical profiles banded from the public market, not specific homes.</p>
     <ProfileRail items={items.map(railItem)} ariaLabel={`${heading}, highest Profile Score first`} />
-    <p className="tag-row">{links.map(l => <Link key={l.href} className="tag-chip" href={l.href}>{l.label} ↗</Link>)}<Link className="tag-chip" href="/homes/">All profiles by budget ↗</Link></p>
+    <p className="tag-row">{links.map(l => <Link key={l.href} className="tag-chip" href={l.href}>{l.label} ↗︎</Link>)}<Link className="tag-chip" href="/homes/">All profiles by budget ↗︎</Link></p>
   </section>;
 }
 

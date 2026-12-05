@@ -17,7 +17,7 @@ export function LifestyleCard({ c, headingLevel = 3, compact = false, variant }:
   const primary = perFilter
     ? FILTERS.map(f => c.stats.primary[f.key] && <span key={f.key} data-f={f.key}>{c.stats.primary[f.key]}</span>)
     : <span data-f="all">{c.stats.primary.top}</span>;
-  const note = c.note && <p className="ls-note">{c.note} <a href="https://www.dadeschools.net/" target="_blank" rel="noopener noreferrer">Miami-Dade County Public Schools ↗</a></p>;
+  const note = c.note && <p className="ls-note">{c.note} <a href="https://www.dadeschools.net/" target="_blank" rel="noopener noreferrer">Miami-Dade County Public Schools ↗︎</a></p>;
   const sizes = v === 'profile' ? '(max-width: 359px) 92vw, (max-width: 650px) 46vw, (max-width: 1099px) 30vw, 280px' : '(max-width: 650px) 92vw, 320px';
   return <article className={v === 'full' ? 'ls-card' : `ls-card ls-${v}`} data-card={c.id}>
     <div className="ls-media">

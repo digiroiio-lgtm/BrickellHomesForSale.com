@@ -53,7 +53,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
       <h1>{layout(s)} · {floorBands[s.floorBand].label.split(' (')[0]} · <em>{areas[s.area].label}</em></h1>
       <p className="lm-price">{priceRange(s)}</p>
       <p className="page-deck">{s.count} comparable options currently match this segment. Tell us your needs and we send you the ones that fit.</p>
-      <Link className="button" href="#inquiry">I want options in this segment <span aria-hidden="true">↗</span></Link>
+      <Link className="button" href="#inquiry">I want options in this segment <span aria-hidden="true">↗︎</span></Link>
       <p className="reviewed">Segment last checked <time dateTime={s.verifiedOn}>{formatDate(s.verifiedOn)}</time>.</p>
     </div>
     <div className="wrap article-layout">
@@ -66,7 +66,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
         <p>Before choosing a specific home, confirm the association fee, special assessments, reserves, insurance, rental rules and taxes. See our guides to <Link href="/hoa-fees/">HOA fees</Link>, <Link href="/brickell-condo-special-assessments/">special assessments</Link>, <Link href="/brickell-condo-special-assessments/">reserves</Link>, <Link href="/condo-insurance/">insurance</Link> and <Link href="/property-taxes/">property taxes</Link>.</p>
         <div className="sources"><strong>Why a segment and not a home?</strong><p>{notice} A segment summarises at least three comparable options and does not identify any of them.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{s.code}</span><h3>Does this segment fit you?</h3><p>{priceRange(s)} · {layout(s)} · {floorBands[s.floorBand].label}</p><Link className="button" href="#inquiry">Send me matching options ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong><Link href="/homes/">All market segments ↗</Link><Link href="/ownership-costs/">Ownership costs ↗</Link><Link href="/buildings/">Brickell building profiles ↗</Link></div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{s.code}</span><h3>Does this segment fit you?</h3><p>{priceRange(s)} · {layout(s)} · {floorBands[s.floorBand].label}</p><Link className="button" href="#inquiry">Send me matching options ↗︎</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong><Link href="/homes/">All market segments ↗︎</Link><Link href="/ownership-costs/">Ownership costs ↗︎</Link><Link href="/buildings/">Brickell building profiles ↗︎</Link></div></aside>
     </div>
     <InquiryForm intent={`segment-${s.code.toLowerCase()}`} segmentCode={s.code} matchTags={signals} budgetMin={min} budgetMax={max} propertyType={s.beds === 0 ? 'studio' : 'condo'} beds={s.beds === 0 ? 'studio' : s.beds >= 4 ? '4-plus' : String(s.beds)} floor={s.floorBand} message={`I want options in segment ${s.code} (${priceRange(s)}).${signals.length ? ` Interested in: ${signals.map(k => signalDefs[k].label.toLowerCase()).join(', ')}.` : ''}`} heading="I want options in this segment." description="Leave your contact details, funding and timing. Qualified buyers are introduced to a licensed Florida real estate professional who shares the matching options one-to-one." submitLabel="Send me matching options" />
   </>;

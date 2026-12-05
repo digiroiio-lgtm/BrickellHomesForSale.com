@@ -51,8 +51,8 @@ export function HomeMatcher({ segments }: { segments: Segment[] }) {
         <b className="hm-price">{priceRange(s)}</b>
         <span className="hm-count-badge">{s.count} options in this segment</span>
         {segmentSignals(s).length > 0 && <span className="badge-row">{segmentSignals(s).map(k => <span key={k} className="signal-badge" title={signalDefs[k].explain}><LineIcon name={signalDefs[k].icon} size={16} />{signalDefs[k].label}</span>)}</span>}
-        <span className="hm-cta">Send me matching options ↗</span>
+        <span className="hm-cta">Send me matching options ↗︎</span>
       </Link>
-    </li>)}</ul> : <div className="hm-empty"><strong>No market segment fits this exact brief yet.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
+    </li>)}</ul> : <div className="hm-empty"><strong>No market segment fits this exact brief yet.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗︎</a></div>}
   </div>;
 }

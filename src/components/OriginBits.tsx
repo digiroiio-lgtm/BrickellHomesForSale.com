@@ -36,5 +36,5 @@ const CTA = {
 } as const;
 export function OriginCta({ kind }: { kind: keyof typeof CTA }) {
   const c = CTA[kind];
-  return <aside className="origin-cta" aria-label={c.label}><span className="eyebrow">{c.eyebrow}</span><p>{c.text}</p><Link className="text-link" href={c.href}>{c.label} ↗</Link></aside>;
+  return <aside className="origin-cta" aria-label={c.label}><span className="eyebrow">{c.eyebrow}</span><p>{c.text}</p><Link className="text-link" href={c.href}>{c.label} ↗︎</Link></aside>;
 }

@@ -40,7 +40,7 @@ export function ProfileRail({ items, ariaLabel, showSort = true }: { items: Rail
           <b className="hm-price">{x.price}</b>
           <span className="hm-facts">{x.facts}</span>
           <span className="pf-badge">Profile Score {x.score}/100 · {x.label}</span>
-          <span className="hm-cta">See full profile ↗</span>
+          <span className="hm-cta">See full profile ↗︎</span>
         </Link></li>)}
       </ul>
       {!edge.fits && <button type="button" className="pr-arrow pr-next" onClick={() => go(1)} disabled={edge.end} aria-label="Next profiles">›</button>}

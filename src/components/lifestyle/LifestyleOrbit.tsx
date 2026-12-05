@@ -58,8 +58,8 @@ export function LifestyleOrbit(p: Props) {
         <p className="lo-pop-note">{p.referenceNote} {p.sourceNote}</p>
         <p className="lo-pop-links">
           {p.sectionId && <a href={`#${p.sectionId}`} data-lo="details">All lifestyle factors ↓</a>}
-          {tag && <Link href={tag.href} data-lo="tag">{tag.label} ↗</Link>}
-          {p.areaLink && <Link href={p.areaLink.href} data-lo="neighborhood">{p.areaLink.label} ↗</Link>}
+          {tag && <Link href={tag.href} data-lo="tag">{tag.label} ↗︎</Link>}
+          {p.areaLink && <Link href={p.areaLink.href} data-lo="neighborhood">{p.areaLink.label} ↗︎</Link>}
           <a href="#inquiry" data-lo="inquiry">Ask about homes like this ↓</a>
         </p>
       </div>;
