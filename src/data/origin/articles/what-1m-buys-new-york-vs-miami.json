@@ -1,0 +1,76 @@
+{
+ "slug": "what-1m-buys-new-york-vs-miami",
+ "market": "new-york",
+ "title": "What $1M Buys in New York vs Miami",
+ "description": "Around $1M, Manhattan is mostly a one-bedroom of about 760 sq ft; in Miami the same budget typically reaches a two-bedroom of 1,100–1,500 sq ft.",
+ "status": "published",
+ "publishedOn": "2026-12-05",
+ "revisedOn": "2026-12-05",
+ "intro": "New York is the top source state of South Florida’s out-of-state buyers, at 24% of them in 2025 (MIAMI REALTORS), and Manhattan sent more tax returns to Miami-Dade than any other out-of-state county in 2022–2023 (IRS migration data). Most of those buyers start with one question: what does my budget buy there? We compared homes priced between $850K and $1.15M in Manhattan below 96th Street with the site’s typical Miami profiles in the same band. The short answer: in Manhattan that money mostly buys a one-bedroom; in Miami it typically buys a two-bedroom with about 230 more square feet at the median than a Manhattan two-bedroom at the same price.",
+ "sections": [
+  {
+   "heading": "The short answer: a bedroom and a few hundred square feet",
+   "text": "Around $1M, the median Manhattan two-bedroom listing had about 1,070 sq ft, with the middle half between 950 and 1,200 sq ft. The site’s 23 typical Miami two-bedroom profiles in the same band have a median of about 1,300 sq ft, with the middle half between 1,100 and 1,500 sq ft. Read across bedrooms and the gap is larger: the typical Manhattan purchase at this price is a one-bedroom of about 760 sq ft, while the same money in Miami reaches two bedrooms, and 14 of the site’s three-bedroom-or-larger profiles also overlap this band, at a median of about 1,700 sq ft."
+  },
+  {
+   "heading": "In Manhattan, $1M is mostly a one-bedroom",
+   "text": "On December 4, 2026, Zillow showed 350 active one-bedroom condo and co-op listings in Manhattan below 96th Street between $850K and $1.15M, against 141 two-bedrooms: roughly two and a half one-bedrooms for every two-bedroom. The one-bedrooms were tightly grouped, with the middle half between about 700 and 810 sq ft. Interior size was recorded on only 54 of the 141 two-bedroom listings, so that range is less certain. If your New York search has been about squeezing a second bedroom into $1M, Miami changes the question to which area and which building."
+  },
+  {
+   "heading": "Where $1M goes furthest in Miami",
+   "text": "The 23 two-bedroom profiles in this band span 15 areas, 10 of them in Brickell. Brickell’s financial core, South Brickell and the river side each sit at about 1,300 sq ft; Midtown / Design District and Surfside reach about 1,450 sq ft; Coconut Grove is closer to 1,100 sq ft. Single profiles point further out: about 1,700 sq ft on Brickell’s bay side and in Bal Harbour, and about 1,900 sq ft in Aventura. West Brickell and Wynwood run smaller, nearer 800–900 sq ft. Areas with a single profile are indications, not averages. Space is only one trade-off: walkability, the commute, water views and the building’s age differ as much between these areas as between Manhattan neighbourhoods."
+  },
+  {
+   "heading": "What square footage leaves out",
+   "text": "Price per square foot is not the cost of living in the home. A Manhattan co-op’s monthly maintenance usually includes the building’s property tax; a Miami condo owner pays the association fee and the county property tax separately, and the association insures the building while the owner insures the unit’s interior. Florida’s homestead exemption lowers property tax only on a permanent residence (Florida Statutes section 196.031), so a second home is taxed without it. Florida does not levy a state personal income tax, but New York decides on its own whether you are still its resident. Before comparing two homes, compare the full monthly cost, the flood zone and the building’s reserves. This is general information, not tax or legal advice."
+  },
+  {
+   "heading": "How we measured, and the limits",
+   "text": "Manhattan: active for-sale condo and co-op listings on Zillow on December 4, 2026, inside a fixed area below 96th Street, priced $850K–$1.15M; only counts and interior-size quartiles were kept, with no address, unit or price. Miami: the site’s typical banded profiles, snapshot December 2, 2026, whose price band overlaps $850K–$1.15M, with interior size taken as the middle of each 200 sq ft band; houses and townhouses are excluded. The two sides measure different things, listings in one city and typical profiles in the other, so treat the figures as a guide to scale, not a valuation. Neither side is a list of homes for sale."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "How much space does $1M buy in Miami compared with Manhattan?",
+   "answer": "Around $850K–$1.15M, a Manhattan two-bedroom listing had a median of about 1,070 sq ft on December 4, 2026; the site’s typical Miami two-bedroom profiles in the same band have a median of about 1,300 sq ft. Most Manhattan listings at this price are one-bedrooms of about 760 sq ft."
+  },
+  {
+   "question": "Which Miami areas give the most space for $1M?",
+   "answer": "Among two-bedroom profiles, Midtown / Design District and Surfside reach about 1,450 sq ft and Brickell’s core about 1,300 sq ft; single profiles in Brickell’s bay side, Bal Harbour and Aventura reach 1,700–1,900 sq ft. West Brickell and Wynwood run smaller."
+  },
+  {
+   "question": "Is a Miami condo cheaper to own each month than a New York co-op?",
+   "answer": "Not necessarily. In Miami the association fee and property tax are paid separately, insurance and flood risk matter more, and homestead applies only to a permanent residence. Compare the full monthly cost of each home."
+  },
+  {
+   "question": "Do many New Yorkers buy in Miami?",
+   "answer": "Yes. MIAMI REALTORS reports New York as the top source state of South Florida’s out-of-state buyers, at 24% of them in 2025."
+  }
+ ],
+ "sourceIds": [
+  "8265cbe0bc79",
+  "3834ae21b29c"
+ ],
+ "related": [
+  {
+   "label": "Buying a home in Miami from New York",
+   "href": "/origin-hub/new-york/"
+  },
+  {
+   "label": "Compare your buying power",
+   "href": "/origin-hub/new-york/#buying-power"
+  },
+  {
+   "label": "What $500K, $1M or $2M buys in Brickell",
+   "href": "/what-can-you-buy-in-brickell-by-budget/"
+  },
+  {
+   "label": "Property taxes",
+   "href": "/property-taxes/"
+  },
+  {
+   "label": "Buying a Miami condo remotely",
+   "href": "/buying-a-miami-condo-remotely/"
+  }
+ ]
+}

@@ -9,7 +9,7 @@
   },
   "/buyer-guides/": {
     "date": "2026-12-04",
-    "hash": "e9db9f7996a031b21e60c65f050207829604f4d80c3f60be828e92ed940a9683"
+    "hash": "98ca628867148d8331c3d0faf715c4317447fe118cca88f7deacd17b74564220"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -1838,6 +1838,34 @@
   "/homes/tags/brickell-3-bedroom-condos/": {
     "date": "2026-12-04",
     "hash": "31040d0236b909ebccb6fe5fd2ff49147b5a968862b695aab4872b08dc79cfa5"
+  },
+  "/origin-hub/": {
+    "date": "2026-12-05",
+    "hash": "007205acde310bd6edf828cff000902d04c7773911f50332ccb3ef716626d8c0"
+  },
+  "/origin-hub/new-york/": {
+    "date": "2026-12-05",
+    "hash": "a1dd7a3b62e60953b476c774d2a5f0ca1cc864915133031e85e6483497987a38"
+  },
+  "/origin-hub/canada/": {
+    "date": "2026-12-05",
+    "hash": "9c62918a8b687f8b5b425a6d9e776d80a77655f100aee20e18cc964b18e99c36"
+  },
+  "/origin-hub/colombia/": {
+    "date": "2026-12-05",
+    "hash": "3552be17c870b6ab194b72500097199991aeb27484c41d91f2fc931d267076b7"
+  },
+  "/origin-hub/chicago/": {
+    "date": "2026-12-05",
+    "hash": "afd333b11d85848d0be3030dd6fae259f1f5e107c874f0bba3a1b03347176daa"
+  },
+  "/origin-hub/turkiye/": {
+    "date": "2026-12-05",
+    "hash": "80b051de894fed34fdc383b0bed036e63b6162d8d5029cc1b768c7b549c90837"
+  },
+  "/origin-hub/insights/what-1m-buys-new-york-vs-miami/": {
+    "date": "2026-12-05",
+    "hash": "d15d79dcd7cacf5bece6fd795ff9df887d591566734dc52820dbfa2b0d13631b"
   },
   "/buildings/reach-brickell-city-centre/": {
     "date": "2026-12-03",

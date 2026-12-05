@@ -23,5 +23,14 @@ export const buyerSources = {
   fannieIneligible: { label: 'Fannie Mae Selling Guide B4-2.1-03, ineligible projects', url: 'https://selling-guide.fanniemae.com/sel/b4-2.1-03/ineligible-projects' },
   fl117: { label: 'Florida Statutes (2026) chapter 117, notaries and remote online notarization', url: 'https://www.flsenate.gov/Laws/Statutes/2026/Chapter117/All' },
   fl709: { label: 'Florida Statutes (2026) section 709.2105, power of attorney execution', url: 'https://www.flsenate.gov/Laws/Statutes/2026/709.2105' },
-  ic3: { label: 'FBI Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/' }
+  ic3: { label: 'FBI Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/' },
+  miamiIntl: { label: 'MIAMI REALTORS, 2025 International Report (January 2026)', url: 'https://www.miamirealtors.com/2026/01/27/miami-is-1-u-s-market-for-foreign-home-buyers-new-miami-realtors-international-report-released-today/' },
+  flIntl: { label: 'Florida Realtors, 2026 Profile of International Residential Transactions in Florida', url: 'https://floridarealtors.org/tools-research/reports/international-home-buyers-sellers-profile-florida' },
+  flIntlViews: { label: 'Florida Realtors: Florida metros rank among top U.S. markets for international buyers (Realtor.com data, June 2026)', url: 'https://www.floridarealtors.org/news-media/news-articles/2026/06/florida-metros-rank-among-top-us-markets-international-buyers' },
+  flConstitution: { label: 'Florida Constitution, Article VII, Section 5 (estate, inheritance and income taxes)', url: 'https://www.flsenate.gov/Laws/Constitution#A7S05' },
+  fl196: { label: 'Florida Statutes (2026) section 196.031, homestead exemption', url: 'https://www.flsenate.gov/Laws/Statutes/2026/196.031' },
+  nyResidency: { label: 'New York State Department of Taxation and Finance: residency and nonresident FAQs', url: 'https://www.tax.ny.gov/pit/file/nonresident-faqs.htm' },
+  firpta: { label: 'IRS: FIRPTA withholding', url: 'https://www.irs.gov/individuals/international-taxpayers/firpta-withholding' },
+  itin: { label: 'IRS: Individual Taxpayer Identification Number (ITIN)', url: 'https://www.irs.gov/individuals/individual-taxpayer-identification-number' },
+  irsPresence: { label: 'IRS: Substantial presence test and Form 8840 closer connection exception', url: 'https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test' }
 };
