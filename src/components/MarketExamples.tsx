@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from '@/components/SmartLink';
 import { profilePath, profileScore } from '@/lib/profiles';
 import { needTags, tagBySlug, tagPath, tagsFor } from '@/lib/tags';
-import { criteriaToFormBudget, criteriaToQuery, matchNote, matchProfile, queryToCriteria, scoreLegend } from '@/lib/match';
+import { criteriaToFormBudget, criteriaToQuery, matcherNeeds, matchNote, matchProfile, queryToCriteria, scoreLegend } from '@/lib/match';
 import { TagChip } from './TagChip';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
@@ -45,6 +45,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
   const [f, setF] = useState<Filters>(empty);
   const [picked, setPicked] = useState<MarketExample | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
+  const [work, setWork] = useState<string | undefined>();
   const [formKey, setFormKey] = useState('brief');
   const [shown, setShown] = useState(PAGE);
   // Arriving from the homepage matcher: apply needs and budget from the URL, then honour #matches / #inquiry.
@@ -53,25 +54,26 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
     if (!c.needs.length && !c.min && !c.max) return;
     const [min, max] = criteriaToFormBudget(c, budgetSteps);
     setNeeds(c.needs);
+    setWork(c.work);
     setF(prev => ({ ...prev, min, max, area: c.where === 'brickell' ? 'brickell' : prev.area }));
     setFormKey(`url-${c.needs.join(',')}-${min}-${max}`);
     const hash = window.location.hash.slice(1);
     if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }), 60);
   }, []);
   const ranking = needs.length > 0 || f.min !== 'any' || f.max !== 'any';
-  const q = criteriaToQuery({ needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max), where: f.area === 'brickell' ? 'brickell' : 'any' });
+  const q = criteriaToQuery({ needs, work, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max), where: f.area === 'brickell' ? 'brickell' : 'any' });
   const results = useMemo(() => {
-    const list = marketExamples.filter(x => fits(x, f)).map(x => ({ x, m: matchProfile(x, { needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }) }));
+    const list = marketExamples.filter(x => fits(x, f)).map(x => ({ x, m: matchProfile(x, { needs, work, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }) }));
     return ranking ? list.sort((a, b) => b.m.score - a.m.score || a.x.priceMin - b.x.priceMin) : list;
-  }, [f, needs, ranking]);
+  }, [f, needs, work, ranking]);
   useEffect(() => { setShown(PAGE); }, [f, needs]);
-  const needList = useMemo(() => needTags(), []);
+  const needList = useMemo(() => matcherNeeds(needTags()), []);
   // Near misses respect the bedroom, purpose and area filters too: only profiles the filters would otherwise show.
   const misses = useMemo(() => {
     const top = new Set(results.slice(0, 3).map(r => r.x.code));
-    return nearMisses({ needs, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }, 6)
+    return nearMisses({ needs, work, min: f.min === 'any' ? undefined : Number(f.min), max: f.max === 'any' ? undefined : Number(f.max) }, 6)
       .filter(m => fits(m.x, { ...f, min: 'any', max: 'any' }) && !top.has(m.x.code)).slice(0, 2);
-  }, [needs, f, results]);
+  }, [needs, work, f, results]);
   const toggleNeed = (slug: string) => {
     const on = !needs.includes(slug);
     setNeeds(on ? [...needs, slug] : needs.filter(n => n !== slug));
@@ -91,7 +93,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       <h2 id="mx-title" className="lm-h">{segmentsLive ? 'Not sure yet? Start from a typical profile' : 'Pick the profile closest to what you need'}</h2>
       <p className="lm-lead">{marketExamples.length} typical home profiles in Brickell and nearby Miami neighbourhoods by budget, from studios to penthouses and single-family homes. They describe what a budget usually buys, not a specific home. Choose the one that fits and we prefill your needs, then send you the options that match.</p>
       <BrowseMenus />
-      <div className="np-inline"><b>Your needs:</b> <NeedPicker needs={needList} selected={needs} onToggle={toggleNeed} onClear={() => setNeeds([])} from="homes" /></div>
+      <div className="np-inline"><b>Your needs:</b> <NeedPicker needs={needList} selected={needs} onToggle={toggleNeed} onClear={() => setNeeds([])} work={work} onWork={setWork} from="homes" /></div>
       <form className="hm-filters mx-filters" aria-label="Filter profiles by budget and need" onSubmit={e => e.preventDefault()}>
         <label>Budget from<select value={f.min} onChange={set('min')}><option value="any">No minimum</option>{budgetSteps.map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
         <label>Budget up to<select value={f.max} onChange={set('max')}>{budgetSteps.slice(1).map(n => <option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
