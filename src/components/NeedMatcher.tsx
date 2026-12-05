@@ -11,6 +11,9 @@ import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
 import { LineIcon } from './LineIcon';
 import { SaveButton } from './SaveButton';
+import { NeedPicker } from './NeedPicker';
+import { NearMissList } from './NearMissList';
+import { nearMisses } from '@/lib/near-miss';
 import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
@@ -27,11 +30,11 @@ export function NeedMatcher() {
   const started = selected.length > 0 || b.min !== undefined || b.max !== undefined || where !== 'any';
   const pool = useMemo(() => marketExamples.filter(x => inWhere(x, where)), [where]);
   const ranked = useMemo(() => rankProfiles({ needs: selected, min: b.min, max: b.max, where }), [selected, b.min, b.max, where]);
-  const shown = more ? needs : needs.slice(0, 8);
   // Buying-signal needs appear only when a published segment carries the signal.
   const signals = useMemo(() => liveSignals(), []);
   const strong = ranked.filter(m => m.score >= 70);
   const top = ranked.slice(0, 3);
+  const misses = useMemo(() => nearMisses({ needs: selected, min: b.min, max: b.max, where }).filter(m => !top.some(t => t.x.code === m.x.code)), [selected, b.min, b.max, where, top]);
   const query = criteriaToQuery(criteria);
 
   useEffect(() => {
@@ -49,13 +52,11 @@ export function NeedMatcher() {
       <span className="nm-num">1</span>
       <h2 id="nm-title">What do you need?</h2>
     </div>
-    <div className="nm-needs" role="group" aria-label="Your needs (choose one or more)">
-      {shown.map((t, i) => <button key={t.slug} type="button" className={`nm-need${t.slug === 'beach-life' ? ' nm-beach' : t.slug === 'arts-design-districts' ? ' nm-arts' : ''}`} style={{ animationDelay: `${(i % 4) * 0.6}s` }} aria-pressed={selected.includes(t.slug)} onClick={() => toggle(t.slug)}>
-        <LineIcon name={t.icon} />{t.need}
-      </button>)}
+    <NeedPicker needs={needs} selected={selected} onToggle={toggle} onClear={() => setSelected([])} from="home" />
+    {signals.length > 0 && <div className="nm-needs np-signals">
       {more && signals.map(k => <Link key={k} className="nm-need nm-signal" href={`/homes/?signal=${k}#segments`} onClick={() => event('need_select', { need: k, selected: 'true', kind: 'signal' })}><LineIcon name={signalDefs[k].icon} />{signalDefs[k].need}</Link>)}
-      {needs.length + signals.length > 8 && <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer needs' : `More needs (${needs.length - 8 + signals.length})`}</button>}
-    </div>
+      <button type="button" className="nm-more" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Hide market signals' : `Market signals (${signals.length})`}</button>
+    </div>}
     <div className="nm-step"><span className="nm-num">2</span><h3>Where and your budget?</h3></div>
     <div className="nm-budgets nm-where" role="radiogroup" aria-label="Where">
       {whereOptions.map(o => <button key={o.key} type="button" role="radio" aria-checked={where === o.key} className="nm-budget" onClick={() => { setWhere(o.key); event('where_select', { where: o.key }); }}>{o.label}</button>)}
@@ -71,6 +72,7 @@ export function NeedMatcher() {
           </Link>
           <SaveButton code={m.x.code} from="matcher" className="nm-save" />
         </li>)}</ol>
+        <NearMissList items={misses} query={query} from="home" />
         {where === 'brickell' && selected.length > 0 && top[0] && top[0].needHits < selected.length && <p className="nm-hint">Not every need fits inside Brickell. <button type="button" className="nm-link" onClick={() => { setWhere('any'); event('where_select', { where: 'any', from: 'hint' }); }}>Try Brickell + nearby Miami</button></p>}
         <div className="nm-ctas">
           <Link className="button" href={`/homes/${query}#inquiry`} onClick={() => event('match_cta', { action: 'send', needs: selected.join(','), budget })}>Send me these matches <span aria-hidden="true">↗</span></Link>
