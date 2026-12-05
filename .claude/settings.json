@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Zillow__zillow_property_search",
+      "mcp__Zillow__zillow_property_details_by_address_or_name",
+      "mcp__Zillow__zillow_city_neighborhood_real_estate_information",
+      "mcp__Tavily__tavily_search",
+      "mcp__Tavily__tavily_extract",
+      "mcp__Google_Search_Console_MCP__search_analytics",
+      "mcp__Google_Search_Console_MCP__page_performance",
+      "mcp__Google_Search_Console_MCP__query_performance",
+      "mcp__Google_Search_Console_MCP__list_sites"
+    ]
+  }
+}
