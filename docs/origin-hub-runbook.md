@@ -96,4 +96,19 @@ Sent with an inquiry the buyer submits, recorded in the browser only:
 | `last_touch` | Landing page and campaign of the current visit, in the same format |
 | `utm_*` | The current visit's campaign tags |
 
+## Buying Power tool and market calls to action
+
+- Every market page and the hub carry the Buying Power tool (`src/components/OriginBuyingPower.tsx`).
+- The buyer picks four things:
+  - where they buy from;
+  - a budget;
+  - bedrooms;
+  - optionally, a purpose.
+- The result is a build-time aggregate of the typical profiles (`src/lib/origin/buying-power.ts`):
+  - count, areas, interior range and three example profiles;
+  - at $1M, the dated Manhattan or Chicago comparison where one exists.
+- "Send me options" reloads the page with `?min&max&beds&objective&origin`, and the inquiry form uses those as its defaults. The purpose is never preset: the buyer chooses it.
+- Each click is recorded as the GA4 event `origin_tool_submit` (origin, budget, beds, objective).
+- Per-market headings and button labels live in `originCopy` (`src/components/OriginBits.tsx`). They are framed by where the buyer lives and what they are weighing, never by nationality. A new market page needs an entry there, otherwise the default copy is used.
+
 Ads and partners can link to any page with `?origin=new-york&utm_source=…` to attribute buyers to a market.
