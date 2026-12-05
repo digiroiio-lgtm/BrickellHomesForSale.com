@@ -13,6 +13,8 @@ const isAbroad = (o: string) => !!o && originCountry[o] !== 'United States';
 
 // A buyer's needs in the URL map onto the form's purpose field.
 const needObjective: [string, string][] = [['investor-interest', 'investment'], ['second-home-lock-and-leave', 'second-home'], ['family-friendly', 'primary-residence'], ['first-time-buyer', 'primary-residence']];
+const bedValues = ['studio','1','2','3','4-plus','flexible'];
+const objectiveValues = ['primary-residence','second-home','investment','relocation','lifestyle','undecided'];
 const money = (n: string) => { const v = Number(n); return v >= 1_000_000 ? `$${+(v / 1_000_000).toFixed(2)}M` : `$${Math.round(v / 1000)}K`; };
 
 // Legacy budget segments used by guide pages map onto a starting range.
@@ -53,7 +55,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
   const [origin,setOrigin] = useState(pageOrigin);
   const [attr,setAttr] = useState({originPage:'',first:'',last:''});
   // The buyer's own search (URL needs and budget) wins over a profile's defaults.
-  const [prefill,setPrefill] = useState({min:budgetMin ?? legacyRange[budget]?.[0] ?? '', max:budgetMax ?? legacyRange[budget]?.[1] ?? '', objective, tags:matchTags, fromSearch:false, monthly:''});
+  const [prefill,setPrefill] = useState({min:budgetMin ?? legacyRange[budget]?.[0] ?? '', max:budgetMax ?? legacyRange[budget]?.[1] ?? '', beds, objective, tags:matchTags, fromSearch:false, monthly:''});
   const {min:minDefault,max:maxDefault} = prefill;
   const [utm,setUtm] = useState<Record<string,string>>({});
   const [status,setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
@@ -69,13 +71,17 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
     setUtm(a.utm);
     if (a.origin) setOrigin(a.origin);
     setAttr({originPage:a.originPage, first:a.first, last:a.last});
+    // Bedrooms and purpose chosen in a tool (the Origin Hub buying power tool) arrive in the URL; only known values count.
+    const q = new URLSearchParams(window.location.search);
+    const urlBeds = bedValues.includes(q.get('beds') ?? '') ? q.get('beds')! : '', urlObjective = objectiveValues.includes(q.get('objective') ?? '') ? q.get('objective')! : '';
+    if (urlBeds || urlObjective) setPrefill(p => ({...p, beds: urlBeds || p.beds, objective: urlObjective || p.objective, fromSearch:true}));
     // The matcher module carries every profile's data, so it loads only when the visitor arrives from a search.
     if (/[?&](needs|min|max|monthly)=/.test(window.location.search)) import('@/lib/match').then(({ criteriaToFormBudget, monthlyLabel, queryToCriteria }) => {
       const c = queryToCriteria(window.location.search);
       if (!c.min && !c.max && !c.needs.length) return;
       const [min,max] = c.min || c.max ? criteriaToFormBudget(c, budgetSteps) : [prefill.min, prefill.max];
       const wanted = needObjective.find(([need]) => c.needs.includes(need))?.[1];
-      setPrefill({min, max, objective: wanted ?? objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true, monthly: monthlyLabel(c.monthly)});
+      setPrefill(p => ({...p, min, max, objective: urlObjective || wanted || objective, tags:[...new Set([...c.needs, ...matchTags])], fromSearch:true, monthly: monthlyLabel(c.monthly)}));
     });
     startedAt.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -118,7 +124,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <p>Thank you. Your details have been sent successfully. We’ll be in touch about your Brickell home request.</p>
       {lead && <p className="form-ref">Your reference: <b>{lead.id}</b></p>}
       {lead && <Refine id={lead.id} timeline={lead.timeline} payment={lead.payment} intent={intent} />}
-    </div> : <form key={prefill.fromSearch ? 'search' : 'default'} onSubmit={submit} onFocus={()=>{if(!started){setStarted(true);event('form_start',{intent,landing_page:window.location.pathname});}}} className="form-grid">
+    </div> : <form key={prefill.fromSearch ? `search-${prefill.min}-${prefill.max}-${prefill.beds}-${prefill.objective}` : 'default'} onSubmit={submit} onFocus={()=>{if(!started){setStarted(true);event('form_start',{intent,landing_page:window.location.pathname});}}} className="form-grid">
       <input type="hidden" name="lead_source" value="brickellhomesforsale.com" />
       <input type="hidden" name="landing_page" value="/" />
       <input type="hidden" name="intent" value={intent} />
@@ -138,7 +144,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <div className="trap" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label>Budget from <select name="budget_min" defaultValue={minDefault} required><option value="">Minimum</option><option value="any">No minimum</option>{budgetSteps.map(n=><option key={n} value={n}>{budgetLabel(n)}</option>)}</select></label>
       <label>Budget up to <select name="budget_max" defaultValue={maxDefault} required><option value="">Maximum</option>{budgetSteps.slice(1).map(n=><option key={n} value={n}>{budgetLabel(n)}</option>)}<option value="any">No maximum</option></select></label>
-      <label>Beds <select name="beds" required defaultValue={beds}><option value="">Select bedrooms</option><option value="studio">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4-plus">4+</option><option value="flexible">Flexible</option></select></label>
+      <label>Beds <select name="beds" required defaultValue={prefill.beds}><option value="">Select bedrooms</option><option value="studio">Studio</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4-plus">4+</option><option value="flexible">Flexible</option></select></label>
       <label>Property type <select name="property_type" required defaultValue={propertyType}><option value="" disabled>Select property type</option><option value="studio">Studio apartment</option><option value="condo">Condo</option><option value="luxury residence">Luxury residence</option><option value="waterfront residence">Waterfront residence</option><option value="penthouse">Penthouse</option><option value="new construction">New construction</option><option value="branded residence">Branded residence</option><option value="resale">Resale</option><option value="townhouse">Townhouse</option><option value="single-family home">Single-family home</option><option value="flexible">Flexible / exploring</option></select></label>
       <label>Floor preference <select name="floor_preference" required defaultValue={floor}><option value="">Select floor</option><option value="any">Any floor</option><option value="low">Low (1–10)</option><option value="mid">Mid (11–25)</option><option value="high">High (26+)</option><option value="ground">Ground level / house</option></select></label>
       <label>Buyer objective <select name="buyer_objective" required defaultValue={prefill.objective}><option value="">Select objective</option><option value="primary-residence">Primary residence</option><option value="second-home">Second home</option><option value="investment">Investment</option><option value="relocation">Relocating to Miami</option><option value="lifestyle">Lifestyle / part of the year</option><option value="undecided">Undecided</option></select></label>

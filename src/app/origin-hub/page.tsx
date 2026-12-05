@@ -4,7 +4,7 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { OriginMap } from '@/components/OriginMap';
-import { OriginCta } from '@/components/OriginBits';
+import { OriginCta, OriginBuyingPowerBlock } from '@/components/OriginBits';
 import { site } from '@/lib/site';
 import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, sourceById, type OriginMarket } from '@/lib/origin/data';
 import { originPages } from '@/lib/origin/pages';
@@ -59,6 +59,7 @@ export default function OriginHub() {
       <p className="index-intro">{markets.length} markets on the research list, {markets.filter(m => m.discovered).length} of them added by the research itself. The list is a starting point for research, not a ranking: a market moves up only when published data supports it.</p>
       <OriginMap />
     </section>
+    <div className="wrap"><OriginBuyingPowerBlock /></div>
     {guides.length > 0 && <section className="wrap section" aria-labelledby="guides-heading">
       <h2 id="guides-heading">Buyer guides by origin</h2>
       <div className="index-links">{guides.map(m => <Link key={m.key} href={marketPath(m)}><b>{pages[m.key].guide.title} ↗</b><span>{pages[m.key].guide.description}</span></Link>)}</div>
