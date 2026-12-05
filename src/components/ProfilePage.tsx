@@ -4,6 +4,8 @@ import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
 import { ScoreRing } from '@/components/ScoreRing';
 import { YourMatch } from '@/components/YourMatch';
+import { SaveButton } from '@/components/SaveButton';
+import { BetterOptions } from '@/components/BetterOptions';
 import { ProfileRail } from '@/components/ProfileRail';
 import { LifestyleIntelligenceSection } from '@/components/lifestyle/LifestyleIntelligenceSection';
 import { profileLifestyle, profileOrbit, proximityDate } from '@/lib/lifestyle/data';
@@ -82,7 +84,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
       <p className="page-deck"><strong>{x.headline}.</strong> A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
       {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}</p>}
-      <Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link>
+      <p className="pf-header-actions"><Link className="button" href="#inquiry">Send me options like this <span aria-hidden="true">↗</span></Link><SaveButton code={x.code} from="profile" /></p>
       <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
     <ProfileSectionNav code={x.code} area={x.area} items={[['quick-answer', 'Overview'], ...(life && life.cards.length > 0 ? [['lifestyle-proximity', 'Lifestyle'] as [string, string]] : []), ['profile-score', 'Score'], ['costs', 'Costs'], ['related', 'Similar'], ['faq', 'FAQ']]} />
@@ -134,6 +136,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{x.code} · {score.overall}/100</span><h3>Does this profile fit you?</h3><p>{priceRange(x)} · {layout(x)} · {floorBands[x.floorBand].label}</p><Link className="button" href="#inquiry">Send me options like this ↗</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong>{isAreaPublished(x.area) ? <Link href={areaPath(x.area)}>More in {areaInfo[x.area].name} ↗</Link> : areaInfo[x.area].nearby && isAreaPublished(areaInfo[x.area].nearby!) && <Link href={areaPath(areaInfo[x.area].nearby!)}>Nearby: {areaInfo[areaInfo[x.area].nearby!].name} ↗</Link>}<Link href={`/homes/?min=${x.priceMin}&max=${x.priceMax}#matches`}>All profiles at {priceRange(x)} ↗</Link><Link href="/homes/">All profiles and matches ↗</Link><Link href={guide.href}>{guide.label} ↗</Link><Link href={budget.href}>{budget.label} ↗</Link></div></aside>
     </div>
+    <BetterOptions code={x.code} />
     <section className="wrap section pf-related" id="related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>
       <h2 id="related-heading" className="lm-h">Similar profiles in {where} and at this budget</h2>

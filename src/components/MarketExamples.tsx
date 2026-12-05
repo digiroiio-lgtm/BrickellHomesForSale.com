@@ -10,6 +10,7 @@ import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 import { LineIcon } from './LineIcon';
 import { event } from './Analytics';
 import { InquiryForm } from './InquiryForm';
+import { SaveButton } from './SaveButton';
 import { areas, isBrickellArea, budgetLabel, budgetSteps, floorBands, layout, notice, priceRange, sqftRange } from '@/lib/market-segments';
 import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 
@@ -101,7 +102,7 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
           {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           <span className="tag-row">{tagsFor(x).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}</span>
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button></span>
+          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : 'Send me options like this'}</button><SaveButton code={x.code} from="homes" /></span>
         </div>
       </li>; })}</ul>{results.length > shown && <p className="hm-more"><button type="button" className="button" onClick={() => { setShown(shown + PAGE); event('market_example_more', { shown: String(shown + PAGE) }); }}>Show {Math.min(PAGE, results.length - shown)} more of {results.length - shown} ↓</button></p>}</> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">Send me matching options ↗</a></div>}
       <p className="micro">Typical profiles banded from the public Miami market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>

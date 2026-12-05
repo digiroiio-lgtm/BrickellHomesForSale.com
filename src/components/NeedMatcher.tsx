@@ -10,6 +10,7 @@ import { layout, priceRange } from '@/lib/market-segments';
 import { profilePath } from '@/lib/profiles';
 import { needTags } from '@/lib/tags';
 import { LineIcon } from './LineIcon';
+import { SaveButton } from './SaveButton';
 import { liveSignals, signalDefs } from '@/lib/market-segments';
 
 // Need-first matcher: tap needs, pick a budget, get scored matches instantly.
@@ -68,6 +69,7 @@ export function NeedMatcher() {
             <span className="nm-score" style={{ '--s': m.score } as React.CSSProperties} aria-label={`Your match ${m.score} percent`}><b>{m.score}%</b><small>match</small></span>
             <span className="nm-body"><strong>{m.x.headline}</strong><span>{priceRange(m.x)} · {layout(m.x)}</span><em>{m.reasons.join(' · ')}</em></span>
           </Link>
+          <SaveButton code={m.x.code} from="matcher" className="nm-save" />
         </li>)}</ol>
         {where === 'brickell' && selected.length > 0 && top[0] && top[0].needHits < selected.length && <p className="nm-hint">Not every need fits inside Brickell. <button type="button" className="nm-link" onClick={() => { setWhere('any'); event('where_select', { where: 'any', from: 'hint' }); }}>Try Brickell + nearby Miami</button></p>}
         <div className="nm-ctas">
