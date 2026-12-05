@@ -340,7 +340,7 @@
    searchable and reachable by anchors). `auto` remembers each block's real height after its first render. Not used on
    blocks above a section-nav target (similar profiles, profile FAQ): a placeholder height there would make the nav
    land in the wrong place. */
-.ls-themes,.search-faq:not(.pf-faq),.inquiry,.footer{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
+.ls-themes,.footer{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
 /* Signature frames: Branded (black & platinum) and Penthouse (midnight stars). Beach and Arts frames are unchanged.
    Motion is transform/opacity only on a pseudo-element or small SVG paths; no JS; off for reduced motion. */
 .intent-card.ic-branded,.intent-card.ic-penthouse{border:1.5px solid transparent;overflow:hidden;isolation:isolate}
@@ -482,3 +482,47 @@ body:has(.cmp-tray){padding-bottom:76px}
 .pf-header{padding-top:44px;padding-bottom:40px}.pf-header .page-deck{margin-bottom:12px}.pf-overview{padding-top:28px}.pf-overview .quick-answer{margin-bottom:14px}
 @media(max-width:650px){.pf-header{padding-top:28px;padding-bottom:28px}.pf-better,.pf-details,.pf-related{padding-top:30px}}
 @media(max-width:650px){.cmp-table .cmp-area{display:none}.cmp-table thead th>*{margin-bottom:2px}.cmp-remove{font-size:11px}.pf-better-card{padding:12px;gap:4px}.pf-better-card .save-btn{min-height:38px;padding:6px 14px;font-size:13px}}
+
+/* Spacing system (5 Dec): one vertical scale for every page. Neighbouring blocks share a gap instead of stacking
+   their own padding, so the space between sections stays even and roughly half of what it was. */
+:root{--sp-section:48px;--sp-header:44px;--sp-gap:32px}
+@media(max-width:650px){:root{--sp-section:32px;--sp-header:28px;--sp-gap:22px}}
+.section{padding-top:var(--sp-section);padding-bottom:var(--sp-section)}
+.section+.section,.section+.wrap>.section:first-child{padding-top:calc(var(--sp-section)*.5)}
+.page-header{padding-top:var(--sp-header);padding-bottom:var(--sp-header)}
+.page-header+.section,.page-header+.wrap.section,.page-header+.article-layout{padding-top:var(--sp-gap)}
+.breadcrumb{margin-bottom:var(--sp-gap)}
+.page-header h1{margin:18px 0}
+.page-deck{line-height:1.55;margin:14px 0}
+.section-heading{margin-bottom:var(--sp-gap)}
+.article-layout{padding-top:var(--sp-gap);padding-bottom:var(--sp-section)}
+.legal{padding-bottom:var(--sp-section)}
+.dark-band{padding:calc(var(--sp-section)*1.15) 0}
+.hero{padding-top:var(--sp-section);padding-bottom:var(--sp-section)}
+.inquiry{margin-top:var(--sp-section);margin-bottom:var(--sp-section)}
+.section:has(+ .inquiry),.article-layout:has(+ .inquiry){padding-bottom:0}
+.inquiry h2{font-size:clamp(28px,6vw,39px);line-height:1.15}
+@media(max-width:650px){
+  .page-deck{font-size:17px;line-height:1.5}
+  .page-header h1{margin:14px 0}
+  .inquiry{padding:20px;gap:16px;box-shadow:6px 6px 0 #e3e9e1}
+  .cmp-header .page-deck{margin-bottom:0}
+}
+.cmp{padding-top:var(--sp-gap)}
+.page-header+.section.pf-first{padding-top:10px}
+@media(max-width:650px){.page-header+.section.pf-first{padding-top:0}}
+.inquiry+.section,.inquiry+.wrap>.section:first-child{padding-top:0}
+.section+.section.search-faq{margin-top:0}
+.wrap:has(> .buying-power,> .origin-cta)+.section{padding-top:calc(var(--sp-section)*.5)}
+.index-subheading{margin-top:var(--sp-gap)}
+.property-paths{margin:var(--sp-gap) 0}
+.dark-band p,.inquiry-intro p,.article-layout article>p,.legal p,.property-detail>p,.index-intro{line-height:1.6}
+.inquiry-intro .micro{display:block;margin-top:12px}
+/* "Looking for a home like this?" card: heading, one line of context, one full-width button, a small note. */
+.pf-ask-card{display:block;max-width:720px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:var(--sp-gap);margin-bottom:var(--sp-section)}
+.pf-ask-card .pf-ask-title{font:600 clamp(22px,3vw,28px)/1.2 var(--font-manrope),Arial,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.pf-ask-card p{margin:0 0 18px;font-size:16px;line-height:1.55;color:var(--muted)}
+.pf-ask-card .button{width:100%;justify-content:center;border-radius:var(--radius-btn)}
+.pf-ask-note{display:block;margin-top:12px;font-size:12px;line-height:1.5;color:#81908d;text-align:center}
+@media(max-width:650px){.pf-ask-card{padding:20px;max-width:none}.pf-ask-card p{font-size:15px}}
+.section:has(+ .pf-ask){padding-bottom:0}

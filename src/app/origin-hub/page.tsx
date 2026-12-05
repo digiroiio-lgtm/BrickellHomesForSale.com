@@ -9,6 +9,7 @@ import { site } from '@/lib/site';
 import { ORIGIN_HUB_PATH, fmtSignal, latestSources, markets, marketPath, marketSignals, opportunityScore, publishedMarkets, researchAsOf, samePointAsParent, sourceById, type OriginMarket } from '@/lib/origin/data';
 import { originPages } from '@/lib/origin/pages';
 import { articlePath, publishedArticles } from '@/lib/origin/articles';
+import { CTA } from '@/lib/cta';
 
 const path = ORIGIN_HUB_PATH;
 const title = 'The Origin Hub: Where Miami Home Buyers Come From';
@@ -22,7 +23,7 @@ function MarketCard({ m }: { m: OriginMarket }) {
   const own = marketSignals(m.key), score = opportunityScore(m.key, researchAsOf());
   const body = <>
     <span className="eyebrow">TIER {m.tier} · {m.kind === 'country' ? 'COUNTRY' : m.kind === 'state' ? 'STATE' : 'METRO'}{m.countryCode !== 'US' && m.kind !== 'country' ? ` · ${m.country.toUpperCase()}` : ''}</span>
-    <b>{m.name}{m.status === 'published' ? ' ↗' : ''}</b>
+    <b>{m.name}{m.status === 'published' ? ' ↗︎' : ''}</b>
     {own.length ? [...own].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).slice(0, 3).map(s => <span key={s.metric}><strong>{fmtSignal(s)}</strong> · {s.label} ({s.period}, {sourceById(s.sourceId)?.publisher})</span>) : <span>No published figure confirmed yet.</span>}
     {own.length > 3 && <span className="micro">+{own.length - 3} more figures{m.status === 'published' ? ' on the guide' : ''}</span>}
     <span className="micro">{score.score == null ? 'Opportunity score: not enough sources yet' : `Opportunity score ${score.score}/100 (${score.confidence} confidence)`} · {m.status === 'published' ? 'Buyer guide published' : 'Being researched'}</span>
@@ -52,7 +53,7 @@ export default function OriginHub() {
       <h1>Where Miami home buyers come from</h1>
       <p className="page-deck">Miami draws a large share of its buyers from elsewhere.{ny ? ` New York is the top source state of South Florida’s out-of-state buyers (${fmtSignal(ny)}, ${ny.period}).` : ''}{ca ? ` Canada is the top source country of Florida’s international buyers (${fmtSignal(ca)}).` : ''}{co ? ` In Miami-Dade itself, Colombia leads foreign buyers (${fmtSignal(co)}, ${co.period}).` : ''} This hub tracks the published evidence market by market and turns it into practical guides for buying from where you live now.</p>
       <ReviewedBy path={path} />
-      <Link className="button" href="#inquiry">Find my match <span aria-hidden="true">↗</span></Link>
+      <Link className="button" href="#inquiry">{CTA.agent}</Link>
     </div>
     <section className="wrap section" aria-labelledby="map-heading">
       <h2 id="map-heading">The origin map</h2>
@@ -62,7 +63,7 @@ export default function OriginHub() {
     <div className="wrap"><OriginBuyingPowerBlock /></div>
     {guides.length > 0 && <section className="wrap section" aria-labelledby="guides-heading">
       <h2 id="guides-heading">Buyer guides by origin</h2>
-      <div className="index-links">{guides.map(m => <Link key={m.key} href={marketPath(m)}><b>{pages[m.key].guide.title} ↗</b><span>{pages[m.key].guide.description}</span></Link>)}</div>
+      <div className="index-links">{guides.map(m => <Link key={m.key} href={marketPath(m)}><b>{pages[m.key].guide.title} ↗︎</b><span>{pages[m.key].guide.description}</span></Link>)}</div>
     </section>}
     <section className="wrap section" aria-labelledby="priority-heading">
       <h2 id="priority-heading">Priority origin markets</h2>
@@ -77,11 +78,11 @@ export default function OriginHub() {
     <section className="wrap section" aria-labelledby="research-heading">
       <h2 id="research-heading">Latest Miami buyer research</h2>
       <p className="index-intro">Every record is read in full before use. Purchases, surveys, migration and search interest are kept apart: interest is not a purchase.</p>
-      <div className="index-links">{research.map(s => <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer"><b>{s.title} ↗</b><span>{s.publisher} · published {s.publishedOn} · {s.coverage} · data: {s.dataPeriod} · {s.kind.replace('-', ' ')}</span></a>)}</div>
+      <div className="index-links">{research.map(s => <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer"><b>{s.title} ↗︎</b><span>{s.publisher} · published {s.publishedOn} · {s.coverage} · data: {s.dataPeriod} · {s.kind.replace('-', ' ')}</span></a>)}</div>
     </section>
     {articles.length > 0 && <section className="wrap section" aria-labelledby="insights-heading">
       <h2 id="insights-heading">Latest original market insights</h2>
-      <div className="index-links">{articles.map(a => <Link key={a.slug} href={articlePath(a)}><b>{a.title} ↗</b><span>{a.description}</span></Link>)}</div>
+      <div className="index-links">{articles.map(a => <Link key={a.slug} href={articlePath(a)}><b>{a.title} ↗︎</b><span>{a.description}</span></Link>)}</div>
     </section>}
     <section className="wrap section search-faq" aria-labelledby="hub-faq-heading">
       <h2 id="hub-faq-heading">Questions about where Miami buyers come from</h2>

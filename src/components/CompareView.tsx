@@ -6,7 +6,9 @@ import type { Group } from '@/lib/compare-data';
 import type { MarketExample } from '@/lib/market-examples';
 import type { Criteria } from '@/lib/match';
 import { InquiryForm } from './InquiryForm';
+import { InquiryReveal } from './InquiryReveal';
 import { event } from './Analytics';
+import { CTA, AGENT_NOTE } from '@/lib/cta';
 
 type Mod = typeof import('@/lib/compare-data');
 type Col = { code: string; title: string; href: string; headline: string; area: string };
@@ -55,7 +57,7 @@ export function CompareView() {
       <p className="page-deck">Typical profiles side by side, grouped by price, home, location, lifestyle and scores. The best value in each row is highlighted. These are banded profiles, not specific homes: a licensed agent shows you real homes like them one-to-one.</p>
       {shared && <p><button type="button" className="save-btn" onClick={() => { fromUrl!.forEach(c => addCode(c)); setFromUrl(null); event('compare_save_shared', { count: fromUrl!.length }); }}>Save this comparison to my shortlist</button></p>}
     </div>
-    {xs.length === 0 ? <section className="wrap section hm-empty"><strong>Nothing saved yet.</strong><p>Tap “+ Save to compare” on up to three profiles, then come back here.</p><Link className="button" href="/homes/">Browse profiles ↗</Link></section> : <section className="wrap section cmp" aria-label="Comparison">
+    {xs.length === 0 ? <section className="wrap section hm-empty"><strong>Nothing saved yet.</strong><p>Tap “+ Save to compare” on up to three profiles, then come back here.</p><Link className="button" href="/homes/">Browse profiles ↗︎</Link></section> : <section className="wrap section cmp" aria-label="Comparison">
       <label className="cmp-diff"><input type="checkbox" checked={diffOnly} onChange={e => setDiffOnly(e.target.checked)} /> Show only differences</label>
       <div className="cmp-scroll"><table className={`cmp-table cmp-n${xs.length}`}>
         <colgroup><col className="cmp-col-label" />{cols.map(c => <col key={c.code} />)}</colgroup>
@@ -69,9 +71,10 @@ export function CompareView() {
         </tbody>; })}
       </table></div>
       <p className="micro">Profiles are banded from the public Miami market; location facts are measured at public reference points in each area (OpenStreetMap, OSRM, Miami-Dade and Broward County layers), not at a home. Not an appraisal or an offer.</p>
-      <p><a className="button" href="#inquiry" onClick={() => event('compare_inquiry', { count: xs.length })}>Ask to see real homes like these</a></p>
     </section>}
-    {xs.length > 0 && <InquiryForm key={xs.map(x => x.code).join(',')} intent="compare" segmentCode={xs[0].code} matchTags={criteria.needs} message={message}
-      heading="See real homes like these." description="Tell us which of these profiles is closest and what would make it perfect. A licensed Florida real estate professional shows you matching homes, with their exact location, one-to-one." submitLabel="Show me real homes like these" />}
+    {xs.length > 0 && <InquiryReveal code={xs.map(x => x.code).join(',')} page="compare" title="Looking for homes like these?" text="A licensed local real estate agent helps you find real homes like these profiles that match your lifestyle, preferences and budget." label={CTA.similar} note={AGENT_NOTE}>
+      <InquiryForm key={xs.map(x => x.code).join(',')} intent="compare" segmentCode={xs[0].code} matchTags={criteria.needs} message={message}
+        heading="See real homes like these." description="Tell us which of these profiles is closest and what would make it perfect. A licensed Florida real estate professional shows you matching homes, with their exact location, one-to-one." submitLabel={CTA.agent} />
+    </InquiryReveal>}
   </>;
 }

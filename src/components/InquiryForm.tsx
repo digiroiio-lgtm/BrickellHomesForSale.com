@@ -7,6 +7,7 @@ import { event } from './Analytics';
 import { budgetLabel, budgetSteps, notice } from '@/lib/market-segments';
 import { originCountry } from '@/lib/origins';
 import { readAttribution, recordVisit, utmKeys } from '@/lib/attribution';
+import { CTA } from '@/lib/cta';
 
 // Where the buyer is buying from (see lib/attribution): an Origin Hub page or an ?origin= link, kept for the session.
 const isAbroad = (o: string) => !!o && originCountry[o] !== 'United States';
@@ -157,7 +158,7 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       <fieldset className="field-choice"><legend>Are you buying from:</legend><div className="choice-pills"><label><input key={`us-${origin}`} type="radio" name="country" value="US" defaultChecked={!!origin && !isAbroad(origin)} /><span>US</span></label><label><input key={`out-${origin}`} type="radio" name="country" value="Outside the US" defaultChecked={isAbroad(origin)} /><span>Outside the US</span></label></div></fieldset>
       <label className="wide">Anything else? <textarea name="message" rows={3} maxLength={1000} defaultValue={defaultMessage} placeholder="Must-haves, preferred buildings or questions" /></label>
       <label className="consent wide"><input name="consent" type="checkbox" value="yes" required /> I agree to be contacted about my request and have read the <Link href="/privacy/">privacy notice</Link>.</label>
-      <button className="button wide" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':(submitLabel??'Send me matching options')}</button>
+      <button className="button wide" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending…':(submitLabel??CTA.agent)}</button>
       <p className="form-status wide" role="alert">{message}</p>
     </form>}
   </section>;

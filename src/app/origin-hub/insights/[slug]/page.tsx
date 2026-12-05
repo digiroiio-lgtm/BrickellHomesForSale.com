@@ -30,8 +30,8 @@ export default async function OriginInsight({ params }: { params: Promise<{ slug
       <p>{a.intro}</p>
       {a.sections.map((s, i) => <section key={s.heading}><h2>{s.heading}</h2><p>{s.text}</p>{i === 1 && <OriginBuyingPowerBlock origin={a.market} />}</section>)}
       {faqs.length > 0 && <section className="search-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Buyer questions</h2>{faqs.map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}</section>}
-      {a.related.length > 0 && <section className="property-paths"><h2>Continue the research</h2><div className="index-links">{a.related.map(l => <Link key={l.href} href={l.href}><b>{l.label} ↗</b></Link>)}</div></section>}
-      {srcs.length > 0 && <div className="sources"><strong>Sources</strong>{srcs.map(s => <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher}: {s.title} ({s.publishedOn}) ↗</a>)}</div>}
+      {a.related.length > 0 && <section className="property-paths"><h2>Continue the research</h2><div className="index-links">{a.related.map(l => <Link key={l.href} href={l.href}><b>{l.label} ↗︎</b></Link>)}</div></section>}
+      {srcs.length > 0 && <div className="sources"><strong>Sources</strong>{srcs.map(s => <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer">{s.publisher}: {s.title} ({s.publishedOn}) ↗︎</a>)}</div>}
       <OriginCta kind="match" />
     </article></div>
     <div className="wrap disclosure">{site.disclosure}</div>

@@ -33,6 +33,7 @@ import { snapshotDate } from '@/lib/market-examples';
 import { snapshotLabel, railItem } from '@/lib/profiles';
 import { profilesForTag, publishedTags, tagBySlug, tagPath } from '@/lib/tags';
 import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
+import { CTA } from '@/lib/cta';
 
 export function generateStaticParams() { return publishedTags().map(t => ({ tag: t.slug })); }
 export const dynamicParams = false;
@@ -75,8 +76,8 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
         <p>{t.meaning}</p>
         <div className="article-mark">02 — WHAT TO VERIFY</div>
         <h2>What to verify before buying: {t.label.toLowerCase()}</h2>
-        <div className="checklist">{t.verify.map((v, i) => <div key={v.text}><span>0{i + 1}</span><p>{v.text}{v.href && <> <Link href={v.href}>Read the guide ↗</Link></>}</p></div>)}</div>
-        {(tagGuides[t.slug] ?? []).length > 0 && <><h2>Buyer guides for {t.label.toLowerCase()}</h2><div className="index-links pf-links">{tagGuides[t.slug].map(s => guideBySlug[s] && <Link key={s} href={`/${s}/`}><b>{guideBySlug[s].title} ↗</b></Link>)}</div></>}
+        <div className="checklist">{t.verify.map((v, i) => <div key={v.text}><span>0{i + 1}</span><p>{v.text}{v.href && <> <Link href={v.href}>Read the guide ↗︎</Link></>}</p></div>)}</div>
+        {(tagGuides[t.slug] ?? []).length > 0 && <><h2>Buyer guides for {t.label.toLowerCase()}</h2><div className="index-links pf-links">{tagGuides[t.slug].map(s => guideBySlug[s] && <Link key={s} href={`/${s}/`}><b>{guideBySlug[s].title} ↗︎</b></Link>)}</div></>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{t.label.toUpperCase()} / QUESTIONS</span>
           <h2 id="faq-heading">{t.label} questions</h2>
@@ -84,8 +85,8 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Tags are derived from each profile’s area, type, floor band, size, bedrooms, price band and typical use; they are not building rules or guarantees.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{t.label.toUpperCase()}</span><h3>{t.cta}.</h3><p>Tell us your budget range and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{t.cta} ↗</Link></div><div className="aside-link"><strong>OTHER NEEDS</strong>{others.map(o => <Link key={o.slug} href={tagPath(o)}>{o.label} ↗</Link>)}</div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{t.label.toUpperCase()}</span><h3>{t.cta}.</h3><p>Tell us your budget range and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div><div className="aside-link"><strong>OTHER NEEDS</strong>{others.map(o => <Link key={o.slug} href={tagPath(o)}>{o.label} ↗︎</Link>)}</div></aside>
     </div>
-    <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={t.cta} />
+    <InquiryForm intent={`tag-${t.slug}`} matchTags={[t.slug]} message={`Needs: ${t.label}.`} heading={`${t.cta}.`} description="Tell us your budget range, home type, floor and timing. We match your needs with available options and introduce qualified buyers to a licensed Florida real estate professional." submitLabel={CTA.agent} />
   </>;
 }

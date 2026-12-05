@@ -37,6 +37,6 @@ export function CarFreeFindings() {
     <CarFreeBars rows={compare} caption={`Car-Free Living Index, 0–100. Computed from routed walk times (OSRM on OpenStreetMap; County station data) from public reference points, not specific homes. Data: ${meta.date}.`} />
     <h3>Inside Brickell</h3>
     <CarFreeBars rows={inside} caption="Area score = average of its reference points; the range shows how much it varies by block." />
-    <p><Link href={CAR_FREE_PATH}>See all {meta.areaCount} Miami areas and the full methodology ↗</Link></p>
+    <p><Link href={CAR_FREE_PATH}>See all {meta.areaCount} Miami areas and the full methodology ↗︎</Link></p>
   </section>;
 }

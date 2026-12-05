@@ -48,6 +48,7 @@ const areaGuides: Partial<Record<AreaKey, string[]>> = {
 import { publishedTags, tagPath } from '@/lib/tags';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea, carFreeAreas, describeBand } from '@/lib/research/car-free';
 import { areaBySlug, areaDescription, areaDisplay, areaFaqs, areaH1, areaInfo, areaPath, areaStats, areaTitle, publishedAreas } from '@/lib/areas';
+import { CTA } from '@/lib/cta';
 
 export function generateStaticParams() { return publishedAreas().map(a => ({ area: areaInfo[a].slug })); }
 export const dynamicParams = false;
@@ -114,12 +115,12 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
           {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
-        {cf && <p className="cf-area-line">Car-Free Living Index: <b>{cf.index}/100</b> ({describeBand(cf.index).toLowerCase()}), rank {cf.rank} of {carFreeAreas().length} Miami areas, from routed walk times to rail and daily needs. <Link href={CAR_FREE_PATH}>See the ranking ↗</Link>{isBrickellArea(a) && <> · <Link href={`/${CAR_FREE_GUIDE}/`}>Living in Brickell without a car ↗</Link></>}</p>}
+        {cf && <p className="cf-area-line">Car-Free Living Index: <b>{cf.index}/100</b> ({describeBand(cf.index).toLowerCase()}), rank {cf.rank} of {carFreeAreas().length} Miami areas, from routed walk times to rail and daily needs. <Link href={CAR_FREE_PATH}>See the ranking ↗︎</Link>{isBrickellArea(a) && <> · <Link href={`/${CAR_FREE_GUIDE}/`}>Living in Brickell without a car ↗︎</Link></>}</p>}
         {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
-        <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗</b></Link>)}</div></>}
+        <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗︎</b></Link>)}</div></>}
         {buildingsInArea(a).length > 0 && <><h2>Building notebooks in {areaDisplay(a)}</h2>
         <p>Source-linked notes and document questions for towers in this area. They are research notes, not listings.</p>
-        <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗</b></Link>)}</div></>}
+        <div className="index-links pf-links">{buildingsInArea(a).map(b => <Link key={b.slug} href={buildingPath(b)}><b>{b.name} ↗︎</b></Link>)}</div></>}
         {tagsHere.length > 0 && <p className="tag-row"><b>Needs met here:</b> {tagsHere.map(({ t }) => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`area-${info.slug}`} />)}</p>}
         <section className="search-faq" aria-labelledby="faq-heading">
           <span className="eyebrow">{info.name.toUpperCase()} / QUESTIONS</span>
@@ -128,13 +129,13 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         </section>
         <div className="sources"><strong>About these profiles</strong><p>{notice} Neighbourhood labels are broad areas, not legal boundaries.</p></div>
       </article>
-      <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">Send me options ↗</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗</Link>}<Link href="/homes/">All profiles and matches ↗</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗</Link>)}</div></aside>
+      <aside><div className="aside-card"><span className="eyebrow">{info.name.toUpperCase()}</span><h3>Looking in {info.name}?</h3><p>Tell us your budget range, home type and timing; we send you the options that match.</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div><div className="aside-link"><strong>KEEP EXPLORING</strong>{info.guide && <Link href={info.guide.href}>{info.guide.label} ↗︎</Link>}<Link href="/homes/">All profiles and matches ↗︎</Link>{others.slice(0, 5).map(o => <Link key={o} href={areaPath(o)}>{areaInfo[o].name} ↗︎</Link>)}</div></aside>
     </div>
     {life && <LifestyleIntelligenceSection id="neighborhood-intelligence" eyebrow={`${info.name.toUpperCase()} / LIFESTYLE`} title="Neighborhood Intelligence"
       subtitle={`Discover the places, energy, and everyday essentials that shape life in ${areaDisplay(a)}.`} topLabel="Top lifestyle factors"
       cards={life.featured} more={life.more} moreLabel="More lifestyle factors"
       themes={life.themes} themesIntro={`Twelve ways to live in ${areaDisplay(a)}, each scored from the places within reach. “Stands out” means above the median of all neighbourhoods on this site.`} panelTitle={`Why ${areaDisplay(a)} stands out`}
       measuredFrom={`Measured from ${life.points.length} public reference point${life.points.length > 1 ? 's' : ''} in ${areaDisplay(a)} (${life.points.map(p => p.name).join('; ')}); ranges cover all of them.`} />}
-    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel="Send me matching options" />
+    <InquiryForm intent={`area-${info.slug}`} building={areas[a].label} message={`I am looking in ${info.name}.`} heading={`Send me ${info.name} options.`} description={`Tell us your budget range, home type, floor and timing for ${info.name}. Qualified buyers are introduced to a licensed Florida real estate professional.`} submitLabel={CTA.agent} />
   </>;
 }

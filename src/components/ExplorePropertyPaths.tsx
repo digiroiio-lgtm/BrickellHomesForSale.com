@@ -17,7 +17,7 @@ export function ExplorePropertyPaths({ explore, topic }: { explore: PropertyType
       {groups.map(({ key, title }) => <div className="property-path-group" key={key}>
         <h3>{title}</h3>
         {explore[key].map(({ label, href, description }) => <Link href={href} key={href}>
-          <strong>{label} <span aria-hidden="true">↗</span></strong>
+          <strong>{label} <span aria-hidden="true">↗︎</span></strong>
           <span>{description}</span>
         </Link>)}
       </div>)}

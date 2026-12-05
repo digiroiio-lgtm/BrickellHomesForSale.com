@@ -44,10 +44,10 @@ export function OriginBuyingPower({ table, compare, budgets, beds: bedOptions, m
         <p className="bp-big"><b>{c.n}</b> typical Miami {c.n === 1 ? 'profile' : 'profiles'} for a {bedsLabel} at about {money(budget)}</p>
         <p>Across {c.areas} {c.areas === 1 ? 'area' : 'areas'}{c.brickell ? `, ${c.brickell} in Brickell` : ''}. Interior: typically {num(c.sqftLo)}–{num(c.sqftHi)} sq ft. Most profiles: {c.topAreas.join(', ')}.</p>
         {cmp && cmpSqft ? <p className="micro">For comparison: in {cmp.label}, the median {beds === '3' ? '3+ bed' : `${beds}-bed`} listing at {cmp.band} had about {num(cmpSqft)} sq ft (Zillow active listings, {new Date(`${cmp.asOf}T00:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}). Different measures: listings there, banded profiles here.</p> : null}
-        <ul className="bp-examples">{c.examples.map(x => <li key={x.href}><a href={x.href}>{x.label} ↗</a></li>)}</ul>
+        <ul className="bp-examples">{c.examples.map(x => <li key={x.href}><a href={x.href}>{x.label} ↗︎</a></li>)}</ul>
       </> : <p>No typical profile matches a {bedsLabel} at about {money(budget)}. Try another budget or bedroom count.</p>}
       <p className="micro">Typical banded profiles, not homes for sale. Prices and availability change; we confirm current options when you ask.</p>
     </div>
-    <a className="button" href={href} onClick={() => event('origin_tool_submit', { origin: origin || 'none', budget, beds, objective: objective || 'none' })}>{label} <span aria-hidden="true">↗</span></a>
+    <a className="button" href={href} onClick={() => event('origin_tool_submit', { origin: origin || 'none', budget, beds, objective: objective || 'none' })}>{label} <span aria-hidden="true">↗︎</span></a>
   </section>;
 }
