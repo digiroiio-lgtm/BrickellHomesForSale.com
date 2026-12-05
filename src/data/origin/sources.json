@@ -128,5 +128,18 @@
   "kind": "survey",
   "quote": "Top destinations were Florida (20%), California (19%), and Texas (12%). Top countries of origin were Canada (16%), Mexico (14%), and China (11%).",
   "verifiedBy": "tavily-extract"
+ },
+ {
+  "id": "2e6ddea9a602",
+  "url": "https://www.realtor.com/research/q3-2026-international-demand",
+  "publisher": "Realtor.com Economic Research",
+  "title": "2026Q3 International Demand Report: Texas Closes In on California as a Top Destination for International Home Shoppers",
+  "publishedOn": "2026-11-25",
+  "researchedOn": "2026-12-05",
+  "coverage": "U.S. states and metros (Miami metro); source countries of international shoppers",
+  "dataPeriod": "2026 Q3 (July–September 2026)",
+  "kind": "search-interest",
+  "quote": "International shoppers flocked to Miami, FL (8.3% of international demand in the U.S.), followed by New York, NY (5.9%), and Los Angeles, CA (4.7%).",
+  "verifiedBy": "tavily-extract"
  }
 ]
