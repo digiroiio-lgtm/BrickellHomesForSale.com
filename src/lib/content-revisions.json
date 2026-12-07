@@ -2044,8 +2044,8 @@
     "hash": "e086963d40ee35b3e90de4bd7ece9d1e4bbd1df18b1dd950c475e7bae1f6cc3d"
   },
   "/origin-hub/": {
-    "date": "2026-12-05",
-    "hash": "0083da8a20b7165a851d84a22d0e3fe294e2332566a5bf9e71b82645979ba3de"
+    "date": "2026-12-07",
+    "hash": "2912901e2a420ab5de60f39c82a2b60f0863ceca7689808fee97626aba8e304d"
   },
   "/origin-hub/new-york/": {
     "date": "2026-12-05",
@@ -2066,6 +2066,10 @@
   "/origin-hub/turkiye/": {
     "date": "2026-12-05",
     "hash": "0adbf9326b37fc1c6f02b28e667b12be9b948cc9f59a0418cbf75eb2a58b7b08"
+  },
+  "/origin-hub/insights/what-1m-buys-chicago-vs-miami/": {
+    "date": "2026-12-07",
+    "hash": "3af734c8bc7baadad32a9c6867f0e278e38b4126b65c8e9e724509cc15eedb69"
   },
   "/origin-hub/insights/what-1m-buys-new-york-vs-miami/": {
     "date": "2026-12-05",
