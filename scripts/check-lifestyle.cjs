@@ -269,10 +269,10 @@ test('profile lifestyle (real data): wellness cards included above 80, no duplic
   assert.ok(withWellness > 0, 'no profile shows a wellness card');
 });
 
-test('profile page order: score pair in the overview, lifestyle, better options, details, similar, FAQ, inquiry', () => {
+test('profile page order: score pair and key facts under the H1, orbit, overview, lifestyle, better options, details, similar, FAQ, inquiry', () => {
   const src = fs.readFileSync(path.join(root, 'src/components/ProfilePage.tsx'), 'utf8');
   const at = s => { const i = src.indexOf(s); assert.ok(i > 0, `missing ${s}`); return i; };
-  const order = ['<LifestyleOrbit ', 'className="quick-answer"', 'id="profile-score"', 'id="lifestyle-proximity"', '<BetterOptions ', 'id="details"', 'id="related"', 'id="faq"', '<InquiryForm '].map(at);
+  const order = ['<h1>', 'id="profile-score"', 'className="pf-facts"', '<LifestyleOrbit ', 'className="quick-answer"', 'id="lifestyle-proximity"', '<BetterOptions ', 'id="details"', 'id="related"', 'id="faq"', '<InquiryForm '].map(at);
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.match(src, /variant="profile"/);
   assert.match(src, /cards=\{life\.cards\.slice\(0, 4\)\}/);

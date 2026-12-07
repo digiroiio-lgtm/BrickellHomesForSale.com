@@ -76,22 +76,23 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <Breadcrumb trail={trail} />
       <span className="eyebrow">TYPICAL PROFILE · {x.code} · {area.toUpperCase()}</span>
       <h1>{profileH1(x)}</h1>
+      <div className="pf-scores pf-scores-hero" id="profile-score">
+        <YourMatch code={x.code} />
+        <div className="pf-score-tile"><span className="pf-score-num">{score.overall}<small>/100</small></span><span className="pf-score-name">Profile Score · {score.label}</span><span className="pf-score-note">This {noun} against all {marketExamples.length} typical profiles; the same for every visitor.</span></div>
+      </div>
+      <dl className="pf-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p className="page-deck"><strong>{x.headline}.</strong> {x.fitsWho}</p>
+      <p className="pf-header-actions"><Link className="button" href="#inquiry">{CTA.similar}</Link><SaveButton code={x.code} from="profile" /></p>
+      <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
       {orbit.length >= ORBIT_MIN && <LifestyleOrbit code={x.code} area={area} areaKey={x.area} type={x.type} priceBand={priceRange(x)} illustration={illustrationFor(x)} cards={orbit}
         referenceNote={zone && zone.area === x.area ? `Measured from ${zone.name}, a public reference point in ${area}, not this home's address.` : `Measured from the public reference points in ${area}, not this home's address.`}
         sourceNote={`Sources: OpenStreetMap contributors, Miami-Dade County Open Data; routes by OSRM; ${proximityDate()}.`}
         tagLinks={orbitTags} areaLink={isAreaPublished(x.area) ? { href: areaPath(x.area), label: `${areaInfo[x.area].name} neighbourhood` } : undefined}
         sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
-      <p className="page-deck"><strong>{x.headline}.</strong> {x.fitsWho}</p>
-      <p className="pf-header-actions"><Link className="button" href="#inquiry">{CTA.similar}</Link><SaveButton code={x.code} from="profile" /></p>
-      <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
     <ProfileSectionNav code={x.code} area={x.area} items={[['quick-answer', 'Overview'], ...(life && life.cards.length > 0 ? [['lifestyle-proximity', 'Lifestyle'] as [string, string]] : []), ['better', 'Better'], ['details', 'Details'], ['related', 'Similar'], ['faq', 'FAQ']]} />
     <div className="wrap pf-overview">
       <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Looking for {profileSearch(x)}?</h2><p>{quick}</p></section>
-      <div className="pf-scores" id="profile-score">
-        <YourMatch code={x.code} />
-        <div className="pf-score-tile"><span className="pf-score-num">{score.overall}<small>/100</small></span><span className="pf-score-name">Profile Score · {score.label}</span><span className="pf-score-note">This {noun} against all {marketExamples.length} typical profiles; the same for every visitor.</span></div>
-      </div>
     </div>
     {life && life.cards.length > 0 && <LifestyleIntelligenceSection variant="profile" id="lifestyle-proximity" eyebrow={`${x.code} / LIFESTYLE & PROXIMITY`} title="Lifestyle & Proximity"
       subtitle="Discover the lifestyle advantages within reach of this home." topLabel="Best Match"
@@ -103,8 +104,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     <div className="wrap pf-details" id="details">
       <span className="eyebrow">{x.code} / THE PROFILE</span>
       <h2 id="details-heading">Who a {priceRange(x)} {where} {noun} fits</h2>
-      <div className="pf-details-grid">
-        <div className="lm-card lm-table"><table><tbody>{facts.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <div className="pf-details-grid pf-details-one">
         <div className="pf-fits">
           <p>{isBrickellArea(x.area) ? <>It sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>Compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
           {cf && cf.index >= 70 && <p className="cf-area-line">Car-Free Living Index for {areas[x.area].label}: <b>{cf.index}/100</b>. <Link href={isBrickellArea(x.area) ? `/${CAR_FREE_GUIDE}/` : CAR_FREE_PATH}>{isBrickellArea(x.area) ? 'Living in Brickell without a car' : 'See the ranking'}</Link></p>}

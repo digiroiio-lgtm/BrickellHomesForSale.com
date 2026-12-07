@@ -1,6 +1,7 @@
 import Link from '@/components/SmartLink';
 import { LifestyleCard } from './LifestyleCard';
 import { LifestyleFilters } from './LifestyleFilters';
+import { NeedFirst } from './NeedFirst';
 import type { Card, ThemeGroup } from '@/lib/lifestyle/data';
 import { LineIcon } from '@/components/LineIcon';
 import { proximity, proximityDate } from '@/lib/lifestyle/data';
@@ -36,11 +37,9 @@ export function LifestyleIntelligenceSection(p: Props) {
   </div>;
   if (profile) return <section className="ls-section ls-profile wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
     {head}
-    <div className="ls-grid">{p.cards.map(c => <LifestyleCard key={c.id} c={c} variant="profile" />)}</div>
-    {p.more && p.more.length > 0 && <details className="ls-more">
-      <summary>{p.moreLabel} <span>({p.more.length})</span></summary>
-      <div className="ls-grid">{p.more.map(c => <LifestyleCard key={c.id} c={c} variant="profile" />)}</div>
-    </details>}
+    <div className="ls-grid">{[...p.cards, ...(p.more ?? [])].map((c, i) => <LifestyleCard key={c.id} c={c} variant="profile" extra={i >= p.cards.length} />)}</div>
+    {p.more && p.more.length > 0 && <details className="ls-more"><summary>{p.moreLabel} <span>({p.more.length})</span></summary></details>}
+    <NeedFirst target={p.id} visible={p.cards.length} />
     {foot}
   </section>;
   return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
