@@ -26,7 +26,6 @@ export function BetterOptions({ code }: { code: string }) {
   return <section className="wrap section pf-better" id="better" aria-labelledby="better-heading">
     <span className="eyebrow">IS THERE SOMETHING BETTER?</span>
     <h2 id="better-heading" className="lm-h">Options that beat this one on one thing</h2>
-    <p className="pf-better-key"><span className="dl-up">▲ better</span><span className="dl-down">▼ worse</span><span>than this profile</span></p>
     <ul className="pf-better-grid">{items.map(b => <li key={b.angle} className="pf-better-card">
       <span className="hm-code">{b.label}</span>
       <strong><Link href={`${b.href}${query}`} onClick={() => event('better_option_click', { angle: b.angle, from: code, to: b.x.code })}>{b.title}</Link></strong>

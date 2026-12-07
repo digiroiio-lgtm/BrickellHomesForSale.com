@@ -544,3 +544,20 @@ body:has(.cmp-tray){padding-bottom:76px}
 .ls-card[data-need]{border:2px solid var(--teal)}
 .ls-card[data-need] .ls-media{position:relative}
 .ls-card[data-need] .ls-media::after{content:'Your need';position:absolute;top:8px;left:8px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px}
+/* Package C (phones): orbit as a chip row, Better options as a swipe rail, one bottom bar */
+@media(max-width:650px){
+  .lo{margin:4px 0 14px}.lo-stage{height:auto}.lo-glow,.lo-orbits,.lo-building,.lo-caption{display:none}
+  .lo-cards{position:static;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;pointer-events:auto}.lo-cards::-webkit-scrollbar{display:none}
+  .lo-slot,.lo-slot[data-slot]{position:static;transform:none;flex:none}
+  .lo-card{animation:none;border-radius:999px;padding:4px 14px 4px 4px;gap:8px;min-height:44px;font-size:13px;box-shadow:none}
+  .lo-icon{width:34px;height:34px}
+  .lo-long{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}.lo-short{display:none}.lo-label{max-width:none}
+  .pf-better-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin}
+  .pf-better-card{flex:0 0 80%;scroll-snap-align:start}
+}
+body:has(.cmp-tray) .sticky-cta{display:none}
+.pf-fits .pf-tags-more{display:inline-block;padding:0;margin:0}.pf-fits .pf-tags-more[open]{display:contents}.pf-tags-more>summary{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px dashed #c9d8d2;border-radius:999px;font-size:13px;font-weight:700;color:var(--teal);cursor:pointer;list-style:none}.pf-tags-more>summary::-webkit-details-marker{display:none}.pf-tags-more[open]>summary{display:none}
+.ls-about{margin-top:14px}.ls-about>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--teal)}.ls-about .ls-foot{margin-top:8px}
+.ls-foot-short{margin-top:18px}
+.ls-foot-short a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.pf-header:has(.lo){padding-bottom:14px}.lo{margin-bottom:4px}.ls-about{margin-top:8px}}

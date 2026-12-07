@@ -36,6 +36,8 @@ const purposeGuides = {
 const money = (n: number) => n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)}M` : `$${Math.round(n / 1000)}K`;
 const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 
+const TAGS_SHOWN = 6;
+
 export function ProfilePage({ x }: { x: MarketExample }) {
   const path = profilePath(x);
   const area = areas[x.area].label;
@@ -108,7 +110,8 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <div className="pf-fits">
           <p>{isBrickellArea(x.area) ? <>It sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>Compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
           {cf && cf.index >= 70 && <p className="cf-area-line">Car-Free Living Index for {areas[x.area].label}: <b>{cf.index}/100</b>. <Link href={isBrickellArea(x.area) ? `/${CAR_FREE_GUIDE}/` : CAR_FREE_PATH}>{isBrickellArea(x.area) ? 'Living in Brickell without a car' : 'See the ranking'}</Link></p>}
-          {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`${x.code}-details`} />)}</p>}
+          {tags.length > 0 && <div className="tag-row">{tags.slice(0, TAGS_SHOWN).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`${x.code}-details`} />)}
+            {tags.length > TAGS_SHOWN && <details className="pf-tags-more"><summary>+{tags.length - TAGS_SHOWN} more</summary>{tags.slice(TAGS_SHOWN).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`${x.code}-details`} />)}</details>}</div>}
           <p className="pf-cost-line"><b>Costs to confirm:</b> {costLinks(x).map((l, k) => <span key={l.href}>{k > 0 && ' · '}<Link href={l.href}>{l.label}</Link></span>)}</p>
           <p className="pf-purpose"><b>Best suited to:</b> {x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label}</Link></span>)}</p>
         </div>
