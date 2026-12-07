@@ -526,3 +526,21 @@ body:has(.cmp-tray){padding-bottom:76px}
 .pf-ask-note{display:block;margin-top:12px;font-size:12px;line-height:1.5;color:#81908d;text-align:center}
 @media(max-width:650px){.pf-ask-card{padding:20px;max-width:none}.pf-ask-card p{font-size:15px}}
 .section:has(+ .pf-ask){padding-bottom:0}
+
+/* Profile hero (flow): match + Profile Score side by side, then the four key facts, directly under the H1. */
+.pf-scores-hero{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin:18px 0 12px}
+.pf-scores-hero:has(>:only-child){grid-template-columns:minmax(0,1fr);max-width:320px}
+.pf-scores-hero .pf-score-tile{grid-template-columns:1fr;gap:2px;padding:12px 14px}
+.pf-scores-hero .pf-score-num{grid-row:auto;font-size:28px}
+.pf-scores-hero .pf-score-note{font-size:12px;line-height:1.45}
+.pf-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.pf-facts>div{padding:10px 14px;border-left:1px solid var(--line);min-width:0}.pf-facts>div:first-child{border-left:0}
+.pf-facts dt{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pf-facts dd{margin:2px 0 0;font-weight:700;font-size:15px;color:var(--ink)}
+@media(max-width:650px){.pf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-facts>div:nth-child(3){border-left:0}.pf-facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.pf-details-grid.pf-details-one{grid-template-columns:minmax(0,1fr);max-width:760px}
+/* Lifestyle grid: one grid; cards past the first four show when "Explore all" is open. Matcher needs go first. */
+.ls-profile:not(:has(.ls-more[open])) .ls-card[data-extra]{display:none}
+.ls-card[data-need]{border:2px solid var(--teal)}
+.ls-card[data-need] .ls-media{position:relative}
+.ls-card[data-need] .ls-media::after{content:'Your need';position:absolute;top:8px;left:8px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px}

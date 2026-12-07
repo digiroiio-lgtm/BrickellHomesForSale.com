@@ -9,7 +9,7 @@ type Variant = 'full' | 'compact' | 'profile';
 
 // variant 'profile': small photo, title, score and the filter-aware headline; description and insights sit in a
 // native <details> so four cards fit on a phone screen (all text stays in the HTML).
-export function LifestyleCard({ c, headingLevel = 3, compact = false, variant }: { c: Card; headingLevel?: 3 | 4; compact?: boolean; variant?: Variant }) {
+export function LifestyleCard({ c, headingLevel = 3, compact = false, variant, extra }: { c: Card; headingLevel?: 3 | 4; compact?: boolean; variant?: Variant; extra?: boolean }) {
   const v: Variant = variant ?? (compact ? 'compact' : 'full');
   const img = v === 'compact' ? undefined : lifestyleImages[c.image];
   const H = headingLevel === 3 ? 'h3' : 'h4';
@@ -19,7 +19,7 @@ export function LifestyleCard({ c, headingLevel = 3, compact = false, variant }:
     : <span data-f="all">{c.stats.primary.top}</span>;
   const note = c.note && <p className="ls-note">{c.note} <a href="https://www.dadeschools.net/" target="_blank" rel="noopener noreferrer">Miami-Dade County Public Schools ↗︎</a></p>;
   const sizes = v === 'profile' ? '(max-width: 359px) 92vw, (max-width: 650px) 46vw, (max-width: 1099px) 30vw, 280px' : '(max-width: 650px) 92vw, 320px';
-  return <article className={v === 'full' ? 'ls-card' : `ls-card ls-${v}`} data-card={c.id}>
+  return <article className={v === 'full' ? 'ls-card' : `ls-card ls-${v}`} data-card={c.id} data-extra={extra ? '' : undefined}>
     <div className="ls-media">
       {img && <picture>
         <source type="image/avif" srcSet={`${imageSrc(c.image, 480, 'avif')} 480w, ${imageSrc(c.image, 720, 'avif')} 720w`} sizes={sizes} />

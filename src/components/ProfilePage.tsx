@@ -20,7 +20,7 @@ import { millage, rentBenchmark, safmr } from '@/lib/rent-benchmarks';
 import { areaDisplay, areaInfo, areaPath, isAreaPublished, profilesInArea } from '@/lib/areas';
 import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqftRange } from '@/lib/market-segments';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea } from '@/lib/research/car-free';
-import { marketExamples, profileTypes, purposes, snapshotDate, type MarketExample } from '@/lib/market-examples';
+import { marketExamples, profileTypes, snapshotDate, type MarketExample } from '@/lib/market-examples';
 import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileSearch, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem } from '@/lib/profiles';
 import { CTA, AGENT_NOTE } from '@/lib/cta';
 
@@ -58,11 +58,10 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const sameBudget = marketExamples.filter(y => !shown.has(y.code) && y.area !== x.area && budgetBand(y) === budgetBand(x))
     .sort((a, b) => Math.abs(a.priceMin - x.priceMin) - Math.abs(b.priceMin - x.priceMin)).slice(0, 6);
   const areaName = areaInfo[x.area].name;
-  const quick = `A typical ${x.beds === 0 ? (x.type === 'studio' ? 'studio' : `studio ${typeNoun[x.type]}`) : `${layoutWords(x)} ${typeNoun[x.type]}`} in ${areaName} costs ${priceRange(x)} for ${sqftRange(x)}, ${floorBands[x.floorBand].label.toLowerCase()}. It scores ${score.overall}/100 (${score.label.toLowerCase()}) against all profiles.${inArea.length > 1 ? ` Typical ${areaName} profiles run from ${money(inArea[0].priceMin)} to ${money(Math.max(...inArea.map(y => y.priceMax)))}; this one is the ${ordinal(rank)} lowest-priced of ${inArea.length}.` : ''}`;
+  const quick = `A typical ${x.beds === 0 ? (x.type === 'studio' ? 'studio' : `studio ${typeNoun[x.type]}`) : `${layoutWords(x)} ${typeNoun[x.type]}`} in ${areaName} costs ${priceRange(x)} for ${sqftRange(x)}, ${floorBands[x.floorBand].label.toLowerCase()}.${inArea.length > 1 ? ` Typical ${areaName} profiles run from ${money(inArea[0].priceMin)} to ${money(Math.max(...inArea.map(y => y.priceMax)))}; this one is the ${ordinal(rank)} lowest-priced of ${inArea.length}.` : ''}`;
   const noun = profileKind(x);
   const facts: [string, string][] = [
-    ['Area', area], ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label],
-    ['Interior size', sqftRange(x)], ['Price band', priceRange(x)], ['Best suited to', x.bestFor.map(p => purposes[p]).join(', ')], ['Market snapshot', snapshotLabel]
+    ['Home type', profileTypes[x.type].label], ['Layout', layout(x)], ['Floor', floorBands[x.floorBand].label], ['Interior size', sqftRange(x)]
   ];
   const life = profileLifestyle(x.area, x.zone);
   const orbit = profileOrbit(x.area, x.zone);
@@ -77,24 +76,23 @@ export function ProfilePage({ x }: { x: MarketExample }) {
       <Breadcrumb trail={trail} />
       <span className="eyebrow">TYPICAL PROFILE · {x.code} · {area.toUpperCase()}</span>
       <h1>{profileH1(x)}</h1>
-      <p className="lm-price">{priceRange(x)}</p>
+      <div className="pf-scores pf-scores-hero" id="profile-score">
+        <YourMatch code={x.code} />
+        <div className="pf-score-tile"><span className="pf-score-num">{score.overall}<small>/100</small></span><span className="pf-score-name">Profile Score · {score.label}</span><span className="pf-score-note">This {noun} against all {marketExamples.length} typical profiles; the same for every visitor.</span></div>
+      </div>
+      <dl className="pf-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p className="page-deck"><strong>{x.headline}.</strong> {x.fitsWho}</p>
+      <p className="pf-header-actions"><Link className="button" href="#inquiry">{CTA.similar}</Link><SaveButton code={x.code} from="profile" /></p>
+      <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
       {orbit.length >= ORBIT_MIN && <LifestyleOrbit code={x.code} area={area} areaKey={x.area} type={x.type} priceBand={priceRange(x)} illustration={illustrationFor(x)} cards={orbit}
         referenceNote={zone && zone.area === x.area ? `Measured from ${zone.name}, a public reference point in ${area}, not this home's address.` : `Measured from the public reference points in ${area}, not this home's address.`}
         sourceNote={`Sources: OpenStreetMap contributors, Miami-Dade County Open Data; routes by OSRM; ${proximityDate()}.`}
         tagLinks={orbitTags} areaLink={isAreaPublished(x.area) ? { href: areaPath(x.area), label: `${areaInfo[x.area].name} neighbourhood` } : undefined}
         sectionId={life && life.cards.length > 0 ? 'lifestyle-proximity' : undefined} />}
-      <p className="page-deck"><strong>{x.headline}.</strong> A typical {profileKind(x)} profile in {area}: {layout(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {sqftRange(x)}. {x.fitsWho}</p>
-      {tags.length > 0 && <p className="tag-row pf-tags">{tags.slice(0, 4).map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={x.code} />)}{tags.length > 4 && <Link className="tag-chip tag-chip-more" href="#details">+{tags.length - 4} more</Link>}</p>}
-      <p className="pf-header-actions"><Link className="button" href="#inquiry">{CTA.similar}</Link><SaveButton code={x.code} from="profile" /></p>
-      <p className="reviewed">Banded from the public Miami market, <time dateTime={snapshotDate}>{snapshotLabel}</time>. Not a specific home.</p>
     </div>
     <ProfileSectionNav code={x.code} area={x.area} items={[['quick-answer', 'Overview'], ...(life && life.cards.length > 0 ? [['lifestyle-proximity', 'Lifestyle'] as [string, string]] : []), ['better', 'Better'], ['details', 'Details'], ['related', 'Similar'], ['faq', 'FAQ']]} />
     <div className="wrap pf-overview">
       <section className="quick-answer" aria-labelledby="quick-answer"><h2 id="quick-answer">Looking for {profileSearch(x)}?</h2><p>{quick}</p></section>
-      <div className="pf-scores" id="profile-score">
-        <YourMatch code={x.code} />
-        <div className="pf-score-tile"><span className="pf-score-num">{score.overall}<small>/100</small></span><span className="pf-score-name">Profile Score · {score.label}</span><span className="pf-score-note">This {noun} against all {marketExamples.length} typical profiles; the same for every visitor.</span></div>
-      </div>
     </div>
     {life && life.cards.length > 0 && <LifestyleIntelligenceSection variant="profile" id="lifestyle-proximity" eyebrow={`${x.code} / LIFESTYLE & PROXIMITY`} title="Lifestyle & Proximity"
       subtitle="Discover the lifestyle advantages within reach of this home." topLabel="Best Match"
@@ -106,14 +104,13 @@ export function ProfilePage({ x }: { x: MarketExample }) {
     <div className="wrap pf-details" id="details">
       <span className="eyebrow">{x.code} / THE PROFILE</span>
       <h2 id="details-heading">Who a {priceRange(x)} {where} {noun} fits</h2>
-      <div className="pf-details-grid">
-        <div className="lm-card lm-table"><table><tbody>{facts.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      <div className="pf-details-grid pf-details-one">
         <div className="pf-fits">
-          <p>Best suited to {x.bestFor.map(p => purposes[p].toLowerCase()).join(', ')}. {isBrickellArea(x.area) ? <>At {priceRange(x)}, it sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>At {priceRange(x)}, compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
+          <p>{isBrickellArea(x.area) ? <>It sits in the {isHouse(x) ? 'Brickell-area house' : budget.label.replace('Brickell condos ', '')} budget range. Read <Link href={budget.href}>{budget.label}</Link> to compare tradeoffs, and the <Link href={guide.href}>{guide.label}</Link> for daily routine and access.</> : <>Compare it with <Link href="/homes/">other profiles by budget</Link>, and see <Link href={guide.href}>{guide.label}</Link> for the lifestyle around it.</>}</p>
           {cf && cf.index >= 70 && <p className="cf-area-line">Car-Free Living Index for {areas[x.area].label}: <b>{cf.index}/100</b>. <Link href={isBrickellArea(x.area) ? `/${CAR_FREE_GUIDE}/` : CAR_FREE_PATH}>{isBrickellArea(x.area) ? 'Living in Brickell without a car' : 'See the ranking'}</Link></p>}
           {tags.length > 0 && <p className="tag-row">{tags.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from={`${x.code}-details`} />)}</p>}
           <p className="pf-cost-line"><b>Costs to confirm:</b> {costLinks(x).map((l, k) => <span key={l.href}>{k > 0 && ' · '}<Link href={l.href}>{l.label}</Link></span>)}</p>
-          <p className="pf-purpose">{x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label}</Link></span>)}</p>
+          <p className="pf-purpose"><b>Best suited to:</b> {x.bestFor.map((p, k) => <span key={p}>{k > 0 && ' · '}<Link href={purposeGuides[p].href}>{purposeGuides[p].label}</Link></span>)}</p>
         </div>
       </div>
       <details className="pf-more-box">
