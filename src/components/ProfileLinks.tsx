@@ -49,6 +49,7 @@ const pickers: Record<string, Picker> = {
   'south-brickell': area('south', 'Typical prices in South Brickell'),
   'north-brickell-miami-river': area('river', 'Typical prices by the Miami River'),
   'brickell-key': area('key', 'Typical prices on Brickell Key'),
+  'penthouses': { heading: 'Brickell and Miami penthouses: typical profiles', deck: 'Penthouse profiles in Brickell and nearby Miami, highest Profile Score first. Terrace and roof rights are checked unit by unit.', pick: () => marketExamples.filter(x => x.type === 'penthouse'), tag: 'penthouse-level' },
   'waterfront-condos': tag('waterfront-bay-views', 'Brickell waterfront condos: typical profiles', 'Profiles near the water, highest Profile Score first. View and exposure are checked unit by unit.'),
   'condo-insurance': tag('waterfront-bay-views', 'Waterfront profiles where insurance matters most', 'Bay-side profiles, where exposure drives insurance questions. ' + costDeck),
   'new-construction': tag('newly-built', 'New construction in Brickell: typical profiles', 'Newer-building profiles, highest Profile Score first.'),
