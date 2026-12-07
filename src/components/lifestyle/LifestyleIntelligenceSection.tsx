@@ -41,7 +41,6 @@ export function LifestyleIntelligenceSection(p: Props) {
       <summary>{p.moreLabel} <span>({p.more.length})</span></summary>
       <div className="ls-grid">{p.more.map(c => <LifestyleCard key={c.id} c={c} variant="profile" />)}</div>
     </details>}
-    <p className="ls-stands"><b>{p.panelTitle}:</b> {top.slice(0, 3).map(c => `${c.label} (${c.score}/100)`).join(' · ')}.</p>
     {foot}
   </section>;
   return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
