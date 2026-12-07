@@ -16,7 +16,7 @@ type Props = {
 };
 
 // Header, filter pills, card grid, optional expandable cards and a "Why … stands out" panel.
-// variant 'profile' (home-profile pages): compact cards, reference note under the subtitle, a one-line "stands out"
+// variant 'profile' (home-profile pages): compact cards, reference note folded into "About these scores", a one-line "stands out"
 // summary instead of the side panel.
 // Everything is in the server HTML; the filter island only toggles which pre-rendered count is visible.
 export function LifestyleIntelligenceSection(p: Props) {
@@ -30,8 +30,7 @@ export function LifestyleIntelligenceSection(p: Props) {
     <div>
       <span className="eyebrow">{p.eyebrow}</span>
       <h2 id={`${p.id}-heading`}>{p.title}</h2>
-      <p className="ls-sub">{p.subtitle}</p>
-      {profile && <p className="micro ls-measured">{p.measuredFrom}</p>}
+      {!profile && <p className="ls-sub">{p.subtitle}</p>}
     </div>
     <LifestyleFilters target={p.id} topLabel={p.topLabel} />
   </div>;
@@ -40,7 +39,11 @@ export function LifestyleIntelligenceSection(p: Props) {
     <div className="ls-grid">{[...p.cards, ...(p.more ?? [])].map((c, i) => <LifestyleCard key={c.id} c={c} variant="profile" extra={i >= p.cards.length} />)}</div>
     {p.more && p.more.length > 0 && <details className="ls-more"><summary>{p.moreLabel} <span>({p.more.length})</span></summary></details>}
     <NeedFirst target={p.id} visible={p.cards.length} />
-    {foot}
+    <p className="micro ls-foot-short">Scores measure access to places, not quality. <Link href="/methodology/">How the scores work</Link></p>
+    <details className="ls-about"><summary>About these scores and photos</summary>
+      <p className="micro ls-measured">{p.measuredFrom}</p>
+      {foot}
+    </details>
   </section>;
   return <section className="ls-section wrap" id={p.id} data-filter="top" aria-labelledby={`${p.id}-heading`}>
     {head}
