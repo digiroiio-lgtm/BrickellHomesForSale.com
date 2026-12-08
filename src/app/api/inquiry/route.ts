@@ -45,6 +45,29 @@ const schema = z.object({
   utm_content: z.string().max(200).default('')
 }).strict();
 
+type Lead = Omit<z.infer<typeof schema>, 'website' | 'submitted_after_ms'>;
+const money = (v: string) => v === 'any' ? 'any' : Number(v) >= 1_000_000 ? `$${+(Number(v) / 1_000_000).toFixed(2)}M` : `$${Math.round(Number(v) / 1000)}K`;
+const clean = (o: Record<string, string>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v && v.trim()));
+function leadEmail(id: string, l: Lead) {
+  const summary = [
+    `Budget ${money(l.budget_min)}–${money(l.budget_max)}`, l.monthly_budget && `monthly ${l.monthly_budget}`,
+    `${l.property_type}, ${l.beds === 'studio' ? 'studio' : `${l.beds} bed`}, floor ${l.floor_preference}`,
+    l.preferred_area_building && `area ${l.preferred_area_building}`, `timeline ${l.timeline}`, `payment ${l.payment}`, `purpose ${l.buyer_objective}`
+  ].filter(Boolean).join('; ');
+  const source = [l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(' / ');
+  return clean({
+    _subject: `New buyer request ${id}`, _replyto: l.email,
+    name: l.name, email: l.email, phone: l.phone, country: l.country,
+    id, summary, message: l.message,
+    readiness_initial: String(readiness({ timeline: l.timeline, payment: l.payment })),
+    profile: [l.segment_code, l.profile_band].filter(Boolean).join(' '), needs: l.match_tags.replaceAll(',', ', '),
+    buying_from: [l.origin_country, l.origin_page].filter(Boolean).join(' via '),
+    page: `${l.landing_page} (${l.intent})`, source,
+    first_touch: l.first_touch.split('|').filter(Boolean).join(' · '), last_touch: l.last_touch.split('|').filter(Boolean).join(' · '),
+    received_at: new Date().toISOString()
+  });
+}
+
 // Best-effort per-instance limit. Place an edge/WAF limit in front for production scale.
 const attempts = new Map<string,{count:number;until:number}>();
 export async function POST(req: NextRequest) {
@@ -62,7 +85,9 @@ export async function POST(req: NextRequest) {
   if (submitted_after_ms<1200) return NextResponse.json({error:'Please retry your inquiry'},{status:400});
   const id = buyerIntentId();
   // The readiness score goes to the advisor only; the browser gets the reference ID and nothing else.
-  const ok = await deliver({id,_subject:`New buyer request ${id}`,received_at:new Date().toISOString(),...lead,readiness_initial:readiness({timeline:lead.timeline,payment:lead.payment})});
+  // A short, contact-form-shaped email: contact first, one summary line, no empty fields. The long 35-field payload was
+  // accepted by Formspree but never emailed (most likely its spam filter), so only the follow-up update arrived.
+  const ok = await deliver(leadEmail(id, lead));
   if (!ok) return NextResponse.json({error:'Inquiry delivery unavailable'},{status:503});
   return NextResponse.json({ok:true,id},{status:201});
 }
