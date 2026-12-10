@@ -1,4 +1,5 @@
 import { dataGuideBySlug } from './research/data-guides';
+import { guideFaqs } from './guide-faqs';
 import { ORIGIN_HUB_PATH, marketPath, publishedMarkets, marketSignals, sourceById, fmtSignal } from './origin/data';
 import { originPages } from './origin/pages';
 import { articlePath, publishedArticles } from './origin/articles';
@@ -33,6 +34,15 @@ const groups: { heading: string; slugs: string[] }[] = [
 ];
 
 const url = (path: string) => `${site.origin}${path}`;
+// Questions buyers search most (Semrush, US, December 2026), each answered in one line from the page's own FAQ.
+const keyQuestionSlugs = ['condos-for-sale', 'penthouses', 'brickell-key', 'brickell-vs-downtown-miami', 'brickell-vs-edgewater', 'brickell-key-vs-brickell'];
+function keyQuestions(): string[] {
+  return keyQuestionSlugs.flatMap(slug => {
+    const g = guideBySlug[slug] ?? dataGuideBySlug(slug)?.guide;
+    const f = guideFaqs[slug]?.[0] ?? dataGuideBySlug(slug)?.faqs[0];
+    return g && f ? [`- [${f.question}](${url(`/${slug}/`)}): ${f.answer}`] : [];
+  });
+}
 const grouped = new Set(groups.flatMap(g => g.slugs));
 const orderedGroups = () => {
   const rest = guides.filter(g => !grouped.has(g.slug)).map(g => g.slug);
@@ -49,6 +59,7 @@ const caveats = [
 export function llmsTxt(): string {
   const lines = [`# ${site.name}`, '', summary, '', ...caveats.map(c => `- ${c}`), '', `Last updated: ${latestRevision()}`, `Sitemap: ${url('/sitemap.xml')}`, `Full text of every guide: ${url('/llms-full.txt')}`, `Feed: ${url('/feed.xml')}`, ''];
   // Curated map for AI assistants: what the site is, how scores work, then entry points by intent.
+  { const kq = keyQuestions(); if (kq.length) lines.push('## Key buyer questions, answered', ...kq, ''); }
   if (homesLive()) {
     lines.push('## How matching works',
       `- [Brickell and Greater Miami condos and homes for sale by budget](${url('/homes/')}): pick needs and a budget range; typical profiles are ranked by "your match".`,
