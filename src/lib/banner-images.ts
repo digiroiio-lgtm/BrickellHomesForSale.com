@@ -17,3 +17,10 @@ export function bannerSrcSet(src: string, format: 'avif' | 'webp'): string | und
   const file = (w: number) => format === 'avif' && e.avif.includes(w) ? `${base}-${w}.avif` : w === e.width ? src : `${base}-${w}.webp`;
   return e.webp.map(w => `${file(w)} ${w}w`).join(', ');
 }
+
+// Home page lifestyle cards: a 400px card file (scripts/build-card-images.cjs) plus the 600px banner file for 2x screens.
+export function cardSrcSet(slug: string, format: 'avif' | 'webp'): string {
+  const has600Avif = entries[`/areas/${slug}-mobile.webp`]?.avif.includes(600);
+  const w600 = format === 'avif' && has600Avif ? `/areas/${slug}-mobile-600.avif` : `/areas/${slug}-mobile-600.webp`;
+  return `/areas/${slug}-card-400.${format} 400w, ${w600} 600w`;
+}
