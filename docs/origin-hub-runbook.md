@@ -32,7 +32,7 @@ The Origin Hub (`/origin-hub/`) tracks where Miami home buyers come from and tur
    - Realtor.com, Redfin and Zillow research
    - Regional business press, relocation and international property research
 
-Prefer the most recent edition. A figure is recorded only after the page itself has been read (Tavily extract or a direct fetch), never from a search snippet.
+Prefer the most recent edition. A figure is recorded only after the page itself has been read (Exa `web_fetch_exa` or a direct fetch), never from a search snippet.
 
 ## Original content rules
 
@@ -61,7 +61,9 @@ Discovered → Source verified → Drafted → SEO/GEO reviewed → Conversion r
 
   Otherwise the market stays `researching` on the hub.
 
-## Scheduled research (Claude scheduled tasks with the Tavily connector)
+## Scheduled research (Claude scheduled tasks with the Exa connector)
+
+Search with Exa `web_search_exa`. Before a figure is recorded, read the page or PDF with `web_fetch_exa`. New `sources.json` records use `verifiedBy: "exa-fetch"`; older records keep `"tavily-extract"` as history. Tavily is no longer used because its plan limit stopped the runs in December 2026.
 
 | Cadence | Task | Output |
 |---|---|---|
@@ -69,7 +71,7 @@ Discovered → Source verified → Drafted → SEO/GEO reviewed → Conversion r
 | Weekly | Compare the latest signals by market; flag emerging markets and pages whose sources are older than 12 months; draft 1–2 original articles with `status: "review"` | A draft PR whose body summarises signals, draft topics and stale pages |
 | Monthly | Recompute and review Market Opportunity Scores; recommend new market pages; prepare the private conversion report | A draft PR (public data only) and a private report to the owner |
 
-**Usage limits:** at most 40 Tavily calls per run. A failed call is retried once, and failures are listed in the PR body. If the connector or a credential is missing, the run stops and reports it.
+**Usage limits:** at most 40 Exa calls per run (searches and fetches together). Do not use `agent_run`, which is a separately billed multi-step run, unless the owner asks. A failed call is retried once, and failures are listed in the PR body. If the connector or a credential is missing, the run stops and reports it.
 
 ## Scores
 
