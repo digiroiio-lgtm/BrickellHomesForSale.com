@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import revisions from './content-revisions.json';
 import { buyerSources, site } from './site';
+import { alternatesFor, defaultLocale } from './i18n';
 
 const dates: Record<string, { date: string; hash: string }> = revisions;
 
@@ -44,14 +45,14 @@ export function metadataFor(path: string, title: string, description: string, op
   return {
     title: { absolute: full },
     description,
-    alternates: { canonical: abs(path) },
+    alternates: { canonical: abs(path), languages: alternatesFor(path) },
     openGraph: {
       title: full,
       description,
       url: abs(path),
       type: options.article ? 'article' : 'website',
       siteName: site.name,
-      locale: 'en_US',
+      locale: defaultLocale.ogLocale,
       images,
       ...(options.article && modified ? { modifiedTime: `${modified}T00:00:00.000Z` } : {})
     },
@@ -78,7 +79,7 @@ export const siteGraph = () => ({
       name: site.name,
       url: site.origin,
       description: site.description,
-      inLanguage: 'en-US',
+      inLanguage: defaultLocale.bcp47,
       publisher: { '@id': orgId }
     },
     {
@@ -124,7 +125,7 @@ export function pageGraph(input: {
       url,
       name: input.name,
       description: input.description,
-      inLanguage: 'en-US',
+      inLanguage: defaultLocale.bcp47,
       isPartOf: { '@id': websiteId },
       ...(input.trail && input.trail.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
       ...(modified ? { dateModified: modified } : {}),
@@ -139,7 +140,7 @@ export function pageGraph(input: {
       '@id': `${url}#article`,
       headline: input.name,
       description: input.description,
-      inLanguage: 'en-US',
+      inLanguage: defaultLocale.bcp47,
       mainEntityOfPage: { '@id': `${url}#webpage` },
       author: { '@id': orgId },
       publisher: { '@id': orgId },
@@ -156,7 +157,7 @@ export function pageGraph(input: {
       name: d.name,
       description: d.description,
       url,
-      inLanguage: 'en-US',
+      inLanguage: defaultLocale.bcp47,
       creator: { '@id': orgId },
       publisher: { '@id': orgId },
       license: d.license,

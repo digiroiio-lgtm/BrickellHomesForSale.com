@@ -4,12 +4,12 @@
     "hash": "190df13fc64a7fe3db8dc5a379aad842943d64fe37ba22a3354c63bd1facbb69"
   },
   "/buildings/": {
-    "date": "2026-12-05",
-    "hash": "aa05b721691f617e39ab463be1af4bc7cbe2c675631660ecb4b95eba43846691"
+    "date": "2026-12-19",
+    "hash": "b91cbda121b536f41e2dd4ca53fdc5ed5fe99d38c613bce54ab0fb4cd58a3bbe"
   },
   "/buyer-guides/": {
-    "date": "2026-12-05",
-    "hash": "4aaa2097cdeb602da32524fee86546d4b070ccb48e9aa1dbe9c8195cc114d345"
+    "date": "2026-12-19",
+    "hash": "847d3adbf428d17fe9c3c7e48d159b936a31d0224994cfffbc01b0fbe0ebcbde"
   },
   "/about/": {
     "date": "2026-12-02",
@@ -36,12 +36,12 @@
     "hash": "123da955176355a6f0ae49eba4a337edc1c3ea543cbc864f1bdfa5f93f15238f"
   },
   "/value-intelligence/": {
-    "date": "2026-12-05",
-    "hash": "70d646dbce82a3e9802dbf76ae14f5eb9722e301d3601dd9764b3391f9c93812"
+    "date": "2026-12-19",
+    "hash": "7f63e59827c564394f631cc7239c746be66e124fd55aaec81a0a6444a606fa8e"
   },
   "/research/": {
-    "date": "2026-12-05",
-    "hash": "f49c6f27609a7bcba66f93b5fcaba8519f65eb9b0d28a6d18d847fce69f2f8e5"
+    "date": "2026-12-19",
+    "hash": "73ababf3cb3e0ed5f36b6365ff51540f239d94d2f4b7c5b6180d3193c2a01b09"
   },
   "/research/miami-car-free-living-index/": {
     "date": "2026-12-05",
@@ -296,1488 +296,1488 @@
     "hash": "edd072b6b5aa57e837fb69407a8405571864cb7c805ee765998b029af703275e"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "5acce702cb366655f637b8c95098f50d8b7e35878379203239754acc071e460c"
+    "date": "2026-12-19",
+    "hash": "cb4112a833b431507da194150e24b6669a8f2335b843ff3e3a8b3d89affa6b05"
   },
   "/homes/bhm-02-1-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "5f6c6b4502493edcfe3c1ecf1329c5ca2ee8d1324bbe4d3051fcfd676ba9a746"
+    "date": "2026-12-19",
+    "hash": "9492eca2124f0ceb82fda05062fc3b37ff32638403587f674ddd5234c74d2a01"
   },
   "/homes/bhm-03-1-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "9235767732624d790ea431c176173816a53f29803952a58b0ada5f53b3884885"
+    "date": "2026-12-19",
+    "hash": "0a6e22b9d178096609ec6db23bd8c3fe81e1e2827c2762565e911f15241b32ec"
   },
   "/homes/bhm-04-2-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "883db17f172d6b7963c5e3ae9131558acd97d8dfaf91b3b89afc9dcfc3295a10"
+    "date": "2026-12-19",
+    "hash": "4b7ddfd5a4f4a0eabe893ea3ad2c1b07b4a6e1ea4bdca7f3f4692a29ab9f6e49"
   },
   "/homes/bhm-05-2-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "85182f4e75b87ea9ce1e1449d477f00d798201a355be7f1d3fda87e5b93b934a"
+    "date": "2026-12-19",
+    "hash": "a5aa76f703635348c9fb69aaaeff7b6ae77d0cad8a365adc350a67f01f5a6529"
   },
   "/homes/bhm-06-2-bed-townhouse-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "990c5f12373027c9136cc4b0e73618c4904cae1f1596598b7f407cb7ad5c9669"
+    "date": "2026-12-19",
+    "hash": "d57b86b036a76107c57bf1006747cce22092844342b7ede62825373388fc552b"
   },
   "/homes/bhm-07-2-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "5cca14d2dfa4da162cccf030d5f4e9da3b993ea122f320476b5055e3c2d7253f"
+    "date": "2026-12-19",
+    "hash": "d3e1d56d62704ce27f3216498a4b97fc701d845f88c9d922ab535cff2d34d6a8"
   },
   "/homes/bhm-08-3-bed-luxury-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "2d8f3ae235ad9310e65bf02d5e6c00f5c46235f5ff8aa91b5ba6e4b794547e15"
+    "date": "2026-12-19",
+    "hash": "c9d321f72358c83956c02f49bfbc25a61abb58868cf1d5caafa5e4647f54241c"
   },
   "/homes/bhm-09-3-bed-luxury-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "d444ddf105e23bad0a12c44ad86431227dc5bc3e328daef254739beb7b1c7831"
+    "date": "2026-12-19",
+    "hash": "8698c3c7b146e82bb3934fec2787161e1db4e2c4d57d6e427857a08bc7004701"
   },
   "/homes/bhm-10-3-bed-luxury-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "8915a68a3aa70066f1ff8474e0300371382168d04630bd036d3a8621e1a981cf"
+    "date": "2026-12-19",
+    "hash": "f89d9e4a8fc78693e26368297fb1ef2005ea56248f5bdfb339718b6a13521c24"
   },
   "/homes/bhm-11-1-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "9789307f9b730b183edccce0e2882bea6ee0d38cd92a7b7ca73b6b64d84e99f8"
+    "date": "2026-12-19",
+    "hash": "61353b979852ddb1a57964ed42045c7360144824ff63cb7071e92e16d66613a8"
   },
   "/homes/bhm-12-1-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "a872706bf812cebfa51dd9af63bea23e9386650da43c4cf661b8d2451b861606"
+    "date": "2026-12-19",
+    "hash": "92390175b5205abf37c7fbb5482ca6f6bbd44280aaf655324dfdbdf900ea4687"
   },
   "/homes/bhm-13-2-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "d8633070546748a18ed378675decb657513c45dac4a5d0fe8804dae98f1f0ad3"
+    "date": "2026-12-19",
+    "hash": "dace1a749e3bd4291c8b13648da86ef05ec34e7cb4c49692ed43808809612cfd"
   },
   "/homes/bhm-14-2-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "154723084019e3e364f45ffc0663974f815376b7599a1acd5fb6f4bdc83ebc10"
+    "date": "2026-12-19",
+    "hash": "a1d3f1abf81b6ad61e0262e281e6c59d187a3a73857ee51cad2f26262a9ba726"
   },
   "/homes/bhm-15-2-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "ae64f7bafcd1e2eec444c6edeaa93ee52a0664d0aa294f84e94842610f5ec6e1"
+    "date": "2026-12-19",
+    "hash": "0e39542f0d8249ab98c31dee566885c48b44cb26b1c8122c11161480596ab7ed"
   },
   "/homes/bhm-16-2-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "912c21033c64d99061626fa08f2f6e90dca0526744ef012ccfc83acc3955061d"
+    "date": "2026-12-19",
+    "hash": "f1bd061903313843236d64a23c99139eff4149abe1dc217ebce5a510d67106f4"
   },
   "/homes/bhm-17-3-bed-luxury-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "c52f607f93ae71324954ea13f512b5e56c4a7d3740cecfc5ca3882330deda8e1"
+    "date": "2026-12-19",
+    "hash": "98f47130b4be79ec4fa2238ccfad796e9670d48ca66c932ba179435f625a2f93"
   },
   "/homes/bhm-18-3-bed-luxury-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "03ab4616c1de4f91f84e0e4674e29329de7208abb56667fd65a5bc0379058b46"
+    "date": "2026-12-19",
+    "hash": "f5d69773dff32fa89a8b5c039c8d36b171a82f500868b5bfeebcbda239007be3"
   },
   "/homes/bhm-19-4-bed-penthouse-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "1922d3850be5f84c02ac7d92563ea7664bd67b7c141cb299b741ee4da9e56237"
+    "date": "2026-12-19",
+    "hash": "a70f7b077b34720d88261cf4db79ebbde35379ad30e722c39f3ca355aa338fe6"
   },
   "/homes/bhm-20-5-bed-penthouse-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "8852a13c5a4dd06a4e51204f6cf324e0f21ccfc528afd7f24e963e5d5918c699"
+    "date": "2026-12-19",
+    "hash": "052ac4ea8be7da04edbbc0bffe30b459550b4182aabad8306ca44b3b2675f67e"
   },
   "/homes/bhm-24-5-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "101053c364f0feecfcbe2b2090a89da5e5876d76a276a220d26a4cea7400ebe0"
+    "date": "2026-12-19",
+    "hash": "d39ec497c77dee284bae486a1759b2725fcbdbbc0bdd3801360ca61d633145c3"
   },
   "/homes/bhm-25-3-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "6188ef7b2affda9d5e487b339925ab0c7ce2814a1e66cc5f8d7f991771921d0a"
+    "date": "2026-12-19",
+    "hash": "ba4994772b4444bfa68940f58acd47dd7a7c378ce77d1af425dc38c5b0a7e327"
   },
   "/homes/bhm-27-4-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "4835a7211f62aef2694cc04749d63dfac6d82df5b6d449cb978ed3c28a590b41"
+    "date": "2026-12-19",
+    "hash": "632095a417e569add5c49177305bc571350dfbeaa3a97841f6a1695845f837b2"
   },
   "/homes/bhm-28-1-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "804d4f4a44a3bd7289608709577939687cc6bf5d7d1c2a6003cec4dc9c206bb1"
+    "date": "2026-12-19",
+    "hash": "f5bb3b6b8583db233449fc82b09c6b0e9a2a49a52805629e8935bc758f114e6a"
   },
   "/homes/bhm-29-3-bed-luxury-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "c5083bfb6a312deea39f58147b4ff15db39f5c2f4b1290b1df3f7e5da2f16343"
+    "date": "2026-12-19",
+    "hash": "bd8c415f7be7002b262ed783141b257d3503735c13b2b6f5609cec3f0b0e5091"
   },
   "/homes/bhm-30-2-bed-condo-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "d4ab280d294399a83ef642330b39a40dbd96945ab59e60116ac8afa4068a6f91"
+    "date": "2026-12-19",
+    "hash": "abcfe80b7704ec70149afd4cb30658f6a9dd1705b64680b5b85418189ed0a057"
   },
   "/homes/bhm-31-4-bed-new-construction-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "8508d3342e4a3c18eb7302788dd8d3899046b466ba8d918209b16a48807902b8"
+    "date": "2026-12-19",
+    "hash": "924a6c30c1705ac3133897ff5393f533f4f280fe1b4f4d72a4cd26abf9b0fb96"
   },
   "/homes/bhm-32-1-bed-new-construction-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "985e6ea4768a66da30989cf47ef0da5c3ffdff46897fb1d2bbb33774c2060d08"
+    "date": "2026-12-19",
+    "hash": "6e6a99684bf4ba1e93775e44e913432db6c0bd6b295b89fa904c68adcc5f1fd4"
   },
   "/homes/bhm-33-2-bed-new-construction-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "cebb563d8db1ad8367648bd5e4e8e216fd4f88f973df0c60937dd4ceddcb94fb"
+    "date": "2026-12-19",
+    "hash": "3acb255983da04b6f62abb8620708f9a8a6d0042be473b0404110758fb3565fb"
   },
   "/homes/bhm-34-1-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "f67dc97557d6f47b8ab32c3ceeffb1f7a56994a5d729478c14107303db2a2ecc"
+    "date": "2026-12-19",
+    "hash": "a0c6a5bf299dc9887c069a0c978a7e19401543a4c99dee5304cb60d55cba64f8"
   },
   "/homes/bhm-35-2-bed-luxury-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "d0783dc85332c4bb72905392593d5b0b12005a4d76c8512867b9ddeef4d4a219"
+    "date": "2026-12-19",
+    "hash": "65196cf67722b366b7db2a6742a85adbaa775d8386c5a0a07de2f16393a9a1a6"
   },
   "/homes/bhm-36-3-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "5df17a4c49f364c10a1de4b1f59d00694d50b90cdc58def9644b285141005726"
+    "date": "2026-12-19",
+    "hash": "51bf125f54819139f788f1380b6b3c963d830ec379cde84eb4621955ba521060"
   },
   "/homes/bhm-37-1-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "60aaecc31758815939a9864eec7b7498bc39edca837bf4008237f315125a1d9c"
+    "date": "2026-12-19",
+    "hash": "fe88ab274d56daf7526bdea56303aa479fcfb77ceb19b067497fda48caa27a57"
   },
   "/homes/bhm-38-3-bed-luxury-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "a8a335bca05b977a419e2611efbb5b5306da5ab4fbcf6f48005baf89c71044df"
+    "date": "2026-12-19",
+    "hash": "843c925206f64c30eaf24bc366f9e9c3aedd1c3262bd539a0605aeb4cf066139"
   },
   "/homes/bhm-39-2-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "648e46a479bef3ba1c0f55a15d8ce015d2b806c9431969b56f5cd7884b885ca8"
+    "date": "2026-12-19",
+    "hash": "8eacd7ab3e7d53beaf43ac4b83f03e6b8c2117a738f6cebffbacbcf04f30fc22"
   },
   "/homes/bhm-40-5-bed-house-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "6b36781c9647fc00484da8a9bb889a5c9704f0b916dc53abfed62ca24ab6bcda"
+    "date": "2026-12-19",
+    "hash": "a5c61ff4fd3424ac7442668b6ca4e0506e166156c9909621748b23688dcbab96"
   },
   "/homes/bhm-41-3-bed-house-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "c10b175cee45642512183a42ebc08dac8ea934cb15a898c660cffdeb295fa727"
+    "date": "2026-12-19",
+    "hash": "4f62c005ca0b1372e573e0d8d0453c44c4ac66e4eb742d94ebf2b79d4a85b2de"
   },
   "/homes/bhm-42-6-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "6875bde39f4f6881fd61e37eba6abf79339b509889bfa387d5081040a1e8810d"
+    "date": "2026-12-19",
+    "hash": "61ed0acc9c2da18995036de1eea29906ce7d03c4354b0aa19a834c94ae5fee4a"
   },
   "/homes/bhm-43-3-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "2bc5db3ffd66ed355fe5cb3784f68b2c3e5d461c9676b53e3d0ddcedc4b75504"
+    "date": "2026-12-19",
+    "hash": "42322897a790edd3adb3563bab101a2e00f045ac183e82544ef4fa2621be552b"
   },
   "/homes/bhm-44-5-bed-house-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "9d0c258834941415dd9605c8d115fd97dc4505c4e06823ccaa286e153f8136c9"
+    "date": "2026-12-19",
+    "hash": "be42161d5205ba46f5cea93b39ccd7d2093f15e23b44ee46209d6e87eceede9d"
   },
   "/homes/bhm-45-5-bed-house-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "de4640771b8b0c1c57b792b6a8c9ff2dff7f7f047ed89a1d6b234297d5e38743"
+    "date": "2026-12-19",
+    "hash": "2c724002175f750e46138ccfd3f3576b08a7085acf40f90935ea418e15cc021d"
   },
   "/homes/bhm-46-3-bed-house-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "a57ec12177a6bd3811e0b04833242b6dd81558917f0888ffb2cb6801567afb56"
+    "date": "2026-12-19",
+    "hash": "92b0ab7a23fb3a791da644384f9abf7038665c7babbe764a2d8996d2a76246de"
   },
   "/homes/bhm-47-2-bed-penthouse-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "5e57b411f5616aff2c5bf577c532013417bf804dd1f240ec10a235b8df813312"
+    "date": "2026-12-19",
+    "hash": "9941d7fcf3d58707fadc1afc723e9ae934fc934bd871cc63a7af9b03fcc117a2"
   },
   "/homes/bhm-48-2-bed-luxury-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "61cfa9a7a538844521dfe26d524778942da5a68874f0eb8646c8d50a508c7790"
+    "date": "2026-12-19",
+    "hash": "efef7ecea7af98b6e31d495058ca5564ebe64625dd61df270c71b2970f0523bf"
   },
   "/homes/bhm-49-1-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "4baa9081054a8f8ce79245f935b122772a26fae4b6c574df63f9a3686ba572cb"
+    "date": "2026-12-19",
+    "hash": "248d6fcc92d0eab1b4acfcb16436594dd2b86153a8d4b37f9fa86ed16d5455a2"
   },
   "/homes/bhm-50-2-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "2e28df18af5b6cd802bb5d76214f076324dc599e041411e327c6c6798a833885"
+    "date": "2026-12-19",
+    "hash": "17dbed4eb2442fc3016444260d9fd06bb4de5bff08e63905aee0558acc5f4141"
   },
   "/homes/bhm-51-4-bed-house-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "85680bb2e0106c2b0dca19a0990126e78400e3ee41f563fe66ae549a285cfdd2"
+    "date": "2026-12-19",
+    "hash": "bdbf5eccc92f0f3d16a8f406083205608a526292d02ec29376275d63bb64a6c3"
   },
   "/homes/bhm-52-4-bed-house-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "c4dfa0abe5751b7edabc6f55041fc390240599a4c7d5e54ceae04e6dd6ef60cf"
+    "date": "2026-12-19",
+    "hash": "0bb353743139c78d2889ea45013814c9b5885f209cbc6d0f5ba3f06cab1d4a51"
   },
   "/homes/bhm-53-4-bed-luxury-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "c67aeb259e49d18381b91c0c23495b475d0ee0f565a2b443c7898e85dd165f76"
+    "date": "2026-12-19",
+    "hash": "add93abf16c6ae4c223271ae8752663245abaac196ed62736c629b04d6a1ff7d"
   },
   "/homes/bhm-54-3-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "624201715e6cfed85ccf70957cc1aa8bc739120ee95f11bf0d532dc96743e30d"
+    "date": "2026-12-19",
+    "hash": "69d94dd84754036be3b3c2a03232dc51cd6a4b987f8c52ec4de4420995abcc4e"
   },
   "/homes/bhm-55-2-bed-luxury-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "51e2dc670cf9a9799e86f83675f978eb1203148126d11a3c2a5d6d83f44d14d1"
+    "date": "2026-12-19",
+    "hash": "a3acddec9c492d88328b28cfc847be4441d9f1e958d4c64f34f8207e28d1972c"
   },
   "/homes/bhm-56-1-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "fd97fc9b95129ac712ad39c57a4a494d51c954a22fa6ec67c78e11bedfad548a"
+    "date": "2026-12-19",
+    "hash": "0d9e36f8b29c7a1691c023d33c2d9f9d6833e22d22d3e41ad2ca6ab57f5fa891"
   },
   "/homes/bhm-57-studio-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "c6869b7ffe439edef87da239372f03218df232ae4b3aa76926929fa34d6ce7d7"
+    "date": "2026-12-19",
+    "hash": "8b8adf00c9e837bd7d5efadff03f022b11d1b7cb935e72683162747e3358bcba"
   },
   "/homes/bhm-58-1-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "b2f8a06051e29f278bbdd1bea49ce05278e3bed4d44630f16547bcc5dd36aed6"
+    "date": "2026-12-19",
+    "hash": "e18f7af4df6717dbf6377c008cbcdddf071a1f418aaacdcb93d488b5ae1688a6"
   },
   "/homes/bhm-59-3-bed-luxury-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "1345c8b82b8b08beb00a70d980e85fe4aeca2e7beedb75369ef89612829a6732"
+    "date": "2026-12-19",
+    "hash": "d80972341e111e548cc4a8408d8026e6d64f7370d0c4fdf1c91fd4708111d6f8"
   },
   "/homes/bhm-60-3-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "1b56ba01c10e5e0244a3d438a2ecb68134374c239c4e2c3aa6d4c68af17dccd0"
+    "date": "2026-12-19",
+    "hash": "76b8af8a383c4c7bcda7ca88ced48a1cf853f8ae0ca989d1a31d621b55cd10b5"
   },
   "/homes/bhm-61-2-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "f94590869b56aaf2eda8b84ea122855a0b5b5669558ea0b461d1b237d24e24a0"
+    "date": "2026-12-19",
+    "hash": "773b266e08b31084bad0e3c8954ad5c8bbe4c838a71275fbfc7a74ddf5487056"
   },
   "/homes/bhm-62-1-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "5b04f9a48031542af2fbbef92e991709e5a80f0ffefb8be6b6af60c86c0899b5"
+    "date": "2026-12-19",
+    "hash": "36392114319a10a1570bc244e47620d15c7eabdae6805dd91884f758e0fad338"
   },
   "/homes/bhm-63-2-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "0dd01cdd682eaf011bd81199654eafc20ccf5c08a0a742b0026f39fe621f2b2d"
+    "date": "2026-12-19",
+    "hash": "21be81d9ec629dcb17b18a48339a19d107b7807fe2548632c0b8ede381a8426d"
   },
   "/homes/bhm-64-2-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "5035363728a65711ed52efabfc6989eab627a9ccaf79373bdc75a16d9dfd2d38"
+    "date": "2026-12-19",
+    "hash": "dae14fd8e7268a58e50cfaf865abb7acb2f85823d2a5c85a051614c726c8c609"
   },
   "/homes/bhm-65-1-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "23028e331a621e60261b236b7069a017470d585c682fab6a825fc50d2e5ec794"
+    "date": "2026-12-19",
+    "hash": "c3624f965f3bb3651278af717688e3980510797adcd0f919fffe980664b4945f"
   },
   "/homes/bhm-66-5-bed-luxury-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "7763737a09a8e3c1f589e08c25d02593a94311dcd01f379918ac45fa4972b4ec"
+    "date": "2026-12-19",
+    "hash": "29f66db654b211a0efffb83f68b8912fc5c5c363536f7f3c109f5d43caed6b52"
   },
   "/homes/bhm-67-3-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "274bb71259f17689982baaf1be8c9b123c4a267eb864609500b11c50d13168fe"
+    "date": "2026-12-19",
+    "hash": "62bd69c0d3cfd8eb5372133e12236181e7f0acb7567183c4e5aa911559f51991"
   },
   "/homes/bhm-70-2-bed-luxury-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "5b7c6d4873bbeb4131e980e6ef5cdea08fbefdf810d6b9751c22389891171383"
+    "date": "2026-12-19",
+    "hash": "db4a4abc4a5454ac81f0992ff513a2c2f5dfff84f7e5726d14ce11788bfb32a3"
   },
   "/homes/bhm-71-3-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "0d96cd78efdd42a2d2fb532014a19af123afd4a85042450a0bf98265dff25f22"
+    "date": "2026-12-19",
+    "hash": "fb95f8aa0805f6f3824f1cf8ad0346273ce24b578e381d9d4fbdf11cb65d0ee2"
   },
   "/homes/bhm-72-2-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "0362a53a87914594033cb22af4cff77c3d7a515462f58abe2c2303a1e4f53409"
+    "date": "2026-12-19",
+    "hash": "8ca0e7dfae2dd43eeb630d974371718798538c8ffc873f3141603688cf176b06"
   },
   "/homes/bhm-75-3-bed-luxury-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "eea2f900a60d03ecd849a99fddc2aa4fd23440f83b2c5cdd053eb370cdb0fc77"
+    "date": "2026-12-19",
+    "hash": "3c36004acd7536069f27bb2ba59f4bb84115df14c53057dc7f694fcd9953f741"
   },
   "/homes/bhm-76-2-bed-luxury-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "638c03a25cd64cffa5dbc3b4feff391f0c7bd7472717371924625793b5c5dac9"
+    "date": "2026-12-19",
+    "hash": "aa1294001cb35fc79e39efc5d5be52af7678674187c1189b63c1341c6250e94e"
   },
   "/homes/bhm-77-1-bed-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "186511a9fd2d8aae4ee8378a5db4da1d047ca191f9eb9314177a8d5f61626eb7"
+    "date": "2026-12-19",
+    "hash": "1fe9868585fe6ef1d6b1d22567cf6361eaffad22c2aa44a087a110ae0e713ccb"
   },
   "/homes/bhm-78-4-bed-new-construction-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "82177bd4cfb6db28db85d2835579bee0a70001bfcc1490452534834e6ba6e0d8"
+    "date": "2026-12-19",
+    "hash": "82be92ef6728e54a0d3a00c90eeff52703e198b79def7ff1123c516c4c7f9a68"
   },
   "/homes/bhm-79-2-bed-branded-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "5e4cc30034682354e66a9190731be6f99209fab0d006e6d8756d61efd61fedab"
+    "date": "2026-12-19",
+    "hash": "13b9cd99c74364760947716dbdb5554e34597e118764efa86fdadd40b10d5a20"
   },
   "/homes/bhm-80-2-bed-branded-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "01af23ef306129e8d2c0da8a94665ed4bf633d57f114fed87e42536b896b5b39"
+    "date": "2026-12-19",
+    "hash": "f9c3104dbb9852597fa17302c7efa0134f60d31a252bcbe2fc26de63d19a28b0"
   },
   "/homes/bhm-81-3-bed-branded-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "e4bb0272093edc0bc7795eac7ab8c079ddbb9c633921ded3fab8ece34838cd66"
+    "date": "2026-12-19",
+    "hash": "2d53b596119128c76e93ae10e3580ea20824635edef84b59a520c11a77dbde88"
   },
   "/homes/bhm-83-3-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "979f9b6942cb63f1f6011fd2b0aa4d1cdf262ce5813958833b77f00e894da5a5"
+    "date": "2026-12-19",
+    "hash": "6154f217b69dee766987c955f4571eccfd845f7c878edbb0194004e951aa318d"
   },
   "/homes/bhm-84-1-bed-new-construction-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "741d3ce03b90c8ad8ccc2c54e89e5b22b795c87cdca053e859ad85c37debc17f"
+    "date": "2026-12-19",
+    "hash": "c73cba421eeffc82f2e57f430a585085a8efef0a7fa7382cbdcd3d814c5ba719"
   },
   "/homes/bhm-85-4-bed-house-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "8f6d9e524e4cdf974c10580bbd49ab26c9d4fec214aa785fda0f0fa15ce11dd7"
+    "date": "2026-12-19",
+    "hash": "47340b54849880c7393cfc5fa5608807df56051909c54ec0338fe82009499b5c"
   },
   "/homes/bhm-86-3-bed-house-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "9e39c202f974232fc7227ec3497095d18fe18070fc0f050f978d4a8c2d3fff6b"
+    "date": "2026-12-19",
+    "hash": "5945142fb2435050077fd5d65ab35076ac1a2b391c7701322238bcb6fac7fca4"
   },
   "/homes/bhm-88-3-bed-luxury-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "02c75cf394de02549d157f90cca4eb129d5b4f7e8d3503115f9de56537bca76a"
+    "date": "2026-12-19",
+    "hash": "c94bf5a5c7ad781b2dc9df11996174c69b75a1a4730676ee3cd623b631d052fd"
   },
   "/homes/bhm-89-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "28b9ce68421af8c429121e6bf69a0ad859db69d994423283cbdb1b30d2337cf9"
+    "date": "2026-12-19",
+    "hash": "a9b9892e855d0980322dd6419ea172abdd17b4349d2187ff6c4fc4ab94cb5f37"
   },
   "/homes/bhm-90-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "9414bcbeb221aa78e05de655c5b01bab06077dc30f38e30f6a06647fdedf8ed9"
+    "date": "2026-12-19",
+    "hash": "8920c0944940a39859034d705a08e63c140231995183435742991451595d384f"
   },
   "/homes/bhm-91-2-bed-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "85b34bce3c701c0fb5652c5bed846b6ee6fc94acc8af52cbe47589ba36a1b575"
+    "date": "2026-12-19",
+    "hash": "e8f9170861cffae41e69cdc88f137c068c20485eda7a04dd2106b1760f38704e"
   },
   "/homes/bhm-92-2-bed-luxury-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "4324996be7d46fc4aef2693804f35b519d2a4a84e736cce52648881bd022dab5"
+    "date": "2026-12-19",
+    "hash": "d7b32d6d6016560d817fee6f42edea2fae1fe2d490dd73750875c8f138310953"
   },
   "/homes/bhm-93-4-bed-luxury-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "62dcd1dc8b12adc89bb4e2c2c18dd2019999498f238ac7aeae2e854dfcb4820d"
+    "date": "2026-12-19",
+    "hash": "400b9c79047db7fff7c7b0894e5ba166c0145d80d98be58d78bd92896036ceae"
   },
   "/homes/bhm-94-3-bed-penthouse-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "7076c5b74e72f232e304cf6eeaa616867824894d41e9d4965e4d9ee530cc39e1"
+    "date": "2026-12-19",
+    "hash": "fa6cda64e3378d0b10bdcd87d0e75a0d3522b19432a353422032e82fe1dd3547"
   },
   "/homes/bhm-95-3-bed-luxury-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "c78c03d19ab5c3847d8aca52ead6cbcca5d2d982a9093788b97b3fd4a7008ed8"
+    "date": "2026-12-19",
+    "hash": "9c913d0c4b5885fac050a0d108ce4395f3bede23504c7d8141bfef4de0d62457"
   },
   "/homes/bhm-96-3-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "caeef1e508a6fda8a151c5758293fab3df6bc1c1a431eba49680b5d9857c4519"
+    "date": "2026-12-19",
+    "hash": "d7e0882a88e67e465aa200d2095f50ce5eb6cdd96f78cf5feff21397d2330ce4"
   },
   "/homes/bhm-97-5-bed-house-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "785309b2d7a530fadf21dd111112436fd2a176e2c7ae9b0643fe358eb63b26e1"
+    "date": "2026-12-19",
+    "hash": "ecd4c900d8ec3f15fc5818fd340b58a26cf32de42a81b9eb5219d10ab08aa7a8"
   },
   "/homes/bhm-98-3-bed-house-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "34833b9890023886f5bb48d255c9962cba00e6b2641c0bc72843754595106984"
+    "date": "2026-12-19",
+    "hash": "5c17d53d290b0b198447dc6f5e2d161ad4c49b86a64f8212775f38d26b2014d3"
   },
   "/homes/bhm-99-3-bed-luxury-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "410c2483af4ba6bc483a9e69804fd8b03fd24505f57e1006d0b68b8b8f425c3c"
+    "date": "2026-12-19",
+    "hash": "b6caf582897fa4dd0132acb47c9f426d2f09155b5414934a2e775635607f7c6c"
   },
   "/homes/bhm-100-2-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "245f13dc61cc1ba60d4abbe84a9a73fac0283a0310b7f5fd4206417f33764a43"
+    "date": "2026-12-19",
+    "hash": "137ea7d2d015169fa10274aec3291bf27ef19949e37074f9c5410bea21050eee"
   },
   "/homes/bhm-101-3-bed-penthouse-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "014c77fc3a754bc1daf291334988e724bee195b9c36ffa78d8f480bceb2ab2e9"
+    "date": "2026-12-19",
+    "hash": "fc87daef90901a1434c8710f54881c1e19673c0e747c502981cba34f1d5c15c4"
   },
   "/homes/bhm-102-1-bed-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "ed09b38b641e346e3f4693cd235878ab9d8a457a1fe9dc8af92fe033b8c61ba9"
+    "date": "2026-12-19",
+    "hash": "41f5f6e95c3a2b2c871855e02a0bf68485895281a803f81f150090eae3d2dfc6"
   },
   "/homes/bhm-103-studio-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "a44fb4d30235a45f53f9cd2a197b854ea1c27cce3c746b73495f678e412873b8"
+    "date": "2026-12-19",
+    "hash": "5e40df5c277feb97ccc429a3414ff10b8db9811e823bee60cb73c3732beb3cdb"
   },
   "/homes/bhm-104-3-bed-townhouse-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "dd95eb12503a544edc2955db0bdaa90e53f645142db0ed5d493a29ddc883d31b"
+    "date": "2026-12-19",
+    "hash": "85018b2c4a746acea70bd707b20a11c79d9fcbb90b3fb14481b0a16bacf421fe"
   },
   "/homes/bhm-105-5-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "3b1df896033daad7e6599d85cc1b137a971bb6b8bef68e99e191ee48e8b5bd27"
+    "date": "2026-12-19",
+    "hash": "36e6480ae82bbd7a4801a94bfa47c2a23bcd8275216bf2a5b91212bb31001778"
   },
   "/homes/bhm-106-3-bed-luxury-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "6d4a3e41df1af26c5d118e02f9af7c926755ed88a00cd5f4134f1a1786050d91"
+    "date": "2026-12-19",
+    "hash": "0c8ed1195feda6c2912ee12ea31293df7caf5a4bc2adb424af71c4fcca70195d"
   },
   "/homes/bhm-107-4-bed-penthouse-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "f434e1e4c833720062899bb6f606683eb4a30407730a7f7f0c998ae8c7176f2a"
+    "date": "2026-12-19",
+    "hash": "fc3fbf28039a912e46bc0ecedf49dd7a2f27aaddf77ac5ebaf96c00fc3d87d7b"
   },
   "/homes/bhm-109-2-bed-new-construction-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "1b7010c139c93a56bd4fe0b9ef003335ff3a7520563fd3eccbde4292d86f3a3c"
+    "date": "2026-12-19",
+    "hash": "ee5d54a66be79a37d8e4f16cf6d495428fa64d024f31941281cc0e7063531a92"
   },
   "/homes/bhm-110-3-bed-luxury-condo-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "4f177bcbff9f1aa38f90a13baa46e6f8ae2ce5aabb2efad40491f5e3cc6c8262"
+    "date": "2026-12-19",
+    "hash": "8411a63703fbc809a5786da2c359810f9980777dce19a4eb8e0870872af628f0"
   },
   "/homes/bhm-111-1-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "24ab5582af7edddc182436e5c608f930c6787357ece3abf42c3c025f59ba6755"
+    "date": "2026-12-19",
+    "hash": "fe2584f5d91247b797906d2d1ad8cd5fd466015c5d8d794c886158b25b222739"
   },
   "/homes/bhm-112-3-bed-branded-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "8f99b949db8750d6a1f0993e137fbe3a2636b60e8cec8f81fb613df8010d763d"
+    "date": "2026-12-19",
+    "hash": "a648ac2ecab383197892943e586a432196dbb75d74b0b17da794f17330f4bae8"
   },
   "/homes/bhm-113-3-bed-luxury-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "ebd00950412c0e5c3acf81d742a5f650e25e10e35e91c997220f453acca6c248"
+    "date": "2026-12-19",
+    "hash": "a6c2b5e6a66ebdc525fd9fb3ad293a3b80bd9132363caac6e041b4672a76ea0a"
   },
   "/homes/bhm-114-3-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "13c15e03ccee9106f4037dde3e94573e15ea66209de77d665aa7aa47ffed5133"
+    "date": "2026-12-19",
+    "hash": "b03abd318035471bbd6f558c7db19dcbf078cff5da95436a1f8e762d14d12d10"
   },
   "/homes/bhm-115-3-bed-penthouse-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "3e2c38f61e9243e101d18e54befb444ebf1501aba6d9ee0b62c7e6842889e237"
+    "date": "2026-12-19",
+    "hash": "3f1db4aeef9aded8ca949a5e736cf00a73a4781aaa1563d33eafed5c4d65b474"
   },
   "/homes/bhm-116-4-bed-luxury-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "b37069e43a36bd7eda77d52794bb85c85be4bbfe7028afd45a57e34b68e2349c"
+    "date": "2026-12-19",
+    "hash": "f25e9b218a6e4d5015c1897a6f7120c72c087cf4f86f9dddf43da27994ca0c6f"
   },
   "/homes/bhm-117-2-bed-luxury-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "2933ad0e1e68a296d14b8a47879ed042c5480ec4f016d32282e0e9baa3d703ca"
+    "date": "2026-12-19",
+    "hash": "e2e3637a1857d9d1d1ae2751efad94504e7787deddea3b8aa96bcb6b49071756"
   },
   "/homes/bhm-118-2-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "2e93d456d8bdb23da7083c083a090e26d6653372c33a34d8ef5d75b5e8bcf5ec"
+    "date": "2026-12-19",
+    "hash": "1642705a77d09e142dd587c3af2c3166701f1544360467df84b2dc40f32bc096"
   },
   "/homes/bhm-119-2-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "8469b4a066579c736296c5635eeaa69894a64c05945ba329a8d0146911f515db"
+    "date": "2026-12-19",
+    "hash": "0c198f78197b8927d564424aff78a15b1e4e06e03874ff081fca3820352c3a7e"
   },
   "/homes/bhm-120-2-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "975fd18a5e48d186d971a7a267dcd0ea2c2a9cb10a24817f62e649e5b9ad2fbe"
+    "date": "2026-12-19",
+    "hash": "61aa238b866cf9000da408261c6531eb46a273422675821f30175399802178ee"
   },
   "/homes/bhm-121-1-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "59681489c12b13cb610f96c99a1637da1130585fff3bd199ae95683b85f4dc69"
+    "date": "2026-12-19",
+    "hash": "055d9342f5b3f7b292b6992ab1ed025f5c9969a7fdbc5287826a1869177c06c9"
   },
   "/homes/bhm-122-2-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "8caa811e1f3a08f3f04571ebdad1d09c496a315c2b4caa666efc0a04ab863eee"
+    "date": "2026-12-19",
+    "hash": "416f563ab78540db132d3cf3343e7ac573a437b331274896167f06b558dc4be2"
   },
   "/homes/bhm-123-2-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "62af277b8f41a388f7ea47ccf09d3ad1e585036fb6850b3a0c1d764a0ff2e494"
+    "date": "2026-12-19",
+    "hash": "bd1793adfede3b2be6aef6697fd2536e99bfe6cfc261e0b19a219f3995be59e9"
   },
   "/homes/bhm-124-2-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "785e79c6e1bf162e748f4d2769331ec25d9ecbe036504f9c57d4bdd74d8a25d1"
+    "date": "2026-12-19",
+    "hash": "06b145a4c05029af6982edf6fba732ec2b4c17265e8669157012af1db7723c0e"
   },
   "/homes/bhm-125-3-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "9b9a6225b11ca9a5cea073e73c7a0411f5b0256647a82fe2612990d27d81887e"
+    "date": "2026-12-19",
+    "hash": "d4f2dc7398d29d36a499d3b9f0e338cd78e7faade54605b36b3022beb5958fae"
   },
   "/homes/bhm-126-3-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "ee1ed254354c8b9e89b2716f21f400375f853d7436453756a28008b833fb0e93"
+    "date": "2026-12-19",
+    "hash": "b232cc6712c250af1cd61f1ef62c061ae510db60d19ee03c13e2384caf0dff8f"
   },
   "/homes/bhm-127-1-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "ee45c8686774d351686fa2b3ef81524fda02c1803b75e2670d8d7fdd26c86068"
+    "date": "2026-12-19",
+    "hash": "2399f2652769188a8328da60b59beaefa77bc68ef36682c9c90f8798a8abf554"
   },
   "/homes/bhm-128-2-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "1b15e1778a05ff110a74d1d52bca6bc3add5c6ad3da67974815cc6653f7b27c1"
+    "date": "2026-12-19",
+    "hash": "0a30edcfda9a13b177db59e958baf189057582170c616c7ea987c0ab290e9918"
   },
   "/homes/bhm-129-2-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "1dffc40ee44cb4d65d37e61bee97bd3d9c4b40d95f1d6a1f5a622bb56ea4c362"
+    "date": "2026-12-19",
+    "hash": "1241d6df1254e8860038caaa4964e548fd4d636beee65eca2bf2b11bb8574abe"
   },
   "/homes/bhm-130-2-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "d8106aa585795c67cae1e0a714f689cca1e4f9d5069675af98363a5195d303f5"
+    "date": "2026-12-19",
+    "hash": "ac6cf52ca0fadc19ee741ca7b1e4e4ff01cccfe8b8e9fea3ec261a8e26e8e715"
   },
   "/homes/bhm-131-2-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "dadcba665b56873df59df0d9fdccb9a03be204ae1727ea61fe2def80d83afb4b"
+    "date": "2026-12-19",
+    "hash": "cb5790413e5bf18fbca8f42e8edc20e33da792e7e837af204e26bd2d69f0b469"
   },
   "/homes/bhm-132-2-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "d405de22ae8be3eba31fe432c0aed9cbde44e3aeeb95aa770c49b3601308e431"
+    "date": "2026-12-19",
+    "hash": "cb4b528f8d873317e943c11bc32e1fcaf5fb7435450cb60fc6a9851c807ba955"
   },
   "/homes/bhm-133-2-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "b6950865c05b6462abb9a436d37bb87c76b888d6a1f2cffe2f6304b6c0492378"
+    "date": "2026-12-19",
+    "hash": "ba07a2761294c31dc10d489becab4dc2dc892be4625508391346e8246db37c8f"
   },
   "/homes/bhm-134-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "d8cd751f7eabe041d7c654f774c0a1176e9b06f1c127d17411ae34ce1d9397cf"
+    "date": "2026-12-19",
+    "hash": "1451b86c2f16ae2a413bd0086db24dc2b735b3a1e029528ceb563709c8370b6d"
   },
   "/homes/bhm-136-3-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "4e0c1d2dbb8bc087d38ebf0b4c63b669c8ec095783d06aaea87eb4d4399d57b9"
+    "date": "2026-12-19",
+    "hash": "8e4362002186f1354fa7563953122f8ca1c338d5fd62d8511b450a202865cfcc"
   },
   "/homes/bhm-137-1-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "cc3dade24f0c407748ebfd0361bc02107588a20255a2111e6a213f6cd8dd8578"
+    "date": "2026-12-19",
+    "hash": "26b0dad9dc387ceec126de188b0dde71efe45defffdda67c1a4eeadc9b1fcfbd"
   },
   "/homes/bhm-138-3-bed-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "0f0508f86e140efb323a17fa6e31a4b36097eb36f303c8cdc2c96373db6dea27"
+    "date": "2026-12-19",
+    "hash": "3f4459049bf3bd2e395795a11f66a5ee00c6a109aaf865d8900faef4fbc59042"
   },
   "/homes/bhm-139-3-bed-luxury-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "6ada678f91e7996072dd7b92d680c8f5dd7ef733b65f6b8733391ccd199aae42"
+    "date": "2026-12-19",
+    "hash": "b9ce2c3a6d63718c135b265cb1878ae65d59989a8cc4d4b4b2974b9a6c7ba492"
   },
   "/homes/bhm-140-4-bed-luxury-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "b88dcb5d60490bf086029e3d50102239d3345606f42bb23a16842798265e7985"
+    "date": "2026-12-19",
+    "hash": "363e33fc7fa1133db46d11258a6037c377ca6a3a9a6e365ab96b66001ae4b2b6"
   },
   "/homes/bhm-141-2-bed-luxury-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "c1c0f0f2fd96d79821d852de2373ad89d1f8f020608be8ace3c647fc867a922e"
+    "date": "2026-12-19",
+    "hash": "242746cc81f685242b5c6f2b1c15ffef960c81d8f3a88cb17e76c5ff93e6341d"
   },
   "/homes/bhm-142-4-bed-luxury-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "1901b2d7676d65ce02da8a00d102f41ac71e7c4e9c40ca87f82f55ed018c194e"
+    "date": "2026-12-19",
+    "hash": "2251dd47fb0387099005598d69cbd0b7c327de7f934d5aaa035ead48c07d8873"
   },
   "/homes/bhm-143-3-bed-luxury-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "b5ea153ca2e7da9bf73308a410fee4891181ad73552b84ad261941b7fcfebdee"
+    "date": "2026-12-19",
+    "hash": "dea1b53493d6876d67465e17d3414294d335bf439bed201fcc6d3dbe16ff97a6"
   },
   "/homes/bhm-144-4-bed-luxury-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "d817d6240d0f8a375bb1e335e7970120119eabae2f0973edffb670d93baec3e5"
+    "date": "2026-12-19",
+    "hash": "371e707da331f2ad6f2646aeb7e08b05cc19e2ebf02346df090604e4d57c138d"
   },
   "/homes/bhm-145-3-bed-house-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "189c916c9cf42ec0054431af4d83a8265a49c0782bd413b514dff6de5209cf25"
+    "date": "2026-12-19",
+    "hash": "cbe649d1e5aaab112b1f436a974e11b1dfea5d5190ae534567c2f91e4d7bb194"
   },
   "/homes/bhm-146-4-bed-house-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "8a724ccd8444a4e5353b155c2c73158eb19cfbed1c0ff0ad6fdb6df84e93ef9b"
+    "date": "2026-12-19",
+    "hash": "bd1f42a32115e3fd82c479337ab87bcbe31a1cf40caa7729e8d566486d008b56"
   },
   "/homes/bhm-147-6-bed-house-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "7ea1544487457c9c9958a1b0423838f832d572fa201774157d782947606c3331"
+    "date": "2026-12-19",
+    "hash": "6c0f171d9dc5f31609849f50ac3b9ebbdcc6c8841f03cf3c5a7735132f1e20c8"
   },
   "/homes/bhm-148-3-bed-house-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "b4bd6b20c022c60acb515a1ed4c58fd1cff7283b6f358a1656600334c20bc714"
+    "date": "2026-12-19",
+    "hash": "cdcc85ed222052660fd13358c0ee158388f66c7a65378b7bf8f18aa60522373b"
   },
   "/homes/bhm-149-5-bed-house-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "278551608f08283731b040351ffcf096a5aec9ceefc832fe3134ea159141f8ec"
+    "date": "2026-12-19",
+    "hash": "cef0fb0191d9e23c478271e4ecdb79a15d4ae45c983b3bf1d55422bbfa23f654"
   },
   "/homes/bhm-150-6-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "e89f2fcfdb6322076658f1fe65e492eac545590ef816a347765f9f1ad1d16475"
+    "date": "2026-12-19",
+    "hash": "5a0c91c53a7c74cac6c4fc4adddd8e263acca2cd5decd14728750dda147803eb"
   },
   "/homes/bhm-151-5-bed-house-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "2a79c4964691368423f71729a84ec7a32350fddc929542341a078e75949c3947"
+    "date": "2026-12-19",
+    "hash": "0be1fa1786fcb28e4c1e60453d5bbb2174974408d428c269fcf9e91e65b00989"
   },
   "/homes/bhm-152-4-bed-new-construction-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "64a7e706357371e33d3c950d11350e3fbaa5f5c745c261df926e0f1c02c18e6d"
+    "date": "2026-12-19",
+    "hash": "9044ba96c9b4d662447169dbaf13dd8817bd622a2d9c370fc08e159149b99be6"
   },
   "/homes/bhm-154-4-bed-luxury-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "642bdc444cf9ac5ff55e4443cf7e71667413123492f494ebd060f474a31c0358"
+    "date": "2026-12-19",
+    "hash": "6eb9b5d08f79ed9bbbd682787003f48fb410222a0d65fedefaa41062d18981dc"
   },
   "/homes/bhm-155-4-bed-branded-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "d130e663a28efee67114425d17a4d85acf2f1d517085a5f5952ad8177da4b3ad"
+    "date": "2026-12-19",
+    "hash": "c2bbf91b5ed8d81dda74a57640bb3c415fd5e07cd230d7cbcf0f20e67f5b0213"
   },
   "/homes/bhm-156-4-bed-luxury-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "1b7ec19888652790a4bf7c14632a9da72c211d0835fe8416175883630a09f8b8"
+    "date": "2026-12-19",
+    "hash": "2efe20709e1ec20e2b5399a8585b994ae23ebfc0890e7ae38e5d6597ee600edd"
   },
   "/homes/bhm-157-3-bed-branded-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "f535d01c74adbee6003e45f9045c30b3d7319e0491fd29df116f48b41e9e0c22"
+    "date": "2026-12-19",
+    "hash": "49af87c94ab91752b1ec7ea995854160acb02541edb9e4c2f989802e57ce2320"
   },
   "/homes/bhm-158-5-bed-townhouse-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "74e996b0f16ed21c57204650247dd91240a437f32df80a343fccad1e49f5b321"
+    "date": "2026-12-19",
+    "hash": "1c836369de2fbce16a528846801f3facc90090f890a57cf28b53d84a74ca6844"
   },
   "/homes/bhm-159-2-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "7d573ca74404767e16efee7f5daeb12bf405b800b3a7fee76b5e4784fc664024"
+    "date": "2026-12-19",
+    "hash": "2f7380d7f7c8ca5982422f13003f3ac770b449768c2c080c0d9fd6253d5e1acc"
   },
   "/homes/bhm-160-4-bed-new-construction-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "66b69c32c52dfa0d160a18e7fdf6015a36ae894b709b5574425bcefcb5bad5db"
+    "date": "2026-12-19",
+    "hash": "5b64b9f7ea03ca0a0735c856b33af993ff099488a0c4478bbf713447ff639ec1"
   },
   "/homes/bhm-161-4-bed-penthouse-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "91612c907d3d33b79541e8d39f25f242803f3d74b298c407e22e87989b86cc93"
+    "date": "2026-12-19",
+    "hash": "6385a771218f01da1c21a45d6b244c3e48e1da9b51b3fc5656d7fa13507db842"
   },
   "/homes/bhm-162-2-bed-penthouse-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "ad112ac1ac17f2b6ad44dffd85c18d60830db98bdde6ac037f78c631a65a881e"
+    "date": "2026-12-19",
+    "hash": "ae54ade5ebab818e251c21dc49d34fe7649ed83f791a6c12dc0f8d9643fca2f8"
   },
   "/homes/bhm-163-1-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "85b203488973d42fa7b323290e2151801b706906749a6138433fa74ec07cbe71"
+    "date": "2026-12-19",
+    "hash": "d58911ee6b2aef30549fc11f59f1da91a726bc96bb8a18cfdbba8bac07493417"
   },
   "/homes/bhm-164-4-bed-new-construction-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "baa6154530949519c7cf1706f25a2a2ba68915883e09e3b77ae5f4976ace3842"
+    "date": "2026-12-19",
+    "hash": "a758be838405651b32e8f99f781677866a63d9dad184d5d842940653259f8c59"
   },
   "/homes/bhm-166-2-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "241ffc9cd8d685f2a5c06e7244de1b7af6699bd2df5b54d3bb3ca6a01404e211"
+    "date": "2026-12-19",
+    "hash": "e13c84f29065d534674243962a1d93cc835dbb4e88fcb84e1699797002ebcd9f"
   },
   "/homes/bhm-167-3-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "307ea6738a6f2fe9a25ae467ff58f3197284dd36100056845a17673c4bf1d6ea"
+    "date": "2026-12-19",
+    "hash": "b800eac6cedcfd04a6194afa8666aea7d9f6b8664a1964e01e4391af670e9b38"
   },
   "/homes/bhm-168-2-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "9ca985ccd46dadaa9b126e63f7ce99a480a115c228d6455b5ce9b502c2a699e9"
+    "date": "2026-12-19",
+    "hash": "1c5321b3e954c5054ae560df8ad324e849056935b025656b022c6ffe2eb0e1ff"
   },
   "/homes/bhm-169-2-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "c6c02a8a24eba081d72a6052bd65ee69f5de037f6b7f87a5149d475f3dcb8b40"
+    "date": "2026-12-19",
+    "hash": "d43b43b3b563df5a024968311102533073f28a3789880ae827dd617e490f06a8"
   },
   "/homes/bhm-172-2-bed-luxury-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "5a967cc52bbee86b935708599ea13854d71f220f201709cda55595673044d752"
+    "date": "2026-12-19",
+    "hash": "ff434f2992fb6f13c15775ddb95925338a1628b21dca0edb5b2719b775c3e147"
   },
   "/homes/bhm-173-1-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "e8a7fde2fc51224a70cf0590634fbdf910e8cbc3648764c539d020548bcb8f90"
+    "date": "2026-12-19",
+    "hash": "84f41d03dfc32858daaa6dbb86d863fb8e683d6bed2d78d8e27e91066cb23823"
   },
   "/homes/bhm-175-2-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "2909081e5fdb9ac1750dc151f51bc9fe46e007000cfc27da3cc24bb41cd22d96"
+    "date": "2026-12-19",
+    "hash": "d3528d8cd32576c8ecd64683cc3720ab3bca6c3d74859f6a6f3b98c408fd9ac8"
   },
   "/homes/bhm-176-2-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "4372791369a7a039563c926ed5740d47952ea3b924e27259c06c0c90c20742ef"
+    "date": "2026-12-19",
+    "hash": "4206b4554d1484a1fadb11775093cf9d9b43afe4426f07c04d6a60ad6d3177f2"
   },
   "/homes/bhm-177-4-bed-townhouse-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "351606e618a46ad96a8820173347536a79a08583c5e8d5727dd2843917c69cac"
+    "date": "2026-12-19",
+    "hash": "82baa565cc72a88264f38f3f1a9f40bbc0666b9580a63396e20cd21987877302"
   },
   "/homes/bhm-178-3-bed-branded-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "87989d8eb4866a6a277c661e691846a436ec56f8491e3afc9d32708dc62e67a5"
+    "date": "2026-12-19",
+    "hash": "11446f80e722a58a75d60d6d26e1e6d1383eef08f876c239b865b2a0c898cb29"
   },
   "/homes/bhm-179-2-bed-new-construction-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "f4f474d009028541473d55a04e70949fd107499e3b5875608a13874057eb06f7"
+    "date": "2026-12-19",
+    "hash": "de36f7d623bc2fe6638e60a46534fa91c9778cfd94717d1993535f2c3317d503"
   },
   "/homes/bhm-180-1-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "01fe6a6a65964047bf86f00bb5e29bc5e7fadd15a963f4f27a0e246d01c36258"
+    "date": "2026-12-19",
+    "hash": "4f5dda6605e15f8f4dca75d7f67ac1e505ebabdcf5eb62e713073751e1042481"
   },
   "/homes/bhm-181-2-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "109a129a5c4be405ebd98fb893763fc123f3d1304c3a90a27967adeafe06de77"
+    "date": "2026-12-19",
+    "hash": "a468ee753eb53fd39022fcf7ac98914eed4ba41facdfdb291ed1e5a139728fb7"
   },
   "/homes/bhm-182-3-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "064bc89e23a5c15530d753f629343ef5a50419b09fd91b4c6aa8a178936d0331"
+    "date": "2026-12-19",
+    "hash": "077ff48948010a2af96e85773993c8449ba8cd7d0419cabc6435ca3c9cd05172"
   },
   "/homes/bhm-183-2-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "9d84caffb829ecfc6b3e960a249b6be33636cddbc2829c8576f61fc7afa14091"
+    "date": "2026-12-19",
+    "hash": "399e1fefaf199b2f497489aa8ddff0fb7f5baa864f6d60fea207f3682214d97c"
   },
   "/homes/bhm-184-1-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "74c71248103547bdc0ce35d6b20c339e919def4f90f61d8563273d22cef5df56"
+    "date": "2026-12-19",
+    "hash": "d1ff9d682e5b8dc186873fb93bfb0adf517578479e794d0a70223952ae9237d1"
   },
   "/homes/bhm-185-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "5e590d1c1f833537bd6238da137439adf16dd5eec5a111989304749e38fc88a2"
+    "date": "2026-12-19",
+    "hash": "da663c8cb9812536a7341e556b63d1d37c21b0a8f3dff4b9c6fdba1fc74bd18d"
   },
   "/homes/bhm-186-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "e39d7b89138996837ed5d9c737d6bcd35f30a57bfdeac088c60de7fbb1a6900b"
+    "date": "2026-12-19",
+    "hash": "a4bc6e4669cd66baca46700a89ab62edfb5874a51da20e4cf5b278785a3f093b"
   },
   "/homes/bhm-187-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "d55dd542785bd32921034f9942f23da6aa0cb2e6c6ebe3beeb6d8a7ca6046376"
+    "date": "2026-12-19",
+    "hash": "18a06d728f9afe8e48fcbee8bd4e295354458f3854c07b13d3e118a6bf60239b"
   },
   "/homes/bhm-188-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "adf3cff4e482037670e45a576c6a7075820d0a9f7d5c3726697a922da05cd7df"
+    "date": "2026-12-19",
+    "hash": "1345f56faba7d1a7415e37db2c99c7c82a3f2bcf57e2cc7161541d6bf3b7459e"
   },
   "/homes/bhm-189-2-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "975296313bbd22cd80a6c5b4d25375e1467e4c719ff6c0cb1b019a4b746e23e0"
+    "date": "2026-12-19",
+    "hash": "88e57b2094c8024bf4f1b7cc0c8cf058d6ce6d13da0878acd304cd3bf9fe50d9"
   },
   "/homes/bhm-190-3-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "51860c07e01778c874026de2da10e81d8f2649764fb54e84b8cd261341d205b8"
+    "date": "2026-12-19",
+    "hash": "5917bb697db490615c2e4f56f64d7ffaecb0eb3d0c2f0ddbc7a7c4980a553876"
   },
   "/homes/bhm-191-3-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "56c06032a011ba703823877dc8b1c68ab75c87ddcaaee11803cda103f2d803a3"
+    "date": "2026-12-19",
+    "hash": "4b98bfe911beb3aee6378424004abe3a409a861d749e0a7dd90022586006b40d"
   },
   "/homes/bhm-192-3-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "b901edc2f3a09833ac1a33343b2b301048616a565ddfca39568a3da0cf892811"
+    "date": "2026-12-19",
+    "hash": "4a4f8e3cf976ef62e8be9af0dc80d34526fa502374122978d624bc3b827a656b"
   },
   "/homes/bhm-193-3-bed-luxury-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "f1843ed6a36ed3c2871d90e69e0a05b1760b2f2a01ec2259db1bbca767fc6541"
+    "date": "2026-12-19",
+    "hash": "46938f542425e2f32c459e646e0f1fc7d48004f23ef16bcfdf77b55d7b240889"
   },
   "/homes/bhm-194-3-bed-luxury-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "b8e9496c62d174ea3af0be2049737d57ee6ee1e9431f2a130292955a577eec28"
+    "date": "2026-12-19",
+    "hash": "76139bdf39b7b03b27533a4b5f2f0224cef6e59c6c685b790e23694ecd5930c5"
   },
   "/homes/bhm-195-4-bed-luxury-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "0fe807f30b3f61092996efdd4e20ff877a98fbe3e3008f5ea4c084435167e724"
+    "date": "2026-12-19",
+    "hash": "e5c0a71d17486fb809b9e9d7f99f7b5e5a5b6cabcee7ddcb72c7f84059a25b95"
   },
   "/homes/bhm-196-3-bed-townhouse-aventura/": {
-    "date": "2026-12-07",
-    "hash": "6ac9fdd4de42d5fea38c1d3312829096c0dcf1701869d1e657678a2d6680f4ab"
+    "date": "2026-12-19",
+    "hash": "9fc94e652b92f50df1213e314271ccc97e304ef0f1faefb1848ee970d4476913"
   },
   "/homes/bhm-197-3-bed-townhouse-aventura/": {
-    "date": "2026-12-07",
-    "hash": "b5d4dbfa412bccc4079c46ee4ee83cd0740165c7515e084791bfb5ad634c101f"
+    "date": "2026-12-19",
+    "hash": "24797c40a6054d15b2874aec0605163ed6955cc039d3509774f3b2e750b10e2f"
   },
   "/homes/bhm-198-3-bed-house-aventura/": {
-    "date": "2026-12-07",
-    "hash": "302678f97cb447df2c576f7c45160745c9f6b9cf8eaa94a7ed9ed24f6bb23f51"
+    "date": "2026-12-19",
+    "hash": "84cd9ef0160cf580657a84e5ac8f5d9ce19ff9a90acfa4ff1d2ae50cb3672d95"
   },
   "/homes/bhm-199-4-bed-house-aventura/": {
-    "date": "2026-12-07",
-    "hash": "3d943eb3a9641610a20f0ed80f69f7e6568f2319b6dbc371dfbeb4004420be93"
+    "date": "2026-12-19",
+    "hash": "9f5aa1c71df38d100fea7a885e1958217559c3de523c3e75fe4845a1316184bb"
   },
   "/homes/bhm-200-2-bed-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "9aab191ea4e4a112b4749457fff3f3ecca8003ba57a7ef1c3d008397b51c8fd0"
+    "date": "2026-12-19",
+    "hash": "936a5beee7c6ab51c9a342de43eb8a7c4c1a2f3caa3d0500d1aab5a3552bd866"
   },
   "/homes/bhm-201-1-bed-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "7be3da9f221a2ec858fe878fe95fd7beb116659f4b67476bb175a49a89dfa963"
+    "date": "2026-12-19",
+    "hash": "50fa5f6625f905960f57a46d9489b36ddb953481ea67a7b70b00a99682ca68c4"
   },
   "/homes/bhm-202-3-bed-luxury-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "418ae7dec3553512bc0531a782fa3e3dc4b8b5cccada41b234d81f1eb37538f9"
+    "date": "2026-12-19",
+    "hash": "e1a2050f60006220896d51a0883680ae88a98ce07139ad443be7797e9bda1143"
   },
   "/homes/bhm-203-4-bed-luxury-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "11795a87ee44c5cb63890a0a224b432af4ed28ee80a99e1002b0b89a51fc452e"
+    "date": "2026-12-19",
+    "hash": "a7caf2a5a8b5454ddeab3ea7d60b1ba3474badfae88eeece6fb6097c08727010"
   },
   "/homes/bhm-204-1-bed-condo-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "431469a2902b92a29cf963b274b630ffe48c505c25abfbe1cee252244f22b9b4"
+    "date": "2026-12-19",
+    "hash": "612e4bc1a61f808522c8b4773468070356551604f33bd7d0f9cedb67154b9545"
   },
   "/homes/bhm-205-5-bed-house-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "66370a7f5b291ca5f3e884c7db67a682c98e9b2680e4be3acd25346e53dbb87c"
+    "date": "2026-12-19",
+    "hash": "4f84f9f9f7db0a05b5437ef520a3cbb5abb51b935fdddf7e1ddc6a01272824b9"
   },
   "/homes/bhm-206-2-bed-luxury-condo-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "203982111e5c852a53762d08eec931a0a5483b28425aedc1c998f744292019e0"
+    "date": "2026-12-19",
+    "hash": "5f4fa721648f1b1a588e80c7f1b9a4d0c2db32ee60b805fcf131623549a7a2b3"
   },
   "/homes/bhm-207-4-bed-house-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "aa8acbfb870f438ba58a7f8246154329ea3b6dea749a2145731c336d43ed0082"
+    "date": "2026-12-19",
+    "hash": "67639d848b9d6694334e4e1d0fbeb6a12b60d9d83af60b0db47c1acf28c17cda"
   },
   "/homes/bhm-208-3-bed-luxury-condo-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "3551d0a41409331371f2a6300e0dcd9186058731643ad8dab1038ccf220edff6"
+    "date": "2026-12-19",
+    "hash": "4f0482310e9e8f50baf78fb4fb26a4eddb772956850a7a7188d8dc79d42894dd"
   },
   "/homes/bhm-209-3-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "64ef85b2f6247d5c4e7f3207cee868acbe23c2f30d7e7cfe7561826c999159f3"
+    "date": "2026-12-19",
+    "hash": "036b4e54ff13b1d7ab86ef2746587a742d4d4e29b5b6ec97d3d00821f8f09d7c"
   },
   "/homes/bhm-210-5-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "c2e74a3ee42a065bb39def51d468062ecc56d6ab93a25bcb9644be8b32e41f5f"
+    "date": "2026-12-19",
+    "hash": "e5856a6d0ac520b28838f02e1103ce3b2523e683ae47447dccec46bf323081a6"
   },
   "/homes/bhm-211-2-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "290519641e3e42b67a90586dfb9c673e35e4d9f11c55da313218b65af98af351"
+    "date": "2026-12-19",
+    "hash": "66a45ce4f69025da8019ba0dfd0e344ffe75086863aba7bfb9e401247bebc0a8"
   },
   "/homes/bhm-212-4-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "5486cac1a08579bb346a008a012a045e1246f9c2a81b8591bf8134ca7e6918b5"
+    "date": "2026-12-19",
+    "hash": "08735ff36d80cecbb462b4c9caf57106ac1988fa461d811a27555a72b36c116f"
   },
   "/homes/bhm-213-2-bed-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "b45c67efd91354d14f5c0e9cdf3425aa03fb70a892e87cb076ee6ceaf8086d17"
+    "date": "2026-12-19",
+    "hash": "eb630cb3d07bd6d79a5183b3b715629f2aae50a420ba5ef9e0c1b8a44bdde1d8"
   },
   "/homes/bhm-214-3-bed-house-surfside/": {
-    "date": "2026-12-07",
-    "hash": "8def2bf3c462b52a7c6f15df656e6a7bcd85fa6c0877568278d8b03f0f856724"
+    "date": "2026-12-19",
+    "hash": "9727467e89217e392c194fa2711a56d1f8709ccf6f744fdd926aafe96858a2ec"
   },
   "/homes/bhm-215-3-bed-luxury-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "fbc0725ebf188b4a6e1f24001ed8195c6f877eed863d1c3b8c1867984dd152a5"
+    "date": "2026-12-19",
+    "hash": "293ec4e69ee825cca1fe63fc9cd8ff0197dff6a1e0ff60c14ef6ed7f3cef2f62"
   },
   "/homes/bhm-216-4-bed-luxury-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "70f65ab8497f3d58686250593c586a83b2ef44c45b5c72215a2362c902384669"
+    "date": "2026-12-19",
+    "hash": "284cf95f7d6d840634b0b855a942afc3c67a8ffd2e07326cbee63fc6240f6a25"
   },
   "/homes/bhm-217-2-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "a718ad8020aa6241f9988789a023389ec0b679a1d3331d97a380edc17baf5585"
+    "date": "2026-12-19",
+    "hash": "901ab635eebafc2de4aaea83466c915ce3abdd6a2f181c093adb23b2f0e91891"
   },
   "/homes/bhm-218-3-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "14fd578be48fcca96171db931a6e67145c2b9c0eb038db0327b074dcbe57557b"
+    "date": "2026-12-19",
+    "hash": "8404e5a233cd6cab7f4826b1cbd23d13998da49c152071f6eb9e925761bad349"
   },
   "/homes/bhm-219-1-bed-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "818fc17987a6c6a0c567b3ca75d733945b6eef64f0b6d183cca94bca15c7966c"
+    "date": "2026-12-19",
+    "hash": "db9804f1cd548a7029cada9511496d0696a535540eab2c851573d0916796e541"
   },
   "/homes/bhm-220-4-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "1b8814805997823c92f251fb0e6b2f14f848a2f7ae437d7850b564d6a73660f6"
+    "date": "2026-12-19",
+    "hash": "5065f0dc1caa7b15cd7f1569d84c04543b547df3d332cc1f501132381939b32c"
   },
   "/homes/bhm-221-3-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "80592b566bc2d0747e34ef2b0bc14bcf404c831c85c860808c8e649318daa444"
+    "date": "2026-12-19",
+    "hash": "7bf0bb3399d28f95354df7fbb5a1cd7dfa6b48bd2fa4590130207b00bf6f7e01"
   },
   "/homes/bhm-222-2-bed-condo-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "8491cab33f4e0f6398704e4d71f3500fd8e626ea792b61355ebf0bda706b2e9e"
+    "date": "2026-12-19",
+    "hash": "5d383a48ea8b55f4e0ba26a50bbcd676e408f4566b628a316d981a6d38400cce"
   },
   "/homes/bhm-223-4-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "42e00fd25a50ea44c60124bd86333c4bc32c8ab17f6503e6dc6e826be619d603"
+    "date": "2026-12-19",
+    "hash": "f9c257a49e96464dd17218786c9d5f841413eada9a6b4a3ad4b87aa4fd37b148"
   },
   "/homes/bhm-224-5-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "2c41b8184c5feeb0a108dfc901eaf121e2573e7863cb120bb4d617ad69d50eb8"
+    "date": "2026-12-19",
+    "hash": "17a8f4b626ca3cdd62ed358dc7dae769b98db5afb12514da9a3e8676cd03baaf"
   },
   "/homes/bhm-225-2-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "eb4de2ccbc684b7dc1bf282725cac58a96625d8d4bb9826980090a5ff97b0cba"
+    "date": "2026-12-19",
+    "hash": "afc8153849c49f1c489be548aebb24b488e1a1372066a867284b724799b0c73e"
   },
   "/homes/bhm-226-3-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "3854ccf331274100ec4f39c145ac2b13e94be611c4ccbb13f3de65eb6a589fb0"
+    "date": "2026-12-19",
+    "hash": "31ce99802783a596ae0b8e047c8df011532931dbeb7331a8b165444a9df6699f"
   },
   "/homes/bhm-227-4-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "5de606d3febca57d60b8f625f18d041adeb5437c94ed53d5e23e4a9e34df5e58"
+    "date": "2026-12-19",
+    "hash": "c7813ad92345330d92e1b9a0b489f0481ccaaa84a2594dfab47d9c9c34cfce7d"
   },
   "/homes/bhm-228-5-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "3533321224204c225f139ff4c71278d557ab7200673c232139911e5c05cf273d"
+    "date": "2026-12-19",
+    "hash": "cfff9130666e86f2ab88f38ad9847182f9358773dc11f2e0ba5d668bb2f4b0cc"
   },
   "/homes/bhm-229-2-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "d45b3cb66cf83a2165dd1291e55256089051399b6bd2c8eadebfc22e1aaef980"
+    "date": "2026-12-19",
+    "hash": "088c2ac4fb34b90b9dd45a6b366cb2e056a03b94d636910407941ae485524bbd"
   },
   "/homes/bhm-230-3-bed-townhouse-doral/": {
-    "date": "2026-12-07",
-    "hash": "96606c96f674862406dc150ada11b861ff64c931d4fa56965e8b0116f9e46141"
+    "date": "2026-12-19",
+    "hash": "7087d4e130c9029f97dae0b94d29fb04374c80cdb368a11374246aa71d558356"
   },
   "/homes/bhm-231-4-bed-house-doral/": {
-    "date": "2026-12-07",
-    "hash": "7b92e3806c02c2f35cfdf69e9d8bee9e43c91b7f9f0a0a56f97b4ca73e273436"
+    "date": "2026-12-19",
+    "hash": "b622751ddd4b200eb3fbf092758f03e44c8fd47c5dff5221fdd1fed882f54db3"
   },
   "/homes/bhm-232-3-bed-condo-doral/": {
-    "date": "2026-12-07",
-    "hash": "129f2ec29cc121447b13f8c0280efd8352ffec6de937a3c3e73676ccdf846241"
+    "date": "2026-12-19",
+    "hash": "4520bcbc1d250a19d5e25cc5d38a062cf7f760483c82c3b1ef6c9682ea7da46a"
   },
   "/homes/bhm-233-3-bed-house-doral/": {
-    "date": "2026-12-07",
-    "hash": "1286975903c6557b7e94f613338c56d54627bede14b9181902d1e286c8a6b524"
+    "date": "2026-12-19",
+    "hash": "0b581101b3c03ef9cbf1e039a933f64f3a639eebea87169c4a717471c0a1e60e"
   },
   "/homes/bhm-234-2-bed-condo-doral/": {
-    "date": "2026-12-07",
-    "hash": "a1eb925ff0da07e88aeaccb8f0459694f212a960f3ec036f232637c469a11177"
+    "date": "2026-12-19",
+    "hash": "0c7dca93e430ed0499f82b37e96816a0959096fa09a9aca843db3fdc3b1b301c"
   },
   "/homes/bhm-235-4-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "75724c83f3e5474e06119e8768411d553e2c01e09e067c79ed62f7571282998e"
+    "date": "2026-12-19",
+    "hash": "7c8cb911d9dce074d086f472f382c07f22ee00b8cdea2f7391ee146b123f7b95"
   },
   "/homes/bhm-236-3-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "48a57f7dbe032437590761789bd789f84558f0b8316edff66cd33448dc6122a6"
+    "date": "2026-12-19",
+    "hash": "122ae823c69c186c0700b8b1e1c43fa838c0819808237ec504a1fd4db673dd35"
   },
   "/homes/bhm-237-5-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "d3e19b93986dfe6dbd7e2e197ca500f2ca5dcd509124ad69573fcdf2a8691fd3"
+    "date": "2026-12-19",
+    "hash": "ee60d51dcce08f024197b64989bd40d0a4d0c1389f095965249a761bbd65e5e3"
   },
   "/homes/bhm-238-3-bed-townhouse-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "24b3802735cf35ff367f5abab42333a0b8f63c6a022059d25dba6054ccf10e52"
+    "date": "2026-12-19",
+    "hash": "1e8dcb0c98503cfd0fc1c78bbab02529081fab39a1599c1ae34b77d4c2231151"
   },
   "/homes/bhm-239-2-bed-townhouse-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "26d54b74387a47bdb4cdbcc3e175808676ec56e261c16b71208164b34182e318"
+    "date": "2026-12-19",
+    "hash": "3ce7131c3a06d6a3e43780cf54bf570edc32f70dd2194d59ba66b46d9e6687d6"
   },
   "/homes/bhm-240-2-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "90e246474dea11a6221ec1642202a191bcf97e3260291bafdf3103a4921404c2"
+    "date": "2026-12-19",
+    "hash": "83d085327b9c9cbd81eaa6a9110082a5fb04fb69997c7d00ac1de0ea5822f8f3"
   },
   "/homes/bhm-241-1-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "dabfc066d5ab500b7200c9835af78a65db938b53c373adf9fa651e71e9e8dd87"
+    "date": "2026-12-19",
+    "hash": "1b8adbd0498be5339506fd0d627ebececdae9c6f8f3d68ab9e9ed3e8150e0afd"
   },
   "/homes/bhm-242-3-bed-house-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "50534a29888b9d48a3e66c4415c4a03b2b57236e009d50289997ca4f1058d90d"
+    "date": "2026-12-19",
+    "hash": "f3a99771492731c2eb098aa8706f2f9020a94117cd3dbddbe0d5a78ef621d866"
   },
   "/homes/bhm-243-4-bed-house-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "1230fcc84682bb775ad20aedc19fdcaa59d734770a32bf269f3cc7b0e22937e6"
+    "date": "2026-12-19",
+    "hash": "7a65e4d0d8b8ce9d64e4d0fffc5d1323c6c487953224070b4531616d3777bd99"
   },
   "/homes/bhm-244-3-bed-townhouse-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "ca4f4763fe1d9e81dd93d0ef80fd40169e9ef55f3067ff847c1bcbd2679e518a"
+    "date": "2026-12-19",
+    "hash": "e3d812e1d1cd48b2bb5be5c8d137a2b6f2d81674bcbc201d605fd8caf7265e28"
   },
   "/homes/bhm-245-2-bed-condo-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "912790ba5bf2175976899fa06421505acc944456459715276de80e3e0ea3b6af"
+    "date": "2026-12-19",
+    "hash": "96f0f06fae6f1a453ea4ba8e0658ba9074eef3cb732e7febfee4618bf4e0fe2f"
   },
   "/homes/bhm-246-1-bed-condo-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "f554d31a1cf20733b92772ee6fd4421f0af8c92fb2baa2c37f0d0b398cf5449f"
+    "date": "2026-12-19",
+    "hash": "dad323c4a87f040d47713b6edb6a554bd6aca5f12c93117cb7782bd9cb1bdbbd"
   },
   "/homes/bhm-247-5-bed-house-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "777a754258f96e837b98fa2ae2b29a433df98ef3588caad8ca42b763abc90e2b"
+    "date": "2026-12-19",
+    "hash": "8a800300080acb9da5c6fc005a8c9094ae849ee9ad023b025b1da272bab7f884"
   },
   "/homes/bhm-248-3-bed-townhouse-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "c9835cb8e5efbe4d912a47628e19d48692d3e9a8c8211365f42995c6268fa318"
+    "date": "2026-12-19",
+    "hash": "2508d555a5d838ee4b0222f603910662a02687813f012909b9b0825c11bb515b"
   },
   "/homes/bhm-249-3-bed-house-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "cb668522d961127cfdf9cd5ba559d4dc619c70e270e44b929936410b5b52af25"
+    "date": "2026-12-19",
+    "hash": "52ac9498748c72adbd8c0e6cd3c2fcbf1888f3245ecea1b1063f7a53193134c1"
   },
   "/homes/bhm-250-2-bed-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "6fa5e844c992d437f88a7d113bbd34c8d1e6986239831f7f944c1cc8fb55e38d"
+    "date": "2026-12-19",
+    "hash": "1cb7fbc6d8cf7cc81c2b24c632d0915f067ce10f187d781fc8d07d0d3a4da521"
   },
   "/homes/bhm-251-2-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "d95816a39ebe1ce8e57bdbf4755d3e2ca287dc00a822927a10959d274c505ebd"
+    "date": "2026-12-19",
+    "hash": "936b2629f1d2108bc869b430063bf79afe8a4a519617db596991bbe349e1c50f"
   },
   "/homes/bhm-252-3-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "dd9ca837c90f1fc80476a00ef017099de241adcd3538e5ae66e957e0ae9d4ee5"
+    "date": "2026-12-19",
+    "hash": "b322513d7cb601e32a79a8fbc423091b6ee766da1bd2c5def693561bf10fd4ea"
   },
   "/homes/bhm-253-3-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "f6b592993b5ad83fef71f59d61246f2e29f9e6bf14d05c08c0d01dae5c93305a"
+    "date": "2026-12-19",
+    "hash": "64f5c57fdd26f7943e77e69462fdde6934dd5aef3497b0020dc957845a053042"
   },
   "/homes/bhm-254-1-bed-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "1ac5ea580ee22857e968cd721e0bf0173008b3a819f1f1247aef1b35e33cbb27"
+    "date": "2026-12-19",
+    "hash": "acd4824b7b9d06c274bca1c89e8e7bb9f07a27e2f051656cc0f567c5480553e8"
   },
   "/homes/bhm-255-2-bed-luxury-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "4b3119703b1cbec61274a70b07962a50c0f29a3bb8f46c419d258d503fe73d86"
+    "date": "2026-12-19",
+    "hash": "45810defc87527f1137914b44601554b91e6714b82ed4f7cdbf75826a164a21c"
   },
   "/homes/bhm-256-3-bed-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "e9b7a33d11e5ba85bc80897cf01d3c1bc2de32b2f36e2d7b48b0786743f7c5f5"
+    "date": "2026-12-19",
+    "hash": "c724474511fb5158c55db2ced3cce75f3c089c1ba4a164bfa082b72e1d6d3af1"
   },
   "/homes/bhm-257-4-bed-house-surfside/": {
-    "date": "2026-12-07",
-    "hash": "9266a4dcdee8a794ae22d957f1ea53748295b156eb7c2f6a7e32b7ce3da9c3e0"
+    "date": "2026-12-19",
+    "hash": "32141de1cf49ad7a4f41fb2e254acac6fa84b7e5949ffb01f2cf3ebaf6fda260"
   },
   "/homes/bhm-258-2-bed-condo-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "2197e5ebc44fef858c202e8952b50b0c4b5646383b2297ba974dc75d9d85b2f4"
+    "date": "2026-12-19",
+    "hash": "0dd0faeac51025bf019971e500f8a40b649f6d08272c1cb9d237505cf59f4b29"
   },
   "/homes/bhm-259-2-bed-townhouse-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "06adfbad9a1aad71d8cb4d55514adfec5d38c6ead87d4b65eca25416aaada760"
+    "date": "2026-12-19",
+    "hash": "a26d44c9142f6ff331ce302581fb9831700de8093d02f21da585d082acbd1783"
   },
   "/homes/bhm-260-3-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "e9ce2a6ec01e7823c02bffb8830521bc40a857f929bf0f44fc34451146d0698b"
+    "date": "2026-12-19",
+    "hash": "ed7a19e438579b918929ea7a06bb8ddc57872c8da4fca8006be80cf1cb64cb8e"
   },
   "/homes/bhm-261-4-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "c3e58e583cdda9ff90957ae247c92e695cf66b59bad381e45d8398425518b93f"
+    "date": "2026-12-19",
+    "hash": "fbe5e26011bc4280cc1923b7c15ee1a333aaf8dd3e5c35ff78df2f66efb776ae"
   },
   "/homes/bhm-262-3-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "f75b5f1c7b9334eab6dfea84020799bcb65590ff9af5d0171cdab9626060a08a"
+    "date": "2026-12-19",
+    "hash": "eca919adeebedef28950a8bb290f2a4fb52246a8a3bcfd87d313355be39082d0"
   },
   "/homes/bhm-263-3-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "a82c96da67b8201299aff30d266e95acf098668a489080f1695b97772ec68d62"
+    "date": "2026-12-19",
+    "hash": "8a33a9918e1de52e60824e720f10eba0906642333caef3585d23871cef9286d6"
   },
   "/homes/bhm-264-5-bed-luxury-condo-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "30aff6c3ad81b6ae90736042a68e586e9fa632f1cf9f5cedb1218e77ba0dc028"
+    "date": "2026-12-19",
+    "hash": "02aa8484f43a6f3b8e1aff851d48ffa7cbf4bb9c710778afe84662d0c17050fe"
   },
   "/homes/bhm-265-5-bed-house-fisher-island/": {
-    "date": "2026-12-07",
-    "hash": "519eb09855e6afb6b1e5b47acb8587b1cc91842f76bdb476aa3cefd14197b781"
+    "date": "2026-12-19",
+    "hash": "10316bb4ab922134d8aeada75b779f5d8b356e56e7eccba2f95dcbd0de8fb0f4"
   },
   "/homes/bhm-266-studio-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "750eccd6217f1d79968ab642cec6116b607021b60449a83dd2de4d0c3fe666ef"
+    "date": "2026-12-19",
+    "hash": "860335950a6c684470812698aa7b1a135051acde1791d97573c5f84c601f82e8"
   },
   "/homes/bhm-267-1-bed-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "14e3d66c66e64dda8aa10b7a57b46d7223e679f3c1c26f2200891b1d82ee2da0"
+    "date": "2026-12-19",
+    "hash": "9008fa5ec327a15bca836cbd2e7b66160e1195ef34ab366ea4fbcc8dc2f047e3"
   },
   "/homes/bhm-268-2-bed-luxury-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "f0a59f3758d1a74c57482c9956427e13d7027abc5009bd3b6f26a9d44e71adfd"
+    "date": "2026-12-19",
+    "hash": "bb3afbdb80304a7489138fa5093d2a689ff431eca05cf663f1a4ae33991ef8f2"
   },
   "/homes/bhm-269-3-bed-luxury-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "9cdc3a0c3ba91585a4595a07a653a4e3e619e830b08e4df4a3cd70b4a7c1f74b"
+    "date": "2026-12-19",
+    "hash": "9c5e051ed0b83b347316e6119e901e78d392bbcdafa0959e35735673ffe93990"
   },
   "/homes/bhm-270-2-bed-luxury-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "5667a3e090a528f0ebcd23b561e0ab3c0c8a24ee206dd5f1aff0142102860f54"
+    "date": "2026-12-19",
+    "hash": "48eed65df933a03b37124f6ead9d46694e25d4bc3d5ea85108744ec41af947c8"
   },
   "/homes/bhm-271-3-bed-luxury-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "d7aba67aee0d95cfe221ed5190383b65fda79ab7738ae160df32d57fdb81e8a8"
+    "date": "2026-12-19",
+    "hash": "3f72cc1262ee3a938336b66298c5a85e9caaacc243eeb529ed762550bc8e1df0"
   },
   "/homes/bhm-272-4-bed-luxury-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "e94c7052304a6f7ed4b96ca64e653b515917a75a8c434c6f1b6fa4b90d85a22e"
+    "date": "2026-12-19",
+    "hash": "88b6003a9fb8856bbbd8d3c9603211128e68ed3cf955cf82b74df1235ac7af2e"
   },
   "/homes/bhm-273-3-bed-house-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "e502ab21404dd0b34b3e128654a57e4804e9646587eec8838c78a1a6b601ee09"
+    "date": "2026-12-19",
+    "hash": "dea90aff56093002cc4c6fe7c51eb90b187448f54eae87f40cfd7ef08d553806"
   },
   "/homes/bhm-274-2-bed-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "9c95c1e7d52020e422f24fc9a8f4667e17a5782e4263228b957b85abdb6af6b8"
+    "date": "2026-12-19",
+    "hash": "90812bf85954296ad4fab783bae2da7a1225cc829064eeb7edee28a3776c29e4"
   },
   "/homes/bhm-275-2-bed-luxury-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "8ad7c4687c162fe2afaacf923ca7d9f2bfd7c8c9ecfe07a7832fb47620f2311c"
+    "date": "2026-12-19",
+    "hash": "9144b5bcac17a58c20dfef73eb0ed9cc4bc9ff779e43598d6f1cb10a7e0e9f19"
   },
   "/homes/bhm-276-3-bed-luxury-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "512be37490f81d5c7f8500823ff92c15f522c57159dd77cf8b8493a186862f17"
+    "date": "2026-12-19",
+    "hash": "be4a8b44026fb5d044bbd72349cc1565303ec62a10ab2bf7f58f34e58e5d2100"
   },
   "/homes/bhm-277-4-bed-luxury-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "4d0550b7690a75a568be40bb829b6188719c70ce0c3f11ef9bb6eb011ac7077a"
+    "date": "2026-12-19",
+    "hash": "d392b11b501d8763be28e30550d736eedab7702476656c55c7ea2af82298afb3"
   },
   "/homes/bhm-278-studio-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "cb4ee2d7967e7e4bf3d809cafc47283755017c165541f4e71f3614b47283e8ba"
+    "date": "2026-12-19",
+    "hash": "7b36724631da7de6048b8e26f3a7e2b6178427cad8630ac196f73693259e2f54"
   },
   "/homes/bhm-279-1-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "80619287828c678b37851a82537d514f6af6e064e82cb81f182b1ef20b45f75d"
+    "date": "2026-12-19",
+    "hash": "037725b12bcd1b15ce204823f56b1702bf71f00d9abd3aeac9cd8105a3a1ec1c"
   },
   "/homes/bhm-280-2-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "c9b8ee09a2b5f12b550fd5e596b8f1e16bd16c324e4eb21f2ae738ddf42e0345"
+    "date": "2026-12-19",
+    "hash": "325324e6f1b4468480a574a62f6892ce4b0d285bc559556acb62ca3055ca970d"
   },
   "/homes/bhm-281-3-bed-luxury-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "5a1fde4505b0d4309b3996a378d50ce9a49d52b928a39256b1f067bd7ed6e062"
+    "date": "2026-12-19",
+    "hash": "8dcc874ad1c0de8f3eb434bd6fd4850ef82e28490dded50d98ed449a027e3252"
   },
   "/homes/bhm-282-2-bed-luxury-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "d1db3163e70cb313f64d5fb39b1a2753a8fbce3d1989764b619d90dd4b8c480a"
+    "date": "2026-12-19",
+    "hash": "b021ec349fdbbb773e6f48f06d75ac4bca5e64cb65152f5f84398d5d5dff214e"
   },
   "/homes/bhm-283-3-bed-luxury-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "c41f14e79c89a5d5590b1973ab1775fecbab1640511c3a0c75f235b47ae5f4a6"
+    "date": "2026-12-19",
+    "hash": "1bbfd4a9202b0a96c0ea62c92a2afbda30f11171566022b3e8b4f30070a42e8d"
   },
   "/homes/bhm-284-3-bed-townhouse-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "c07a72f429bf143db6896ac2efe900ee12f631566820732b94d40889d9cd567a"
+    "date": "2026-12-19",
+    "hash": "3c8567216e6e6d9c8f1ee46a7e957188b4222c005fdeab4a40e02fd8e9c5c4d9"
   },
   "/homes/bhm-285-4-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "441fb97a3fc9ac415e7e3ad64e7a686ba86c218020b7ac94c201c3b5a047a25b"
+    "date": "2026-12-19",
+    "hash": "2cb8b4cdbf2bb40a13f7e64fcb9e33ccd26b7b5821035886b6caf419b6a130ed"
   },
   "/homes/bhm-286-5-bed-house-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "74502e4f6ff43dce8e31e268e5f3685e147509089b266d872bd5f47ae9f11a1e"
+    "date": "2026-12-19",
+    "hash": "8842f92bf0453c5a63a9ad8ea2d0006c219dc8a11223bab2857285b4f27d6477"
   },
   "/homes/bhm-287-studio-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "7a1fa6ab2f4c35a4cdd141bac0f8a11c916a28da96957120d715888f3e877ff7"
+    "date": "2026-12-19",
+    "hash": "142b4ebedb2f90cb2709ec70093243c9dd5d4d594ebd0c221cef4610975e6fa1"
   },
   "/homes/bhm-288-1-bed-condo-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "191670cae32700cf7aba118bd8c85ded616ed9e2fdcdfa5b117b2a8ae472d84a"
+    "date": "2026-12-19",
+    "hash": "fa180b1964af06ff18b45dd3595efcb909c44790930c06c035a2e2e63a2ea14b"
   },
   "/homes/bhm-289-1-bed-condo-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "34c396279123087da19c73a1749bf1d4c02c8d03000d96b6f86bce99c48dd544"
+    "date": "2026-12-19",
+    "hash": "54627685ef28d6599a9182fe0d49150003ad9e2f19aa9bdaaecfb4810a31f563"
   },
   "/homes/bhm-290-2-bed-condo-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "41a5d8e21207a712fc515aa90a0168735cb4729fe6a4708dc5b2c4c20605a307"
+    "date": "2026-12-19",
+    "hash": "dbf51627f35953fd6416a9b6e7dca51fe62f19cfce43a743a9a372d4dd20389e"
   },
   "/homes/bhm-291-3-bed-luxury-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "dfecff71bb07da6163ae01b45a39f0b310b1a2fe7072333c5f7d1272a13e529e"
+    "date": "2026-12-19",
+    "hash": "6b934b8a0e99d017f6d7afbf7071b4a08288aab4c7ef13cdbf25cb45a1562c46"
   },
   "/homes/bhm-292-4-bed-house-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "1072bbb7e8b8ca749d8f9cc5f82659f70a016dbd0faefd49091db8452e5b61cc"
+    "date": "2026-12-19",
+    "hash": "12e67c6859e90d620cca56f1849c681c009e801058789a9139ddba41f7d8db98"
   },
   "/homes/bhm-293-5-bed-house-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "3e43a6cbd62ccafd0b02f4792a6309cbb45737c41185719f0425859ffb735df8"
+    "date": "2026-12-19",
+    "hash": "0b674b4ebed5f657dc2d2d9823797b0c3df83bacc76a4f29644c011a7be7f3df"
   },
   "/homes/bhm-294-5-bed-house-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "52d9c93f9c2d5f6cd629b8237a1f8fe42a833c52827d19af92f65f83a0bdc77f"
+    "date": "2026-12-19",
+    "hash": "3945ceb32e37602a41035835eb8f4a335e860479971b59351164a12c2b4478ff"
   },
   "/homes/bhm-295-1-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "7cfd6d1ac91960992396386de701601daa411fa238cc4e72cfad790108b8d3ee"
+    "date": "2026-12-19",
+    "hash": "e004c04fe017bd7614327d9f01c3d0d2ce8ab5797e2cd2ed73bae2ad48b40163"
   },
   "/homes/bhm-296-2-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "726b6376decf96c7c75d50bcddbdeb8430006279d09f4c437d8cf90503990ffe"
+    "date": "2026-12-19",
+    "hash": "52c39d69c35cb5f60b4bbf050ab3402bc70205329954347c59e0766045b5e772"
   },
   "/homes/bhm-297-3-bed-house-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "f8cc046982c52174222f24455cd36b50071c7e5e22d784246c26d50cf1fe08b6"
+    "date": "2026-12-19",
+    "hash": "ef7a53803b3c50ce02c8aabcdb2208f481145235680030cc0a5ed88e99c987bc"
   },
   "/homes/bhm-298-1-bed-condo-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "bb6a00e2229ee84b677128fa9c4b5e28c4e9e31a03f12f0bf8773fb793b4b564"
+    "date": "2026-12-19",
+    "hash": "0c6baad6c148bcdc3993c32a274ed34da070dfeb37517fe674e9bd1858ba13fc"
   },
   "/homes/bhm-299-3-bed-condo-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "4c19ecd1312b0ecc70e71d73b84863d3ce0afd85636f0e4b53f1f69982503a01"
+    "date": "2026-12-19",
+    "hash": "cb44aa93906f1a3ed928fbd3829bcdef0b627cb08d7e8c9411cd399bddaa77c5"
   },
   "/homes/bhm-300-4-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "fda56a490f8f99a5af5272cb64773e692a073d7003c4658d52f0fec6f30b4b3e"
+    "date": "2026-12-19",
+    "hash": "68a4deaafacf818a0f27472ec039845cc970bbeb22a5a2493d22cbec1f22322c"
   },
   "/homes/bhm-301-1-bed-condo-doral/": {
-    "date": "2026-12-07",
-    "hash": "59da935e0cc40d0cb6757a90712b837526018ca2492fc41ef16a350ebedf5532"
+    "date": "2026-12-19",
+    "hash": "ca9395fd9b5ed09aa3ab4eb8e2a61391d234145651c3c15e730b70001999a53d"
   },
   "/homes/bhm-302-4-bed-townhouse-doral/": {
-    "date": "2026-12-07",
-    "hash": "a38089a7cbb8fc467b4180ab9278087c49d2372bf3897cdd73a87e044b5675cd"
+    "date": "2026-12-19",
+    "hash": "f69210ba14a92e8fc2d6a0ea39190f6230fcbe63d28f4d2869479107754b131e"
   },
   "/homes/bhm-303-5-bed-house-doral/": {
-    "date": "2026-12-07",
-    "hash": "e6883f2a35b678a5f36a38f558f1b113a4249363aa0c2856a98a76751333441f"
+    "date": "2026-12-19",
+    "hash": "78224c054405f55c315ab16b1a8ee75b65b74fbb798a7a8c5ccb3f3aae9193b9"
   },
   "/homes/bhm-304-1-bed-condo-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "9d92a59386aa71f1b17bc08e84c993cb99975994a0915b7646bb4160e4ad2bbd"
+    "date": "2026-12-19",
+    "hash": "7107d8dff8e357b210b0a93e43ce8e47fe916a5e2d1731b04a3534c0d0e10412"
   },
   "/homes/bhm-305-3-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "560d6d6df6b93de562de7fa39e62c0deee2b9cadc9dbf825554b58bedb87e35b"
+    "date": "2026-12-19",
+    "hash": "7457f1e90b0d650e5d9dff4c049414b6d87ca0a78800e167a5f9cc41ec0b8636"
   },
   "/homes/bhm-306-3-bed-townhouse-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "bab7c67317b4694a893537d1d9979a9b13adb32d5a5d74d1e1786644520c16c7"
+    "date": "2026-12-19",
+    "hash": "e132799f1f1c94edf85bd8125988174836bcf105a194440937df62f35830a2c3"
   },
   "/homes/bhm-307-1-bed-condo-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "0ca611c231aacaef40a98b8673a827dfd8db9dab4189b74bbdfcc20143f70bb3"
+    "date": "2026-12-19",
+    "hash": "a2b39cba12afea4ee2be4b7a214fcc83c7f4ff5de54aa6abf4cfb7cf78a19c23"
   },
   "/homes/bhm-308-2-bed-condo-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "1495cb8d5ac03dd16d5b292ce73c748aaea88233030d42ed62624c18c677ee75"
+    "date": "2026-12-19",
+    "hash": "68f051cf859eac638d434e7365d12fd791c55e899dd67ecdeb67919eea3cae54"
   },
   "/homes/bhm-309-4-bed-house-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "f4d6fd2e560f49ae5bf3a48b81f53b23cc91b82886e54f7143d79a3b304bb440"
+    "date": "2026-12-19",
+    "hash": "a7ecc13a21fc2d055ba7beb8179365646ab3a9ea77629c048db1a0af99a0733c"
   },
   "/homes/bhm-310-1-bed-condo-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "3d997d6f9c751a0bb70ad5384e41fc5f43ed724801e97258cc299fa71eacd572"
+    "date": "2026-12-19",
+    "hash": "b59b8230c04227d1b7bb2848b8d79c7415642d1f8266a7144f37ca1ac3a26ad6"
   },
   "/homes/bhm-311-4-bed-house-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "71e3355182da0e0427dce335a22d10f04f13ebaa07db9a54e9a1b8fcd7616720"
+    "date": "2026-12-19",
+    "hash": "1aaa3d02e1788d355aba6111e660b49a3e76646ce351626d2c3254ae86de5c55"
   },
   "/homes/bhm-312-6-bed-house-venetian-islands/": {
-    "date": "2026-12-07",
-    "hash": "ea68a6a462d9b60e36b08cb26143119517b8183e303ebea302f463c32e303e95"
+    "date": "2026-12-19",
+    "hash": "a89a018e96cacb69b3d2a1e664b0cba01c390032afca830d0d554a966babb52a"
   },
   "/homes/bhm-313-1-bed-condo-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "1cddc9a5b37faa1f8b4f05aebaa7cffe7606f73f44ce6859bb3999689c33d044"
+    "date": "2026-12-19",
+    "hash": "63e7e333a0c3bb28b987f205145c51d8a7f3e5395723e3a1a3e11917a7786d51"
   },
   "/homes/bhm-314-3-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "a8052e66764738fdafffa420eb0fcf38fabc02e4a43746b35915ca683a7a2fd1"
+    "date": "2026-12-19",
+    "hash": "8bbff23d40ce08e2bf99732f737a639d82ad96c07e0b3898d0c77a9f56376401"
   },
   "/homes/bhm-315-4-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "1c633932652e26ab7c96ee78bf80f132d46c6e0028b8a5f0ad38b4e738e28530"
+    "date": "2026-12-19",
+    "hash": "f57fd8b708eb46f3a010cca61034b39e4516097c4e34e93d03e3ef151445d4bb"
   },
   "/homes/bhm-316-2-bed-luxury-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "2c6f9a1f3834f994cd2c1ed09a7e28e2bf31a1580cc0b6745a15fa6297d5f013"
+    "date": "2026-12-19",
+    "hash": "1b121f9866e97df23894e3a90a7e03cdb2a0ad5b0363a128bbaf6e6d6a87c0ee"
   },
   "/homes/bhm-317-2-bed-townhouse-doral/": {
-    "date": "2026-12-07",
-    "hash": "9d73ff8db02087d9a9d8652e61be689359c77990bd6b842da14ab6ff1bfb3b09"
+    "date": "2026-12-19",
+    "hash": "15e9a84076c6d18d7c78848b29e0348afa3b6f8ed05fdf594d6a52b5e7bc0726"
   },
   "/homes/bhm-318-4-bed-house-doral/": {
-    "date": "2026-12-07",
-    "hash": "38b80dc69bac670da39d4a0b75b2d478effc1310e8293f390804bb8fe7e31d04"
+    "date": "2026-12-19",
+    "hash": "c90363f156eff234d0172bf6d7076276f064a79eb1e3bab07f8b4366abe6a499"
   },
   "/homes/bhm-319-1-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "3438b4e8a0ea4cb82ea7c7d82733ad26248e523960f3b5de571e202027ba97cd"
+    "date": "2026-12-19",
+    "hash": "63bf0fc445c812a0012410e06814b6e75b01db2fa68fe2ba0b2b9e64cb2be24b"
   },
   "/homes/bhm-320-3-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "9bf878d98f8e1ecc5586740f904a4d3b8f7b2fb8ff4eab53aa79cecdfe4a5114"
+    "date": "2026-12-19",
+    "hash": "7510b170d7187091ee73d3c06d39d7920f96854d463427061e76b46018772d80"
   },
   "/homes/bhm-321-2-bed-condo-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "10cb1bfbd05fd15aa0fdc46cc37d9d40e77e4bf1b25e4b742455a84f86b90933"
+    "date": "2026-12-19",
+    "hash": "f8bb85f8c480fba6edae3926795aed13ac3bf62b7be4d304b09f5090f7da4535"
   },
   "/homes/bhm-322-3-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "7e5635fd22c6e508a526d06e1270d4674a3d9e20a3ad30a9386d02061f4b4bfe"
+    "date": "2026-12-19",
+    "hash": "751c8a410e1914603bb2a519e48807e7f70a48198dc3c857cd707a33666b8f17"
   },
   "/homes/bhm-323-5-bed-house-miami-lakes/": {
-    "date": "2026-12-07",
-    "hash": "95514fa934c59bdc9882e5ce038aee8cbb3903a42add206e9a0637d115643410"
+    "date": "2026-12-19",
+    "hash": "e111c83b14a667508783a05ac545853f050c5d0b8dc1d33936d81b50ee778419"
   },
   "/homes/bhm-324-1-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "ba1073cfeacb33d2edf139cb4415a590a7994f8d8c245443cba6397381192a05"
+    "date": "2026-12-19",
+    "hash": "c12d0e1e41772a69ef6cbcae025af09656b8ea3516119d1596cef129f0b8e9f7"
   },
   "/homes/bhm-325-2-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "f7229663dfd0a18f93fa3b33d56854ad27fbecbed75bce3d8796df6093b31933"
+    "date": "2026-12-19",
+    "hash": "f9b40af1ee1fa528eb2d14e3bd0f854356f8d0a2787c5adecd77fbbdfbcccfc9"
   },
   "/homes/bhm-326-3-bed-condo-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "d6ae88ce547207a65c0ca148298f7da3743fefb9c2bca03840b365a06470ccac"
+    "date": "2026-12-19",
+    "hash": "0bc4efc782b5192b18162360a4422b5813ddd68112eeed329b0f0794d2b2d27e"
   },
   "/homes/bhm-327-5-bed-house-north-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "f13eec822e2c1b0ebd8b00d33005e5ff81de29d2197cb6641cf2afb26162f387"
+    "date": "2026-12-19",
+    "hash": "3fa11d86a2d25649b38f7879ef7a39774b549b60933248eb8c7e58a90693175b"
   },
   "/homes/bhm-328-3-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "79334793ac0907507ae34ce2f4a20c3f2c1fc9ed6eae5e5773de651b2b228891"
+    "date": "2026-12-19",
+    "hash": "3652344f73367ffa154d7558d0a0144158907017617b1ae6df98cb74ae26755d"
   },
   "/homes/bhm-329-4-bed-house-miami-shores/": {
-    "date": "2026-12-07",
-    "hash": "6a8d08a63da25f2079f4da63dce251b8553d237d5d175f0094d86e1050f57236"
+    "date": "2026-12-19",
+    "hash": "566c672dc34d6ad6b6cf02f9081fa98cc4f65f2310e9000cd7b8e96effc519d7"
   },
   "/homes/bhm-330-1-bed-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "c1c414e939b72871d0f76051ee741aec137bbd0fcf704faf9b682bfdf66f3541"
+    "date": "2026-12-19",
+    "hash": "c8d8b50edbae4540c6868ebcc7947c9d3fdad85230e2374f6a20156bdb9e3388"
   },
   "/homes/bhm-331-4-bed-luxury-condo-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "f4b6e03f4bd81cfad29cce09dce7aa39d2adb9e316796296a12c1b7b3ff23b53"
+    "date": "2026-12-19",
+    "hash": "9ac37793fc908f615a861098bdb7748efd6913047d561ba5a7d6e9f0f60bff8d"
   },
   "/homes/bhm-332-3-bed-house-surfside/": {
-    "date": "2026-12-07",
-    "hash": "3c4b3ad357d0d2dc906c7c1a05adde7022c154a729ff931e8675ec1bc18ad017"
+    "date": "2026-12-19",
+    "hash": "f4783c21792b107a5769ed995f676b3c9e10e191f3bebaf0c3da4d4fe06d4a91"
   },
   "/homes/bhm-333-5-bed-luxury-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "b1b2a8f2926e8e41c6afe6c0938d1a2383504694fd5b469dbb08869ad4c48906"
+    "date": "2026-12-19",
+    "hash": "d0c3efd09fa777634f623c2e5cdd7c9cac7843a4841be7f01f2f7040de125f13"
   },
   "/homes/bhm-334-4-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "774c3771f1f8f9912a503ff0b50f05183bfc40c29f9177e62c7379ca725e3f66"
+    "date": "2026-12-19",
+    "hash": "291020f6e637fb40c71404db9f2d93f9fdf1784e1255523e225ac7bf853b03ab"
   },
   "/homes/bhm-335-5-bed-house-upper-east-side/": {
-    "date": "2026-12-07",
-    "hash": "747017648d9753f9dcf2f35bf38cafdee0034281a446e6a713f7725091151785"
+    "date": "2026-12-19",
+    "hash": "7f802615ab032190ab76e768b16e67a24213602affb947964e8ef45715c5aa41"
   },
   "/homes/bhm-336-3-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "8a87dae0bedce82bdfab7ef59982b52e79e77ef1f9038505a8084b247359efe9"
+    "date": "2026-12-19",
+    "hash": "c451541f30d788d6700b1c8ace473fc8ada06838dff2f8efaf603e5a832d389b"
   },
   "/homes/bhm-337-1-bed-condo-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "2267c190672d6e597bff08d261e88e6c9c6b9233c76bcfb7b583cface82a5ec7"
+    "date": "2026-12-19",
+    "hash": "106e4f79e4cbcfe7773fc21697298d29ee803b6d9c737fbcd2b461d29fa0b2a2"
   },
   "/homes/bhm-338-studio-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "0f4a918ebe4da33af2535c084dc7012962a246c618c7680c8f1241a4fc8f91b1"
+    "date": "2026-12-19",
+    "hash": "bff74505883b8ea218480cf25f885b18a24ee31a61794999faedbb1b1eebebc7"
   },
   "/homes/bhm-339-1-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "91ed5ca60ab0a9a6842b8f9576290a56929e5a27532d7f2a39bf35625d97b3de"
+    "date": "2026-12-19",
+    "hash": "22539028bedfa36ea235562efba0945f9069ff3835b62b0e91f74353dc6528c5"
   },
   "/homes/bhm-340-1-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "94e95c097331de1e9c26d58d8cff526010862d5850f577e20d7549a47fc0d2bf"
+    "date": "2026-12-19",
+    "hash": "f59c00eb650e823d5f26923224e802a4756118920a28bec0bd6ddb5e1020fd02"
   },
   "/homes/bhm-341-1-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "ee33e99b1816950b5b0397f9c0a9928e8b3e912f9d72b01d018cb0b81ea65ae3"
+    "date": "2026-12-19",
+    "hash": "d34e81e847e6b386c4b14e381e43e1c48cd7b6670268bf6af8c14f3e3da03a4e"
   },
   "/homes/bhm-342-1-bed-condo-brickell-bay-side/": {
-    "date": "2026-12-07",
-    "hash": "0d565f29d698189c31cd53c1325da5b0e58d1bcb4763f740d774111194763ec5"
+    "date": "2026-12-19",
+    "hash": "0aa5bf044539420f4e13b767da4717e69427ea0448f306132e4ad6946d62a9e5"
   },
   "/homes/bhm-343-1-bed-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "9034da9442a3304e747fd5d713090450674b2e851f0cf4b3435fcd6653237f9d"
+    "date": "2026-12-19",
+    "hash": "a723cbc518f68bf1301acfec0773ffa742e14102a746f571f3cf7f2b8694a8cd"
   },
   "/homes/bhm-344-1-bed-condo-key-biscayne/": {
-    "date": "2026-12-07",
-    "hash": "3ef1d2c4aa86c7aa4fec8dff47cd4e34a9b832fa85049566a3adf2f516b3bfb5"
+    "date": "2026-12-19",
+    "hash": "df63771d6c0385935d5f832137c4c39ddca15b8a4477fbcae50793dbfdc0db66"
   },
   "/homes/bhm-345-studio-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "ad870a8fbea644597043d44f50b1c6dc61eab404c9ec4ec6385e96480e88494a"
+    "date": "2026-12-19",
+    "hash": "ef6d4a9ae4608b8a0a18ad7925a01f6fecb5bd1495028b005a3801797db7a9e9"
   },
   "/homes/bhm-346-1-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "ac81f7afe6288c7418257fdce2ce540625363d953929605e2d8ef015cbcf9ec7"
+    "date": "2026-12-19",
+    "hash": "7164489488fe0b6fdc8a8ad90ab8e1c0acc9584ef0dfe5137eaee601b804bfea"
   },
   "/homes/bhm-347-1-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "eb48e4e9edbe9b35a28e3145f7320c7a47e5c3a00a2177c6344600b5f782604b"
+    "date": "2026-12-19",
+    "hash": "1d4ba8b1e3096cbddfcbc9ed1884df26b95f314700c6ed224ca8cb6f027e9cbb"
   },
   "/homes/bhm-348-1-bed-condo-coral-gables/": {
-    "date": "2026-12-07",
-    "hash": "c51b57f440def21eadcba95d83ef16cefef6d750bb5d0baab085f6ac025bfb30"
+    "date": "2026-12-19",
+    "hash": "cc9108f1360fc2b125b9453b3f8c9ac66fdd1129dff0cb1f2e5921b873ffd068"
   },
   "/homes/bhm-349-1-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "b2d7c60b5de142d3689a1bf4cb1520d3149ef6cd28d1088d9e3c922286453e1d"
+    "date": "2026-12-19",
+    "hash": "0c41032878720a9f982411d2335867ac89559bafb9d15c6bf60cfe703060faef"
   },
   "/homes/bhm-350-1-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "31ccdf79a549925f65923081c310c73c55023019505a308ff17537016e71f43f"
+    "date": "2026-12-19",
+    "hash": "552fe0022371e97c50bc13375d5c15aaea05e7c73f1bd5b12f3fe9d09a7dfd74"
   },
   "/homes/bhm-351-1-bed-condo-south-brickell/": {
-    "date": "2026-12-07",
-    "hash": "cc3b68807e5ec34e355728fdc1a6c9c36a069fe42e795ff0774ea6aa980a9c75"
+    "date": "2026-12-19",
+    "hash": "cfe88b73b7e5f5ca8223fd3d95f741a251e5e274676971c3e5ab4d6cbd5a3811"
   },
   "/homes/bhm-352-studio-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "6fdebd6a4b81651cf914564a3640f9c79e871729058b21d00414ba52b61891c4"
+    "date": "2026-12-19",
+    "hash": "10f3fab4a3a98d35c8ba12c577c8ecdbb54816ff6e7b9a7f8de1ad9627f5c16e"
   },
   "/homes/bhm-353-1-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "cfee5833bf3dfa538d3ff4aecdecb14669e4b60644f888a16eb40da585258fcf"
+    "date": "2026-12-19",
+    "hash": "a27fbbe30588aa011c52e885eed09589e073fe2b759683f917aceeface8cd7a9"
   },
   "/homes/bhm-354-1-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "63ece1a142bfadc81b681fe5dffd3a7923fee25ba89be38e50bab0445bd6a27c"
+    "date": "2026-12-19",
+    "hash": "37e63f9d2351949b1442961a665c0d0d03ad67a37fa90fb9cbd6d6c7c97db026"
   },
   "/homes/bhm-355-1-bed-condo-sunny-isles-beach/": {
-    "date": "2026-12-07",
-    "hash": "3bb50485c95766ae7fb6d655ae529ee6b80762f9bb43fcdd38f4beefd811059e"
+    "date": "2026-12-19",
+    "hash": "27d66bdf1351c93e506d75046f695602684520ef25ced9f4fc364c386b33b0c4"
   },
   "/homes/bhm-356-1-bed-condo-surfside/": {
-    "date": "2026-12-07",
-    "hash": "2aeb498318cfd73342744eafe7154b63b1138827d67efd33fd571566135c4063"
+    "date": "2026-12-19",
+    "hash": "b0f15fc60a29f616142a0cf11a33450d26d9f31bc314965e438a8fbb9cf5361d"
   },
   "/homes/bhm-357-studio-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "a6b5aae3131a3566a647568b39993e8ee4acce507e81a04189d20301803e17de"
+    "date": "2026-12-19",
+    "hash": "4068615a7c286506e0b2decb7c62bba453d13216bec9a8359f9536c5fdecd461"
   },
   "/homes/bhm-358-1-bed-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "f705c82f1d759209bbe302a30071d1edd85ea1a3ef2ac73441a176cccb2ff04b"
+    "date": "2026-12-19",
+    "hash": "831297ba6c47f6aef4bd3a0c6d01393e02e5f366b4431b97c50253de4d0abb82"
   },
   "/homes/bhm-359-1-bed-condo-bal-harbour/": {
-    "date": "2026-12-07",
-    "hash": "be0bfb721085b64eb9a88541bfc585368e8cc1606d7cd105b8201bc9b951fd92"
+    "date": "2026-12-19",
+    "hash": "46c6cded4753a6744c81a0ee426f914570631a808572b8b19cd1e59b9889f4b7"
   },
   "/homes/bhm-360-1-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "53722f32de34138cb086d849784fea9c8df5fc1c5dffb19ec81f7008a18dc138"
+    "date": "2026-12-19",
+    "hash": "6b535d201f829bbf4a9473c64ba755744719495a2e75297afe507557f8813a24"
   },
   "/homes/bhm-361-1-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "e345054de02887253174ba328480d52567e93d690928ff288c5f096cfd51a4bf"
+    "date": "2026-12-19",
+    "hash": "11982aa67fefe21a0a7949ddc88e67d6efd2ff93aa0e0508f8edddece051f8ad"
   },
   "/homes/bhm-362-1-bed-condo-aventura/": {
-    "date": "2026-12-07",
-    "hash": "6c384b786fb13bb0f4a6ddaf556ea65f25149427fa419fb9c63f7683e5bc35f0"
+    "date": "2026-12-19",
+    "hash": "3e40c24b494ad322f92e532fa03dd49bacc4838a15fdfafb21d978dc0b389965"
   },
   "/homes/bhm-363-1-bed-condo-brickell-key/": {
-    "date": "2026-12-07",
-    "hash": "0027287a0b657e909ddfff674a4a55311e820727e7600cb8d1cda80fc0e25bf8"
+    "date": "2026-12-19",
+    "hash": "d9bf092921092aa4f747dda40fa302b67f8e31915029afb593aec5e74223e042"
   },
   "/homes/bhm-364-studio-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "c95e85203e517bc44a7c397c14fab8df0dd9f78e6abb89653552573c7acae11a"
+    "date": "2026-12-19",
+    "hash": "ee96ee032f97467c32f55461ef191529ebd04995375e69b9b03c5d299062bd9f"
   },
   "/homes/bhm-365-1-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "35d3ec7eea3bfc51900f044f5542f1f526e036c08517c00c2304b74bf9eb65b0"
+    "date": "2026-12-19",
+    "hash": "c0b33e4776126d193a865ccbd5079474da41dc10eb61a3763ebe867875691230"
   },
   "/homes/bhm-366-1-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "12df06b20540f8fb419ed4630819582ac9d9ae208d864c658f95db6b723c6615"
+    "date": "2026-12-19",
+    "hash": "bc8d26a3b902332bd71d96059a364c056f058827ff0c7bb2220cd55953850051"
   },
   "/homes/bhm-367-1-bed-condo-edgewater/": {
-    "date": "2026-12-07",
-    "hash": "235705c80f9b6323e0a7125a4c6714803b174a72b467fdfdc2e07652d46ec9b9"
+    "date": "2026-12-19",
+    "hash": "c6792947e42f6d5f68c4ebc37f96ebead8d717d54ffbe58ddd7de68030d16c09"
   },
   "/homes/bhm-368-studio-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "9a3e10f43019f067acf73ad24a66db8e4f743b9dbaa70d34298c940663fa428c"
+    "date": "2026-12-19",
+    "hash": "21757eadcc122cefde8af6abd2ea784b91bc4cbd7eaa438596966aada1fb51f4"
   },
   "/homes/bhm-369-1-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "f3b0ea3aaf06fd1a2ffe6b92f75ccef007de4d55e110bc45a947a3b31330e826"
+    "date": "2026-12-19",
+    "hash": "d1725337334e1aed0b4369c5a7e11c6ef30a780f9d000478ea2f660d75ce1133"
   },
   "/homes/bhm-370-1-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "272edee9ccb2422f0787133774c5f9041814b3fa97294024b806429baff15623"
+    "date": "2026-12-19",
+    "hash": "cac170f1da8a44d46209e0861c201ab8029b3fb996c56370ea6f7890838ce848"
   },
   "/homes/bhm-371-1-bed-condo-miami-beach/": {
-    "date": "2026-12-07",
-    "hash": "db28e1e29b2f9bf004a68b47a8eaae7ad9172778e2d4da476a0534dd6726203b"
+    "date": "2026-12-19",
+    "hash": "e01a7d14991b13bf9d65954c0b5b62cd30fa64fbb660114b47afea9bf8f4060f"
   },
   "/homes/bhm-372-1-bed-condo-west-brickell/": {
-    "date": "2026-12-07",
-    "hash": "11efa1d918f24025e1deed6528ad0e082cfacd7e79c0fc9ea0a2471581f64d50"
+    "date": "2026-12-19",
+    "hash": "82f4ec000f879744e51dc3bfd786dafd49ea311aea5cb313e2ac4ed8b42fde9d"
   },
   "/homes/bhm-373-studio-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "697459b29ac4e0d7b78b89973e3f5a229bb17d5005a8f7a225c026ab328389f4"
+    "date": "2026-12-19",
+    "hash": "83b319e58aed1f33911426b3ef56dff92e05393533ee8c9e5b8be8055d67891c"
   },
   "/homes/bhm-374-1-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "60c3d12876d33b0f57474ab3ce25d71edf04d8b41c58c9c692a64af2a804a775"
+    "date": "2026-12-19",
+    "hash": "0614cc1751006158e870e057d1772b70ced8c5fb984b59289db16c98e0f5dc70"
   },
   "/homes/bhm-375-1-bed-condo-midtown-design-district/": {
-    "date": "2026-12-07",
-    "hash": "d4d0c3fb557a3c9aeb99fa071ee7e60886146edb1b458c817a0f9fdc4a588e48"
+    "date": "2026-12-19",
+    "hash": "b7408efb5491eb829ea41e96ef64678d44a6df24cb2c98cd2ff1d64d0c758c3f"
   },
   "/homes/bhm-376-1-bed-condo-wynwood-buena-vista/": {
-    "date": "2026-12-07",
-    "hash": "dfca61f2dac39e3f13329b545981e94d624b96ba4d29e404dd3c584ae80bc093"
+    "date": "2026-12-19",
+    "hash": "b1a89710bc9a03a75aaaec60bb467dbfbe3503065f028400aa2eb3cf4fa63c32"
   },
   "/homes/bhm-377-1-bed-condo-the-roads/": {
-    "date": "2026-12-07",
-    "hash": "26eb016cff0a8db237f8ddb53555e89cf723ddc87720ef5216773cff15035a1f"
+    "date": "2026-12-19",
+    "hash": "a287d7286de0f7374484806b9ad85b2bfb4279937ac873b20b9189c15f892313"
   },
   "/homes/bhm-378-studio-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "228d26b819ba45d9ed9f72252cc224086915bb711a1abb048568c2975b6ad6cf"
+    "date": "2026-12-19",
+    "hash": "bb0ac747ea22d561ee8703575f132f262c05c4d3450d5dce2f5cecb8de3a6e95"
   },
   "/homes/bhm-379-1-bed-condo-brickell-financial-core/": {
-    "date": "2026-12-07",
-    "hash": "ceff62b28392489fc0be562c693ad244740779e899b058471fdafca7da147679"
+    "date": "2026-12-19",
+    "hash": "4e887c8eeefe1c4d27950274e53dc69f6ac2bd2d403f1baae47793d6d280e3f8"
   },
   "/homes/bhm-380-studio-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "a9b417397ff24123a2dc23c994150e58005bd0bc8c414dadb9476f3ed343e3d0"
+    "date": "2026-12-19",
+    "hash": "cb825f40d8e3c28e81edb620a60c9d53083cc7f65584b2875e8dee6a19b11cbb"
   },
   "/homes/bhm-381-1-bed-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "e4379a58f7137ce75de7e6edcbf35aaa5e8c84051b4cca844433ec128e392417"
+    "date": "2026-12-19",
+    "hash": "c04d9aa1b3d5d0732d3defa62fd18ea686d87b9791663da60d34c6804220ea25"
   },
   "/homes/bhm-382-1-bed-condo-downtown-miami/": {
-    "date": "2026-12-07",
-    "hash": "d7f951e8841389e5fe980a18d5cf6096db2cc606e7f660b9f95e622c749c7ddb"
+    "date": "2026-12-19",
+    "hash": "964654cb1baaf6b21e3394f47de523046f70dc0d6dd6eb42a7355a9431c560ad"
   },
   "/homes/bhm-383-studio-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "936a81694898f56ee17f71c52b871ae8fa274af7103f9c9570b98a19ee26be02"
+    "date": "2026-12-19",
+    "hash": "3b1558cc577decf88b9d0c3e754cfb89c239f527fe44fcdf1c811e2ef56b228e"
   },
   "/homes/bhm-384-1-bed-condo-brickell-river-side/": {
-    "date": "2026-12-07",
-    "hash": "eb3794b7f751f9e805b211a835335784a31711bc371a8c2183f40cc3f5597707"
+    "date": "2026-12-19",
+    "hash": "a53cd2a7472de09a76dbd6ca1bbd63106b4dad3ce0b620405987ebf049404f90"
   },
   "/homes/bhm-385-1-bed-condo-coconut-grove/": {
-    "date": "2026-12-07",
-    "hash": "8221334773aa5615e8b30e7a349c0b87f8c59372ef1c4cf94cb1fc554d14a0f2"
+    "date": "2026-12-19",
+    "hash": "bf7029f2b6a6bc998d6fd11ad91e226c5a8d9fa6862fb724e9513b616f2cff42"
   },
   "/homes/bhm-386-1-bed-condo-hallandale-beach/": {
-    "date": "2026-12-07",
-    "hash": "c4de7bde34a04db4616e493c6e15f342111997cb4e7db90e6dcb8bd7fa7261bb"
+    "date": "2026-12-19",
+    "hash": "d351747dee3a24ca307b90f1e7a1bc2278cc67d07516da542c912dc1d559ea78"
   },
   "/homes/bhm-387-studio-south-beach/": {
-    "date": "2026-12-07",
-    "hash": "8436488b8f06216a392d868282ce7a683c1800c26a3e2f7a6bc3891ee10ba478"
+    "date": "2026-12-19",
+    "hash": "9e6efa6e083e604caf0e1eff1db8c29d7041a868e504111dd8c27a5c4990bca8"
   },
   "/homes/bhm-388-studio-hollywood-beach/": {
-    "date": "2026-12-07",
-    "hash": "4926cfa4d7c5e3fa37c7a0176213addafd95b267a01267a00099062953076ec7"
+    "date": "2026-12-19",
+    "hash": "20364ee24a842f440712bb5c7776db4db96fa1a36ae4bbdbb7c0eae9292fdf3d"
   },
   "/homes/areas/miami-beach/": {
     "date": "2026-12-05",

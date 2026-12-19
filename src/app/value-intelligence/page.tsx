@@ -4,6 +4,7 @@ import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { BannerPicture } from '@/components/BannerPicture';
 import { InquiryForm } from '@/components/InquiryForm';
+import { PageFaq } from '@/components/PageFaq';
 import { areaBanners } from '@/lib/area-banners';
 import { site } from '@/lib/site';
 import { CAR_FREE_PATH } from '@/lib/research/car-free';
@@ -43,10 +44,17 @@ const today = [
   { href: CAR_FREE_PATH, title: 'Car-Free Living Index', text: 'Neighbourhoods ranked by walk access to rail and daily needs.' }
 ];
 
+const faqs = [
+  { id: 'faq-what', question: 'What is Value Intelligence?', answer: 'A set of tools in development for comparing what a budget buys across Miami: price per square foot by area and layout, total monthly ownership cost and side-by-side neighbourhood comparisons. It is not live yet and shows no sample results.' },
+  { id: 'faq-now', question: 'What can I use today?', answer: 'The homes-by-budget profiles, the neighbourhood price pages, the ownership costs and property tax guides and the Car-Free Living Index already cover parts of the same questions with typical bands and their data dates.' },
+  { id: 'faq-data', question: 'Will it value a specific home?', answer: 'No. Like the rest of the site it will work with typical bands for an area, layout and floor range, with the source and date of each figure. A specific residence is checked only after an inquiry.' },
+  { id: 'faq-notify', question: 'How do I hear when it launches?', answer: 'Use the form on this page with your budget and the areas you are comparing. You will be told when it launches and can ask for matching options in the meantime.' }
+];
+
 export default function ValueIntelligencePage() {
   const b = areaBanners.downtown!;
   return <>
-    <StructuredData data={pageGraph({ path, name: title, description, trail })} />
+    <StructuredData data={pageGraph({ path, name: title, description, trail, faqs })} />
     <div className="wrap vi-page">
       <Breadcrumb trail={trail} />
       <section className="vi-card" aria-labelledby="vi-title">
@@ -81,6 +89,7 @@ export default function ValueIntelligencePage() {
         <div className="index-links">{today.map(t => <Link key={t.href} href={t.href}><b>{t.title} ↗︎</b><span>{t.text}</span></Link>)}</div>
       </section>
     </div>
+    <PageFaq items={faqs} eyebrow="VALUE INTELLIGENCE / QUESTIONS" heading="Questions about Value Intelligence" />
     <div className="wrap disclosure">{site.disclosure}</div>
     <InquiryForm intent="value-intelligence" heading={earlyHeading} description="Tell us your budget and the areas you are comparing. We will let you know when Value Intelligence launches and can share matching options now." submitLabel="Notify me when it launches" />
   </>;

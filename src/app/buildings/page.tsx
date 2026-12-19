@@ -6,6 +6,7 @@ import type { AreaKey } from '@/lib/market-segments';
 import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb, ReviewedBy } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
+import { PageFaq } from '@/components/PageFaq';
 
 export const metadata: Metadata = metadataFor('/buildings/', `Brickell Condo Buildings: ${buildings.length} Guides, Fees & Documents`, `Compare ${buildings.length} Brickell condo buildings by neighbourhood, with typical nearby prices, association fee notes and the documents to ask for before you make an offer.`);
 
@@ -24,8 +25,14 @@ function byArea() {
 
 export default function Buildings() {
   const groups = byArea();
+  const faqs = [
+    { id: 'faq-what', question: 'What is in a Brickell building notebook?', answer: `Each of the ${buildings.length} notebooks collects general facts from the linked project or developer source, the residence type, the neighbourhood and the questions to bring to a viewing. Typical prices come from the neighbourhood profiles, not from the building.` },
+    { id: 'faq-listings', question: 'Do the building pages show units for sale?', answer: 'No. They are editorial notebooks without live listings, unit availability or asking prices. A specific residence is checked only after an inquiry, against current documents.' },
+    { id: 'faq-documents', question: 'Which documents should I ask for before an offer?', answer: 'The association budget and reserve study, the milestone inspection report where required, recent board minutes, any special assessments, the rules on rentals and pets, and the insurance summary. The condo buyer questions guide explains each one.' },
+    { id: 'faq-choose', question: 'How do I compare two buildings?', answer: 'Start from your route, view and monthly cost limits, then compare reserves, assessments and rental rules side by side. The neighbourhood profile pages give the typical price band each building sits in.' }
+  ];
   return <>
-    <StructuredData data={pageGraph({ path: '/buildings/', name: 'Brickell residential building guides', description: 'Editorial Brickell residential building profiles with sourced general facts and a document checklist.', trail: [{ name: 'Home', path: '/' }, { name: 'Building guides', path: '/buildings/' }], kind: 'collection', items: buildings.map(b => ({ name: b.name, path: buildingPath(b) })) })} />
+    <StructuredData data={pageGraph({ path: '/buildings/', name: 'Brickell residential building guides', description: 'Editorial Brickell residential building profiles with sourced general facts and a document checklist.', trail: [{ name: 'Home', path: '/' }, { name: 'Building guides', path: '/buildings/' }], kind: 'collection', items: buildings.map(b => ({ name: b.name, path: buildingPath(b) })), faqs })} />
     <section className="wrap page-header">
       <Breadcrumb trail={[{ name: 'Home', path: '/' }, { name: 'Building guides', path: '/buildings/' }]} />
       <span className="eyebrow">THE BUILDING INDEX / BRICKELL</span>
@@ -44,6 +51,8 @@ export default function Buildings() {
         <div className="index-grid bx-grid">{list.map(b => <Link href={buildingPath(b)} key={b.slug}><span>{b.profile} · {b.area}</span><h3>{b.name}</h3><p>{b.summary}</p><b>Read the notebook ↗︎</b></Link>)}</div>
       </section>;
     })}
+    <PageFaq items={faqs} eyebrow="BUILDINGS / QUESTIONS" heading="Questions about the building notebooks" />
+    <p className="wrap micro">Before an offer, use the <Link href="/brickell-condo-buyer-questions/">Brickell condo buyer questions</Link>, the <Link href="/condo-milestone-inspections-and-reserve-studies/">milestone inspection and reserve study guide</Link> and the <Link href="/brickell-condo-special-assessments/">special assessments guide</Link>.</p>
     <InquiryForm intent="building-index" />
   </>;
 }
