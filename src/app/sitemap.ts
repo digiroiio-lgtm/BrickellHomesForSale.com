@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
+import { alternatesFor } from '@/lib/i18n';
 import { guides } from '@/lib/content';
 import { buildings } from '@/lib/buildings';
 import { publishedSegments, segmentPath } from '@/lib/market-segments';
@@ -16,9 +17,9 @@ import { articlePath, publishedArticles } from '@/lib/origin/articles';
 import revisions from '@/lib/content-revisions.json';
 const contentRevisions: Record<string, { date: string; hash: string }> = revisions;
 
-// Only url + lastmod: each date is the page's own last content change (see scripts/content-revisions.cjs).
+// url + lastmod + hreflang alternates (src/lib/i18n.ts): each date is the page's own last content change (see scripts/content-revisions.cjs).
 // changefreq and priority are omitted; search engines ignore hand-set values.
-const dated = (path: string, date: string) => ({ url: `${site.origin}${path}`, lastModified: new Date(`${date}T00:00:00.000Z`) });
+const dated = (path: string, date: string) => ({ url: `${site.origin}${path}`, lastModified: new Date(`${date}T00:00:00.000Z`), alternates: { languages: alternatesFor(path) } });
 const entry = (path: string) => dated(path, contentRevisions[path].date);
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -207,3 +207,33 @@ export const railItem = (x: MarketExample) => {
   const sc = profileScore(x);
   return { href: profilePath(x), code: x.code, meta: `${x.code} · ${profileTypes[x.type].label} · ${areas[x.area].label}`, headline: x.headline, price: priceRange(x), priceMin: x.priceMin, facts: `${layout(x)} · ${floorBands[x.floorBand].label} · ${sqftRange(x)}`, score: sc.overall, label: sc.label };
 };
+
+/**
+ * Same-layout siblings: profiles in the same area with the same bedrooms and type. Shown side by side so each
+ * profile page states, from its own fields, how it differs from the near-identical options buyers also see.
+ */
+export function layoutSiblings(x: MarketExample, limit = 3): MarketExample[] {
+  const mid = (y: MarketExample) => (y.priceMin + y.priceMax) / 2;
+  return marketExamples.filter(y => y.code !== x.code && y.area === x.area && y.beds === x.beds && y.type === x.type)
+    .sort((a, b) => Math.abs(mid(a) - mid(x)) - Math.abs(mid(b) - mid(x)) || a.code.localeCompare(b.code)).slice(0, limit);
+}
+
+/** Price per sq ft at the band midpoints, rounded to $10. A band figure, not a unit price. */
+export const midPpsf = (x: MarketExample): number => Math.round(((x.priceMin + x.priceMax) / 2) / ((x.sqftMin + x.sqftMax) / 2) / 10) * 10;
+
+const waterWords: Record<NonNullable<MarketExample['water']>, string> = { bay: 'on the bay', ocean: 'on the ocean', 'near-ocean': 'a few blocks from the ocean', river: 'on the river', waterway: 'on a canal or the Intracoastal' };
+export const waterText = (x: MarketExample): string => x.water ? waterWords[x.water] : 'no water setting recorded';
+
+/** One sentence per sibling naming the fields that actually differ. */
+export function siblingDifference(x: MarketExample, y: MarketExample): string {
+  const parts: string[] = [];
+  const px = (x.priceMin + x.priceMax) / 2, py = (y.priceMin + y.priceMax) / 2;
+  if (py !== px) parts.push(`${py > px ? 'costs more' : 'costs less'} (${priceRange(y)})`);
+  const sx = (x.sqftMin + x.sqftMax) / 2, sy = (y.sqftMin + y.sqftMax) / 2;
+  if (sy !== sx) parts.push(`is ${sy > sx ? 'larger' : 'smaller'} (${sqftRange(y)})`);
+  if (y.floorBand !== x.floorBand) parts.push(`sits on a different floor band (${floorBands[y.floorBand].label.toLowerCase()})`);
+  if ((y.water ?? '') !== (x.water ?? '')) parts.push(y.water ? `is ${waterWords[y.water]}` : 'has no water setting recorded');
+  const ppx = midPpsf(x), ppy = midPpsf(y);
+  if (ppy !== ppx) parts.push(`works out at about $${ppy.toLocaleString('en-US')} per sq ft against $${ppx.toLocaleString('en-US')} here`);
+  return parts.length ? parts.join(', ') : 'matches this profile on price, size, floor band and water setting';
+}

@@ -21,7 +21,7 @@ import { areaDisplay, areaInfo, areaPath, isAreaPublished, profilesInArea } from
 import { areas, floorBands, isBrickellArea, layout, layoutWords, priceRange, sqftRange } from '@/lib/market-segments';
 import { CAR_FREE_GUIDE, CAR_FREE_PATH, carFreeArea } from '@/lib/research/car-free';
 import { marketExamples, profileTypes, snapshotDate, type MarketExample } from '@/lib/market-examples';
-import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileSearch, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem } from '@/lib/profiles';
+import { areaGuide, areaTitleName, budgetBand, budgetGuide, isHouse, profileBracket, profileCrumb, profileDescription, profileFaqs, profileSearch, profileH1, profileKind, profilePath, profileScore, profileTitle, relatedProfiles, snapshotLabel, typeNoun, railItem, layoutSiblings, siblingDifference, midPpsf, waterText } from '@/lib/profiles';
 import { CTA, AGENT_NOTE } from '@/lib/cta';
 
 const costLinks = (x: MarketExample) => isHouse(x)
@@ -44,6 +44,7 @@ export function ProfilePage({ x }: { x: MarketExample }) {
   const score = profileScore(x);
   const faqs = profileFaqs(x);
   const related = relatedProfiles(x);
+  const siblings = layoutSiblings(x);
   const [min, max] = profileBracket(x);
   const guide = areaGuide[x.area];
   const budget = budgetGuide(x);
@@ -134,6 +135,13 @@ export function ProfilePage({ x }: { x: MarketExample }) {
         <p className="micro">Sources: <a href={safmr.url} target="_blank" rel="noopener noreferrer">{safmr.label}</a>, effective {new Date(`${safmr.effective}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}; <a href={millage.url} target="_blank" rel="noopener noreferrer">{millage.label}</a>. See <Link href="/brickell-condo-rental-restrictions/">rental restrictions</Link> and <Link href="/investment-properties-brickell/">buying to invest</Link>.</p>
       </details>}
     </div>
+    {siblings.length > 0 && <section className="wrap section pf-compare" aria-labelledby="compare-heading">
+      <span className="eyebrow">SAME LAYOUT, SAME AREA</span>
+      <h2 id="compare-heading">How {x.code} compares with other {profileKind(x)} profiles in {where}</h2>
+      <p>{x.code} is {priceRange(x)} for {sqftRange(x)}, {floorBands[x.floorBand].label.toLowerCase()}, {waterText(x)}: about ${midPpsf(x).toLocaleString('en-US')} per sq ft at the band midpoints.</p>
+      <ul>{siblings.map(y => <li key={y.code}><Link href={profilePath(y)}>{y.code}</Link> {siblingDifference(x, y)}.</li>)}</ul>
+      <p className="micro">All figures are typical bands from the {snapshotLabel} market snapshot, not prices for a specific home.</p>
+    </section>}
     <section className="wrap section pf-related" id="related" aria-labelledby="related-heading">
       <span className="eyebrow">SIMILAR PROFILES</span>
       <h2 id="related-heading" className="lm-h">Similar profiles in {where} and at this budget</h2>

@@ -7,6 +7,7 @@ import { WebVitals } from '@/components/WebVitals';
 import { TrackLink } from '@/components/TrackLink';
 import { StructuredData, siteGraph } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { defaultLocale } from '@/lib/i18n';
 import { homesLive as homesHasContent } from '@/lib/homes';
 import { areaInfo, areaPath, publishedAreas } from '@/lib/areas';
 import './globals.css';
@@ -33,7 +34,7 @@ const homesLive=homesHasContent();
 export default function RootLayout({children}:{children:React.ReactNode}) {
   const email=process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   const whatsapp=process.env.NEXT_PUBLIC_WHATSAPP_URL;
-  return <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}><body>
+  return <html lang={defaultLocale.code} className={`${dmSans.variable} ${manrope.variable}`}><body>
     <a className="skip-link" href="#main">Skip to content</a><StructuredData data={siteGraph()} />
     <Analytics /><Attribution />
     <WebVitals />

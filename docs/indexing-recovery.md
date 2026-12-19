@@ -19,7 +19,7 @@ The content pages are already statically rendered. The buyer guide index links t
 
 ## Verification
 
-Run `npm ci`, `npm run lint`, `npm run check:seo`, `npm run build`, then `npm run typecheck`. Start the production server with `npm run start` and run `npm run check:indexing` in another terminal. The default audit target is `http://localhost:3000`; an alternate target can be passed with `npm run check:indexing -- https://brickellhomesforsale.com`.
+Run `npm ci`, `npm run lint`, `npm run check:seo`, `npm run build`, then `npm run typecheck`. Start the production server with `npm run start` and run `npm run check:indexing` and `npm run check:onpage` in another terminal. The default audit target is `http://localhost:3000`; an alternate target can be passed with `npm run check:indexing -- https://brickellhomesforsale.com`.
 
 The updated production build passed all checks: 81 indexable HTML pages returned 200, each had one correct canonical and one H1, none had noindex, and all were reachable from home through actual server-rendered anchors within two clicks. The favicon returned 200 as an image; robots.txt had no Host directive. The workflow repeats these checks on pull requests and pushes to main.
 

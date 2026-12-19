@@ -26,6 +26,7 @@ No building names on profiles, no street, unit, exact floor, exact size, exact p
 - `npm run check:seo`: title/description length and uniqueness for guides, buildings, profiles, tags and areas
 - `npm run build` runs `scripts/content-revisions.cjs` (editorial `lastmod` fingerprints)
 - `npm run check:indexing -- <base-url>`: every sitemap URL returns 200, self-canonical, indexable, ≤2 clicks from home; one H1 per page; unique H1/title/description site-wide; no repeated H2 on a page; meta description 50–160 characters
+- `npm run check:onpage -- <base-url>`: every page has Open Graph + Twitter cards (og:url matches the page), hreflang `en` + `x-default` (in HTML and sitemap.xml), `<html lang>`, no heading-level skips, 300+ words in `<main>` (trust pages excepted), FAQPage and BreadcrumbList markup, alt attributes on images, 2+ in-body internal links pointing to it, and no near-duplicate pages (exact 5-word-shingle Jaccard ≥ 0.85). Locales live in `src/lib/i18n.ts`.
 
 ## Local use
 
