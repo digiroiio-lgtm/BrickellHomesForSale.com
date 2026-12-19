@@ -13,7 +13,7 @@ import { CTA } from '@/lib/cta';
 
 export function generateStaticParams(){return buildings.map(b=>({slug:b.slug}));}
 export const dynamicParams=false;
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const b=buildingBySlug[slug];return b?metadataFor(`/buildings/${slug}/`,buildingTitle(b.name),richDescription(b.summary,['Source-linked facts and buyer questions; no listings or prices shown.','Source-linked facts and buyer questions; no listings.','No listings or prices shown.']),{article:true,image:`/buildings/${slug}/opengraph-image/`}):{};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const b=buildingBySlug[slug];return b?metadataFor(`/buildings/${slug}/`,buildingTitle(b.name),richDescription(b.summary,['Source-linked facts, nearby price bands and buyer questions; no listings.','Source-linked facts and nearby price bands; no listings.','No listings or unit prices.']),{article:true,image:`/buildings/${slug}/opengraph-image/`}):{};}
 
 const developmentSlugs = new Set(['una-residences','cipriani-residences-miami','viceroy-brickell','baccarat-residences-miami','residences-at-1428-brickell','st-regis-residences-miami','mercedes-benz-places-miami','2200-brickell','mandarin-oriental-residences-miami']);
 const brandedSlugs = new Set(['four-seasons-residences','cipriani-residences-miami','viceroy-brickell','baccarat-residences-miami','st-regis-residences-miami','mercedes-benz-places-miami','mandarin-oriental-residences-miami']);
