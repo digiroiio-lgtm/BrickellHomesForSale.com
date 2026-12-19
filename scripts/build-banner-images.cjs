@@ -5,7 +5,9 @@
 // against the source resized to the same width, so the only change is encoding, not visible detail. The lowest
 // passing quality is used; an AVIF is dropped if it is not smaller than the WebP at that width. Never upscales.
 // Writes src/data/banner-images.json, which the components read to build srcset.
-// Run: node scripts/build-banner-images.cjs   (idempotent; sources are never modified)
+// The home hero sits under a 55–95% dark overlay (see .hh::before), so it uses a looser bar (HERO), a 720px mobile
+// width (412px phones at 1.75x) and slower, smaller AVIF encoding; it is the page's LCP image.
+// Run: node scripts/build-banner-images.cjs [--only=/home/]   (idempotent; sources are never modified)
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
@@ -16,6 +18,9 @@ const WIDE = [1200, 1600, 2400];
 const MOBILE = [600, 900];
 const AVIF_Q = [45, 55, 65, 75];
 const WEBP_Q = [75, 82, 88, 92];
+const HERO = { minSsim: 0.95, mobile: [480, 720, 900], avifQ: [40, 45, 50, 55, 65], effort: 6 };
+const isHero = rel => rel.startsWith('/home/hero-');
+const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
 
 // Mean SSIM on luminance over 8×8 blocks (standard constants for 8-bit data).
 async function gray(buf, w) {
@@ -37,13 +42,14 @@ function ssim(a, b) {
   return sum / n;
 }
 
-async function best(src, w, fmt) {
+async function best(src, w, fmt, hero = false) {
   const ref = await sharp(src).resize({ width: w }).png().toBuffer();
   const refG = await gray(ref, w);
-  for (const q of fmt === 'avif' ? AVIF_Q : WEBP_Q) {
-    const out = await sharp(src).resize({ width: w })[fmt](fmt === 'avif' ? { quality: q, effort: 4 } : { quality: q, effort: 4 }).toBuffer();
+  const qs = fmt === 'avif' ? (hero ? HERO.avifQ : AVIF_Q) : WEBP_Q;
+  for (const q of qs) {
+    const out = await sharp(src).resize({ width: w })[fmt]({ quality: q, effort: hero ? HERO.effort : 4 }).toBuffer();
     const s = ssim(refG, await gray(out, w));
-    if (s >= MIN_SSIM) return { buf: out, q, s };
+    if (s >= (hero ? HERO.minSsim : MIN_SSIM)) return { buf: out, q, s };
   }
   return null;
 }
@@ -53,24 +59,25 @@ async function best(src, w, fmt) {
     ...fs.readdirSync(path.join(root, 'public/areas')).filter(f => /-(wide|mobile)\.webp$/.test(f)).map(f => `/areas/${f}`),
     '/home/hero-wide.webp', '/home/hero-mobile.webp'
   ];
-  const manifest = {};
+  const existing = JSON.parse(fs.readFileSync(path.join(root, 'src/data/banner-images.json'), 'utf8'));
+  const manifest = only ? Object.fromEntries(Object.entries(existing).filter(([k]) => !k.startsWith(only))) : {};
   let before = 0, after = 0;
   const one = async rel => {
     const file = path.join(root, 'public', rel);
     const src = fs.readFileSync(file);
     const { width } = await sharp(src).metadata();
-    const widths = (/-wide\.webp$/.test(rel) ? WIDE : MOBILE).filter(w => w <= width);
+    const widths = (/-wide\.webp$/.test(rel) ? WIDE : isHero(rel) ? HERO.mobile : MOBILE).filter(w => w <= width);
     const entry = { width, avif: [], webp: [] };
     const base = rel.replace(/\.webp$/, '');
     const log = [];
     for (const w of widths) {
-      const webp = w === width ? { buf: src, q: 'source', s: 1 } : await best(src, w, 'webp');
+      const webp = w === width ? { buf: src, q: 'source', s: 1 } : await best(src, w, 'webp', isHero(rel));
       if (webp) {
         if (w !== width) fs.writeFileSync(path.join(root, 'public', `${base}-${w}.webp`), webp.buf);
         entry.webp.push(w);
       }
       // A full-size 2400px AVIF never beat the source WebP at this quality bar in testing, so it is not tried.
-      const avif = /-wide\.webp$/.test(rel) && w === width ? null : await best(src, w, 'avif');
+      const avif = /-wide\.webp$/.test(rel) && w === width ? null : await best(src, w, 'avif', isHero(rel));
       const webpSize = webp ? webp.buf.length : src.length;
       if (avif && avif.buf.length < webpSize) {
         fs.writeFileSync(path.join(root, 'public', `${base}-${w}.avif`), avif.buf);
@@ -85,7 +92,7 @@ async function best(src, w, fmt) {
     console.log(`${rel} (${Math.round(src.length / 1024)}KB) → ${log.join(' · ')}`);
   };
   // Two files at a time (each encode is already multi-threaded).
-  const queue = [...sources];
+  const queue = sources.filter(r => !only || r.startsWith(only));
   await Promise.all([0, 1].map(async () => { while (queue.length) await one(queue.shift()); }));
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map(k => [k, manifest[k]]));
   fs.writeFileSync(path.join(root, 'src/data/banner-images.json'), JSON.stringify(sorted, null, 2) + '\n');
