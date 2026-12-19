@@ -856,5 +856,148 @@
   "sourceId": "2e6ddea9a602",
   "kind": "search-interest",
   "recordedOn": "2026-12-05"
+ },
+ {
+  "market": "new-york",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 3260,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "california",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 2317,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "texas",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 2114,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "new-jersey",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 1381,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "georgia",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 1063,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "illinois",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 773,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "massachusetts",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 694,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "colombia",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 827,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "canada",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 495,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "brazil",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 396,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "argentina",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 335,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "spain",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 331,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "mexico",
+  "metric": "driver-license-exchanges-into-miami-dade",
+  "label": "Driver license exchanges into Miami-Dade County",
+  "value": 298,
+  "unit": "exchanges",
+  "period": "Q1–Q3 2026",
+  "sourceId": "84afd9f71ee3",
+  "kind": "migration",
+  "recordedOn": "2026-12-18"
  }
 ]
