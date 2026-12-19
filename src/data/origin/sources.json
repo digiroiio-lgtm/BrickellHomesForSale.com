@@ -141,5 +141,18 @@
   "kind": "search-interest",
   "quote": "International shoppers flocked to Miami, FL (8.3% of international demand in the U.S.), followed by New York, NY (5.9%), and Los Angeles, CA (4.7%).",
   "verifiedBy": "tavily-extract"
+ },
+ {
+  "id": "84afd9f71ee3",
+  "url": "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/10/2026-Q3-South-Florida-Driver-License-Exchanges-Report.pdf",
+  "publisher": "MIAMI REALTORS",
+  "title": "Who's Moving to South Florida? Driver License Exchanges as of 2026 Q1-Q3",
+  "publishedOn": "2026-10",
+  "researchedOn": "2026-12-18",
+  "coverage": "South Florida and Miami-Dade County",
+  "dataPeriod": "Q1–Q3 2026 (Florida HSMV driver license exchanges)",
+  "kind": "migration",
+  "quote": "New York led out-of-state driver license exchanges into Miami-Dade; Colombia and Canada led foreign exchanges in Q1–Q3 2026.",
+  "verifiedBy": "exa-fetch"
  }
 ]
