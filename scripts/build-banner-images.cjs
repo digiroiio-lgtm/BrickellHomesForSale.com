@@ -1,25 +1,23 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // Responsive versions of the home hero and neighbourhood banners (public/home, public/areas).
 // For each source file (the current 2400px desktop or 900px mobile WebP, kept unchanged as the largest fallback) it
-// writes smaller widths in AVIF and WebP and keeps a version only if it passes the quality check: SSIM ≥ MIN_SSIM
+// writes smaller widths in AVIF and WebP and keeps a version only if it passes the quality check: SSIM at or above the profile minimum
 // against the source resized to the same width, so the only change is encoding, not visible detail. The lowest
 // passing quality is used; an AVIF is dropped if it is not smaller than the WebP at that width. Never upscales.
 // Writes src/data/banner-images.json, which the components read to build srcset.
-// The home hero sits under a 55–95% dark overlay (see .hh::before), so it uses a looser bar (HERO), a 720px mobile
-// width (412px phones at 1.75x) and slower, smaller AVIF encoding; it is the page's LCP image.
+// Two profiles. The home hero sits under a 55–95% dark overlay (.hh::before), so it uses SSIM ≥ 0.95. Neighbourhood
+// banners are shown unobscured on phones (.ab::after is hidden there), so they keep a stricter SSIM ≥ 0.97. Both use
+// a 720px mobile width (412px phones at 1.75x), finer quality steps and slower, smaller encoding (effort 6).
 // Run: node scripts/build-banner-images.cjs [--only=/home/]   (idempotent; sources are never modified)
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 
 const root = path.resolve(__dirname, '..');
-const MIN_SSIM = 0.98;
 const WIDE = [1200, 1600, 2400];
-const MOBILE = [600, 900];
-const AVIF_Q = [45, 55, 65, 75];
-const WEBP_Q = [75, 82, 88, 92];
-const HERO = { minSsim: 0.95, mobile: [480, 720, 900], avifQ: [40, 45, 50, 55, 65], effort: 6 };
-const isHero = rel => rel.startsWith('/home/hero-');
+const HERO = { minSsim: 0.95, mobile: [480, 720, 900], avifQ: [40, 45, 50, 55, 65], webpQ: [75, 82, 88, 92], effort: 6 };
+const AREA = { minSsim: 0.97, mobile: [480, 720, 900], avifQ: [50, 55, 58, 61, 64, 67, 70, 75], webpQ: [70, 75, 80, 85, 90], effort: 6 };
+const profile = rel => rel.startsWith('/home/hero-') ? HERO : AREA;
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
 
 // Mean SSIM on luminance over 8×8 blocks (standard constants for 8-bit data).
@@ -42,14 +40,13 @@ function ssim(a, b) {
   return sum / n;
 }
 
-async function best(src, w, fmt, hero = false) {
+async function best(src, w, fmt, p) {
   const ref = await sharp(src).resize({ width: w }).png().toBuffer();
   const refG = await gray(ref, w);
-  const qs = fmt === 'avif' ? (hero ? HERO.avifQ : AVIF_Q) : WEBP_Q;
-  for (const q of qs) {
-    const out = await sharp(src).resize({ width: w })[fmt]({ quality: q, effort: hero ? HERO.effort : 4 }).toBuffer();
+  for (const q of fmt === 'avif' ? p.avifQ : p.webpQ) {
+    const out = await sharp(src).resize({ width: w })[fmt]({ quality: q, effort: p.effort }).toBuffer();
     const s = ssim(refG, await gray(out, w));
-    if (s >= (hero ? HERO.minSsim : MIN_SSIM)) return { buf: out, q, s };
+    if (s >= p.minSsim) return { buf: out, q, s };
   }
   return null;
 }
@@ -66,18 +63,18 @@ async function best(src, w, fmt, hero = false) {
     const file = path.join(root, 'public', rel);
     const src = fs.readFileSync(file);
     const { width } = await sharp(src).metadata();
-    const widths = (/-wide\.webp$/.test(rel) ? WIDE : isHero(rel) ? HERO.mobile : MOBILE).filter(w => w <= width);
+    const widths = (/-wide\.webp$/.test(rel) ? WIDE : profile(rel).mobile).filter(w => w <= width);
     const entry = { width, avif: [], webp: [] };
     const base = rel.replace(/\.webp$/, '');
     const log = [];
     for (const w of widths) {
-      const webp = w === width ? { buf: src, q: 'source', s: 1 } : await best(src, w, 'webp', isHero(rel));
+      const webp = w === width ? { buf: src, q: 'source', s: 1 } : await best(src, w, 'webp', profile(rel));
       if (webp) {
         if (w !== width) fs.writeFileSync(path.join(root, 'public', `${base}-${w}.webp`), webp.buf);
         entry.webp.push(w);
       }
       // A full-size 2400px AVIF never beat the source WebP at this quality bar in testing, so it is not tried.
-      const avif = /-wide\.webp$/.test(rel) && w === width ? null : await best(src, w, 'avif', isHero(rel));
+      const avif = /-wide\.webp$/.test(rel) && w === width ? null : await best(src, w, 'avif', profile(rel));
       const webpSize = webp ? webp.buf.length : src.length;
       if (avif && avif.buf.length < webpSize) {
         fs.writeFileSync(path.join(root, 'public', `${base}-${w}.avif`), avif.buf);
