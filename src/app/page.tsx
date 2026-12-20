@@ -19,7 +19,7 @@ import { BannerPicture } from '@/components/BannerPicture';
 import { imageSrc, lifestyleImages } from '@/lib/lifestyle/images';
 import { CTA } from '@/lib/cta';
 
-export const metadata: Metadata = metadataFor('/', 'Brickell & Greater Miami Homes for Sale | Matched to Budget', site.description);
+export const metadata: Metadata = metadataFor('/', 'Brickell Real Estate & Miami Homes for Sale, by Budget', site.description);
 const propertyTypes = [
   {label:'Brickell condos for sale',slug:'condos-for-sale',caption:'Compare units, buildings and ownership documents.'},
   {label:'Waterfront residences',slug:'waterfront-condos',caption:'Verify the view, frontage and exposure.'},

@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-10",
-    "hash": "190df13fc64a7fe3db8dc5a379aad842943d64fe37ba22a3354c63bd1facbb69"
+    "date": "2026-12-20",
+    "hash": "e471b513dffdd9a396a0b1d47df7af2634fb3d228c53751cb8e5e5218c420e83"
   },
   "/buildings/": {
     "date": "2026-12-19",
@@ -292,8 +292,8 @@
     "hash": "543e535774d7c26c71cb223e8dc46c61315cb4acfb65ea77d1765b148a0a2f45"
   },
   "/homes/": {
-    "date": "2026-12-05",
-    "hash": "edd072b6b5aa57e837fb69407a8405571864cb7c805ee765998b029af703275e"
+    "date": "2026-12-20",
+    "hash": "44866bf60a4b8607fbf6928197eb0f0be0a8684793353baa6a8b4b9d6c3e0fd4"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-19",
@@ -1780,120 +1780,120 @@
     "hash": "20364ee24a842f440712bb5c7776db4db96fa1a36ae4bbdbb7c0eae9292fdf3d"
   },
   "/homes/areas/miami-beach/": {
-    "date": "2026-12-05",
-    "hash": "695d968ba209901a81dc42482e3ff2e800e24603292a16d902489cf009ec6fd6"
+    "date": "2026-12-20",
+    "hash": "d915bab47dbc4caea40a27e9b10fc7cc05cd61c73a8d9a8925f8598850afbda3"
   },
   "/homes/areas/coral-gables/": {
-    "date": "2026-12-05",
-    "hash": "d1b7776a9594cc5471b4fbce4f2e598254791393cc3eb0e6d1049ca952370849"
+    "date": "2026-12-20",
+    "hash": "54c611a811d04691cd201ac9dad6cb2f786fee59c16df119619b05d66b9c53b0"
   },
   "/homes/areas/coconut-grove/": {
-    "date": "2026-12-05",
-    "hash": "362ed9eb4fa0c2ba2fee3de3c62781205798c58625368d953022c2f21dd3a48d"
+    "date": "2026-12-20",
+    "hash": "c8601ab079c8160668216f14c5e9b783a61e67a227ce72114463f70d8a6c6eb3"
   },
   "/homes/areas/aventura/": {
-    "date": "2026-12-05",
-    "hash": "70b21376947436b81d18383fc724e880ad6d7645af51f1bae48f5a11f63313cd"
+    "date": "2026-12-20",
+    "hash": "9338f98d575b05385fd18464fb0943d40062c3ec3890c106707f265330df6cd0"
   },
   "/homes/areas/brickell-financial-core/": {
-    "date": "2026-12-05",
-    "hash": "6d42e0de1aacae4a564e0de41de841a58324897b733f79c3c423b03a674bb6e9"
+    "date": "2026-12-20",
+    "hash": "d6d8d5df5363f3707976dd4dbba36b6f0a4ffafa7af7cfd58d6edb925f0cf335"
   },
   "/homes/areas/brickell-bay-side/": {
-    "date": "2026-12-05",
-    "hash": "02ebac5a3775a33e2312c693e88703f52089c5976e3065a71c9a777ee6685116"
+    "date": "2026-12-20",
+    "hash": "941b8eff6f977ed9a87286cbd54e7a55a75fd4fe52b8b28e8118bce5359dedbe"
   },
   "/homes/areas/south-brickell/": {
-    "date": "2026-12-05",
-    "hash": "a6bb163868cd3e4f43dce62200065329fb8951f23974d02d615f552e482dfdfe"
+    "date": "2026-12-20",
+    "hash": "d106ee8cdb0145b464fb0c0a1d8943b4e1a56556d53aca95e9fbfaa88d6e8607"
   },
   "/homes/areas/brickell-river-side/": {
-    "date": "2026-12-05",
-    "hash": "f34965af0bcca0f729445016b71d9274e5fbeeef7748f18b67a6d695c5a5c335"
+    "date": "2026-12-20",
+    "hash": "0401e11e20983c58e9ec1570f76867c85fa6174af1eb9cb4c5991e01c25ef05b"
   },
   "/homes/areas/west-brickell/": {
-    "date": "2026-12-05",
-    "hash": "4182a069b6844869c2a9db97a7c69c349d4298bbd5d2beadeae61abc8635bfe2"
+    "date": "2026-12-20",
+    "hash": "3daf01b6d1dafec08382e433e822e274e51ce0a532a32ad464e91fea5988d457"
   },
   "/homes/areas/fisher-island/": {
-    "date": "2026-12-05",
-    "hash": "130c301bf10d77bde7a075da10f4e0f38f0b0c44806fb7609a383dee0d57bf5f"
+    "date": "2026-12-20",
+    "hash": "095d0b73c90cc7f9ae8c40a908abd364dc4205f832e70abe6faed0cc1e92c1c1"
   },
   "/homes/areas/hallandale-beach/": {
-    "date": "2026-12-05",
-    "hash": "49353f15ccf1ca8476543efd5330ea56f884412c979e2ba2c1bf58a823e2a084"
+    "date": "2026-12-20",
+    "hash": "7e793893aa0a2d36aee389c9f911ffff07bc3eab5367459d07a04de58fa9514d"
   },
   "/homes/areas/miami-lakes/": {
-    "date": "2026-12-05",
-    "hash": "b3f71917d71d70ccc8a0633eafffa8451880ec822a034b836731a470a3051cb2"
+    "date": "2026-12-20",
+    "hash": "b4bdb07d03976d995060225842d85191464fcc439a1b4cc9bf8d306994d6a7ad"
   },
   "/homes/areas/south-beach/": {
-    "date": "2026-12-05",
-    "hash": "2d676359569e56b524a9554a5456f980110b72cc2b6393e059243adf9f06c95e"
+    "date": "2026-12-20",
+    "hash": "eff65480b36498eb72d28d600dad652254358fb5a4d0be8cd9082608f3f5db86"
   },
   "/homes/areas/miami-shores/": {
-    "date": "2026-12-05",
-    "hash": "26ecabb31e0aae31c182efcb7896cd443c6dcd4633d8b3aac893d7171bda9a68"
+    "date": "2026-12-20",
+    "hash": "fa256b5f2f425fe8dc705e28b3e8f5f34da07adacbe8f21039ecca2c010927a4"
   },
   "/homes/areas/key-biscayne/": {
-    "date": "2026-12-05",
-    "hash": "46c09b40daa2ab071b9807f60744f72c83dd85369f21d8e6842c6f4d1c59b4cb"
+    "date": "2026-12-20",
+    "hash": "4a7f7e25608ca0bfea9f4a92ec6463b28f57ce17190d5465ee6136ad15799924"
   },
   "/homes/areas/surfside/": {
-    "date": "2026-12-05",
-    "hash": "3ed463e8dcfbd13b7f936cdfefef0ddab14f8dcf26aa72d8b4dcb684d0262ee1"
+    "date": "2026-12-20",
+    "hash": "18269682af4a086f8324cdbbdb15f20b616c1c7d59cdde0098de2b5b6907abc4"
   },
   "/homes/areas/sunny-isles-beach/": {
-    "date": "2026-12-05",
-    "hash": "6d6d9d98ec84accd16dc733772212d95de2736d1e609357d37857a6b1f45403b"
+    "date": "2026-12-20",
+    "hash": "bac5654693f6bcb00ca340001d47cee01cd1a7669a6887c8eac4c5c36aebb371"
   },
   "/homes/areas/doral/": {
-    "date": "2026-12-05",
-    "hash": "6f21feb394c339c681436eb51574082a33dd1cab56983edde36f9989ad52f750"
+    "date": "2026-12-20",
+    "hash": "f0c8f6424dd2f4f5557ae78af7e3e75e86762c97557e7832d66fb845957e93f2"
   },
   "/homes/areas/hollywood-beach/": {
-    "date": "2026-12-05",
-    "hash": "6094d4f06f9c0309c033b90e27aa236c65ad76746ad6084ba674f45c6ff0a3f8"
+    "date": "2026-12-20",
+    "hash": "05b239d09d45fffc0e9b6249fe742af4636d7e8482bbea63beecda791b553c84"
   },
   "/homes/areas/downtown-miami/": {
-    "date": "2026-12-05",
-    "hash": "1ad8be8f0c96581d247eb1bc0b5c403b380757e994c9784c9418721bd6971d7c"
+    "date": "2026-12-20",
+    "hash": "2508b6a9389bf2153c5919949f3ece6ce4fd445cfce349dc3e880ade55af3eba"
   },
   "/homes/areas/edgewater/": {
-    "date": "2026-12-05",
-    "hash": "633fabf69a171ee0e43e1c9a0484801736ccd73dc22c82bc0dc472575bf97c9a"
+    "date": "2026-12-20",
+    "hash": "b4f30b6e2a8fa8922299f921a770d7fa236dd0c3a903f15612be238c830de395"
   },
   "/homes/areas/north-miami-beach/": {
-    "date": "2026-12-05",
-    "hash": "af264de0849b7551f95a483e7cc92717a037c80a2e511360d46147b58950dae8"
+    "date": "2026-12-20",
+    "hash": "e58150f51941c44b61990aa19ef50382e873bec46cb4becabdc6b4efdc5cd762"
   },
   "/homes/areas/bal-harbour/": {
-    "date": "2026-12-05",
-    "hash": "55353cc2abf472259ee03569f23272347f764fba49068d5837f33907c4bbfc41"
+    "date": "2026-12-20",
+    "hash": "ea4070bc98fbe09a21ca1a0f84cf932d1288aa2e6dc7aff6f5bed7561a9a0497"
   },
   "/homes/areas/brickell-key/": {
-    "date": "2026-12-05",
-    "hash": "70ed75069e7e6ba23a5694422a273e9084181b39bc75f6abdfda05b4a5f12ebb"
+    "date": "2026-12-20",
+    "hash": "f0629ac0c5ea3c4e9dcff10139fa2bc999c86bef5617afc9ef143494a076a4e5"
   },
   "/homes/areas/midtown-design-district/": {
-    "date": "2026-12-05",
-    "hash": "4663ba16534dbb5cc0a4a189b4e94b26e8ecc592f98b9a73eff38f119049f57c"
+    "date": "2026-12-20",
+    "hash": "763a0bed281f93961290279f8e65ac55eddd7b5da44216aba609ffda1956afea"
   },
   "/homes/areas/wynwood-buena-vista/": {
-    "date": "2026-12-05",
-    "hash": "9f811ecabaff7944d746a43f84e0a1c4eb337eea7057b8a0ae9ca65fa0a46e5a"
+    "date": "2026-12-20",
+    "hash": "c5acc7d09e4486bd4507d518c04bcba7949b775d9fdae21ba551a2a94b6eb2d9"
   },
   "/homes/areas/venetian-islands/": {
-    "date": "2026-12-05",
-    "hash": "54421496456d365c6bfbc7d92baadc25ec911f8564fa31e127146d067b31f358"
+    "date": "2026-12-20",
+    "hash": "dab0497cfa7365c57fd30084bca03b80518b435929f527df0a9e155b73010d20"
   },
   "/homes/areas/upper-east-side/": {
-    "date": "2026-12-05",
-    "hash": "0fb42b217f064c963ce716d8f29aec9fc46d4b3ae76335118bfbadf8fee0806c"
+    "date": "2026-12-20",
+    "hash": "60e5e1eef6d2a1fb13ae3ed7131241202bfb20bdca5e204193589c246ccbbc44"
   },
   "/homes/areas/the-roads/": {
-    "date": "2026-12-05",
-    "hash": "046eafafe54d79a712c59c57e9ceaab68a7e6c91534a3f84c184c2dc4358a8b3"
+    "date": "2026-12-20",
+    "hash": "9bde5dd9d004f1beb203cc777188731a797ba26234fd79ff5d309a4712c5a118"
   },
   "/homes/tags/walkable-financial-core/": {
     "date": "2026-12-05",

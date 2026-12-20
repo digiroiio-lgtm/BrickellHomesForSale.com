@@ -16,7 +16,7 @@ export function NearMissList({ items, query, from }: { items: NearMiss[]; query:
     <p className="nm-note">Each meets every need you chose but one.{items.some(m => m.saving) ? ' Price bands are compared by where they start.' : ''}</p>
     <ul>{items.map(m => <li key={m.x.code} className="nmiss-card">
       <span className="hm-code">Missing: {m.missing}</span>
-      <Link href={`${profilePath(m.x)}${query}`} onClick={() => event('near_miss_click', { code: m.x.code, missing: m.missing, from })}><strong>{m.x.headline}</strong></Link>
+      <Link href={`${profilePath(m.x)}${query}`} rel={query ? 'nofollow' : undefined} onClick={() => event('near_miss_click', { code: m.x.code, missing: m.missing, from })}><strong>{m.x.headline}</strong></Link>
       <span className="hm-facts">{priceRange(m.x)} · {layout(m.x)}{m.tradeoff ? ` · ${m.tradeoff}` : ''}</span>
       {m.saving ? <span className="nmiss-save">Starts {money(m.saving)} lower than the cheapest full match</span> : <span className="nmiss-save">No profile meets all your needs in this budget</span>}
       <SaveButton code={m.x.code} from={`near-miss-${from}`} />
