@@ -61,7 +61,12 @@ export const areaH1 = (a: AreaKey) => `${areaDisplay(a)} Condos and Homes for Sa
 export function areaDescription(a: AreaKey) {
   const list = profilesInArea(a);
   // Shorter variants instead of cutting a sentence mid-word.
+  // Lead with the count and price span, then as much of the area intro as fits, cut only at a clause boundary.
+  const lead = `${areaDisplay(a)} condos and homes for sale: ${list.length} profiles from ${span(list)}.`;
+  const clauses = areaInfo[a].intro.trim().replace(/\.$/, '').split(', ');
+  const withIntro = clauses.map((_, i) => `${lead} ${clauses.slice(0, i + 1).join(', ')}.`).filter(t => t.length <= 160).pop();
   const options = [
+    ...(withIntro && withIntro.length - lead.length > 35 ? [withIntro] : []),
     `${areaDisplay(a)} condos and homes for sale, by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check before buying.`,
     `${areaDisplay(a)} condos and homes for sale by budget: ${list.length} typical profiles from ${span(list)}, each scored, with costs to check.`,
     `${areaDisplay(a)} homes for sale by budget: ${list.length} typical profiles from ${span(list)}, with costs to check.`

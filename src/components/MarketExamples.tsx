@@ -108,14 +108,14 @@ export function MarketExamples({ segmentsLive }: { segmentsLive: boolean }) {
       {results.length ? <><ul className="hm-grid">{results.slice(0, shown).map(({ x, m }) => { const s = profileScore(x); return <li key={x.code}>
         <div className={`hm-card mx-card${picked?.code === x.code ? ' is-picked' : ''}`}>
           <span className="hm-code">{x.code} · {profileTypes[x.type].label} · {areas[x.area].label}</span>
-          <strong><Link href={`${profilePath(x)}${ranking ? q : ''}`} className="pf-title-link">{x.headline}</Link></strong>
+          <strong><Link href={`${profilePath(x)}${ranking ? q : ''}`} rel={ranking && q ? 'nofollow' : undefined} className="pf-title-link">{x.headline}</Link></strong>
           <b className="hm-price">{priceRange(x)}</b>
           <span className="hm-facts">{layout(x)} · {floorBands[x.floorBand].label} · {sqftRange(x)}</span>
           <span className="badge-row">{ranking && <span className="match-badge" title={m.reasons.join(' · ')}>Your match {m.score}%</span>}<span className="pf-badge" title="Profile Score: relative to the other profiles on this site">Profile Score {s.overall}/100 · {s.label}</span></span>
           {ranking && <span className="hm-facts nm-reasons">{m.reasons.join(' · ')}</span>}
           {(() => { const ts = tagsFor(x); const lead = [...ts.filter(t => needs.includes(t.slug)), ...ts.filter(t => !needs.includes(t.slug))].slice(0, 3); return <span className="tag-row">{lead.map(t => <TagChip key={t.slug} slug={t.slug} label={t.label} href={tagPath(t)} from="homes" />)}{ts.length > 3 && <span className="tag-more">+{ts.length - 3} more</span>}</span>; })()}
           <span className="hm-facts">{x.fitsWho}</span>
-          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`}>See full profile &amp; score ↗︎</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : CTA.similar}</button><SaveButton code={x.code} from="homes" /></span>
+          <span className="pf-actions"><Link className="hm-cta" href={`${profilePath(x)}${ranking ? q : ''}`} rel={ranking && q ? 'nofollow' : undefined}>See full profile &amp; score ↗︎</Link><button type="button" className="hm-cta pf-pick" onClick={() => pick(x)} aria-pressed={picked?.code === x.code}>{picked?.code === x.code ? 'Selected: complete below ↓' : CTA.similar}</button><SaveButton code={x.code} from="homes" /></span>
         </div>
       </li>; })}</ul>{results.length > shown && <p className="hm-more"><button type="button" className="button" onClick={() => { setShown(shown + PAGE); event('market_example_more', { shown: String(shown + PAGE) }); }}>Show {Math.min(PAGE, results.length - shown)} more of {results.length - shown} ↓</button></p>}</> : <div className="hm-empty"><strong>No profile fits this exact brief.</strong><p>Send your needs anyway. Matching continues as new options become available.</p><a className="button" href="#inquiry">{CTA.agent}</a></div>}
       <p className="micro">Typical profiles banded from the public Miami market in {snapshotLabel}; not a specific home and not an offer. {notice}</p>

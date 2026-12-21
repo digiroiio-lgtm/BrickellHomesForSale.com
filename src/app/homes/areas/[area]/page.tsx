@@ -74,6 +74,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
     .map(([k, label]) => { const list = s.list.filter(x => budgetBand(x) === k); return { k, label, list, best: [...list].sort((p, q) => profileScore(q).overall - profileScore(p).overall)[0] }; })
     .filter(b => b.list.length);
   const life = areaLifestyle(a);
+  // Search intent often names the home type ("townhomes for sale in ..."), so the page also groups profiles by type.
+  const typeGroups = ([['condo', 'Condos and apartments', (t: string) => t !== 'townhouse' && t !== 'single-family'], ['townhouse', 'Townhouses', (t: string) => t === 'townhouse'], ['house', 'Single-family houses', (t: string) => t === 'single-family']] as const)
+    .map(([k, label, test]) => ({ k, label, list: s.list.filter(x => test(x.type)).sort((p, q) => p.priceMin - q.priceMin) }))
+    .filter(g => g.list.length);
   return <>
     <StructuredData data={pageGraph({ path, name: areaH1(a), description: areaDescription(a), trail, faqs })} />
     {life && <StructuredData data={lifestyleGraph(path, areaDisplay(a), life.points, life.cards)} />}
@@ -115,6 +119,9 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <div className="lm-card lm-table"><table><thead><tr><th scope="col">Budget</th><th scope="col">Profiles</th><th scope="col">Highest Profile Score</th></tr></thead><tbody>
           {bands.map(b => <tr key={b.k}><th scope="row">{b.label}</th><td>{b.list.length} · {priceRange(b.list[0]).split('–')[0]}–{priceRange(b.list[b.list.length - 1]).split('–')[1]}</td><td><Link href={profilePath(b.best)}>{profileTitle(b.best)} · {profileScore(b.best).overall}/100</Link></td></tr>)}
         </tbody></table></div>
+        {typeGroups.length > 1 && <><h2>{typeGroups.map(g => g.label.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1').replace(/^./, c => c.toUpperCase())} for sale in {areaDisplay(a)}</h2>
+        {typeGroups.map(g => <section key={g.k} aria-labelledby={`type-${g.k}`}><h3 id={`type-${g.k}`}>{g.label} in {areaDisplay(a)}: {g.list.length} {g.list.length === 1 ? 'profile' : 'profiles'}, {priceRange(g.list[0]).split('–')[0]}–{priceRange(g.list[g.list.length - 1]).split('–')[1]}</h3>
+          <ul className="pf-link-list">{g.list.map(x => <li key={x.code}><Link href={profilePath(x)}>{profileTitle(x).split(' | ')[0]}</Link><span>{priceRange(x)}</span></li>)}</ul></section>)}</>}
         {cf && <p className="cf-area-line">Car-Free Living Index: <b>{cf.index}/100</b> ({describeBand(cf.index).toLowerCase()}), rank {cf.rank} of {carFreeAreas().length} Miami areas, from routed walk times to rail and daily needs. <Link href={CAR_FREE_PATH}>See the ranking ↗︎</Link>{isBrickellArea(a) && <> · <Link href={`/${CAR_FREE_GUIDE}/`}>Living in Brickell without a car ↗︎</Link></>}</p>}
         {(areaGuides[a] ?? []).length > 0 && <><h2>Guides for buying in {areaDisplay(a)}</h2>
         <div className="index-links pf-links">{areaGuides[a]!.map(g => guideBySlug[g] && <Link key={g} href={`/${g}/`}><b>{guideBySlug[g].title} ↗︎</b></Link>)}</div></>}
