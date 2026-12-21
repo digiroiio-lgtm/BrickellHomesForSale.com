@@ -1,0 +1,54 @@
+{
+ "slug": "moving-vs-buying-colombia-and-miami-dade-origins",
+ "market": "colombia",
+ "title": "Moving vs Buying: Colombia and Miami-Dade Origins",
+ "description": "Colombia leads both foreign home buying and foreign driver license exchanges in Miami-Dade. Canada and Spain rank higher for moving; Argentina and Mexico for buying.",
+ "status": "review",
+ "publishedOn": "",
+ "revisedOn": "2026-12-21",
+ "intro": "Two public MIAMI REALTORS data sets describe foreign demand for Miami-Dade in different ways. One counts people who moved and swapped a foreign driver license for a Florida one (Q1–Q3 2026). The other reports which countries bought homes, as a share of Miami-Dade’s foreign buyers (2025 member survey). Put side by side for six origins, they show that Colombia leads on both counts, while some countries appear far more often as movers than as buyers, and others the reverse. This is a comparison of rankings, not a forecast.",
+ "sections": [
+  {
+   "heading": "The comparison: two rankings for six origins",
+   "text": "Ranked by foreign driver license exchanges into Miami-Dade in Q1–Q3 2026, the order is Colombia (827), Canada (495), Brazil (396), Argentina (335), Spain (331) and Mexico (298). Ranked by share of Miami-Dade’s foreign home buyers in 2025, it is Colombia (18%), Argentina (13%), Brazil (9%), Mexico (6%), then Canada and Spain (3% each). Colombia and Brazil hold the same place in both lists. Canada and Spain sit near the top for moving but at the bottom of this group for buying. Argentina and Mexico are the opposite: higher for buying than for moving. One simple way to see the gap is exchanges per percentage point of buyer share: about 165 for Canada and 110 for Spain, against about 26 for Argentina and 50 for Mexico, with Colombia at about 46 and Brazil at about 44."
+  },
+  {
+   "heading": "Colombia in context",
+   "text": "Colombia is the only origin that leads both measures in Miami-Dade: the most foreign driver license exchanges in Q1–Q3 2026 (827) and the largest share of foreign home buyers in 2025 (18%, and 15% across South Florida as a whole). For a Colombian buyer, that means Miami-Dade already has a deep base of people from the same origin who both move here and buy here, so local agents, lenders and closing professionals who work in Spanish and with cross-border paperwork are common. It does not mean any particular building or neighbourhood suits a Colombian buyer better than another; that depends on budget, use and documents."
+  },
+  {
+   "heading": "What the comparison does not show",
+   "text": "The two measures cover different periods (a 2025 buyer survey against 2026 exchanges) and count different things (a share of foreign purchases against a number of licenses). A license exchange records a move by someone who drives, whether they rent or buy; a foreign buyer who lives abroad and buys a second home never exchanges a license. So a high ratio of movers to buyers, as for Canada or Spain, is consistent with people relocating and renting first, and a low ratio, as for Argentina, with buyers who purchase from abroad. Neither data set says who will buy next, and neither is about where people from any country live."
+  },
+  {
+   "heading": "The Brickell angle",
+   "text": "For buyers from origins where purchases run ahead of moves, the practical questions are those of buying from abroad: remote closing, all-cash or foreign-national financing, and whether a condo allows short or long rentals while the owner is away. For origins where moves run ahead of purchases, the questions are those of a primary residence: homestead, schools and commute. Brickell has typical condo profiles at most budgets for both cases; the site’s budget guide and Colombia page show what each price band usually buys."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Which country leads foreign home buying in Miami-Dade?",
+   "answer": "Colombia. It accounted for 18% of Miami-Dade’s foreign home buyers in 2025, ahead of Argentina (13%) and Brazil (9%), according to the MIAMI REALTORS 2025 international profile."
+  },
+  {
+   "question": "Which foreign countries had the most driver license exchanges into Miami-Dade in 2026?",
+   "answer": "In Q1–Q3 2026, Colombia led with 827 exchanges, followed by Canada (495), Brazil (396), Argentina (335), Spain (331) and Mexico (298), according to MIAMI REALTORS analysis of Florida HSMV data."
+  },
+  {
+   "question": "Why does Canada rank higher for moving than for buying?",
+   "answer": "Canada had the second-most foreign license exchanges into Miami-Dade in Q1–Q3 2026 but 3% of foreign buyers in 2025. The data do not say why; one consistent reading is that more Canadian movers rent first or buy later, while buyers who stay abroad never exchange a license."
+  },
+  {
+   "question": "Does this tell me where to buy in Brickell?",
+   "answer": "No. It describes where demand comes from, not which home fits you. Start from your budget and use (primary home, second home or rental) and check each building’s documents."
+  }
+ ],
+ "sourceIds": ["84afd9f71ee3", "8265cbe0bc79"],
+ "related": [
+  { "label": "Buying a home in Miami from Colombia", "href": "/origin-hub/colombia/" },
+  { "label": "Foreign buyers in Brickell", "href": "/foreign-buyers/" },
+  { "label": "Buying a Miami condo remotely", "href": "/buying-a-miami-condo-remotely/" },
+  { "label": "Brickell condo rental restrictions", "href": "/brickell-condo-rental-restrictions/" },
+  { "label": "What $500K, $1M or $2M buys in Brickell", "href": "/what-can-you-buy-in-brickell-by-budget/" }
+ ]
+}
