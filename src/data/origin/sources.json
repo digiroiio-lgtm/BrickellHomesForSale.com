@@ -154,5 +154,18 @@
   "kind": "migration",
   "quote": "New York led out-of-state driver license exchanges into Miami-Dade; Colombia and Canada led foreign exchanges in Q1–Q3 2026.",
   "verifiedBy": "exa-fetch"
+ },
+ {
+  "id": "a138a8adfa77",
+  "url": "https://www.miamirealtors.com/2026/12/01/palm-beach-county-leads-the-nation-in-wealth-migration-with-24-8-billion-in-net-income-gains/",
+  "publisher": "MIAMI REALTORS analysis of IRS SOI migration data",
+  "title": "Palm Beach County Leads the Nation in Wealth Migration, With $24.8 Billion in Net Income Gains",
+  "publishedOn": "2026-12-01",
+  "researchedOn": "2026-12-22",
+  "coverage": "U.S. states and South Florida counties",
+  "dataPeriod": "IRS tax filing years 2023–2024",
+  "kind": "migration",
+  "quote": "California (-$14.3 billion), New York (-$7.3 billion), Illinois (-$5.7 billion), Massachusetts (-$3.47 billion), and New Jersey (-$2.23 billion) saw the largest net income outflows.",
+  "verifiedBy": "exa-fetch"
  }
 ]
