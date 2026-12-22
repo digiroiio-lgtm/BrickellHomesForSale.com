@@ -9,6 +9,9 @@ const SHORT_OK = new Set(['/about/', '/methodology/', '/editorial-standards/', '
 const NO_FAQ_OK = new Set([...SHORT_OK, '/brickell-condo-buyer-questions/']); // that page is itself a question list
 const MIN_WORDS = 300;
 const MIN_INLINKS = 2;
+// Market segments (/homes/bhk-…/) are anonymized aggregates (docs/market-segments.md): they carry no FAQ copy and are
+// linked from /homes/ only, and they expire after 45 days, so the FAQ and inlink rules do not apply to them.
+const isSegment = route => /^\/homes\/bhk-[a-z0-9-]+\/$/.test(route);
 const NEAR_DUP = 0.85; // exact Jaccard similarity of 5-word shingles in <main> (minhash only pre-filters)
 
 const decode = v => v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
@@ -63,13 +66,13 @@ async function main() {
     const text = strip(main);
     const words = text.split(' ').length;
     if (!SHORT_OK.has(route) && words < MIN_WORDS) fail(`${route}: thin content (${words} words in <main>)`);
-    if (!NO_FAQ_OK.has(route) && route !== '/homes/' && !/FAQPage/.test(html)) fail(`${route}: no FAQPage`);
+    if (!NO_FAQ_OK.has(route) && route !== '/homes/' && !isSegment(route) && !/FAQPage/.test(html)) fail(`${route}: no FAQPage`);
     if (route !== '/' && !/BreadcrumbList/.test(html)) fail(`${route}: no BreadcrumbList`);
     for (const m of main.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) { fail(`${route}: <img> without an alt attribute`); break; }
     for (const m of main.matchAll(/href="(\/[^"#?]*)"/g)) { const t = m[1].endsWith('/') ? m[1] : `${m[1]}/`; if (t !== route) (inlinks[t] ??= new Set()).add(route); }
     const set = shingles(text); pages[route] = { set, sig: signature(set) };
   }
-  for (const url of urls) { const r = url.replace(canonicalOrigin, ''); const n = inlinks[r]?.size ?? 0; if (r !== '/' && n < MIN_INLINKS) fail(`${r}: only ${n} in-body internal link(s) point here`); }
+  for (const url of urls) { const r = url.replace(canonicalOrigin, ''); const n = inlinks[r]?.size ?? 0; if (r !== '/' && !isSegment(r) && n < MIN_INLINKS) fail(`${r}: only ${n} in-body internal link(s) point here`); }
   const routes = Object.keys(pages); const maxSim = { sim: 0, pair: '' };
   for (let i = 0; i < routes.length; i++) for (let j = i + 1; j < routes.length; j++) {
     const a = pages[routes[i]], b = pages[routes[j]];
