@@ -999,5 +999,93 @@
   "sourceId": "84afd9f71ee3",
   "kind": "migration",
   "recordedOn": "2026-12-18"
+ },
+ {
+  "market": "california",
+  "metric": "net-income-lost-to-domestic-migration",
+  "label": "Net income (AGI) lost to domestic migration, all U.S. destinations",
+  "value": 14.3,
+  "unit": "USD billion",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "new-york",
+  "metric": "net-income-lost-to-domestic-migration",
+  "label": "Net income (AGI) lost to domestic migration, all U.S. destinations",
+  "value": 7.3,
+  "unit": "USD billion",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "illinois",
+  "metric": "net-income-lost-to-domestic-migration",
+  "label": "Net income (AGI) lost to domestic migration, all U.S. destinations",
+  "value": 5.7,
+  "unit": "USD billion",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "massachusetts",
+  "metric": "net-income-lost-to-domestic-migration",
+  "label": "Net income (AGI) lost to domestic migration, all U.S. destinations",
+  "value": 3.47,
+  "unit": "USD billion",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "new-jersey",
+  "metric": "net-income-lost-to-domestic-migration",
+  "label": "Net income (AGI) lost to domestic migration, all U.S. destinations",
+  "value": 2.23,
+  "unit": "USD billion",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "california",
+  "metric": "net-tax-filers-lost-to-domestic-migration",
+  "label": "Net individual tax filers lost to domestic migration, all U.S. destinations",
+  "value": 191917,
+  "unit": "tax filers",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "new-york",
+  "metric": "net-tax-filers-lost-to-domestic-migration",
+  "label": "Net individual tax filers lost to domestic migration, all U.S. destinations",
+  "value": 102233,
+  "unit": "tax filers",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
+ },
+ {
+  "market": "illinois",
+  "metric": "net-tax-filers-lost-to-domestic-migration",
+  "label": "Net individual tax filers lost to domestic migration, all U.S. destinations",
+  "value": 44533,
+  "unit": "tax filers",
+  "period": "2023–2024",
+  "sourceId": "a138a8adfa77",
+  "kind": "migration",
+  "recordedOn": "2026-12-22"
  }
 ]
