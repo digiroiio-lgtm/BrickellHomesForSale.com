@@ -18,9 +18,13 @@ export function bannerSrcSet(src: string, format: 'avif' | 'webp'): string | und
   return e.webp.map(w => `${file(w)} ${w}w`).join(', ');
 }
 
-// Home page lifestyle cards: a 400px card file (scripts/build-card-images.cjs) plus the 600px banner file for 2x screens.
+// Home page lifestyle cards: a 400px card file (scripts/build-card-images.cjs) plus the smallest mobile banner file
+// of 600px or more for 2x screens, read from the manifest so a rebuilt banner set never leaves a broken link.
 export function cardSrcSet(slug: string, format: 'avif' | 'webp'): string {
-  const has600Avif = entries[`/areas/${slug}-mobile.webp`]?.avif.includes(600);
-  const w600 = format === 'avif' && has600Avif ? `/areas/${slug}-mobile-600.avif` : `/areas/${slug}-mobile-600.webp`;
-  return `/areas/${slug}-card-400.${format} 400w, ${w600} 600w`;
+  const src = `/areas/${slug}-mobile.webp`;
+  const e = entries[src];
+  const w = e ? e.webp.filter(n => n >= 600).sort((a, b) => a - b)[0] ?? e.width : 0;
+  if (!e || !w) return `/areas/${slug}-card-400.${format} 400w`;
+  const file = format === 'avif' && e.avif.includes(w) ? `/areas/${slug}-mobile-${w}.avif` : w === e.width ? src : `/areas/${slug}-mobile-${w}.webp`;
+  return `/areas/${slug}-card-400.${format} 400w, ${file} ${w}w`;
 }
