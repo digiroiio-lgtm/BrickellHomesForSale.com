@@ -1,6 +1,11 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // On-page SEO / AEO / GEO audit of server-rendered pages. Usage: node scripts/check-onpage.cjs http://localhost:3311
 // Complements check-indexing.cjs (status, canonical, robots, H1/title uniqueness) with social cards, hreflang,
-// heading order, thin and near-duplicate content, in-body internal links, FAQ coverage and image alt text.
+// heading order, thin and near-duplicate content, in-body internal links, FAQ coverage, image alt text and
+// local image files referenced from src/srcset that are missing from public/.
+const fs = require('node:fs');
+const path = require('node:path');
+const publicDir = path.resolve(__dirname, '..', 'public');
 const canonicalOrigin = 'https://brickellhomesforsale.com';
 const base = new URL(process.argv[2] || 'http://localhost:3000');
 
@@ -17,6 +22,7 @@ const NEAR_DUP = 0.85; // exact Jaccard similarity of 5-word shingles in <main> 
 const decode = v => v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'");
 const strip = s => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const problems = [];
+const missingChecked = new Set();
 const fail = m => problems.push(m);
 
 async function get(route) {
@@ -69,6 +75,14 @@ async function main() {
     if (!NO_FAQ_OK.has(route) && route !== '/homes/' && !isSegment(route) && !/FAQPage/.test(html)) fail(`${route}: no FAQPage`);
     if (route !== '/' && !/BreadcrumbList/.test(html)) fail(`${route}: no BreadcrumbList`);
     for (const m of main.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) { fail(`${route}: <img> without an alt attribute`); break; }
+    // Every local image in src or srcset (the whole page, not only <main>) must exist in public/.
+    for (const m of html.matchAll(/\b(?:src|srcSet|srcset)="([^"]+)"/g)) for (const part of m[1].split(',')) {
+      const url = part.trim().split(/\s+/)[0];
+      if (/^\/(?!_next\/)[^?#]+\.(?:avif|webp|png|jpe?g|svg|gif)$/i.test(url) && !missingChecked.has(url)) {
+        missingChecked.add(url);
+        if (!fs.existsSync(path.join(publicDir, decodeURIComponent(url)))) fail(`${route}: image ${url} is missing from public/`);
+      }
+    }
     for (const m of main.matchAll(/href="(\/[^"#?]*)"/g)) { const t = m[1].endsWith('/') ? m[1] : `${m[1]}/`; if (t !== route) (inlinks[t] ??= new Set()).add(route); }
     const set = shingles(text); pages[route] = { set, sig: signature(set) };
   }
