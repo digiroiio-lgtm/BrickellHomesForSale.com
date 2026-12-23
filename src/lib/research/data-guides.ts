@@ -578,8 +578,8 @@ function affordableGuide(): DataGuide {
   const slug = 'most-affordable-neighbourhoods-near-brickell';
   return {
     guide: {
-      slug, title: 'Most affordable neighbourhoods near Brickell', eyebrow: 'Budget research',
-      description: `Areas within a ${NEAR_DRIVE}-minute drive of Brickell ranked by their lowest typical price band, with the layout at that price and the drive time.`,
+      slug, title: 'Most Affordable Neighborhoods Near Brickell, Miami', eyebrow: 'Budget research',
+      description: [`Within ${NEAR_DRIVE} minutes of Brickell, typical bands start at ${list(lead.slice(0, 3).map(r => `${usdShort(r.lo.priceMin)} in ${short(r.a)}`))}. Layouts and drive times compared.`, `Areas within a ${NEAR_DRIVE}-minute drive of Brickell ranked by their lowest typical price band, with the layout at that price and the drive time.`].find(t => t.length <= 160)!,
       intent: 'budget', budget: 'any', type: 'condo', lead: 'Tell us your budget and how you will get to work.',
       checks: ['Compare the all-in monthly cost, not just the price: fees, taxes and insurance differ by building.', 'Check the drive at rush hour, not only the no-traffic time.', 'Ask for current availability; typical bands are not homes on offer today.'],
       decision: `Within a ${NEAR_DRIVE}-minute drive of Brickell City Centre, the lowest typical bands start in ${list(lead.map(r => `${short(r.a)} (from ${usdShort(r.lo.priceMin)})`))}. Entry bands are usually studios and one-bedroom condos.`,

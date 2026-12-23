@@ -12,6 +12,13 @@ const pool = (test: (x: MarketExample) => boolean) => marketExamples.filter(test
 const lowest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[0]) : 'n/a'; };
 const highest = (test: (x: MarketExample) => boolean) => { const l = pool(test); return l.length ? priceRange(l[l.length - 1]) : 'n/a'; };
 const isHouseX = (x: MarketExample) => x.type === 'single-family';
+const usd = (n: number) => n >= 1_000_000 ? `$${+(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)}M` : `$${Math.round(n / 1000)}K`;
+// Search snippet for a tag computed from its profiles: count, price span and the areas they are in.
+const poolSummary = (test: (x: MarketExample) => boolean) => {
+  const l = pool(test); const places = [...new Set(l.map(x => isBrickellArea(x.area) ? 'Brickell' : areas[x.area].label))];
+  return l.length ? { n: l.length, from: usd(l[0].priceMin), to: usd(Math.max(...l.map(x => x.priceMax))), places: places.length > 1 ? `${places.slice(0, -1).join(', ')} and ${places.at(-1)}` : places[0] } : null;
+};
+const brandedSummary = poolSummary(x => x.type === 'branded-residence');
 // Healthy living: the profile's measured Healthy Living access score (src/lib/lifestyle) is above 80.
 // Lifestyle scores above 80 per profile, precomputed by scripts/build-lifestyle-profiles.cjs (small file; the
 // large proximity data never reaches the browser).
@@ -319,7 +326,7 @@ export const tags: Tag[] = [
   {
     slug: 'branded-residences', need: 'Hotel-style service', needOrder: 20, icon: 'bell', group: 'Product', label: 'Branded',
     title: 'Branded Residences for Sale in Brickell & Miami', h1: 'Branded Residences for Sale in Brickell and Miami: Hotel-Style Service by Budget',
-    description: 'Typical hotel- and lifestyle-branded profiles in Brickell and Miami by budget, with the service-fee, rental-program and brand-agreement checks to make.',
+    description: brandedSummary ? `Branded residences for sale in ${brandedSummary.places}: ${brandedSummary.n} typical profiles from ${brandedSummary.from} to ${brandedSummary.to}, with service-fee and brand-agreement checks.` : 'Typical hotel- and lifestyle-branded profiles in Brickell and Miami by budget, with the service-fee, rental-program and brand-agreement checks to make.',
     meaning: 'These profiles are in towers with a hotel or lifestyle brand, usually with hotel-style services and amenities. Brand names are not shown. Service levels, fees and rental programs depend on the building’s agreements.',
     verify: [{ text: 'Ask which services are included in the fee and which are paid separately.', href: '/branded-residences/' }, { text: 'Check how long the brand agreement runs and what happens if it ends.', href: '/condo-vs-branded-residence/' }, { text: 'Confirm any rental program and its rules in writing.', href: '/brickell-condo-rental-restrictions/' }],
     cta: 'Send me branded options',
