@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "code": "BHK-BAY-2B2-VAR-600",
+    "area": "bay",
+    "beds": 2,
+    "baths": 2,
+    "floorBand": "various",
+    "priceMin": 600000,
+    "priceMax": 700000,
+    "sqftMin": 1000,
+    "sqftMax": 1200,
+    "count": 3,
+    "flexiblePricing": false,
+    "negotiable": false,
+    "moveInReady": false,
+    "parking": false,
+    "petFriendly": false,
+    "flexibleRental": false,
+    "hoaMin": 900,
+    "hoaMax": 1800,
+    "features": [],
+    "verifiedOn": "2026-12-22"
+  }
+]
