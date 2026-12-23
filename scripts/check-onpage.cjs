@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // On-page SEO / AEO / GEO audit of server-rendered pages. Usage: node scripts/check-onpage.cjs http://localhost:3311
 // Complements check-indexing.cjs (status, canonical, robots, H1/title uniqueness) with social cards, hreflang,
 // heading order, thin and near-duplicate content, in-body internal links, FAQ coverage, image alt text and
