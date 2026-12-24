@@ -10,6 +10,7 @@ import {
   mins, nearest, pointsOf, profileAsOf, profilesIn, proximityAsOf, toDest, usdShort, zoneLabel
 } from './area-access';
 import { marketExamples } from '../market-examples';
+import { areaZones } from '../area-anchors';
 import { areaLifestyle } from '../lifestyle/data';
 import { lifestyleThemes } from '../lifestyle/themes';
 
@@ -761,8 +762,19 @@ function brickellBeachGuide(): DataGuide {
   };
 }
 
+// Straight-line distance between the closest public reference points of two areas (never a drive time).
+function nearestPair(a: AreaKey, b: AreaKey) {
+  const rad = (d: number) => d * Math.PI / 180;
+  const miles = (p: { lat: number; lon: number }, q: { lat: number; lon: number }) => {
+    const h = Math.sin(rad(q.lat - p.lat) / 2) ** 2 + Math.cos(rad(p.lat)) * Math.cos(rad(q.lat)) * Math.sin(rad(q.lon - p.lon) / 2) ** 2;
+    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+  };
+  return areaZones[a].flatMap(p => areaZones[b].map(q => ({ p, q, mi: miles(p, q) }))).sort((x, y) => x.mi - y.mi)[0];
+}
+
 function gablesGroveGuide(): DataGuide {
   const c = compareAreas(['gables'], ['grove']);
+  const gap = nearestPair('gables', 'grove');
   const slug = 'coral-gables-vs-coconut-grove';
   return {
     guide: {
@@ -788,7 +800,8 @@ function gablesGroveGuide(): DataGuide {
     faqs: [
       { question: 'Is Coral Gables or Coconut Grove closer to Brickell?', answer: `By car without traffic, Coral Gables is ${c.core[0]} and Coconut Grove ${c.core[1]} from Brickell City Centre, measured from the closest reference point in each.` },
       { question: 'Which is more expensive?', answer: `Typical profiles span ${bandText(c.pA)} in Coral Gables and ${bandText(c.pB)} in Coconut Grove. Compare the same home type and size.` },
-      { question: 'Which has more flood risk?', answer: `${c.zA.sfha} of ${c.zA.n} Coral Gables reference points and ${c.zB.sfha} of ${c.zB.n} Coconut Grove points are in a FEMA high-risk zone. Check the exact lot’s zone and elevation.` }
+      { question: 'Which has more flood risk?', answer: `${c.zA.sfha} of ${c.zA.n} Coral Gables reference points and ${c.zB.sfha} of ${c.zB.n} Coconut Grove points are in a FEMA high-risk zone. Check the exact lot’s zone and elevation.` },
+      { question: 'How far is Coconut Grove from Coral Gables?', answer: `They are neighbours: in a straight line, ${gap.p.name} in Coral Gables and ${gap.q.name} in Coconut Grove are about ${gap.mi.toFixed(1)} miles apart. The drive is longer than the straight line and depends on the route and traffic.` }
     ],
     matrix: { heading: 'Coral Gables vs Coconut Grove: what to compare', intro: 'Compare the same home type in both.', rows: [['Rules', 'City design and renovation reviews', 'Affects what you can change'], ['Flood', 'Lot elevation and zone', 'Bayfront streets sit lower'], ['Commute', 'US-1 and Metrorail', 'Peak traffic on US-1'], ['Home type', 'House versus condo supply', 'Shapes the shortlist']] }
   };

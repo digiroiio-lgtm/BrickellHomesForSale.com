@@ -1,8 +1,8 @@
-// Two buyer questions per guide, shown on the page and in FAQPage schema.
+// At least two buyer questions per guide, shown on the page and in FAQPage schema.
 // General, verifiable guidance only: no prices, rankings or claims about specific buildings.
 export type GuideFaq = { question: string; answer: string };
 
-export const guideFaqs: Record<string, [GuideFaq, GuideFaq]> = {
+export const guideFaqs: Record<string, [GuideFaq, GuideFaq, ...GuideFaq[]]> = {
   'condos-for-sale': [
     { question: 'Where should I start a Brickell condo search?', answer: 'Start with your total monthly budget (price, association fee, insurance and taxes) and the daily location you need, then compare units only in buildings whose documents you have reviewed.' },
     { question: 'Does this site show Brickell condos for sale?', answer: 'No. It shows typical profiles of what a budget usually buys and matches your needs one-to-one; specific units are presented by a licensed Florida real estate professional after an inquiry.' }
@@ -105,7 +105,11 @@ export const guideFaqs: Record<string, [GuideFaq, GuideFaq]> = {
   ],
   'branded-residences': [
     { question: 'What is a branded residence in Brickell?', answer: 'A condo linked to a hotel or lifestyle brand that offers services or design. The brand agreement, not the marketing, defines what owners receive.' },
-    { question: 'Are brand services included in the fees?', answer: 'Some are, others are paid separately. Ask for the service schedule and check what happens if the brand agreement ends.' }
+    { question: 'Are brand services included in the fees?', answer: 'Some are, others are paid separately. Ask for the service schedule and check what happens if the brand agreement ends.' },
+    { question: 'Who owns a branded residence: the buyer or the brand?', answer: 'The buyer owns the unit as a condominium, and the condominium association runs the building. The brand usually supplies its name, design or services under a licence or management agreement; the condominium documents say who signed it and on what terms.' },
+    { question: 'What happens if the brand agreement ends?', answer: 'The brand name, services and standards can change or stop. Before buying, check how long the agreement runs, how it can be renewed or ended, and who pays for any change.' },
+    { question: 'Are the service standards guaranteed?', answer: 'Only what the condominium documents and agreements state is binding; marketing descriptions are not. Ask for the written service schedule and the standards it promises.' },
+    { question: 'Can I rent out a branded residence?', answer: 'It depends on the declaration and any rental program. Some buildings limit rentals or require a managed program with its own fees; confirm the rules and costs in writing.' }
   ],
   'high-rise-residences': [
     { question: 'Is a higher floor always better in a Brickell high-rise?', answer: 'Higher floors often bring views and less street noise, but also longer elevator waits and more wind exposure. Visit at different times of day.' },

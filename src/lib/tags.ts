@@ -332,7 +332,9 @@ export const tags: Tag[] = [
     cta: 'Send me branded options',
     faqs: [
       { id: 'faq-brand-range', question: 'What do branded residences cost in these profiles?', answer: `Branded profiles start at ${lowest(x => x.type === 'branded-residence')} and reach ${highest(x => x.type === 'branded-residence')}.` },
-      { id: 'faq-brand-why', question: 'Why do branded residences cost more?', answer: 'Buyers pay for hotel-style services, design standards and the brand. Compare the monthly fee and services with a similar non-branded condo before deciding.' }
+      { id: 'faq-brand-why', question: 'Why do branded residences cost more?', answer: 'Buyers pay for hotel-style services, design standards and the brand. Compare the monthly fee and services with a similar non-branded condo before deciding.' },
+      ...(brandedSummary ? [{ id: 'faq-brand-where', question: 'Where are the branded residence profiles?', answer: `The ${brandedSummary.n} branded profiles are in ${brandedSummary.places}, from ${brandedSummary.from} to ${brandedSummary.to}. Brand and building names are not shown.` }] : []),
+      { id: 'faq-brand-compare', question: 'What should I compare between a branded and a regular condo?', answer: 'The monthly fee and what it covers, the written service schedule, how long the brand agreement runs, rental rules and any limits on resale or use.' }
     ],
     test: x => x.type === 'branded-residence'
   },
