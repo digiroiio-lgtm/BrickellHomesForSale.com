@@ -38,7 +38,7 @@ const costLinks = [
   {label:'Assessments and reserves',href:'/brickell-condo-special-assessments/'},
   {label:'Closing costs',href:'/closing-costs/'}
 ];
-const buyerSlugs = ['buying-a-home-in-brickell','foreign-buyers','financing','pre-construction-buying-process','cash-vs-financing-brickell-condo'];
+const buyerSlugs = ['buying-a-home-in-brickell','brickell-condo-closing-process','brickell-condo-mortgage-requirements','foreign-buyers','closing-costs','hoa-fees','property-taxes','brickell-vs-edgewater','brickell-vs-downtown-miami','financing','pre-construction-buying-process','cash-vs-financing-brickell-condo'];
 
 const faqs = [
   {
