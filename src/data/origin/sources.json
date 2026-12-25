@@ -167,5 +167,18 @@
   "kind": "migration",
   "quote": "California (-$14.3 billion), New York (-$7.3 billion), Illinois (-$5.7 billion), Massachusetts (-$3.47 billion), and New Jersey (-$2.23 billion) saw the largest net income outflows.",
   "verifiedBy": "exa-fetch"
+ },
+ {
+  "id": "98ed6bb27d40",
+  "url": "https://www.irs.gov/pub/irs-soi/stateinflow2324.csv",
+  "publisher": "Internal Revenue Service, Statistics of Income",
+  "title": "SOI Tax Stats: State-to-State Migration Inflow, 2023–2024",
+  "publishedOn": "2026-11-20",
+  "researchedOn": "2026-12-25",
+  "coverage": "Florida (inflow by origin state)",
+  "dataPeriod": "IRS tax filing years 2023–2024",
+  "kind": "migration",
+  "quote": "Florida inflow row for New York: 36,237 returns, 59,296 individuals, $5,024,796 thousand AGI (largest origin state).",
+  "verifiedBy": "exa-fetch"
  }
 ]
