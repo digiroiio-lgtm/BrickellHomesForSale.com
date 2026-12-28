@@ -1,0 +1,65 @@
+{
+ "slug": "moving-to-florida-vs-miami-dade-state-origins",
+ "market": "new-york",
+ "title": "Moving to Florida vs Miami-Dade: State Origins Compared",
+ "description": "New York leads moves to Florida and to Miami-Dade. California ranks 4th statewide but 2nd in Miami-Dade; Georgia drops from 2nd to 5th. Seven states compared.",
+ "status": "review",
+ "publishedOn": "2026-12-28",
+ "revisedOn": "2026-12-28",
+ "intro": "Three public data sets describe where out-of-state arrivals come from, at different scales. The IRS counts tax returns that moved to Florida from each state (filing years 2023–2024). MIAMI REALTORS counts out-of-state driver licenses exchanged in Miami-Dade (Q1–Q3 2026) and reports each state’s share of South Florida’s out-of-state home buyers (2025 member survey). Ranked side by side for seven states, they show which origins weigh more in Miami-Dade than in Florida as a whole. The periods differ, so this compares rankings, not totals.",
+ "sections": [
+  {
+   "heading": "The comparison: three rankings for seven states",
+   "text": "By IRS tax returns moving to Florida in 2023–2024, the order is New York (36,237), Georgia (21,998), Texas (19,720), California (18,580), New Jersey (17,096), Illinois (13,245) and Massachusetts (10,950). By out-of-state driver license exchanges in Miami-Dade in Q1–Q3 2026, it is New York (3,260), California (2,317), Texas (2,114), New Jersey (1,381), Georgia (1,063), Illinois (773) and Massachusetts (694). By share of South Florida’s out-of-state buyers in 2025, it is New York (24%), California (14%), New Jersey (9%), Georgia and Texas (5% each), Illinois (4%) and Massachusetts (3%). New York leads all three; Illinois and Massachusetts close all three."
+  },
+  {
+   "heading": "What changes between Florida and Miami-Dade",
+   "text": "Two states move the most. California ranks 4th for moves to Florida but 2nd for license exchanges in Miami-Dade and for South Florida buyers: for every 10 New York license exchanges in Miami-Dade there were about 7 from California, against about 5 for every 10 New York returns statewide. Georgia goes the other way, from 2nd statewide to 5th in Miami-Dade, with about 3 exchanges for every 10 from New York in Miami-Dade, against about 6 returns for every 10 statewide. New Jersey also ranks higher locally (3rd among South Florida buyers) than statewide (5th). The IRS figures also show the average income on each moving return, which is total AGI divided by returns: about $193,000 for Illinois, $179,000 for Massachusetts, $142,000 for New Jersey, $139,000 for New York, $131,000 for California, $94,000 for Texas and $86,000 for Georgia. These are statewide averages for all of Florida, not figures for Miami-Dade or for home buyers."
+  },
+  {
+   "heading": "What it means for comparing Brickell",
+   "text": "Brickell is in Miami-Dade, where arrivals from New York, California and New Jersey weigh more than in Florida overall. That is why the site’s origin comparisons start with New York: it leads moves to Florida, license exchanges in Miami-Dade and South Florida’s out-of-state buyers. None of this says which home or building fits a given buyer. Whatever state you come from, start from your budget and use, then compare the same layout and monthly costs across Brickell’s sub-areas."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Which state sends the most people to Miami-Dade?",
+   "answer": "New York. It had 3,260 out-of-state driver license exchanges in Miami-Dade in Q1–Q3 2026, ahead of California (2,317) and Texas (2,114), according to MIAMI REALTORS analysis of Florida HSMV data."
+  },
+  {
+   "question": "Which state sends the most tax filers to Florida?",
+   "answer": "New York, with 36,237 returns moving to Florida in filing years 2023–2024, followed by Georgia (21,998) and Texas (19,720), according to IRS Statistics of Income migration data."
+  },
+  {
+   "question": "Why does California rank higher in Miami-Dade than statewide?",
+   "answer": "The data do not say why. California ranks 4th for tax returns moving to Florida but 2nd for Miami-Dade license exchanges and South Florida out-of-state buyers, so a larger part of its moves to Florida appears to end in South Florida."
+  },
+  {
+   "question": "Does this tell me where to buy in Brickell?",
+   "answer": "No. It describes where arrivals come from, not which home fits you. Start from your budget and use, and check each building’s documents and monthly costs."
+  }
+ ],
+ "sourceIds": [
+  "98ed6bb27d40",
+  "84afd9f71ee3",
+  "8265cbe0bc79"
+ ],
+ "related": [
+  {
+   "label": "Buying a home in Miami from New York",
+   "href": "/origin-hub/new-york/"
+  },
+  {
+   "label": "What $1M buys: New York vs Miami",
+   "href": "/origin-hub/insights/what-1m-buys-new-york-vs-miami/"
+  },
+  {
+   "label": "What $500K, $1M or $2M buys in Brickell",
+   "href": "/what-can-you-buy-in-brickell-by-budget/"
+  },
+  {
+   "label": "Buying a home in Brickell",
+   "href": "/buying-a-home-in-brickell/"
+  }
+ ]
+}
