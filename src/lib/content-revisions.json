@@ -2044,12 +2044,12 @@
     "hash": "e086963d40ee35b3e90de4bd7ece9d1e4bbd1df18b1dd950c475e7bae1f6cc3d"
   },
   "/origin-hub/": {
-    "date": "2026-12-25",
-    "hash": "0ab5b9f9595e635067f8056498b773d452ff21f24aa0414274937dc11c4c8fa6"
+    "date": "2026-12-28",
+    "hash": "fbb16bf4497c800c0800907995ee897f952da1bdd0d47fa4a33204e3e453a264"
   },
   "/origin-hub/new-york/": {
-    "date": "2026-12-25",
-    "hash": "df5b867cc7bc5340636a1c3cf2472cdd1e4eb3217c001f90fc5ad67f95955c74"
+    "date": "2026-12-28",
+    "hash": "c0cfff64737dff3d3271c21ebfa3ef6b34ea2c96a9c79c591877dd782469cc15"
   },
   "/origin-hub/canada/": {
     "date": "2026-12-18",
@@ -2066,6 +2066,10 @@
   "/origin-hub/turkiye/": {
     "date": "2026-12-05",
     "hash": "0adbf9326b37fc1c6f02b28e667b12be9b948cc9f59a0418cbf75eb2a58b7b08"
+  },
+  "/origin-hub/insights/moving-to-florida-vs-miami-dade-state-origins/": {
+    "date": "2026-12-28",
+    "hash": "00f190246a7ba48506ea35035b07c53d0dea0dc7570f9e444308586ca799849c"
   },
   "/origin-hub/insights/moving-vs-buying-colombia-and-miami-dade-origins/": {
     "date": "2026-12-21",
