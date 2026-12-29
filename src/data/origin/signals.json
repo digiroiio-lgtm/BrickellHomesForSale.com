@@ -1307,5 +1307,27 @@
   "sourceId": "98ed6bb27d40",
   "kind": "migration",
   "recordedOn": "2026-12-25"
+ },
+ {
+  "market": "miami",
+  "metric": "florida-net-domestic-migration",
+  "label": "Florida net domestic migration (people moving in from other states minus those leaving)",
+  "value": 63565,
+  "unit": "people",
+  "period": "Jul 2025–Jul 2026",
+  "sourceId": "2e57df609559",
+  "kind": "migration",
+  "recordedOn": "2026-12-29"
+ },
+ {
+  "market": "miami",
+  "metric": "florida-net-international-migration",
+  "label": "Florida net international migration",
+  "value": 19914,
+  "unit": "people",
+  "period": "Jul 2025–Jul 2026",
+  "sourceId": "2e57df609559",
+  "kind": "migration",
+  "recordedOn": "2026-12-29"
  }
 ]
