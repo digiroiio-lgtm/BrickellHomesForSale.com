@@ -13,7 +13,7 @@ import { CTA } from '@/lib/cta';
 
 export function generateStaticParams(){return buildings.map(b=>({slug:b.slug}));}
 export const dynamicParams=false;
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const b=buildingBySlug[slug];return b?metadataFor(`/buildings/${slug}/`,buildingTitle(b.name),richDescription(b.summary,['Source-linked facts, nearby price bands and buyer questions; no listings.','Source-linked facts and nearby price bands; no listings.','No listings or unit prices.']),{article:true,image:`/buildings/${slug}/opengraph-image/`}):{};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const b=buildingBySlug[slug];return b?metadataFor(`/buildings/${slug}/`,buildingTitle(b.name,b.address),richDescription(b.summary,['Source-linked facts, nearby price bands and buyer questions; no listings.','Source-linked facts and nearby price bands; no listings.','No listings or unit prices.']),{article:true,image:`/buildings/${slug}/opengraph-image/`}):{};}
 
 const developmentSlugs = new Set(['una-residences','cipriani-residences-miami','viceroy-brickell','baccarat-residences-miami','residences-at-1428-brickell','st-regis-residences-miami','mercedes-benz-places-miami','2200-brickell','mandarin-oriental-residences-miami']);
 const brandedSlugs = new Set(['four-seasons-residences','cipriani-residences-miami','viceroy-brickell','baccarat-residences-miami','st-regis-residences-miami','mercedes-benz-places-miami','mandarin-oriental-residences-miami']);
@@ -40,7 +40,7 @@ export default async function BuildingPage({params}:{params:Promise<{slug:string
   ];
  const area=areaLink(b.area),development=developmentSlugs.has(slug),branded=brandedSlugs.has(slug),waterfront=waterfrontSlugs.has(slug);
  const type=branded?{label:'Branded residences',href:'/branded-residences/'}:waterfront?{label:'Waterfront residences',href:'/waterfront-condos/'}:development?{label:'New construction',href:'/new-construction/'}:{label:'High-rise residences',href:'/high-rise-residences/'};
- return <><StructuredData data={pageGraph({path:`/buildings/${slug}/`,name:buildingTitle(b.name),description:b.summary,faqs,trail:[{name:'Home',path:'/'},{name:'Building guides',path:'/buildings/'},{name:b.name,path:`/buildings/${slug}/`}],kind:'article'})}/>
+ return <><StructuredData data={pageGraph({path:`/buildings/${slug}/`,name:buildingTitle(b.name,b.address),description:b.summary,faqs,trail:[{name:'Home',path:'/'},{name:'Building guides',path:'/buildings/'},{name:b.name,path:`/buildings/${slug}/`}],kind:'article'})}/>
  <section className="wrap page-header"><Breadcrumb trail={[{name:'Home',path:'/'},{name:'Building guides',path:'/buildings/'},{name:b.name,path:`/buildings/${slug}/`}]} /><span className="eyebrow">BUILDING NOTEBOOK / {b.area.toUpperCase()}</span><h1>{b.name}: fees, documents and nearby prices</h1><p className="page-deck">{b.summary}</p><ReviewedBy path={`/buildings/${slug}/`} /><Link className="button" href="/#need-matcher">{CTA.match} ↗︎</Link></section>
  {nearArea&&<BuildingProfiles name={b.name} area={nearArea} />}
  <div className="wrap article-layout"><article>

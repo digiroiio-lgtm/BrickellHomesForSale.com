@@ -24,8 +24,8 @@ export function fullTitle(title: string): string {
 }
 
 /** Building page title: the building name plus what a buyer gets here, longest form that fits. */
-export const buildingTitle = (name: string): string =>
-  [`${name} Condos: Fees, Documents & Nearby Prices`, `${name}: Fees, Documents & Nearby Prices`, `${name}: Fees, Docs & Nearby Prices`, `${name}: Buyer Notebook`].find(t => t.length <= TITLE_LIMIT) ?? name;
+export const buildingTitle = (name: string, address?: string): string =>
+  [...(address ? [`${name}, ${address}: Fees & Documents`, `${name}, ${address}: Condo Guide`] : []), `${name} Condos: Fees, Documents & Nearby Prices`, `${name}: Fees, Documents & Nearby Prices`, `${name}: Fees, Docs & Nearby Prices`, `${name}: Buyer Notebook`].find(t => t.length <= TITLE_LIMIT) ?? name;
 
 /** Extend a short description with supporting sentences while staying within the snippet length. */
 export function richDescription(base: string, extras: string[]): string {

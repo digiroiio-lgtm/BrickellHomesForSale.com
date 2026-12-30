@@ -24,7 +24,7 @@ export const areaInfo: Record<AreaKey, AreaInfo> = {
   sunny: { slug: 'sunny-isles-beach', name: 'Sunny Isles Beach', popularity: 70, intro: 'Oceanfront towers north of Miami Beach, known for large condos and resort-style buildings.' },
   downtown: { slug: 'downtown-miami', name: 'Downtown Miami', popularity: 66, intro: 'New towers, the arena and Metromover, directly north of Brickell across the Miami River.', guide: { href: '/brickell-vs-downtown-miami/', label: 'Brickell vs Downtown Miami' }, nearby: 'river' },
   edgewater: { slug: 'edgewater', name: 'Edgewater', popularity: 58, intro: 'Bay-side towers north of Downtown, close to Wynwood and Midtown, often with more space for the money.' },
-  key: { slug: 'brickell-key', name: 'Brickell Key', popularity: 56, intro: 'A small island connected to Brickell, with towers surrounded by water and a walking loop.', guide: { href: '/brickell-key/', label: 'Living on Brickell Key: buyer’s guide' } },
+  key: { slug: 'brickell-key', name: 'Brickell Key', popularity: 56, intro: 'A small island connected to Brickell, with towers surrounded by water and a walking loop.', guide: { href: '/brickell-key/', label: 'Brickell Key condos for sale: island guide' } },
   wynwood: { slug: 'wynwood-buena-vista', name: 'Wynwood and Buena Vista', popularity: 51, intro: 'Art, dining and design districts with character houses and newer low-rise homes, north of Downtown.' },
   midtown: { slug: 'midtown-design-district', name: 'Midtown & Design District', popularity: 54, intro: 'Mid-rise towers, shopping and the Design District’s galleries and boutiques, between Edgewater and Wynwood.' },
   ues: { slug: 'upper-east-side', name: 'Upper East Side', popularity: 32, intro: 'Historic districts and bay-side homes near the Design District.', nearby: 'wynwood' },
@@ -56,7 +56,13 @@ const span = (list: MarketExample[]) => list.length ? `${priceRange(list[0]).spl
 const smallWords = new Set(['and', 'of', 'the', 'in']);
 export const areaDisplay = (a: AreaKey) => areaInfo[a].name.split(' ').map((w, i) => i > 0 && smallWords.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 // Category pages may say 'for sale' (search intent); they never point to a specific home.
-export const areaTitle = (a: AreaKey) => `${areaDisplay(a)} Condos & Homes for Sale by Budget`;
+// Brickell River Side and Bay Side already rank on page 1: lead with condos and the entry price for click-through.
+const priceLedTitle = new Set<AreaKey>(['river', 'bay']);
+export const areaTitle = (a: AreaKey) => {
+  const from = span(profilesInArea(a)).split(' to ')[0];
+  const led = `${areaDisplay(a)} Condos for Sale from ${from}, by Budget`;
+  return priceLedTitle.has(a) && from && led.length <= 60 ? led : `${areaDisplay(a)} Condos & Homes for Sale by Budget`;
+};
 export const areaH1 = (a: AreaKey) => `${areaDisplay(a)} Condos and Homes for Sale: Typical Prices by Budget`;
 export function areaDescription(a: AreaKey) {
   const list = profilesInArea(a);
