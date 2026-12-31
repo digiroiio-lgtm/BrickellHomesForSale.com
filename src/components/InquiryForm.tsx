@@ -123,6 +123,8 @@ export function InquiryForm({intent,budget='',propertyType='',building='',headin
       if (body.id) setLead({id:body.id,timeline:String(data.timeline??''),payment:String(data.payment??''),contact:{name:String(data.name??''),email:String(data.email??''),phone:String(data.phone??'')}});
       event('form_submit',{intent,landing_page:window.location.pathname});
       event('request_matched_options',{intent,landing_page:window.location.pathname});
+      // GA4 recommended lead event, so GA's lead reports fill; no personal data.
+      event('generate_lead',{lead_source:intent,landing_page:window.location.pathname});
       setStatus('success');
     } else {
       setStatus('error');
