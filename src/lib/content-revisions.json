@@ -224,16 +224,16 @@
     "hash": "b9a2a4fe636f8da0980fcc63bc026c64d66d368911b79450c5889bec0e836a01"
   },
   "/what-can-you-buy-in-brickell-by-budget/": {
-    "date": "2026-12-05",
-    "hash": "d80250715c43734f73bb57a338bfc615ac15b979ef9bc838a24ccb4a04855f95"
+    "date": "2027-01-01",
+    "hash": "716752eab5f7fb0b68bd6a9fcb2269be6d934e71900cbafd972ce876283e749e"
   },
   "/brickell-vs-edgewater/": {
-    "date": "2026-12-05",
-    "hash": "675822be1a14ec6e5e06abe47dcadb2d16e38eab0cc0b017f108cf0689e14717"
+    "date": "2027-01-01",
+    "hash": "53110b1682e0f4bc6dc5b5b2b55efc2155021fbf29e91a50db1a818821a20bbb"
   },
   "/waterfront-living-in-miami/": {
-    "date": "2026-12-05",
-    "hash": "716b7fcdbd9095bf9782c671e33370abb7158a4cfd9d417e0a7782649af578b9"
+    "date": "2027-01-01",
+    "hash": "674289b8e795651fbe83028248662f3e4b62ac592429aa402f936632a33c0101"
   },
   "/schools-near-brickell/": {
     "date": "2026-12-04",
@@ -268,32 +268,32 @@
     "hash": "82472e8427ce4e6f337e4e9bae0fc3b667c3113a73b346216abac548d9499dc3"
   },
   "/most-affordable-neighbourhoods-near-brickell/": {
-    "date": "2026-12-23",
-    "hash": "d09bd64f651b96dcb6e35ed9dfa4b5c488c18a2306b5a3372e8c825660113409"
+    "date": "2027-01-01",
+    "hash": "15e3149d463936dce95aa8375246069c80630959930cfaa5c728dd6264e2a9f3"
   },
   "/buying-a-house-near-brickell/": {
-    "date": "2026-12-04",
-    "hash": "c953fb5de6676dd3fe4a3841e30dd6456dbc7ab9989e7efd1c387be072152cb5"
+    "date": "2027-01-01",
+    "hash": "010ddda8d723a356f682a199a7599c454db06a38556e142534a944c68831543d"
   },
   "/living-near-miami-international-airport/": {
     "date": "2026-12-04",
     "hash": "ff3ad84f5666baa46f54cc9d0e4804c6f8062fadd95ba321877ce256d223f5d9"
   },
   "/brickell-vs-miami-beach/": {
-    "date": "2026-12-05",
-    "hash": "bcc219da27e6cf42fd26dacba5e9b5e5e621cc93b8e9f5c87970873fdd6f890e"
+    "date": "2027-01-01",
+    "hash": "8b33dfd50c38ecd8484d69434b5265ed1d8ed10510c36a273ab5aaa84a04ecd3"
   },
   "/coral-gables-vs-coconut-grove/": {
-    "date": "2026-12-24",
-    "hash": "586d557d80fcd9a56411dc06f32906d4d6c60c4837b0c60916930a8be2db3963"
+    "date": "2027-01-01",
+    "hash": "2bcbc77fbb221113465b5d5b01fd86d35dd7cd658e033552fa1e99e142fcd39b"
   },
   "/buying-a-miami-condo-remotely/": {
     "date": "2026-12-04",
     "hash": "543e535774d7c26c71cb223e8dc46c61315cb4acfb65ea77d1765b148a0a2f45"
   },
   "/homes/": {
-    "date": "2026-12-22",
-    "hash": "0be4a3f948f1b257d36a5e576d9913e46be7316b6bb77afbcbdc3d67d556d095"
+    "date": "2027-01-01",
+    "hash": "fd9e9827c49a2a8e80a4135a7d5b3cd332400bd631a3cf7b8dd27821a04fd5f5"
   },
   "/homes/bhm-01-studio-brickell-financial-core/": {
     "date": "2026-12-19",
@@ -1779,6 +1779,30 @@
     "date": "2026-12-19",
     "hash": "20364ee24a842f440712bb5c7776db4db96fa1a36ae4bbdbb7c0eae9292fdf3d"
   },
+  "/homes/bhm-389-2-bed-condo-brickell-key/": {
+    "date": "2027-01-01",
+    "hash": "f4a284d68e072d10c20ec632b667919d1ba7993c8b856625d04af47384e2cccc"
+  },
+  "/homes/bhm-390-2-bed-condo-brickell-key/": {
+    "date": "2027-01-01",
+    "hash": "5a0b18d3f108367fe172b54b7105228dacfc2f04bf620f1c2c377a8be238fded"
+  },
+  "/homes/bhm-391-2-bed-condo-brickell-key/": {
+    "date": "2027-01-01",
+    "hash": "7fa4d80b3c5f72877c846102bf7cc627676340bc7ad21351f64c3f27decfcf6e"
+  },
+  "/homes/bhm-392-2-bed-condo-brickell-key/": {
+    "date": "2027-01-01",
+    "hash": "0c7e9e33f5ede37df41c70955b30155c34a9d1add8610dab95bc724b820c008b"
+  },
+  "/homes/bhm-393-3-bed-luxury-condo-brickell-key/": {
+    "date": "2027-01-01",
+    "hash": "e8062d9f52b9379618b79d1ffbe415406648d1e2841992b9ce02d3dc961cff09"
+  },
+  "/homes/bhm-394-2-bed-condo-west-brickell/": {
+    "date": "2027-01-01",
+    "hash": "001eab7abe71e5f9d9c44b16b170136ff6bede062ce3d6fbfed24cc9edbc7a93"
+  },
   "/homes/areas/miami-beach/": {
     "date": "2026-12-20",
     "hash": "d915bab47dbc4caea40a27e9b10fc7cc05cd61c73a8d9a8925f8598850afbda3"
@@ -1812,8 +1836,8 @@
     "hash": "0401e11e20983c58e9ec1570f76867c85fa6174af1eb9cb4c5991e01c25ef05b"
   },
   "/homes/areas/west-brickell/": {
-    "date": "2026-12-20",
-    "hash": "3daf01b6d1dafec08382e433e822e274e51ce0a532a32ad464e91fea5988d457"
+    "date": "2027-01-01",
+    "hash": "03ec06f5253b3c1fd56a34ff502638e52c2a2fe642cf7a3c520cda096b666293"
   },
   "/homes/areas/fisher-island/": {
     "date": "2026-12-20",
@@ -1872,8 +1896,8 @@
     "hash": "ea4070bc98fbe09a21ca1a0f84cf932d1288aa2e6dc7aff6f5bed7561a9a0497"
   },
   "/homes/areas/brickell-key/": {
-    "date": "2026-12-30",
-    "hash": "de5daebd7f8cf950e5517472d718b4d30adc8a67b57fbb6b94cd63148c3d6391"
+    "date": "2027-01-01",
+    "hash": "e148456b1f3cbfdf582350228e8f7b16382c141d8c51d572d91b86bb92ef5c9b"
   },
   "/homes/areas/midtown-design-district/": {
     "date": "2026-12-20",
@@ -1908,20 +1932,20 @@
     "hash": "957a1f2ed90ef585ca889463a1553c4a47ad0a1a275e2be97773f325f0c5076d"
   },
   "/homes/tags/family-friendly/": {
-    "date": "2026-12-05",
-    "hash": "691792e61540986b759ac634adb5cdb022d84aa95973134ea7404949035b19d1"
+    "date": "2027-01-01",
+    "hash": "1f528ea42bce4037ef592c345af249aab4f12119374b2d06bab7d2300ee128e9"
   },
   "/homes/tags/first-time-buyer/": {
     "date": "2026-12-05",
     "hash": "985f6194ac4e9f01b2df9d8331c9da735b9886157f19fcbff45edeb11438de23"
   },
   "/homes/tags/investor-interest/": {
-    "date": "2026-12-05",
-    "hash": "43b430a52001e0896569faaee44016e53afb9752c6a6cd8de16829ef5daf7d6c"
+    "date": "2027-01-01",
+    "hash": "d3f446c28c83eb807218e89e1a749ecd97f942ec25d7789bfca47749c18ab8f4"
   },
   "/homes/tags/second-home-lock-and-leave/": {
-    "date": "2026-12-05",
-    "hash": "ed3f44f5399501c0147ef117cee5b14641208737f69fe8bbf05e1f3382283fab"
+    "date": "2027-01-01",
+    "hash": "1842bb2e822e0aae1ff76167595db63fef412ee2be74e9af9d7d34aa18c5e00f"
   },
   "/homes/tags/house-with-yard/": {
     "date": "2026-12-05",
@@ -1948,8 +1972,8 @@
     "hash": "bc4529a51f5782e9dec50df67d12ae9749ce0c63f69c20d2c0d4e4ad901a414f"
   },
   "/homes/tags/luxury-1m-plus/": {
-    "date": "2026-12-05",
-    "hash": "be2b863da4079f0677d33bacdd557a191f4aa5eb2f95ea9f6aca7083fbe84786"
+    "date": "2027-01-01",
+    "hash": "c889777e5ed40fdfb3f676de223bd77b100eb0f24598c40e81ecca3ca4b79c86"
   },
   "/homes/tags/ultra-prime-5m-plus/": {
     "date": "2026-12-05",
@@ -1964,12 +1988,12 @@
     "hash": "d52ca2846d3b7ae40e02ca240225ab37586fbcf8f6ed040f4e53b1c6b36e538c"
   },
   "/homes/tags/close-to-work/": {
-    "date": "2026-12-05",
-    "hash": "e2408d4903e4a8b94b222d0673838ba1ac3a84abbe33612c9ac4a5340ea6569b"
+    "date": "2027-01-01",
+    "hash": "3987004669b639b7a596411767e558ce882c266941160bbb61e58fb51c63bd47"
   },
   "/homes/tags/full-service-amenities/": {
-    "date": "2026-12-05",
-    "hash": "09c655579f7e68330074b64692107e95cc2b0808c8f573ed09bee049f49b15e6"
+    "date": "2027-01-01",
+    "hash": "db799dfb5db538b79ba7991b784fc4b12ef8742e19b130246ab8504cc4fca462"
   },
   "/homes/tags/newly-built/": {
     "date": "2026-12-05",
@@ -1980,12 +2004,12 @@
     "hash": "36c62a315490aca73a950387e050ad3de68cf6eba38acecfbfee0bf74dda8914"
   },
   "/homes/tags/under-1m/": {
-    "date": "2026-12-05",
-    "hash": "74d557ad60c5c05c6f7f64a6eecb0ad150777ce2329e493593c9e2c3bc05423b"
+    "date": "2027-01-01",
+    "hash": "6358eb63c19e87d2595a878f28febd672ef919619ac143db0112adf9c110477c"
   },
   "/homes/tags/bath-per-bedroom/": {
-    "date": "2026-12-05",
-    "hash": "54fb0514df1ea9c839ed7d96cfdf66e2cdccc728175f429b953e9e7cac9b9031"
+    "date": "2027-01-01",
+    "hash": "e65231c6f5ed9479b43e5e13817ef75b5778c22cebc721f02e866e12f2a8bc51"
   },
   "/homes/tags/oceanfront/": {
     "date": "2026-12-05",
@@ -2036,36 +2060,36 @@
     "hash": "1fb352fc78ef6aa12a1f004792d17eb28f6d255e90ee5eb0b2a51d43b0256159"
   },
   "/homes/tags/brickell-2-bedroom-condos/": {
-    "date": "2026-12-05",
-    "hash": "8a8cf9a44a45e203dd83276d45031cac10335baa360feecb552a628a2db57c5a"
+    "date": "2027-01-01",
+    "hash": "3364ef9f74893e67b4fa6a5dc61f3a1c87b428aeb382f88fe67a609871d37b93"
   },
   "/homes/tags/brickell-3-bedroom-condos/": {
-    "date": "2026-12-05",
-    "hash": "e086963d40ee35b3e90de4bd7ece9d1e4bbd1df18b1dd950c475e7bae1f6cc3d"
+    "date": "2027-01-01",
+    "hash": "22f13222a2fe7514e992c8a5999f5601f69a1db8b25e95864f64b071c224b919"
   },
   "/origin-hub/": {
     "date": "2026-12-29",
     "hash": "01c39ca580f18995fbef0644222798e4fb950cb49275b8fae02e47231160da93"
   },
   "/origin-hub/new-york/": {
-    "date": "2026-12-28",
-    "hash": "c0cfff64737dff3d3271c21ebfa3ef6b34ea2c96a9c79c591877dd782469cc15"
+    "date": "2027-01-01",
+    "hash": "5efb2ff373e46bd311efd7feba20f7239394a68ca5ecf80358ba3eb4b0121877"
   },
   "/origin-hub/canada/": {
-    "date": "2026-12-18",
-    "hash": "85e1940c54e48ece2906c80d858e8218663363a973e1c11d70002fca7151041d"
+    "date": "2027-01-01",
+    "hash": "994431557750808cd36a02f623635b6c91f1957a0461a5f02140d2a4b07f484d"
   },
   "/origin-hub/colombia/": {
-    "date": "2026-12-18",
-    "hash": "6508f9623787a497c0338423eb2645a854dbe6884b61110750539981ac724504"
+    "date": "2027-01-01",
+    "hash": "3430bad7beaad8dd3875bdbc09a9e5d25a28190d4caebf6e59fe86a1ba0c0059"
   },
   "/origin-hub/chicago/": {
-    "date": "2026-12-05",
-    "hash": "9a3556a22c4759ee03e698033911bbe887105607d9adcbc51eddd1a8c5404a84"
+    "date": "2027-01-01",
+    "hash": "e186dbd1fc626947cae830e7a72e289b73c5230a7b6591565c23551a8d555ced"
   },
   "/origin-hub/turkiye/": {
-    "date": "2026-12-05",
-    "hash": "0adbf9326b37fc1c6f02b28e667b12be9b948cc9f59a0418cbf75eb2a58b7b08"
+    "date": "2027-01-01",
+    "hash": "af1ce1dbb609016bd59b1fc97a72af177ccecc5065659fc261e7c99e5e39e835"
   },
   "/origin-hub/insights/moving-to-florida-vs-miami-dade-state-origins/": {
     "date": "2026-12-28",
