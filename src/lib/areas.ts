@@ -61,7 +61,14 @@ const priceLedTitle = new Set<AreaKey>(['river', 'bay']);
 export const areaTitle = (a: AreaKey) => {
   const from = span(profilesInArea(a)).split(' to ')[0];
   const led = `${areaDisplay(a)} Condos for Sale from ${from}, by Budget`;
-  return priceLedTitle.has(a) && from && led.length <= 60 ? led : `${areaDisplay(a)} Condos & Homes for Sale by Budget`;
+  if (priceLedTitle.has(a) && from && led.length <= 60) return led;
+  // Name the home type buyers search for: houses where most profiles are houses or townhouses,
+  // condos and apartments where most are apartments; otherwise both.
+  const list = profilesInArea(a);
+  const houses = list.filter(x => x.type === 'single-family' || x.type === 'townhouse').length;
+  const options = houses * 3 >= list.length * 2 ? [`${areaDisplay(a)} Houses & Condos for Sale by Budget`]
+    : houses * 3 <= list.length ? [`${areaDisplay(a)} Condos & Apartments for Sale by Budget`, `${areaDisplay(a)} Condos & Apartments for Sale`] : [];
+  return [...options, `${areaDisplay(a)} Condos & Homes for Sale by Budget`].find(t => t.length <= 60) ?? `${areaDisplay(a)} Condos & Homes for Sale`;
 };
 export const areaH1 = (a: AreaKey) => `${areaDisplay(a)} Condos and Homes for Sale: Typical Prices by Budget`;
 export function areaDescription(a: AreaKey) {

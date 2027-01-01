@@ -115,16 +115,18 @@ const placeOf = (x: MarketExample) => searchPlace[x.area] ?? { place: titleCase(
 // 0 = base, 1 = with floor band, 2 = with size band.
 type Variant = 0 | 1 | 2;
 const kindAt = (x: MarketExample, v: Variant, long: boolean) => `${v === 1 ? `${floorWord[x.floorBand]} ` : ''}${long ? longKind(x) : shortKind(x)}`;
-// Title: "{Place} {Kind} {Near} | $X–$Y", dropping the longer parts until it fits 60 characters.
+// Title: "{Place} {Kind}s for Sale {Near} | $X–$Y". Plural, like the H1: a profile is a class of homes, never one listing.
+// Drops the longer parts until it fits 60 characters; "for Sale" goes last, before the price.
 const titleAt = (x: MarketExample, v: Variant) => {
   const { place, near } = placeOf(x);
   const tail = ` | ${priceRange(x)}${v === 2 ? `, ${sqftRange(x)}` : ''}`;
-  const options = [[true, true], [false, true], [true, false], [false, false]] as const;
-  for (const [long, withNear] of options) {
-    const t = `${place} ${kindAt(x, v, long)}${withNear && near ? ` ${near}` : ''}${tail}`;
+  // The place qualifier (Near) tells similar Brickell profiles apart, so it outranks "for Sale" when space runs out.
+  const options = [[true, true, true], [false, true, true], [true, true, false], [false, true, false], [true, false, true], [false, false, true], [true, false, false], [false, false, false]] as const;
+  for (const [long, withNear, forSale] of options) {
+    const t = `${place} ${kindAt(x, v, long)}s${forSale ? ' for Sale' : ''}${withNear && near ? ` ${near}` : ''}${tail}`;
     if (t.length <= 60) return t;
   }
-  return `${place} ${kindAt(x, v, false)}${tail}`;
+  return `${place} ${kindAt(x, v, false)}s${tail}`;
 };
 const variants = new Map<string, Variant>();
 for (const v of [0, 1, 2] as Variant[]) {
