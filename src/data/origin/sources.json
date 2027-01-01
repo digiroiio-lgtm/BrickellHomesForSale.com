@@ -193,5 +193,18 @@
   "kind": "migration",
   "quote": "Florida reversed a continuing decline in net domestic migration gains dating to 2022, with net gains rising from 29,444 in 2025 to 63,565 in 2026.",
   "verifiedBy": "web-fetch"
+ },
+ {
+  "id": "57430af57104",
+  "url": "https://www.redfin.com/us-housing-market",
+  "publisher": "Redfin",
+  "title": "U.S. Housing Market: Migration Trends",
+  "publishedOn": "2026",
+  "researchedOn": "2027-01-01",
+  "coverage": "U.S. metros (Redfin user searches)",
+  "dataPeriod": "Jul–Sep 2026",
+  "kind": "search-interest",
+  "quote": "Of all the major U.S. metros, Las Vegas was the most searched for destination… Next came Sarasota, Orlando, Sacramento, and Miami.",
+  "verifiedBy": "web-fetch"
  }
 ]
