@@ -7,7 +7,8 @@
 //   exact price, exact size, photos, MLS number, days on market, price-change history or any agent name.
 // - Area is a broad sub-area; floor is one of three bands; price bands are at least $100K wide;
 //   interior uses 200 sqft bands. Never link to a source.
-// - Use "profile", "match", "typical"; never "for sale" or "listing". Refresh monthly and update `snapshotDate`.
+// - Use "profile", "match", "typical"; never "listing". "for Sale" appears only in plural search titles (a class of
+//   homes, never one home; owner decision, Dec 2026). Refresh monthly and update `snapshotDate`.
 import type { AreaKey, FloorBand } from './market-segments';
 
 export const snapshotDate = '2027-01-01';
