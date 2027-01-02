@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { metadataFor, pageGraph, StructuredData } from '@/lib/seo';
 import { Breadcrumb } from '@/components/PageMeta';
 import { InquiryForm } from '@/components/InquiryForm';
-import { areas, budgetSteps, floorBands, layout, layoutWords, notice, priceRange, publishedSegments, segmentPath, segmentSignals, segmentTitle, signalDefs, sqftRange, type Segment } from '@/lib/market-segments';
+import { QuickRequest } from '@/components/QuickRequest';
+import { areas, brokerLine, budgetSteps, floorBands, layout, layoutWords, notice, priceRange, publishedSegments, segmentPath, segmentSignals, segmentTitle, signalDefs, sqftRange, type Segment } from '@/lib/market-segments';
 
 import { ProfilePage } from '@/components/ProfilePage';
 import { LineIcon } from '@/components/LineIcon';
@@ -32,6 +33,12 @@ const bracket = (s: Segment): [string, string] => {
   const above = budgetSteps.find(n => n >= s.priceMax);
   return [below ? String(below) : 'any', above ? String(above) : 'any'];
 };
+// Segment FAQs, on the page and in FAQPage schema.
+const segmentFaqs = (s: Segment) => [
+  { id: 'segment-faq-address', question: 'Why is no address or building shown?', answer: `This segment groups ${s.count} comparable homes by area, layout, floor band, size band and price band. No single home is shown or identified on this site.` },
+  { id: 'segment-faq-next', question: 'What happens after I ask?', answer: `You receive the homes in this segment privately, with full details, from a licensed Florida real estate brokerage partner. You decide which ones to see.` },
+  { id: 'segment-faq-fresh', question: 'How current is this segment?', answer: `It was last checked on ${formatDate(s.verifiedOn)}. Segments that are not re-checked within 45 days are taken down automatically.` }
+];
 const formatDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export default async function SegmentPage({ params }: { params: Promise<{ code: string }> }) {
@@ -47,16 +54,17 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
     ...(s.hoaMin && s.hoaMax ? [['Monthly HOA (typical)', `$${s.hoaMin.toLocaleString('en-US')}–$${s.hoaMax.toLocaleString('en-US')}`] as [string, string]] : [])
   ];
   return <>
-    <StructuredData data={pageGraph({ path, name: segmentTitle(s), description: descriptionFor(s), trail })} />
+    <StructuredData data={pageGraph({ path, name: segmentTitle(s), description: descriptionFor(s), trail, faqs: segmentFaqs(s) })} />
     <div className="wrap page-header">
       <Breadcrumb trail={trail} />
       <span className="eyebrow">MARKET SEGMENT · {s.code}</span>
       <h1>{layout(s)} · {floorBands[s.floorBand].label.split(' (')[0]} · <em>{areas[s.area].label}</em></h1>
       <p className="lm-price">{priceRange(s)}</p>
       <p className="page-deck">{s.count} comparable options currently match this segment. Tell us your needs and we send you the ones that fit.</p>
-      <Link className="button" href="#inquiry">{CTA.similar}</Link>
-      <p className="reviewed">Segment last checked <time dateTime={s.verifiedOn}>{formatDate(s.verifiedOn)}</time>.</p>
+      <Link className="button" href="#quick-request">Get these {s.count} homes sent privately</Link>
+      <p className="reviewed">Segment last checked <time dateTime={s.verifiedOn}>{formatDate(s.verifiedOn)}</time>. {brokerLine}</p>
     </div>
+    <QuickRequest intent={`segment-quick-${s.code.toLowerCase()}`} segmentCode={s.code} defaultBudget={max === 'any' ? '' : max} heading={`Get the ${s.count} homes in this segment, privately`} cta="Send me these homes" />
     <div className="wrap article-layout">
       <article>
         {signals.length > 0 && <section className="tag-block signal-block" aria-labelledby="signals-heading"><h2 id="signals-heading">Buying signals in this segment</h2><ul>{signals.map(k => <li key={k}><b className="signal-label"><LineIcon name={signalDefs[k].icon} size={18} />{signalDefs[k].label}:</b> {signalDefs[k].explain}</li>)}</ul><p className="micro">Signals describe the segment, not a specific option. Ask for the details one-to-one.</p></section>}
@@ -65,6 +73,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ code: 
         {s.features.length > 0 && <><div className="article-mark">02 — COMMON FEATURES</div><ul className="lm-pills">{s.features.map(f => <li key={f}>{f}</li>)}</ul></>}
         <div className="article-mark">03 — COSTS TO CONFIRM</div>
         <p>Before choosing a specific home, confirm the association fee, special assessments, reserves, insurance, rental rules and taxes. See our guides to <Link href="/hoa-fees/">HOA fees</Link>, <Link href="/brickell-condo-special-assessments/">special assessments</Link>, <Link href="/brickell-condo-special-assessments/">reserves</Link>, <Link href="/condo-insurance/">insurance</Link> and <Link href="/property-taxes/">property taxes</Link>.</p>
+        <section className="search-faq" aria-labelledby="segment-faq-heading"><h2 id="segment-faq-heading">Questions about this segment</h2>{segmentFaqs(s).map(f => <section key={f.id} id={f.id}><h3>{f.question}</h3><p>{f.answer}</p></section>)}</section>
         <div className="sources"><strong>Why a segment and not a home?</strong><p>{notice} A segment summarises at least three comparable options and does not identify any of them.</p></div>
       </article>
       <aside><div className="aside-card"><span className="eyebrow">{s.code}</span><h2>Does this segment fit you?</h2><p>{priceRange(s)} · {layout(s)} · {floorBands[s.floorBand].label}</p><Link className="button" href="#inquiry">{CTA.agent}</Link></div><div className="aside-link"><strong>KEEP MATCHING</strong><Link href="/homes/">All market segments ↗︎</Link><Link href="/ownership-costs/">Ownership costs ↗︎</Link><Link href="/buildings/">Brickell building profiles ↗︎</Link></div></aside>
