@@ -63,9 +63,9 @@ export const searchFaqs: SearchFaq[] = [
     links: [{ label: 'Waterfront condo guide', href: '/waterfront-condos/' }, { label: 'Brickell Key guide', href: '/brickell-key/' }, { label: 'FEMA Flood Map Service Center', href: 'https://msc.fema.gov/portal/home' }]
   },
   {
-    id: 'investment-buildings-2026',
-    question: 'Which Brickell condo buildings are best for real estate investment in 2026?',
-    answer: 'This guide does not rank buildings by 2026 investment returns. Screen candidates by current written rental restrictions, purchase price supported by comparable closed sales, association finances, insurance and funded repair obligations. Then compare unit-specific income and expenses under vacancy and higher-cost scenarios. Building profiles are a starting point for questions, not evidence that a building permits your rental plan or will produce a particular return.',
+    id: 'investment-buildings-2027',
+    question: 'Which Brickell condo buildings are best for real estate investment in 2027?',
+    answer: 'This guide does not rank buildings by 2027 investment returns. Screen candidates by current written rental restrictions, purchase price supported by comparable closed sales, association finances, insurance and funded repair obligations. Then compare unit-specific income and expenses under vacancy and higher-cost scenarios. Building profiles are a starting point for questions, not evidence that a building permits your rental plan or will produce a particular return.',
     links: [{ label: 'Investment condo research', href: '/investment-properties-brickell/' }, { label: 'Check rental restrictions', href: '/brickell-condo-rental-restrictions/' }, { label: 'Building profiles', href: '/buildings/' }]
   },
   {
@@ -105,8 +105,8 @@ export const searchFaqs: SearchFaq[] = [
     links: [{ label: 'About Brickell Homes For Sale', href: '/about/' }, { label: 'Editorial standards', href: '/editorial-standards/' }]
   },
   {
-    id: 'investment-fit-2026',
-    question: 'Is Brickell a good place to buy an investment condo in 2026?',
+    id: 'investment-fit-2027',
+    question: 'Is Brickell a good place to buy an investment condo in 2027?',
     answer: 'A neighborhood label and calendar year cannot establish whether an investment fits your goals. Assess the exact unit’s purchase price, legal rental use, carrying costs, financing and exit assumptions using current evidence. Stress-test vacancy, higher insurance and assessments, and keep a cash reserve. No 2026 appreciation or rental-return forecast is made here. Decide with independent financial, legal and tax advice after reviewing the building and unit documents.',
     links: [{ label: 'Investment ownership framework', href: '/investment-properties-brickell/' }, { label: 'Association reserves', href: '/brickell-condo-special-assessments/' }]
   },
