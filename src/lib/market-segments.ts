@@ -99,6 +99,8 @@ export const segmentTitle = (s: Segment) => `${areas[s.area].label} · ${layout(
 export const budgetSteps = [300_000, 500_000, 750_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000, 5_000_000, 10_000_000];
 export const budgetLabel = (n: number) => usd(n);
 
+// Trust line for private requests. The brokerage is not named yet; its wording needs the broker's confirmation.
+export const brokerLine = 'Details are shared privately by a licensed Florida real estate brokerage partner after your request.';
 export const notice = 'This site does not list or advertise specific properties. It matches buyer needs with anonymized market segments. Qualified buyers are introduced to a licensed Florida real estate professional.';
 
 // Buying signals derived from segment aggregates. Each says "at least one option", never which one,
